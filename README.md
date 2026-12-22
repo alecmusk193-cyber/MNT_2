@@ -63,3 +63,7 @@ Muốn sửa lời thoại hoặc điểm, chỉ cần sửa JSON rồi chạy `
 - Nhiều phương án cùng đạt điểm cao. Màn phản hồi cho xem lý do của cả những phương án bạn không chọn.
 - Tính sai theo cách nhận ra được vẫn có một phần điểm, và không bị phạt dây chuyền ở các bước sau.
 - Mỗi nhiệm vụ có một lằn ranh chặn tổng điểm, kèm lý do: bán hàng đã biết là không an toàn (50), đổ lỗi cho một người rồi không nói lại (70), khuyến nghị ngược với dữ liệu hoặc phạm giới hạn khách đã dặn (74).
+
+## Trang chơi trên web
+
+`docs/` chứa bản đã đóng gói cho GitHub Pages. Sau khi sửa game, chạy `npm run pages` rồi commit.

@@ -2,7 +2,7 @@
  "id": "consulting-khach-san",
  "track": "Consulting",
  "site": "consulting",
- "version": 3,
+ "version": 4,
  "reviewed": false,
  "level": 2,
  "title": "Có nên giặt cho khách sạn?",
@@ -209,7 +209,7 @@
       "120 khách sạn, trung bình 25 phòng, kín 60%.",
       "Mỗi phòng có khách thải ra 4 kg đồ một ngày."
      ],
-     "points": 5,
+     "points": 4,
      "reason": "Có đủ số để tự tính thị trường thay vì tin chữ \"rất lớn\"."
     },
     {
@@ -245,7 +245,7 @@
       "Điều họ cần nhất là giao đúng giờ, giá đứng thứ hai.",
       "9 nơi nói sẽ cân nhắc đổi."
      ],
-     "points": 2,
+     "points": 3,
      "reason": "Cho biết khách cần gì, nhưng \"sẽ cân nhắc\" chưa phải hợp đồng."
     },
     {
@@ -796,7 +796,7 @@
     "options": [
      {
       "id": "trial",
-      "text": "Làm nhỏ ba tháng, đo từng tuần, định sẵn mốc tiếp tục và mốc dừng.",
+      "text": "Kiểm ba tháng, đo từng tuần, định sẵn mốc làm tiếp và mốc dừng.",
       "points": 3,
       "reason": "Biết trước con số nào khiến mình tiếp tục hay dừng, nên không bị cuốn theo."
      },
@@ -830,13 +830,58 @@
      "if": {
       "step": "recommendation",
       "notIn": [
-       "no_go"
+       "no_go",
+       "weekday",
+       "partner",
+       "machines"
       ]
      },
      "lines": [
       {
        "who": "quan",
        "text": "Cuối tuần đội tôi đã hết hơi. Thêm khách sạn là khách lẻ chờ dài cổ cho xem."
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "recommendation",
+      "in": [
+       "weekday"
+      ]
+     },
+     "lines": [
+      {
+       "who": "quan",
+       "text": "Chỉ ngày thường thì được. Nhưng khách sạn mà năn nỉ thêm cuối tuần là đội tôi lại gánh."
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "recommendation",
+      "in": [
+       "partner"
+      ]
+     },
+     "lines": [
+      {
+       "who": "quan",
+       "text": "Xưởng kia mà trễ thì đồ lại dồn về đội tôi, đúng cuối tuần đang hết hơi."
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "recommendation",
+      "in": [
+       "machines"
+      ]
+     },
+     "lines": [
+      {
+       "who": "quan",
+       "text": "Thêm máy mà không thêm người thì cuối tuần đội tôi vẫn hết hơi."
       }
      ]
     },
@@ -962,7 +1007,20 @@
   }
  ],
  "world": [],
- "gates": [],
+ "gates": [
+  {
+   "if": {
+    "step": "recommendation",
+    "in": [
+     "full",
+     "anchor_deal",
+     "machines"
+    ]
+   },
+   "capTotal": 74,
+   "reason": "Tổng điểm bị giới hạn ở 74 vì hướng bạn chọn phạm điều chị Diệp đã dặn: đừng để khách lẻ chờ lâu, và không vượt 300 triệu hay lỗ kéo dài."
+  }
+ ],
  "bands": [
   {
    "min": 88,

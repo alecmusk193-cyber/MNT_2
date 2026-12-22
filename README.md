@@ -54,4 +54,4 @@ Muốn sửa lời thoại hoặc điểm, chỉ cần sửa JSON rồi chạy `
 - Mỗi màn 100 điểm, chia theo kỹ năng. Mỗi dòng điểm luôn đi kèm lý do.
 - Nhiều phương án cùng đạt điểm cao. Màn phản hồi cho xem lý do của cả những phương án bạn không chọn.
 - Tính sai theo cách nhận ra được vẫn có một phần điểm, và không bị phạt dây chuyền ở các bước sau.
-- Hai màn MT có lằn ranh: tiếp tục bán hàng đã biết là không an toàn thì tổng tối đa 50, đổ lỗi cho một người khi đã biết nguyên nhân nằm ở chỗ khác, rồi không nói lại, thì tối đa 70.
+- Mỗi nhiệm vụ có một lằn ranh chặn tổng điểm, kèm lý do: bán hàng đã biết là không an toàn (50), đổ lỗi cho một người rồi không nói lại (70), khuyến nghị ngược với dữ liệu hoặc phạm giới hạn khách đã dặn (74).

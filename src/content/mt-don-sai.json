@@ -2,7 +2,7 @@
  "id": "mt-don-sai",
  "track": "MT",
  "site": "mt",
- "version": 3,
+ "version": 4,
  "reviewed": false,
  "level": 2,
  "title": "Ai làm sai đơn?",
@@ -510,7 +510,7 @@
       0,
       2,
       2,
-      1
+      2
      ],
      "reasonHigh": "Gom số sau khi đã chặn lỗi, vẫn kịp trước 15:00.",
      "reasonLow": "Chuẩn bị báo cáo trước khi chặn đơn sai là lo cho cuộc gọi hơn lo cho khách."
@@ -785,7 +785,8 @@
           "name_vy"
          ]
         },
-        "text": "Em xin nói lại: không phải lỗi riêng Vy. Kệ và chỉ tiêu mới mới là chỗ cần sửa.",
+        "text": "Em xin nói lại: không phải lỗi riêng Vy. Kệ và chỉ tiêu vừa đổi mới là chỗ cần sửa.",
+        "reason": "Bạn dám sửa lại điều mình vừa báo, nên Vy không phải chịu một mình và Hạnh biết đúng chỗ cần quyết.",
         "reply": {
          "who": "hanh",
          "text": "Sao lúc nãy em nói khác? Để chị rút lời nhắc với Vy."

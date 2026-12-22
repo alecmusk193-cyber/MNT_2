@@ -1,7 +1,7 @@
 {
  "id": "consulting-may-trang",
  "track": "Consulting",
- "version": 7,
+ "version": 8,
  "title": "Mây Trắng giặt gì mà lỗ?",
  "tagline": "Doanh thu tăng, lợi nhuận mất một nửa. Khách hàng đã có sẵn thủ phạm. Bạn có tin không?",
  "disclaimer": "Doanh nghiệp, nhân vật và số liệu trong nhiệm vụ này đều là hư cấu.",
@@ -932,7 +932,19 @@
    ]
   }
  ],
- "gates": [],
+ "gates": [
+  {
+   "if": {
+    "step": "recommendation",
+    "in": [
+     "price_war",
+     "machines"
+    ]
+   },
+   "capTotal": 74,
+   "reason": "Tổng điểm bị giới hạn ở 74 vì hướng bạn chọn không chữa chỗ đang lỗ: mỗi đơn giao vẫn mất tiền. Phân tích đúng mà khuyến nghị ngược lại thì khách hàng vẫn đi sai đường."
+  }
+ ],
  "bands": [
   {
    "min": 88,

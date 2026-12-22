@@ -1,0 +1,52 @@
+// Một bảng vị trí dùng chung cho cảnh 3D và sơ đồ 2D.
+// Toạ độ tính theo mét trong hệ của từng toà nhà: x sang phải, z về phía người xem.
+
+export type SiteId = 'mt' | 'consulting';
+export type SceneId = 'hub' | SiteId;
+
+export interface Place {
+  name: string;
+  /** Điểm gắn nhãn. */
+  at: [x: number, y: number, z: number];
+  /** Khoảng cách máy quay khi nhìn vào chỗ này. */
+  zoom: number;
+  /** Điểm máy quay nhìn vào, khi khác chỗ gắn nhãn. */
+  look?: [x: number, y: number, z: number];
+  /** Tên ngắn trên ghim khi cả cụm vị trí hiện cùng lúc. */
+  short?: string;
+}
+
+export const SITE_X: Record<SiteId, number> = { mt: -12, consulting: 12 };
+export const ROOM = { halfW: 8, halfD: 5.5 };
+
+export const PLACES: Record<SiteId, Record<string, Place>> = {
+  mt: {
+    desk: { name: 'Bàn trưởng ca', at: [0.2, 1.9, 3.9], look: [0, 0.4, 0.4], zoom: 16.5 },
+    kpi: { name: 'Bảng chỉ tiêu', at: [3.2, 3.2, -5.1], zoom: 9 },
+    chiller: { name: 'Tủ mát sữa', at: [-3.2, 2.9, -4.7], zoom: 7.5 },
+    checkout: { name: 'Quầy thu ngân', at: [5.2, 2.2, 2.2], zoom: 8.5 },
+    service: { name: 'Quầy dịch vụ', at: [-5, 2.3, 3.2], zoom: 7 },
+    dock: { name: 'Cửa nhận hàng', at: [-8.4, 3, -2.2], zoom: 9.5 },
+    online: { name: 'Kệ đơn online', at: [6.9, 2.7, -3], zoom: 7 },
+  },
+  consulting: {
+    table: { name: 'Bàn họp', at: [-4.2, 1.9, 0.4], zoom: 8.5 },
+    dataroom: { name: 'Phòng dữ liệu', at: [4.6, 3.2, -1], zoom: 12.5 },
+    board: { name: 'Bảng trắng', at: [-5.9, 3.3, -5.1], zoom: 6.6 },
+    calc: { name: 'Bàn tính', at: [-6, 1.9, 4], zoom: 7 },
+    screen: { name: 'Màn hình trình bày', at: [-2, 3.3, -5.1], zoom: 6.6 },
+    pnl: { name: 'Màn hình lãi lỗ', short: 'Lãi lỗ', at: [2.2, 3, -5.1], zoom: 6 },
+    orders: { name: 'Tủ nhật ký đơn', short: 'Nhật ký đơn', at: [4.7, 2.5, -4.7], zoom: 6 },
+    competitor: { name: 'Bảng giá đối thủ', short: 'Giá đối thủ', at: [7, 3, -5.1], zoom: 6 },
+    delivery: { name: 'Hồ sơ chi phí giao', short: 'Chi phí giao', at: [2.2, 1.5, -0.6], zoom: 6 },
+    survey: { name: 'Khảo sát khách', short: 'Khảo sát', at: [4.7, 1.5, -0.6], zoom: 6 },
+    capacity: { name: 'Mô hình công suất', short: 'Công suất', at: [7, 1.9, -0.6], zoom: 6 },
+    staff: { name: 'Ghi chép phỏng vấn', short: 'Phỏng vấn', at: [4.7, 1.6, 3.2], zoom: 6 },
+  },
+};
+
+export function placeOf(site: SiteId, id: string): Place {
+  const p = PLACES[site][id];
+  if (!p) throw new Error(`Không có vị trí "${id}" trong cảnh ${site}`);
+  return p;
+}

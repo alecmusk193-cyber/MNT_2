@@ -1,0 +1,136 @@
+import * as THREE from 'three';
+import { Batch, person, sign } from './build';
+import type { Site } from './siteMt';
+import type { BoardCard } from './view';
+
+const WALL = '#40528f';
+const TRIM = '#f7f8fb';
+const COLS = ['#5cc38a', '#ffc23c', '#e8705f'];
+
+/** Trụ sở chuỗi giặt là Mây Trắng: phòng họp mở sang phòng dữ liệu. */
+export function buildConsulting(mat: THREE.Material): Site {
+  const g = new THREE.Group();
+  const b = new Batch();
+  b.box(16.4, 0.3, 11.4, 0, -0.3, 0, '#aebfd6');
+  for (let i = 0; i < 8; i++) b.box(0.94, 0.02, 11, -7.5 + i, 0, 0, i % 2 ? '#c99f6e' : '#c0945f');
+  b.box(7.9, 0.02, 11, 4.05, 0, 0, '#dbe5ef');
+  b.box(16.4, 3.6, 0.2, 0, 0, -5.6, WALL).box(16.4, 0.3, 0.24, 0, 3.6, -5.6, TRIM);
+  b.box(0.2, 1, 11.2, -8.1, 0, 0, WALL).box(0.24, 0.12, 11.2, -8.1, 1, 0, TRIM).box(0.2, 0.8, 11.2, 8.1, 0, 0, WALL).box(0.24, 0.12, 11.2, 8.1, 0.8, 0, TRIM);
+  // Khung vách kính
+  for (const z of [-5.4, -3, -0.6]) b.box(0.12, 2.6, 0.12, 0.2, 0, z, TRIM);
+  b.box(0.12, 0.12, 4.9, 0.2, 2.6, -3, TRIM);
+
+  // Bàn họp
+  b.box(3.8, 0.1, 1.7, -4.2, 0.85, 0.4, '#f7f8fb').box(2.6, 0.85, 0.5, -4.2, 0, 0.4, '#7f90ad');
+  b.box(0.42, 0.02, 0.56, -4.2, 0.95, 0.5, '#ffc23c').box(0.36, 0.03, 0.5, -4.2, 0.96, 0.5, '#ffffff');
+  for (const x of [-5.4, -3]) b.box(0.34, 0.02, 0.44, x, 0.95, 0.3, '#ffffff').cyl(0.07, 0.06, 0.14, x + 0.4, 0.95, 0.2, '#e8705f', 10);
+  for (const [x, z] of [[-5.3, -0.95], [-4.2, -0.95], [-3.1, -0.95]]) b.box(0.55, 0.08, 0.5, x, 0.36, z, '#2d3f6e').box(0.55, 0.6, 0.08, x, 0.44, z - 0.27, '#2d3f6e').cyl(0.05, 0.2, 0.36, x, 0, z, '#5d6a80', 8);
+
+  // Bàn tính
+  b.box(2.2, 0.08, 1, -6, 0.8, 4, '#c99a62');
+  for (const x of [-6.95, -5.05]) b.box(0.08, 0.8, 0.9, x, 0, 4, '#8d6336');
+  b.box(0.5, 0.08, 0.66, -5.5, 0.88, 4, '#2b3a55').box(0.38, 0.03, 0.14, -5.5, 0.96, 3.8, '#a9dcb9');
+  for (let i = 0; i < 9; i++) b.box(0.09, 0.04, 0.08, -5.63 + (i % 3) * 0.13, 0.95, 4 + Math.floor(i / 3) * 0.12, i === 8 ? '#e8705f' : '#ffffff');
+  b.box(0.5, 0.02, 0.64, -6.5, 0.88, 4, '#ffffff');
+
+  // Tủ nhật ký đơn
+  for (let i = 0; i < 3; i++) {
+    b.box(0.7, 1.9, 0.7, 4 + i * 0.72, 0, -5.05, '#7f90ad');
+    for (let j = 0; j < 4; j++) b.box(0.6, 0.4, 0.04, 4 + i * 0.72, 0.08 + j * 0.45, -4.69, '#a5b4cb').box(0.2, 0.05, 0.05, 4 + i * 0.72, 0.27 + j * 0.45, -4.66, '#2d3f6e');
+  }
+  // Ba bệ dữ liệu giữa phòng
+  for (const x of [2.2, 4.7, 7]) b.box(1.3, 0.75, 1, x, 0, -0.6, '#f7f8fb').box(1.4, 0.06, 1.1, x, 0.75, -0.6, '#40528f');
+  b.box(0.75, 0.12, 0.55, 2.2, 0.81, -0.6, '#e8705f').box(0.7, 0.05, 0.5, 2.22, 0.93, -0.58, '#ffffff').box(0.3, 0.08, 0.3, 2.45, 0.98, -0.5, '#c99a62');
+  for (let i = 0; i < 4; i++) b.box(0.34, 0.02 + i * 0.02, 0.46, 4.3 + i * 0.26, 0.81, -0.6 + (i % 2) * 0.08, i % 2 ? '#ffffff' : '#fff1c9', i * 0.2);
+  // Mô hình công suất: máy giặt thu nhỏ
+  for (let i = 0; i < 3; i++) b.box(0.32, 0.42, 0.34, 6.6 + i * 0.4, 0.81, -0.7, '#ffffff').roll(0.11, 0.02, 6.6 + i * 0.4, 1.0, -0.52, i < 2 ? '#3f7fc1' : '#c3ccd8', 'z');
+  // Bàn ghi chép
+  b.box(1.7, 0.08, 0.9, 4.7, 0.75, 3.2, '#c99a62').box(1.4, 0.75, 0.1, 4.7, 0, 3.2, '#8d6336');
+  b.box(0.4, 0.05, 0.5, 4.4, 0.83, 3.2, '#2f8f5b', 0.2).box(0.4, 0.05, 0.5, 5, 0.83, 3.2, '#e8705f', -0.15).cyl(0.02, 0.02, 0.3, 4.7, 0.84, 3.1, '#22302f', 6);
+  // Cây xanh
+  for (const [x, z] of [[-7.4, -4.8], [7.4, 4.8]]) b.cyl(0.3, 0.22, 0.5, x, 0, z, '#f7f8fb', 10).ball(0.45, x, 0.85, z, '#2f8f5b').ball(0.3, x + 0.2, 1.3, z, '#3aa56b');
+  g.add(b.mesh(mat));
+
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.04, 2.5, 4.7), new THREE.MeshBasicMaterial({ color: '#dff2ff', transparent: true, opacity: 0.22, depthWrite: false }));
+  glass.position.set(0.2, 1.3, -3);
+  g.add(glass);
+
+  const name = sign(6, 1.15, (c, w, ht) => {
+    c.fillStyle = '#f7f8fb'; c.fillRect(0, 0, w, ht);
+    c.fillStyle = '#2c4aa0'; c.font = `800 ${ht * 0.66}px Phudu`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('Mây Trắng', w / 2, ht * 0.55);
+  });
+  name.position.set(-3.6, 4.5, -5.5);
+  g.add(name);
+
+  const drawBoard = (cards: BoardCard[]) => (c: CanvasRenderingContext2D, w: number, ht: number) => {
+    c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, ht);
+    ['Có bằng chứng', 'Giả thuyết', 'Không ủng hộ'].forEach((t, i) => {
+      const x = (w / 3) * i;
+      c.fillStyle = COLS[i]; c.fillRect(x + 6, 8, w / 3 - 12, ht * 0.17);
+      c.fillStyle = '#1b2440'; c.font = `700 ${ht * 0.078}px Phudu`; c.textAlign = 'center'; c.fillText(t, x + w / 6, ht * 0.135);
+      cards.filter((k) => k.column === i).forEach((_, n) => {
+        const cx = x + 14 + (n % 2) * (w / 6 - 6), cy = ht * 0.25 + Math.floor(n / 2) * ht * 0.23;
+        c.fillStyle = COLS[i]; c.fillRect(cx, cy, w / 6 - 20, ht * 0.19);
+        c.fillStyle = 'rgba(27,36,64,.55)'; c.fillRect(cx + 7, cy + ht * 0.05, w / 6 - 40, 4); c.fillRect(cx + 7, cy + ht * 0.1, w / 6 - 52, 4);
+      });
+    });
+  };
+  const board = sign(3, 1.8, drawBoard([]));
+  board.position.set(-5.9, 2.05, -5.46);
+  g.add(board);
+
+  const screen = sign(2.9, 1.8, (c, w, ht) => {
+    c.fillStyle = '#1b2440'; c.fillRect(0, 0, w, ht);
+    c.fillStyle = '#f7f8fb'; c.font = `700 ${ht * 0.13}px Phudu`; c.fillText('Khuyến nghị', w * 0.08, ht * 0.22);
+    c.fillStyle = '#5b6ea8'; [0.7, 0.55, 0.62].forEach((v, i) => c.fillRect(w * 0.08, ht * (0.38 + i * 0.18), w * v, ht * 0.08));
+  });
+  screen.position.set(-2, 2.05, -5.46);
+  g.add(screen);
+
+  const pnl = sign(2.2, 1.4, (c, w, ht) => {
+    c.fillStyle = '#12292b'; c.fillRect(0, 0, w, ht);
+    [0.35, 0.5, 0.62, 0.8].forEach((v, i) => { c.fillStyle = '#5cc38a'; c.fillRect(w * (0.1 + i * 0.21), ht * (0.9 - v * 0.8), w * 0.12, ht * v * 0.8); });
+    c.strokeStyle = '#ff7a63'; c.lineWidth = 9; c.beginPath(); [0.25, 0.32, 0.5, 0.72].forEach((v, i) => c.lineTo(w * (0.16 + i * 0.21), ht * v)); c.stroke();
+  });
+  pnl.position.set(2.2, 1.95, -5.46);
+  g.add(pnl);
+
+  const prices = sign(1.5, 1.7, (c, w, ht) => {
+    c.fillStyle = '#fff1c9'; c.fillRect(0, 0, w, ht); c.fillStyle = '#b5301f'; c.font = `700 ${ht * 0.13}px Phudu`; c.fillText('Bảng giá', w * 0.1, ht * 0.18);
+    c.fillStyle = '#7a6a48'; for (let i = 0; i < 5; i++) { c.fillRect(w * 0.1, ht * (0.3 + i * 0.13), w * 0.45, 8); c.fillRect(w * 0.7, ht * (0.3 + i * 0.13), w * 0.2, 8); }
+  });
+  prices.position.set(7.1, 1.95, -5.46);
+  g.add(prices);
+
+  const put = (p: THREE.Group, x: number, z: number, ry: number, y = 0) => { p.position.set(x, y, z); p.rotation.y = ry; g.add(p); return p; };
+  const people = [
+    put(person({ hair: '#241814', top: '#f7f8fb', legs: '#2c4aa0', long: true }, mat, true), -4.2, -0.85, 0),
+    put(person({ hair: '#1b1412', top: '#2c4aa0', skin: '#cf9566' }, mat, true), -5.3, -0.85, 0.2),
+    put(person({ hair: '#2c1e18', top: '#7f90ad' }, mat, true), -3.1, -0.85, -0.2),
+    put(person({ hair: '#3a2019', top: '#e8705f', legs: '#33302f', long: true }, mat), -1.5, 1, -0.6),
+  ];
+
+  // Đèn báo nguồn đã mở
+  const lamps: Record<string, THREE.Mesh<THREE.CylinderGeometry, THREE.MeshBasicMaterial>> = {};
+  for (const [id, x, z] of [['pnl', 2.2, -4.6], ['orders', 4.7, -4], ['competitor', 7.1, -4.6], ['delivery', 2.2, 0.35], ['survey', 4.7, 0.35], ['capacity', 7, 0.35], ['staff', 4.7, 4.1]] as const) {
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.03, 28), new THREE.MeshBasicMaterial({ color: '#b4c3d8' }));
+    ring.position.set(x, 0.03, z);
+    lamps[id] = ring;
+    g.add(ring);
+  }
+
+  let boardKey = '';
+  return {
+    group: g,
+    apply(m) {
+      for (const [id, l] of Object.entries(lamps)) l.material.color.set(m.openSources.includes(id) ? '#ffc23c' : '#b4c3d8');
+      const key = JSON.stringify(m.board);
+      if (key !== boardKey) { boardKey = key; board.redraw(drawBoard(m.board)); }
+    },
+    tick(t) {
+      people.forEach((p, i) => (p.scale.y = 1 + Math.sin(t * 1.8 + i * 1.9) * 0.012));
+      return true;
+    },
+  };
+}

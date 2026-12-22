@@ -64,7 +64,7 @@ test.describe('điện thoại', () => {
         if (!forwardOnly(sec)) { await expect(page.locator('h1')).toHaveText('Đã trả lời hết'); await page.click('#submit'); }
         if (i + 1 < e.sections.length) await expect(page.locator('.rules')).toBeVisible();
       }
-      await expect(page.locator('.score h1')).toHaveText('Đúng 100%');
+      await expect(page.locator('.score h1')).toHaveText('Đạt 100% số điểm');
       expect(await layoutProblems(page)).toEqual([]);
       const h = (await saved(page)).examHistory;
       expect(h).toHaveLength(1);
@@ -112,7 +112,7 @@ test('case dạng chat: không quay lại được, bỏ trống phải bấm ha
   for (let i = 0; i < 2; i++) {
     await page.click('#go');
     if (i === 0) { await page.click('[data-nav="4"]'); await page.click('#go'); await page.click('#submit'); }
-    else for (let k = 0; k < 3; k++) { await page.click('#go'); await expect(page.locator('#need')).toContainText('không quay lại'); await page.click('#go'); }
+    else for (let k = 0; k < 3; k++) { await expect(page.locator('#go')).toBeDisabled(); await page.click('#skip'); await expect(page.locator('#need')).toContainText('không quay lại'); await page.click('#skip'); }
   }
   await page.click('#go');
   await page.fill('#calc-input', '3.600');
@@ -121,7 +121,7 @@ test('case dạng chat: không quay lại được, bỏ trống phải bấm ha
   await page.fill('.calculator input', '200*(30-12)');
   await expect(page.locator('.calculator output')).toHaveText('= 3.600');
   await page.locator('#calc-input').press('Enter');
-  await expect(page.locator('.transcript')).toContainText('Hội thoại đến giờ (1 câu)');
+  await expect(page.locator('.transcript')).toContainText('Xem lại các câu trước (1)');
   await expect(page.locator('.exam-nav')).toHaveCount(0);
   await page.locator('label:has([data-key="q10-a"])').click();
   await page.click('#go');
@@ -134,7 +134,7 @@ test('case dạng chat: không quay lại được, bỏ trống phải bấm ha
   await expect(page.locator('.review')).toHaveCount(11);
   await page.click('[data-row=q10] summary');
   await expect(page.locator('[data-row=q10]')).toContainText('Không nên, vì lãi gộp mỗi ngày giảm.');
-  await expect(page.locator('.lesson')).toContainText('Mất nhiều điểm nhất');
+  await expect(page.locator('.lesson')).toContainText('Bạn bỏ trống 8 câu, hãy cải thiện tốc độ trước');
   await page.click('[data-key=to-hall]');
   await expect(page.locator('[data-exam=lam-quen]')).toContainText('Lần gần nhất 1/10');
 });
@@ -162,10 +162,12 @@ test('báo cáo gợi ý dạng yếu nhất và mở ngay bài luyện năm câ
   const e = EXAMS.find((x) => x.id === 'mt-tong-hop')!;
   for (const sec of e.sections) {
     await page.click('#go');
+    if (sec.id === 'ver') { const [q] = sec.questions; await page.locator(`label:has([data-key="v1-${q.kind === 'single' && q.options.find((o) => o.id !== q.answer)!.id}"])`).click(); }
     await page.click(`[data-nav="${sec.questions.length - 1}"]`);
     await page.click('#go');
     await page.click('#submit');
   }
+  await expect(page.locator('.lesson')).toContainText('mất nhiều điểm nhất ở Ngôn ngữ: đạt 0/1');
   await page.click('[data-key=next-drill]');
   await page.click('#go');
   await expect(page.locator('.dot')).toHaveCount(5);
@@ -185,6 +187,8 @@ test('bản luyện không tính giờ; lời khuyến nghị tự chấm theo t
     for (const q of sec.questions) {
       if (q.kind === 'write') await expect(page.locator('.exam-data summary')).toContainText('Dữ liệu đã nhận');
       await fill(page, e, q);
+      const last = q === sec.questions.at(-1);
+      await expect(page.locator('#go')).toHaveText(!last ? 'Gửi câu trả lời' : sec === e.sections[0] ? 'Gửi và sang phần khuyến nghị' : 'Gửi và nộp bài');
       await page.click('#go');
     }
   }
@@ -197,4 +201,30 @@ test('bản luyện không tính giờ; lời khuyến nghị tự chấm theo t
   await expect(page.locator('.score-num')).toHaveText('10/10');
   await page.locator('[data-row=c11] summary').click();
   await expect(page.locator('[data-row=c11]')).toContainText('Bạn tự chấm 4/10');
+});
+
+test.describe('390x844', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  for (const e of EXAMS) {
+    test(`${e.id}: mở câu nào cũng thấy ngay ô nhập hoặc hai phương án`, async ({ page }) => {
+      await openHome(page, '2d');
+      await openExam(page, e.id);
+      for (const sec of e.sections) {
+        await page.click('#go');
+        for (const q of sec.questions) {
+          await expect(page.locator('#prompt')).toHaveText(q.text);
+          await page.waitForTimeout(60);
+          const gap = await page.evaluate(() => {
+            const list = document.querySelectorAll('.ask .option, .ask .rank-item, .ask .statement, .ask .blend-pick'), el = document.querySelector('#calc-input, #write') ?? list[1];
+            return document.querySelector('.cta')!.getBoundingClientRect().top - el.getBoundingClientRect().bottom;
+          });
+          expect.soft(gap, q.id).toBeGreaterThanOrEqual(0);
+          if (await page.locator('.figs:not(.figs-one)').count()) expect.soft(await page.locator('.figs .fig').evaluateAll((l) => new Set(l.map((x) => Math.round(x.getBoundingClientRect().top))).size), q.id).toBe(1);
+          await fill(page, e, q);
+          await page.click('#go');
+        }
+        if (!forwardOnly(sec)) await page.click('#submit');
+      }
+    });
+  }
 });

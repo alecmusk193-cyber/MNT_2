@@ -1,7 +1,7 @@
 import { EXAM_DRILLS, EXAMS, SITTABLE } from '../content';
 import { calculate } from '../engine/calculator';
 import {
-  advance, bestBlend, blendGoals, CAUSES, causesOf, countOf, currentId, examAttempt, forwardOnly, goNext, goTo, isAnswered, newSitting, questionOf, remaining, reportOf, shownOptions, slipOf, submitSection, tagsOf, weakTypes,
+  advance, bestBlend, blendGoals, CAUSES, causesOf, countOf, currentId, examAttempt, forwardOnly, goNext, goTo, isAnswered, newSitting, questionOf, remaining, reportOf, shownOptions, slipOf, solvedIds, submitSection, tagsOf, weakTypes,
   type Choice, type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type Exhibit, type Mark, type Sitting,
 } from '../engine/exam';
 import type { Save } from '../engine/save';
@@ -14,7 +14,7 @@ const HISTORY_MAX = 60;
 const clock = (ms: number) => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 const spell = (sec: number) => (sec < 60 ? `${sec} giây` : `${Math.floor(sec / 60)} phút${sec % 60 ? ` ${sec % 60} giây` : ''}`);
 const points = (n: number) => (Math.round(n * 100) / 100).toLocaleString('vi-VN');
-const MARKS: Record<Mark, string> = { right: 'Đúng', part: 'Đúng một phần', wrong: 'Sai', blank: 'Bỏ trống', self: 'Tự chấm' };
+const MARKS: Record<Mark, string> = { right: 'Đúng', part: 'Đúng một phần', wrong: 'Sai', blank: 'Bỏ qua', self: 'Tự chấm' };
 const numbers = (e: Exam) => (n: number) => n.toLocaleString(e.lang === 'en' ? 'en-US' : 'vi-VN', { maximumFractionDigits: 6 });
 
 const drillFor = (type: string) => EXAM_DRILLS.find((e) => e.sections[0].questions[0].type === type);
@@ -45,7 +45,7 @@ export class ExamPanel {
   leave() { this.tick(); this.paused = true; this.save.sitting = undefined; }
 
   private open(id: string, fresh: boolean) {
-    if (fresh || !this.save.sittings[id]) this.save.sittings[id] = newSitting(SITTABLE.find((e) => e.id === id)!);
+    if (fresh || !this.save.sittings[id]) this.save.sittings[id] = newSitting(SITTABLE.find((e) => e.id === id)!, Math.random, solvedIds(SITTABLE, this.save.sittings));
     this.save.sitting = id;
     this.filter = 'miss';
     this.moved();
@@ -66,8 +66,19 @@ export class ExamPanel {
     this.o.redraw(true);
     // Câu kế dùng cùng dữ liệu thì giữ nguyên chỗ đang xem.
     const fresh = document.querySelector<HTMLElement>('.exam-data');
+    this.fit();
     if (fresh && kept?.key && fresh.dataset.key === kept.key) { fresh.scrollTop = kept.top; fresh.querySelectorAll('.table-wrap').forEach((t, i) => (t.scrollLeft = kept.left[i] ?? 0)); }
     document.querySelector('.dot[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }
+
+  /** Màn hình hẹp: khung dữ liệu nhường chỗ sao cho luôn thấy ô nhập, hoặc ít nhất hai phương án. */
+  private fit() {
+    const panel = document.querySelector<HTMLElement>('.panel'), ask = panel?.querySelector('.ask'), head = panel?.querySelector<HTMLElement>('.exam-head');
+    if (!panel || !ask || !head) return;
+    const list = ask.querySelectorAll('.option, .rank-item, .statement'), target = ask.querySelector('#calc-input, #write') ?? list[Math.min(1, list.length - 1)];
+    if (!target) return;
+    const need = target.getBoundingClientRect().bottom - ask.getBoundingClientRect().top;
+    panel.style.setProperty('--data-max', `${Math.max(112, panel.clientHeight - head.offsetHeight - panel.querySelector<HTMLElement>('.cta')!.offsetHeight - need - 34)}px`);
   }
 
   private tick() {
@@ -175,7 +186,7 @@ export class ExamPanel {
     const rules = [
       `${n} câu${sec.minutes ? ` trong ${sec.minutes} phút` : ''}${sec.secondsPerQuestion ? `, mỗi câu ${sec.secondsPerQuestion} giây` : ''}${!sec.minutes && !sec.secondsPerQuestion ? ', không giới hạn giờ' : ''}.`,
       sec.minutes && n > 1 && `Trung bình ${Math.round((sec.minutes * 60) / n)} giây mỗi câu.`,
-      sec.minutes && (e.loseUnsent ? 'Hết giờ thì phần này tự nộp. Câu đang làm mà chưa bấm sang câu kế sẽ không được tính.' : 'Hết giờ thì phần này tự nộp với những câu đã trả lời.'),
+      sec.minutes && (e.loseUnsent ? 'Hết giờ thì phần này tự nộp. Câu đang làm mà chưa bấm gửi sẽ không được tính.' : 'Hết giờ thì phần này tự nộp với những câu đã trả lời.'),
       sec.secondsPerQuestion && 'Hết giờ thì tự sang câu kế, câu đó giữ đúng những gì bạn đã chọn.',
       forwardOnly(sec) ? 'Đã qua câu nào thì không quay lại được.' : 'Được bỏ qua, đánh dấu và quay lại câu trước.',
       sec.calculator === false ? 'Không dùng máy tính bỏ túi, được dùng giấy nháp.' : sec.calculator && 'Được dùng máy tính. Có sẵn một cái ngay dưới câu hỏi.',
@@ -195,14 +206,14 @@ export class ExamPanel {
   private head(e: Exam, s: Sitting): HTMLElement {
     const sec = e.sections[s.section], ids = s.order[s.section], free = !forwardOnly(sec);
     const head = h('div', { class: 'exam-head' },
-      h('div', { class: 'exam-top' }, h('span', {}, e.sections.length > 1 ? `${sec.title}, câu ${s.at + 1}/${ids.length}` : `Câu ${s.at + 1}/${ids.length}`), this.timer),
+      h('div', { class: 'exam-top' }, h('span', {}, e.sections.length > 1 ? `${sec.title}, câu ${s.at + 1}/${ids.length}` : `Câu ${s.at + 1}/${ids.length}`), h('span', { class: 'exam-clock' }, sec.questions[0].kind === 'write' && h('small', {}, 'Thời gian phần này'), this.timer)),
       free ? h('nav', { class: 'exam-nav', 'aria-label': 'Danh sách câu' }, ids.map((id, i) => {
         const done = isAnswered(questionOf(e, id), s.answers[id]), flag = s.flags.includes(id), here = s.phase === 'questions' && i === s.at;
         return h('button', { type: 'button', class: `dot${done ? ' is-done' : s.spent[id] && !here ? ' is-seen' : ''}${flag ? ' is-flag' : ''}`, 'data-nav': i, 'aria-current': here && 'step', 'aria-label': `Câu ${i + 1}, ${done ? 'đã trả lời' : s.spent[id] ? 'đã xem, chưa trả lời' : 'chưa xem'}${flag ? ', đã đánh dấu' : ''}`, onclick: () => this.act((_, x) => goTo(e, x, i)) }, i + 1);
       })) : h('div', { class: 'one-way' }, h('progress', { max: ids.length, value: s.at, 'aria-label': 'Tiến độ' }), h('span', {}, 'Không quay lại câu trước')),
       this.alert);
     // Khung dữ liệu dính ngay dưới dòng này, mà chiều cao của nó đổi theo đề và cỡ chữ.
-    new ResizeObserver(() => head.parentElement?.style.setProperty('--head', `${head.offsetHeight}px`)).observe(head);
+    new ResizeObserver(() => { head.parentElement?.style.setProperty('--head', `${head.offsetHeight}px`); this.fit(); }).observe(head);
     return head;
   }
 
@@ -222,7 +233,7 @@ export class ExamPanel {
     const need = document.querySelector('#need');
     if (need) need.textContent = this.need(q, a);
     const go = document.querySelector<HTMLButtonElement>('#go');
-    if (go) go.textContent = this.goLabel(e, s, done);
+    if (go) { go.textContent = this.goLabel(e, s); go.disabled = forwardOnly(e.sections[s.section]) && !done; }
   }
 
   private need(q: ExamQuestion, a: ExamAnswer | undefined): string {
@@ -233,11 +244,12 @@ export class ExamPanel {
     if (q.kind === 'number' && this.text.trim()) { const v = parseLocal(this.text, this.exam!.lang); return v === null ? 'Chỉ nhập số.' : `Ghi nhận: ${numbers(this.exam!)(v)} ${q.unit}`; }
     return '';
   }
-  private goLabel(e: Exam, s: Sitting, done: boolean): string {
+  private goLabel(e: Exam, s: Sitting): string {
     const sec = e.sections[s.section], last = s.at + 1 === s.order[s.section].length;
-    if (sec.layout === 'chat') return last ? 'Gửi và nộp bài' : 'Gửi';
-    if (last) return forwardOnly(sec) ? 'Nộp phần này' : 'Xem lại và nộp';
-    return done || !forwardOnly(sec) ? 'Câu tiếp' : 'Bỏ qua câu này';
+    if (!forwardOnly(sec)) return last ? 'Xem lại và nộp' : 'Câu tiếp';
+    if (!last) return 'Gửi câu trả lời';
+    const next = e.sections[s.section + 1];
+    return !next ? 'Gửi và nộp bài' : next.questions[0].kind === 'write' ? 'Gửi và sang phần khuyến nghị' : 'Gửi và nộp phần này';
   }
 
   private question(e: Exam, s: Sitting): Node[] {
@@ -246,13 +258,18 @@ export class ExamPanel {
     const past = chat ? [...e.sections.flatMap((x, i) => (i < s.section && x.layout === 'chat' ? s.order[i] : [])), ...ids.slice(0, s.at)] : [];
     const seen = past.flatMap((id) => questionOf(e, id).exhibits ?? []);
     const older = e.exhibits.filter((x) => seen.includes(x.id) && !q.exhibits?.includes(x.id)), shown = e.exhibits.filter((x) => q.exhibits?.includes(x.id));
-    const data = (shown.length > 0 || older.length > 0) && h('section', { class: 'exam-data', 'data-key': shown.map((x) => x.id).join(), 'aria-label': 'Dữ liệu' }, shown.map((x) => exhibit(e, x)),
+    const data = (shown.length > 0 || older.length > 0) && h('section', { class: 'exam-data', 'data-key': shown.map((x) => x.id).join(), 'aria-label': 'Dữ liệu' },
+      shown.length > 1 && h('nav', { class: 'data-tabs', 'aria-label': 'Chuyển dữ liệu' }, shown.map((x) => h('button', { type: 'button', class: 'ghost', 'data-tab': x.id, onclick: () => {
+        const pane = document.querySelector<HTMLElement>('.exam-data')!, el = pane.querySelector<HTMLElement>(`[data-exhibit="${CSS.escape(x.id)}"]`)!;
+        pane.scrollTop += el.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.querySelector<HTMLElement>('.data-tabs')!.offsetHeight - 8;
+      } }, x.title))),
+      shown.map((x) => exhibit(e, x)),
       older.length > 0 && h('details', { class: 'notebook' }, h('summary', {}, `Dữ liệu đã nhận (${older.length})`), older.map((x) => exhibit(e, x))));
     const free = !forwardOnly(sec);
     return [
       this.head(e, s),
       h('div', { class: `exam-grid${data ? '' : ' is-single'}` },
-        past.length > 0 && h('details', { class: 'notebook transcript' }, h('summary', {}, `Hội thoại đến giờ (${past.length} câu)`), past.map((id) => { const p = questionOf(e, id); return h('div', { class: 'turn' }, (p.say ?? []).map((t) => h('p', { class: 'bubble' }, t)), h('p', { class: 'bubble' }, p.text), h('p', { class: 'bubble mine' }, answerText(e, s, p, s.answers[id]))); })),
+        past.length > 0 && h('details', { class: 'notebook transcript' }, h('summary', {}, `Xem lại các câu trước (${past.length})`), past.map((id) => { const p = questionOf(e, id); return h('div', { class: 'turn' }, (p.say ?? []).map((t) => h('p', { class: 'bubble' }, t)), h('p', { class: 'bubble' }, p.text), h('p', { class: 'bubble mine' }, answerText(e, s, p, s.answers[id]))); })),
         data,
         h('section', { class: 'ask', 'aria-label': 'Câu hỏi' },
           (q.say ?? []).map((t) => h('p', { class: 'bubble' }, t)),
@@ -261,7 +278,8 @@ export class ExamPanel {
           sec.calculator && calculatorBox(e))),
       h('div', { class: 'cta' },
         free && h('button', { type: 'button', class: 'ghost', 'data-key': 'prev', disabled: s.at === 0, onclick: () => this.act((x, y) => goTo(x, y, y.at - 1)) }, 'Câu trước'),
-        h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', onclick: () => this.go(q) }, this.goLabel(e, s, isAnswered(q, s.answers[q.id]))),
+        !free && h('button', { type: 'button', class: 'ghost', id: 'skip', 'data-key': 'skip', onclick: () => this.skip(q) }, 'Bỏ qua'),
+        h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', disabled: !free && !isAnswered(q, s.answers[q.id]), onclick: () => this.act(goNext) }, this.goLabel(e, s)),
         free && h('button', { type: 'button', class: 'ghost', 'data-key': 'flag', 'aria-pressed': String(s.flags.includes(q.id)), onclick: (ev: Event) => {
           s.flags = s.flags.includes(q.id) ? s.flags.filter((x) => x !== q.id) : [...s.flags, q.id];
           (ev.currentTarget as HTMLElement).setAttribute('aria-pressed', String(s.flags.includes(q.id)));
@@ -272,14 +290,14 @@ export class ExamPanel {
     ];
   }
 
-  private go(q: ExamQuestion) {
-    // Bài không cho quay lại thì hỏi thêm một lần khi câu còn trống.
-    if (forwardOnly(this.exam!.sections[this.now.section]) && !isAnswered(q, this.now.answers[q.id]) && !this.asking) {
+  /** Bài không cho quay lại nên phải bấm hai lần mới bỏ qua. Câu bỏ qua thì không giữ câu trả lời dở. */
+  private skip(q: ExamQuestion) {
+    if (!this.asking) {
       this.asking = true;
-      document.querySelector('#need')!.textContent = 'Câu này chưa trả lời xong và sẽ không quay lại được. Bấm lần nữa để bỏ qua.';
+      document.querySelector('#need')!.textContent = 'Bỏ qua thì không quay lại câu này được. Bấm lần nữa để bỏ qua.';
       return;
     }
-    this.act(goNext);
+    this.act((e, s) => { delete s.answers[q.id]; goNext(e, s); });
   }
 
   private inputs(e: Exam, s: Sitting, q: ExamQuestion): HTMLElement {
@@ -298,7 +316,7 @@ export class ExamPanel {
       case 'number': {
         const input = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', id: 'calc-input', 'data-key': 'calc', value: this.text, 'aria-labelledby': 'prompt', 'aria-describedby': 'need', placeholder: 'Số',
           oninput: () => { this.text = input.value; const v = parseLocal(input.value, e.lang); this.set(q, v === null ? undefined : { kind: 'number', value: v }); },
-          onkeydown: (ev: KeyboardEvent) => { if (ev.key === 'Enter') { ev.preventDefault(); this.go(q); } } });
+          onkeydown: (ev: KeyboardEvent) => { if (ev.key === 'Enter') { ev.preventDefault(); document.querySelector<HTMLButtonElement>('#go')?.click(); } } });
         return h('div', { class: 'calc' }, q.allowNegative && h('button', { type: 'button', class: 'ghost', 'aria-label': 'Đổi dấu âm dương', onclick: () => { input.value = /^\s*[-−]/.test(input.value) ? input.value.replace(/^\s*[-−]/, '') : `-${input.value}`; input.dispatchEvent(new Event('input')); input.focus(); } }, '±'), input, h('span', {}, q.unit));
       }
       case 'judge': {
@@ -336,7 +354,7 @@ export class ExamPanel {
       case 'write': {
         const box: HTMLTextAreaElement = h('textarea', { id: 'write', rows: 7, 'data-key': 'write', 'aria-labelledby': 'prompt', placeholder: 'Viết như đang nói với người ra quyết định', oninput: () => this.set(q, box.value.trim() ? { kind: 'write', text: box.value, ticks: [] } : undefined) });
         box.value = a?.kind === 'write' ? a.text : '';
-        return h('div', {}, box, h('p', { class: 'fine' }, `${q.seconds ? `Nên gói trong ${spell(q.seconds)}. ` : ''}Phần này bạn tự chấm sau khi nộp, không tính vào điểm.`));
+        return h('div', {}, box, talkTimer(q.seconds ?? 60), h('p', { class: 'fine' }, `${q.seconds ? `Nên gói trong ${spell(q.seconds)}. ` : ''}Phần này bạn tự chấm sau khi nộp, không tính vào điểm.`));
       }
     }
   }
@@ -347,6 +365,7 @@ export class ExamPanel {
     const blank = ids.flatMap((id, i) => (isAnswered(questionOf(e, id), s.answers[id]) ? [] : [i])), flags = ids.flatMap((id, i) => (s.flags.includes(id) ? [i] : []));
     return [this.head(e, s), h('h1', { tabindex: '-1' }, blank.length ? `Còn ${blank.length} câu chưa trả lời` : 'Đã trả lời hết'),
       h('p', { class: 'lead' }, s.section + 1 < e.sections.length ? `Nộp xong phần “${sec.title}” thì không quay lại được.` : 'Nộp bài xong sẽ có điểm và lời giải.'),
+      blank.length + flags.length > 0 && h('p', { class: 'fine' }, 'Bấm để quay lại câu.'),
       list('Chưa trả lời', blank), list('Đã đánh dấu', flags),
       h('div', { class: 'cta' }, h('button', { type: 'button', class: 'primary', id: 'submit', 'data-key': 'submit', onclick: () => this.act(submitSection) }, s.section + 1 < e.sections.length ? 'Nộp phần này' : 'Nộp bài'),
         h('button', { type: 'button', class: 'ghost', onclick: () => this.act((x, y) => goTo(x, y, y.at)) }, 'Quay lại làm'))].filter((x) => x instanceof Node);
@@ -356,20 +375,21 @@ export class ExamPanel {
 
   private report(e: Exam, s: Sitting): Node[] {
     const r = reportOf(e, s), before = this.save.examHistory.filter((x) => x.exam === e.id).at(-2);
-    const worst = r.types.filter((t) => t.got < t.max).sort((a, b) => b.max - b.got - (a.max - a.got))[0];
+    const worst = r.types.filter((t) => t.lost > 0).sort((a, b) => b.lost - a.lost)[0], lost = r.types.reduce((n, t) => n + t.lost, 0);
     const count = (m: Mark) => r.rows.filter((x) => x.mark === m).length, part = count('part'), rushed = r.rows.filter((x) => x.rushed).length;
     const miss = r.rows.filter((x) => x.mark !== 'right'), slow = r.rows.filter((x) => x.slow).length;
     const rows = this.filter === 'miss' ? miss : r.rows, tab = (id: 'miss' | 'all', name: string) => h('button', { type: 'button', class: 'ghost', 'data-key': `f-${id}`, 'aria-pressed': String(this.filter === id), onclick: () => { this.filter = id; this.o.redraw(); } }, name);
     return [
       h('div', { class: 'score' }, h('p', { class: 'score-num' }, h('b', {}, points(r.got)), h('span', {}, `/${r.max}`)),
-        h('div', {}, h('h1', { tabindex: '-1' }, `Đúng ${r.percent}%`), h('p', {}, `${count('right')} đúng, ${part ? `${part} đúng một phần, ` : ''}${count('wrong')} sai, ${r.blank} bỏ trống.`), h('p', {}, `${e.title}, dùng ${spell(r.seconds)}.${before ? ` Lần trước ${points(before.got)}/${before.max}.` : ''}`),
+        h('div', {}, h('h1', { tabindex: '-1' }, `Đạt ${points(r.percent)}% số điểm`), h('p', {}, `${count('right')} đúng, ${part ? `${part} đúng một phần, ` : ''}${count('wrong')} sai, ${r.blank} bỏ trống.`), h('p', {}, `${e.title}, dùng ${spell(r.seconds)}.${before ? ` Lần trước ${points(before.got)}/${before.max}.` : ''}`),
           h('p', { class: 'fine' }, 'Nhà tuyển dụng không công bố điểm đậu, nên hãy so với chính lần trước của bạn.'))),
       h('div', { class: 'lesson' }, h('h2', {}, 'Rút ra từ bài này'), h('ul', {}, [
-        worst ? `Mất nhiều điểm nhất ở ${worst.type}: đúng ${points(worst.got)}/${worst.max}.` : 'Không mất điểm ở dạng nào.',
+        r.blank > lost && `Bạn bỏ trống ${r.blank} câu, hãy cải thiện tốc độ trước.${e.wrongPenalty ? '' : ' Sai không bị trừ, nên hãy đoán trước khi hết giờ.'}`,
+        worst ? `Trong các câu đã trả lời, mất nhiều điểm nhất ở ${worst.type}: đạt ${points(worst.got)}/${worst.answered}.` : r.blank < r.max && 'Câu nào trả lời cũng đúng.',
         r.causes[0]?.count > 1 && `Lỗi lặp lại: ${r.causes.filter((c) => c.count > 1).slice(0, 2).map((c) => `${CAUSES[c.cause].toLowerCase()} (${c.count} câu)`).join(', ')}.`,
         rushed > 0 && `${rushed} câu sai khi trả lời quá nhanh so với thời gian nên dùng.`,
         slow > 0 && `${slow} câu mất nhiều hơn thời gian nên dùng.`,
-        r.blank > 0 && `${r.blank} câu bỏ trống.${e.wrongPenalty ? '' : ' Sai không bị trừ, nên hãy đoán trước khi hết giờ.'}`,
+        r.blank > 0 && r.blank <= lost && `${r.blank} câu bỏ trống.${e.wrongPenalty ? '' : ' Sai không bị trừ, nên hãy đoán trước khi hết giờ.'}`,
         r.penalty > 0 && `Bị trừ ${points(r.penalty)} điểm vì câu sai.`,
       ].filter(Boolean).map((t) => h('li', {}, t as string))), worst && this.drillButton(worst.type, 'primary')),
       h('h2', {}, 'Theo dạng câu'),
@@ -386,7 +406,7 @@ export class ExamPanel {
     const { q } = x, a = s.answers[q.id], nf = numbers(e), slip = slipOf(q, a), causes = causesOf(q, a);
     const reasons = q.kind === 'judge' ? [...q.options].sort((p, r) => r.value - p.value) : q.kind === 'single' || q.kind === 'multi' || q.kind === 'rank' ? q.options.filter((o) => o.reason) : [];
     const goals = q.kind === 'blend' ? blendGoals(q, a?.kind === 'blend' ? a.picks : []) : [];
-    return h('details', { class: `review mark-${x.mark}`, 'data-row': q.id }, h('summary', {}, h('span', {}, `${n}. ${q.text}`), h('b', {}, `${MARKS[x.mark]}, ${x.seconds} giây${x.slow ? ' (chậm)' : ''}`)),
+    return h('details', { class: `review mark-${x.mark}`, 'data-row': q.id }, h('summary', {}, h('span', {}, `${n}. ${q.text}`), h('b', {}, x.mark === 'blank' ? `Bỏ qua${q.seconds ? ` (chuẩn ${q.seconds} giây)` : ''}` : `${MARKS[x.mark]}, ${x.seconds} giây${x.slow ? ' (chậm)' : ''}`)),
       h('div', { class: 'solution' },
         e.exhibits.filter((d) => q.exhibits?.includes(d.id)).map((d) => exhibit(e, d)),
         q.kind !== 'write' && h('dl', {}, h('dt', {}, 'Bạn trả lời'), h('dd', {}, answerText(e, s, q, a)), h('dt', {}, 'Đáp án'), h('dd', {}, keyText(e, s, q), q.kind === 'single' && q.options.filter((o) => o.id === q.answer && o.figure).map((o) => figure(o.figure!, nameOf(s, q, o))))),
@@ -449,7 +469,7 @@ function exhibit(e: Exam, x: Exhibit): HTMLElement {
     x.table && h('div', { class: 'table-wrap', tabindex: '0', role: 'group', 'aria-label': x.title }, h('table', { class: 'data' }, h('thead', {}, h('tr', {}, x.table.columns.map((c) => h('th', { scope: 'col' }, c)))),
       h('tbody', {}, x.table.rows.map((r) => h('tr', {}, r.map((c, i) => (i ? h('td', {}, cell(c)) : h('th', { scope: 'row' }, cell(c))))))))),
     x.chart && chart(x.chart, x.title, nf),
-    x.figures && h('div', { class: `figs${x.figures.length === 1 ? ' figs-one' : ''}` }, x.figures.map((f, i) => figure(f, `Hình ${i + 1}`))),
+    x.figures && h('div', { class: `figs${x.figures.length === 1 ? ' figs-one' : ''}`, style: `--n:${x.figures.length}` }, x.figures.map((f, i) => figure(f, `Hình ${i + 1}`))),
     x.note && h('p', { class: 'fine' }, x.note));
 }
 
@@ -460,4 +480,21 @@ function calculatorBox(e: Exam): HTMLElement {
   const add = (t: string) => { const at = input.selectionStart ?? input.value.length; input.value = input.value.slice(0, at) + t + input.value.slice(input.selectionEnd ?? at); input.setSelectionRange(at + t.length, at + t.length); input.focus(); show(); };
   return h('details', { class: 'notebook calculator' }, h('summary', {}, 'Máy tính'), h('div', { class: 'calculator-row' }, input, out),
     h('div', { class: 'calculator-keys' }, ['+', '−', '×', '÷', '(', ')'].map((k) => h('button', { type: 'button', class: 'ghost', 'aria-label': k, onclick: () => add(k) }, k)), h('button', { type: 'button', class: 'ghost', onclick: () => { input.value = ''; show(); input.focus(); } }, 'Xoá')));
+}
+
+/** Đồng hồ nhỏ để tập nói, không ảnh hưởng tới giờ của phần thi. */
+function talkTimer(seconds: number): HTMLElement {
+  const name = `Bấm giờ nói ${seconds} giây`;
+  let id = 0;
+  const btn = h('button', { type: 'button', class: 'ghost', 'data-key': 'talk', onclick: () => {
+    if (id) { clearInterval(id); id = 0; btn.textContent = name; return; }
+    const end = Date.now() + seconds * 1000;
+    const show = () => {
+      const left = Math.ceil((end - Date.now()) / 1000);
+      if (left <= 0 || !btn.isConnected) { clearInterval(id); id = 0; btn.textContent = `Hết ${seconds} giây, bấm để nói lại`; } else btn.textContent = `Đang nói, còn ${left} giây`;
+    };
+    id = window.setInterval(show, 250);
+    show();
+  } }, name);
+  return btn;
 }

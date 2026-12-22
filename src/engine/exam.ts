@@ -81,6 +81,7 @@ export interface Sitting {
   flags: string[];
 }
 
+/** types chỉ tính câu có trả lời, để không coi việc hết giờ là yếu một dạng. */
 export interface ExamAttempt { exam: string; at: number; got: number; max: number; seconds: number; types: Record<string, { got: number; max: number }> }
 
 export const forwardOnly = (s: ExamSection) => s.navigation === 'forward' || s.layout === 'chat' || !!s.secondsPerQuestion;
@@ -88,11 +89,12 @@ export const questionOf = (e: Exam, id: string): ExamQuestion => e.sections.flat
 export const currentId = (s: Sitting) => s.order[s.section][s.at];
 export const countOf = (s: ExamSection) => (s.layout === 'chat' ? s.questions.length : Math.min(s.draw ?? Infinity, s.questions.length));
 
-export function newSitting(e: Exam, random: () => number = Math.random): Sitting {
+/** "known": những câu đã làm đúng, chỉ rút tới khi hết câu khác. */
+export function newSitting(e: Exam, random: () => number = Math.random, known: ReadonlySet<string> = new Set()): Sitting {
   const order = e.sections.map((s) => {
     const n = countOf(s);
     if (n === s.questions.length) return s.questions.map((q) => q.id);
-    const kept = new Set(s.questions.map((q) => ({ q, key: random() })).sort((a, b) => a.key - b.key).slice(0, n).map((x) => x.q));
+    const kept = new Set(s.questions.map((q) => ({ q, key: random() + (known.has(q.id) ? 1 : 0) })).sort((a, b) => a.key - b.key).slice(0, n).map((x) => x.q));
     // Giữ thứ tự trong đề, để các câu chung một bảng số liệu vẫn đứng cạnh nhau.
     return s.questions.filter((q) => kept.has(q)).map((q) => q.id);
   });
@@ -224,7 +226,7 @@ export function causesOf(q: ExamQuestion, a: ExamAnswer | undefined): Cause[] {
 }
 
 export interface ExamRow { q: ExamQuestion; section: string; got: number; mark: Mark; seconds: number; slow: boolean; /** Sai khi trả lời nhanh hơn nhiều so với thời gian nên dùng. */ rushed: boolean }
-export interface TypeRow { type: string; got: number; max: number; seconds: number; count: number; target: number | null }
+export interface TypeRow { type: string; got: number; max: number; seconds: number; count: number; /** Số câu có trả lời, và số điểm mất ở các câu đó. */ answered: number; lost: number; target: number | null }
 export interface ExamReport { got: number; max: number; percent: number; penalty: number; seconds: number; rows: ExamRow[]; types: TypeRow[]; blank: number; causes: { cause: Cause; count: number }[] }
 
 /** Chỉ tính phần câu nhìn thấy được trong lượt này. */
@@ -238,13 +240,14 @@ export function reportOf(e: Exam, s: Sitting): ExamReport {
   const got = Math.max(0, raw - penalty), types = new Map<string, TypeRow>(), causes = new Map<Cause, number>();
   for (const r of scored) for (const c of causesOf(r.q, s.answers[r.q.id])) causes.set(c, (causes.get(c) ?? 0) + 1);
   for (const r of scored) {
-    const t = types.get(r.q.type) ?? { type: r.q.type, got: 0, max: 0, seconds: 0, count: 0, target: 0 };
+    const t = types.get(r.q.type) ?? { type: r.q.type, got: 0, max: 0, seconds: 0, count: 0, answered: 0, lost: 0, target: 0 };
     t.got += r.got; t.max++; t.count++; t.seconds += r.seconds;
     t.target = t.target === null || !r.q.seconds ? null : t.target + r.q.seconds;
+    if (r.mark !== 'blank') { t.answered++; t.lost += 1 - r.got; }
     types.set(r.q.type, t);
   }
   return {
-    got, max: scored.length, penalty, percent: scored.length ? Math.round((got / scored.length) * 100) : 0, rows, blank: scored.filter((r) => r.mark === 'blank').length,
+    got, max: scored.length, penalty, percent: scored.length ? Math.round((got / scored.length) * 1000) / 10 : 0, rows, blank: scored.filter((r) => r.mark === 'blank').length,
     seconds: Math.round(s.used.reduce((a, b) => a + b, 0) / 1000), causes: [...causes].map(([cause, count]) => ({ cause, count })).sort((a, b) => b.count - a.count), types: [...types.values()].sort((a, b) => a.got / a.max - b.got / b.max),
   };
 }
@@ -274,9 +277,19 @@ export function drillExams(exams: Exam[]): Exam[] {
   });
 }
 
+/** Câu đã làm đúng ở lượt gần nhất của mọi đề, theo mã dùng trong bài luyện. */
+export function solvedIds(exams: Exam[], sittings: Record<string, Sitting>): Set<string> {
+  const out = new Set<string>();
+  for (const e of exams) {
+    const s = sittings[e.id], from = e.id.replace(/^tap:/, '');
+    if (s?.phase === 'done') for (const r of reportOf(e, s).rows) if (r.mark === 'right') out.add(e.id.startsWith('luyen:') ? r.q.id : `${from}.${r.q.id}`);
+  }
+  return out;
+}
+
 export function examAttempt(e: Exam, s: Sitting, at: number): ExamAttempt {
   const r = reportOf(e, s);
-  return { exam: e.id, at, got: r.got, max: r.max, seconds: r.seconds, types: Object.fromEntries(r.types.map((t) => [t.type, { got: t.got, max: t.max }])) };
+  return { exam: e.id, at, got: r.got, max: r.max, seconds: r.seconds, types: Object.fromEntries(r.types.filter((t) => t.answered).map((t) => [t.type, { got: t.got, max: t.answered }])) };
 }
 
 /** Dạng câu còn yếu, gom từ lượt gần nhất của mỗi đề. Cần ít nhất hai câu mới kết luận. */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EXAMS, MISSIONS, SITTABLE } from '../../src/content';
 import { calculate } from '../../src/engine/calculator';
-import { advance, CAUSES, causesOf, blendGoals, currentId, examAttempt, goNext, goTo, gradeExam, newSitting, questionOf, readSitting, reportOf, shownOptions, submitSection, weakTypes, type BlendQ, type Exam } from '../../src/engine/exam';
+import { advance, CAUSES, causesOf, blendGoals, currentId, examAttempt, goNext, goTo, gradeExam, newSitting, questionOf, readSitting, reportOf, shownOptions, solvedIds, submitSection, weakTypes, type BlendQ, type Exam } from '../../src/engine/exam';
 import { emptySave, parseSave } from '../../src/engine/save';
 import { parseLocal } from '../../src/engine/number';
 import { perfect } from '../perfect';
@@ -148,6 +148,21 @@ describe('bản lưu của phòng thi', () => {
     expect(weakTypes([a(1, 0), a(2, 1)])).toEqual([{ type: 'Đọc biểu đồ', percent: 50 }]);
     expect(weakTypes([a(1, 0), a(2, 2)])).toEqual([]);
   });
+});
+
+it('báo cáo: bỏ trống không bị coi là yếu một dạng', () => {
+  const e = EXAMS.find((x) => x.id === 'mt-tong-hop')!, s = newSitting(e), v1 = questionOf(e, 'v1');
+  s.answers.v1 = { kind: 'single', pick: 'options' in v1 ? v1.options.find((o) => v1.kind === 'single' && o.id !== v1.answer)!.id : '' };
+  const r = reportOf(e, s);
+  expect(r.types.filter((t) => t.lost > 0).map((t) => [t.type, t.answered, t.lost])).toEqual([['Ngôn ngữ', 1, 1]]);
+  expect(Object.keys(examAttempt(e, s, 1).types)).toEqual(['Ngôn ngữ']);
+});
+it('bài luyện rút câu chưa làm đúng trước', () => {
+  const d = SITTABLE.find((x) => x.id.startsWith('luyen:'))!, ids = d.sections[0].questions.map((x) => x.id), known = new Set(ids.slice(3));
+  for (let i = 0; i < 10; i++) expect(newSitting(d, Math.random, known).order[0]).toEqual(expect.arrayContaining(ids.slice(0, 3)));
+  const e = EXAMS.find((x) => x.id === 'mt-tong-hop')!, s = newSitting(e);
+  s.phase = 'done'; s.answers.n1 = perfect(questionOf(e, 'n1'));
+  expect([...solvedIds(SITTABLE, { [e.id]: s })]).toEqual(['mt-tong-hop.n1']);
 });
 
 it('đọc số theo ngôn ngữ của đề', () => {

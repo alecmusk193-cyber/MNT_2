@@ -127,3 +127,13 @@ test('chơi hết màn MT chỉ bằng bàn phím', async ({ page }) => {
   }
   expect(await score(page)).toBe(100);
 });
+
+test.describe('khi chuyển động đang bật', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+  test('bấm ghim lúc máy quay và nhân vật đang di chuyển vẫn chơi trọn màn', async ({ page }) => {
+    await openHome(page, '3d');
+    await start(page, 'mt-don-sai');
+    await playAll(page, 'mt-don-sai', MT2_BEST, { viaPins: true });
+    expect(await score(page)).toBe(100);
+  });
+});

@@ -68,3 +68,12 @@ test.describe('điện thoại 390x844', () => {
     });
   }
 });
+
+test('cỡ chữ rất lớn trên màn 360px không làm tràn ngang ở bước nào', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('mnt2.save.v2', localStorage.getItem('mnt2.save.v2') ?? JSON.stringify({ version: 2, settings: { text: 2, tipsOff: true } })));
+  await openHome(page, '2d');
+  await start(page, 'consulting');
+  const fits = () => page.evaluate(() => { const p = document.querySelector('.panel')!; return p.scrollWidth <= p.clientWidth && document.documentElement.scrollWidth <= innerWidth; });
+  await playAll(page, 'consulting', CONSULTING_BEST, { each: async (step) => expect.soft(await fits(), step.id).toBe(true) });
+  expect(await fits()).toBe(true);
+});

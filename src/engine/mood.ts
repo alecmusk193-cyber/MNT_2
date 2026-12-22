@@ -11,7 +11,9 @@ export function moodAt(m: Mission, index: number, answers: Answers, committed = 
   for (const rule of m.world) {
     const reached = !rule.after || m.steps.findIndex((s) => s.id === rule.after) < passed;
     if (!reached || (rule.if && !holds(rule.if, settled))) continue;
-    Object.assign(mood, rule.set, { cast: { ...mood.cast, ...rule.set.cast }, faces: { ...mood.faces, ...rule.set.faces } });
+    // Lúc đang xem lời đáp, mọi người còn đứng nguyên chỗ; sang bước sau mới đi.
+    const cast = committed && rule.after === m.steps[index].id ? mood.cast : { ...mood.cast, ...rule.set.cast };
+    Object.assign(mood, rule.set, { cast, faces: { ...mood.faces, ...rule.set.faces } });
   }
   const here = m.steps[Math.min(index, m.steps.length - 1)];
   const seen = openedSources(m, answers).map((s) => s.place);

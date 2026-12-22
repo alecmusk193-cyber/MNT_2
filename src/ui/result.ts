@@ -1,4 +1,5 @@
 import type { Item, Result, StepResult } from '../engine/engine';
+import { STRONG } from '../engine/profile';
 import type { compareRoutes } from '../engine/route';
 import type { Practice, Save } from '../engine/save';
 import type { Mission, Step } from '../engine/types';
@@ -12,13 +13,14 @@ export interface ResultActions { again(): void; /** Nhiệm vụ chưa chơi nê
 export function resultView(m: Mission, r: Result, seconds: number, save: Save, strong: ReturnType<typeof compareRoutes>, practice: Practice | null, o: ResultActions): Node[] {
   const label = new Map(m.criteria.map((c) => [c.id, c.label]));
   const all = r.steps.flatMap((s) => s.items.map((i) => ({ ...i, step: s })));
-  const losses = all.filter((i) => i.max - i.points > 0).sort((a, b) => b.max - b.points - (a.max - a.points)).slice(0, 3);
+  // Bước đã đủ điểm tối đa thì không còn gì để mất, dù có ý nhỏ chưa trọn.
+  const losses = all.filter((i) => i.step.points < i.step.max && i.max - i.points > 0).sort((a, b) => b.max - b.points - (a.max - a.points)).slice(0, 3);
   const wins = all.filter((i) => i.max > 0 && i.points === i.max).sort((a, b) => b.points - a.points).slice(0, 2);
   const minutes = Math.max(1, Math.round(seconds / 60));
   const at = (s: StepResult) => m.steps.findIndex((x) => x.id === s.step.id);
   const retry = (from: number, text = 'Thử cách khác') => h('button', { type: 'button', class: 'ghost retry', 'data-retry': m.steps[from].id, onclick: () => o.retry(from) }, text);
 
-  const strongest = [...r.criteria].sort((a, b) => b.points / b.max - a.points / a.max)[0];
+  const strongest = r.criteria.filter((c) => c.points / c.max >= STRONG).sort((a, b) => b.points / b.max - a.points / a.max)[0];
   const weakest = losses.length ? r.criteria.filter((c) => c.points < c.max).sort((a, b) => a.points / a.max - b.points / b.max)[0] : undefined;
   return [
     h('div', { class: 'score' }, h('p', { class: 'score-num' }, h('b', {}, r.total), h('span', {}, `/${r.max}`)),
@@ -26,7 +28,7 @@ export function resultView(m: Mission, r: Result, seconds: number, save: Save, s
     ...(practice ? [h('p', { class: 'practice' }, gainText(r.total - practice.before, practice.before), ' Lượt này để luyện, không thay điểm và lịch sử của bạn.')] : []),
     ...(r.gate ? [h('p', { class: 'gate' }, r.gate, r.rawTotal > r.total ? ` Nếu không bị giới hạn, bạn có ${r.rawTotal} điểm.` : ' Lần này điểm của bạn vốn đã dưới mức đó.')] : []),
     h('section', { class: 'lesson' }, h('h2', {}, 'Rút ra từ lượt này'),
-      h('dl', {}, r.total > 0 && [h('dt', {}, 'Điểm mạnh'), h('dd', {}, `${strongest.label} (${pts(strongest.points, strongest.max)}).`)],
+      h('dl', {}, strongest && [h('dt', {}, 'Điểm mạnh'), h('dd', {}, `${strongest.label} (${pts(strongest.points, strongest.max)}).`)],
         weakest && [h('dt', {}, 'Cần luyện'), h('dd', {}, `${weakest.label} (${pts(weakest.points, weakest.max)}). ${weakest.about}`)],
         h('dt', {}, 'Làm tiếp'), h('dd', {}, losses[0] ? `Thử lại bước “${losses[0].step.step.title}”, chỗ mất nhiều điểm nhất.` : 'Chơi lại với một cách khác, xem điểm còn giữ được không.')),
       !practice && h('div', { class: 'row' }, losses[0] && retry(at(losses[0].step), 'Thử cách khác ở bước này'),
@@ -66,9 +68,9 @@ function compareBlock(m: Mission, c: ReturnType<typeof compareRoutes>): Node[] {
   return [h('details', { class: 'review compare' }, h('summary', {}, h('span', {}, `So với một cách chơi được ${c.total} điểm`), h('b', {}, `khác ${c.differences.length} bước`)),
     h('p', { class: 'hint' }, 'Đây là cách mạnh gần với cách bạn chơi nhất, không phải cách duy nhất đúng.'),
     ...c.differences.map((d) => h('section', { class: 'diff' }, h('h3', {}, `Bước ${d.index + 1}. ${m.steps[d.index].title}`),
-      h('div', { class: 'diff-cols' }, side('Bạn', d.mine, pts(d.minePoints, d.max)), side('Cách mạnh', d.theirs, pts(d.theirPoints, d.max)))))) ];
+      h('div', { class: 'diff-cols' }, side('Bạn', d.mine, pts(d.minePoints, d.max), 'Những gì bạn chọn đều nằm trong cách mạnh, chỉ còn thiếu.'), side('Cách mạnh', d.theirs, pts(d.theirPoints, d.max), 'Bỏ bớt phần bạn chọn thêm.'))))) ];
 }
-const side = (name: string, texts: string[], points: string) => h('div', {}, h('p', { class: 'diff-who' }, h('b', {}, name), ` ${points}`), texts.length > 1 ? h('ul', {}, texts.map((t) => h('li', {}, t))) : h('p', {}, texts[0] ?? 'Chưa trả lời'));
+const side = (name: string, texts: string[], points: string, none: string) => h('div', {}, h('p', { class: 'diff-who' }, h('b', {}, name), ` ${points}`), texts.length > 1 ? h('ul', {}, texts.map((t) => h('li', {}, t))) : h('p', {}, texts[0] ?? none));
 
 function reason({ choice, points, max, reason: why }: Item, extra?: HTMLElement): HTMLElement {
   const tone = max === 0 ? 'none' : points >= max ? 'full' : points > 0 ? 'part' : 'zero';

@@ -5,8 +5,8 @@ export type SkillId = 'frame' | 'prioritise' | 'numbers' | 'evidence' | 'adapt' 
 
 export const SKILLS: { id: SkillId; name: string; about: string; drill?: string; criteria: string[] }[] = [
   { id: 'frame', name: 'Nắm đề và tìm thông tin', about: 'Hỏi đúng câu, xem đúng chỗ trước khi quyết.', criteria: ['situation', 'clarify', 'data'] },
-  { id: 'prioritise', name: 'Xếp ưu tiên và chia việc', about: 'Việc nào để trễ thì có người bị hại, ai làm được gì.', drill: 'priority', criteria: ['priority', 'delegate'] },
-  { id: 'numbers', name: 'Tính và đọc con số', about: 'Tính đúng rồi nói được con số đó đổi quyết định nào.', drill: 'math', criteria: ['numbers', 'kpi_customer'] },
+  { id: 'prioritise', name: 'Xếp ưu tiên và chia việc', about: 'Việc nào để trễ thì có người bị hại, ai làm được gì.', drill: 'priority', criteria: ['priority', 'delegate', 'kpi_customer'] },
+  { id: 'numbers', name: 'Tính và đọc con số', about: 'Tính đúng rồi nói được con số đó đổi quyết định nào.', drill: 'math', criteria: ['numbers'] },
   { id: 'evidence', name: 'Tách sự thật khỏi phỏng đoán', about: 'Biết điều gì đã được chứng minh, điều gì chưa.', drill: 'fact', criteria: ['fact'] },
   { id: 'adapt', name: 'Phản ứng khi tình hình đổi', about: 'Gắn tin mới vào kế hoạch, không bám cách cũ.', criteria: ['customer', 'adapt', 'defend'] },
   { id: 'conclude', name: 'Kết luận có bằng chứng', about: 'Chốt, nêu bằng chứng, nói rõ chỗ chưa chắc.', criteria: ['report', 'recommend'] },
@@ -33,7 +33,14 @@ export function profile(save: Save, missions: Mission[]): SkillScore[] {
   });
 }
 
-export function standouts(scores: SkillScore[]): { best: SkillScore; weak: SkillScore } | null {
+/** Từ mức này mới gọi là điểm mạnh. */
+export const STRONG = 0.6;
+const ENOUGH = 90;
+
+/** Chưa có số thì null. Không khen khi điểm còn thấp, không bịa điểm yếu khi mọi thứ đều tốt. */
+export function standouts(scores: SkillScore[]): { best?: SkillScore; weak?: SkillScore } | null {
   const known = scores.filter((s) => s.percent !== null).sort((a, b) => b.percent! - a.percent!);
-  return known.length > 1 ? { best: known[0], weak: known[known.length - 1] } : null;
+  if (!known.length) return null;
+  const weak = known[known.length - 1];
+  return { best: known[0].percent! >= STRONG * 100 ? known[0] : undefined, weak: weak.percent! < ENOUGH ? weak : undefined };
 }

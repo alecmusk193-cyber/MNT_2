@@ -35,7 +35,7 @@ export const PLACES: Record<SiteId, Record<string, Place>> = {
     chiller: { name: 'Tủ mát sữa', at: [-3.2, 2.9, -4.7], zoom: 7.5 },
     checkout: { name: 'Quầy thu ngân', at: [5.2, 2.2, 2.2], zoom: 8.5 },
     service: { name: 'Quầy dịch vụ', at: [-5, 2.3, 3.2], zoom: 7 },
-    dock: { name: 'Cửa nhận hàng', at: [-8.4, 3, -2.2], zoom: 9.5 },
+    dock: { name: 'Cửa nhận hàng', at: [-8, 3, -2.2], look: [-6.4, 1, -2.4], zoom: 8.5, yaw: 0.42, pitch: 0.5 },
     online: { name: 'Kệ đơn online', at: [6.9, 2.7, -3], look: [6.2, 1.15, -3.6], zoom: 7, yaw: -0.62, pitch: 0.42 },
   },
   consulting: {

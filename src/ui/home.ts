@@ -39,13 +39,16 @@ export function homeView(save: Save, asking: string | null, o: HomeActions): Nod
       h('div', { class: 'row' }, DRILLS.sets.map((s) => h('button', { type: 'button', class: 'ghost', 'data-key': `drill-${s.id}`, title: s.about, onclick: () => o.drill(s.id) }, s.title)),
         h('button', { type: 'button', class: 'ghost', 'data-key': 'drill-mix', onclick: () => o.drill('mix') }, 'Trộn cả ba'))),
     h('section', { class: 'band' }, h('h2', {}, 'Hồ sơ kỹ năng'),
-      h('p', {}, known ? `Đang mạnh nhất: ${lower(known.best.name)}. Nên luyện thêm: ${lower(known.weak.name)}.` : 'Chơi xong một nhiệm vụ để biết mình mạnh và yếu ở đâu.'),
+      h('p', {}, known ? summary(known) : 'Chơi xong một nhiệm vụ để biết mình mạnh và yếu ở đâu.'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': 'profile', onclick: () => o.profile() }, 'Xem hồ sơ'))),
     h('p', { class: 'fine' }, 'Cửa hàng, nhân vật và số liệu đều là hư cấu. Bài làm chỉ lưu trong trình duyệt này.'),
   ];
 }
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const summary = ({ best, weak }: { best?: SkillScore; weak?: SkillScore }) => [
+  best && `Bạn đang mạnh nhất ở ${lower(best.name)}.`, weak ? `Nên luyện thêm ${lower(weak.name)}.` : 'Mọi kỹ năng đã chơi đều vững.',
+].filter(Boolean).join(' ');
 
 export function profileView(save: Save, o: HomeActions): Node[] {
   const scores = profile(save, MISSIONS), known = standouts(scores);
@@ -55,8 +58,8 @@ export function profileView(save: Save, o: HomeActions): Node[] {
     s.drill && h('button', { type: 'button', class: 'ghost', onclick: () => o.drill(s.drill!) }, `Luyện “${drillTitle(s.drill)}”`));
   return [
     h('h1', { tabindex: '-1' }, 'Hồ sơ kỹ năng'),
-    h('p', { class: 'lead' }, known ? `Bạn đang mạnh nhất ở ${lower(known.best.name)}, còn nhiều chỗ để lên nhất ở ${lower(known.weak.name)}.` : 'Chưa có đủ dữ liệu. Chơi xong một nhiệm vụ là hồ sơ bắt đầu có số.'),
-    ...(known ? [h('section', { class: 'band' }, h('h2', {}, 'Nên làm gì tiếp'), h('p', {}, known.weak.about), advice(known.weak))] : []),
+    h('p', { class: 'lead' }, known ? summary(known) : 'Chưa có đủ dữ liệu. Chơi xong một nhiệm vụ là hồ sơ bắt đầu có số.'),
+    ...(known?.weak ? [h('section', { class: 'band' }, h('h2', {}, 'Nên làm gì tiếp'), h('p', {}, known.weak.about), advice(known.weak))] : []),
     h('ul', { class: 'criteria' }, scores.map((s) => h('li', { class: s.percent === null ? 'is-empty' : '' },
       h('div', { class: 'crit-top' }, h('b', {}, s.name), h('span', {}, s.percent === null ? 'Chưa có' : `${s.percent}%`)),
       h('div', { class: 'meter' }, h('i', { style: `width:${s.percent ?? 0}%` })), h('p', {}, s.about)))),

@@ -286,13 +286,15 @@ export class App {
     if (!step || this.save.practice?.pause) { w.show(m.site); w.setPins([]); return; }
 
     const label = (id: string) => m.places.find((p) => p.id === id)?.label ?? PLACES[m.site][id].name;
+    // Tên ngắn chỉ đúng khi nhiệm vụ giữ tên gốc của chỗ đó.
+    const brief = (id: string) => (label(id) === PLACES[m.site][id].name && PLACES[m.site][id].short) || label(id);
     if (step.kind === 'inspect') {
       const opened = picksOf(r.answers[step.id]);
       w.show(m.site, this.step.looking ?? (m.site === 'consulting' ? 'dataroom' : undefined));
       w.setPins(step.items.map((s): Pin => {
         const seen = opened.includes(s.id);
         const full = !seen && opened.length >= step.maxOpen;
-        return { id: s.id, place: s.place, icon: s.place, label: (seen && m.placeStatus[s.place]) || (PLACES[m.site][s.place].short ?? label(s.place)), state: seen ? 'done' : full ? 'muted' : 'open', badge: seen ? '✓' : full ? undefined : '?', onPick: full ? undefined : () => this.openSource(s.id) };
+        return { id: s.id, place: s.place, icon: s.place, label: (seen && m.placeStatus[s.place]) || brief(s.place), state: seen ? 'done' : full ? 'muted' : 'open', badge: seen ? '✓' : full ? undefined : '?', onPick: full ? undefined : () => this.openSource(s.id) };
       }));
       return;
     }

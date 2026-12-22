@@ -140,6 +140,13 @@ describe('diễn biến', () => {
     expect(at('self_chiller')).toMatchObject({ chillerClosed: true, chillerAlarm: false, truck: false });
     expect(at('queue_first')).toMatchObject({ chillerClosed: false, chillerAlarm: true, queue: 4 });
   });
+  it('nhân vật chỉ đổi chỗ khi sang bước sau, còn nét mặt đổi ngay khi chốt', () => {
+    const i = mt2.steps.findIndex((s) => s.id === 'dispute');
+    const at = (index: number, committed: boolean) => moodAt(mt2, index, MT2_BEST, committed);
+    expect(at(i, true).cast).toEqual(at(i, false).cast);
+    expect(at(i + 1, false).cast).not.toEqual(at(i, false).cast);
+    expect(at(i, true).faces.vy).not.toBe(at(i, false).faces.vy);
+  });
   it('luôn có đủ bằng chứng để chọn dù mở nguồn nào', () => {
     const s = consulting.steps.find((x) => x.kind === 'recommend') as StepOf<'recommend'>;
     const ids = (consulting.steps.find((x) => x.kind === 'inspect') as StepOf<'inspect'>).items.map((i) => i.id);

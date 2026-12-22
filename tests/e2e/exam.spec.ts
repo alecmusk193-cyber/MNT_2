@@ -58,7 +58,10 @@ test.describe('điện thoại', () => {
           await fill(page, e, q);
           expect.soft(await layoutProblems(page), q.id).toEqual([]);
           // Trả lời xong vẫn thấy dữ liệu, không phải cuộn ngược lên.
-          if (q.exhibits) await expect.soft(page.locator('.exhibit').first(), q.id).toBeInViewport({ ratio: 0.2 });
+          if (q.exhibits) expect.soft(await page.evaluate(() => {
+            const pane = document.querySelector('.exam-data')!.getBoundingClientRect(), x = document.querySelector('.exhibit')!.getBoundingClientRect();
+            return Math.min(pane.bottom, x.bottom, innerHeight) - Math.max(pane.top, x.top, 0) - (document.querySelector<HTMLElement>('.data-tabs')?.offsetHeight ?? 0) * Number(x.top < pane.top);
+          }), q.id).toBeGreaterThanOrEqual(80);
           await page.click('#go');
         }
         if (!forwardOnly(sec)) { await expect(page.locator('h1')).toHaveText('Đã trả lời hết'); await page.click('#submit'); }
@@ -220,11 +223,45 @@ test.describe('390x844', () => {
           });
           expect.soft(gap, q.id).toBeGreaterThanOrEqual(0);
           if (await page.locator('.figs:not(.figs-one)').count()) expect.soft(await page.locator('.figs .fig').evaluateAll((l) => new Set(l.map((x) => Math.round(x.getBoundingClientRect().top))).size), q.id).toBe(1);
+          if (await page.locator('.data-tabs').count()) expect.soft(await page.locator('.data-tabs').evaluate((el) => el.scrollWidth <= el.clientWidth && [...el.children].every((b) => b.scrollWidth <= b.clientWidth)), q.id).toBe(true);
           await fill(page, e, q);
           await page.click('#go');
         }
         if (!forwardOnly(sec)) await page.click('#submit');
       }
     });
+  }
+});
+
+test('đổi câu trả lời thì huỷ lần bấm Bỏ qua trước đó', async ({ page }) => {
+  await openHome(page, '2d');
+  await openExam(page, 'bain-testgorilla');
+  await page.click('#go');
+  const [first, second] = EXAMS.find((x) => x.id === 'bain-testgorilla')!.sections[0].questions;
+  await page.click('#skip');
+  await page.locator('.option').first().click();
+  await page.click('#skip');
+  await expect(page.locator('#prompt')).toHaveText(first.text);
+  await expect(page.locator('#need')).toContainText('Bấm lần nữa');
+  await expect(page.locator('.option input').first()).toBeChecked();
+  await page.click('#skip');
+  await expect(page.locator('#prompt')).toHaveText(second.text);
+  expect((await saved(page)).sittings['bain-testgorilla'].answers).toEqual({});
+});
+
+test('hết giờ phần: đề Bain mất câu chưa gửi, đề Casey giữ câu đang làm', async ({ page }) => {
+  await page.clock.install();
+  await openHome(page, '2d');
+  for (const id of ['bain-testgorilla', 'casey-kho-lanh']) {
+    const e = EXAMS.find((x) => x.id === id)!, [a, b] = e.sections[0].questions;
+    await openExam(page, id);
+    await page.click('#go');
+    await fill(page, e, a);
+    await page.click('#go');
+    await fill(page, e, b);
+    await page.clock.runFor((e.sections[0].minutes! + 0.1) * 60_000);
+    await expect(page.locator('h1')).toHaveText(e.sections[1].title);
+    expect(Object.keys((await saved(page)).sittings[id].answers)).toEqual(id === 'bain-testgorilla' ? [a.id] : [a.id, b.id]);
+    await page.click('.brand');
   }
 });

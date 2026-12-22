@@ -78,7 +78,7 @@ export class ExamPanel {
     const list = ask.querySelectorAll('.option, .rank-item, .statement'), target = ask.querySelector('#calc-input, #write') ?? list[Math.min(1, list.length - 1)];
     if (!target) return;
     const need = target.getBoundingClientRect().bottom - ask.getBoundingClientRect().top;
-    panel.style.setProperty('--data-max', `${Math.max(112, panel.clientHeight - head.offsetHeight - panel.querySelector<HTMLElement>('.cta')!.offsetHeight - need - 34)}px`);
+    panel.style.setProperty('--data-max', `${Math.max(160, panel.clientHeight - head.offsetHeight - panel.querySelector<HTMLElement>('.cta')!.offsetHeight - need - 34)}px`);
   }
 
   private tick() {
@@ -206,7 +206,7 @@ export class ExamPanel {
   private head(e: Exam, s: Sitting): HTMLElement {
     const sec = e.sections[s.section], ids = s.order[s.section], free = !forwardOnly(sec);
     const head = h('div', { class: 'exam-head' },
-      h('div', { class: 'exam-top' }, h('span', {}, e.sections.length > 1 ? `${sec.title}, câu ${s.at + 1}/${ids.length}` : `Câu ${s.at + 1}/${ids.length}`), h('span', { class: 'exam-clock' }, sec.questions[0].kind === 'write' && h('small', {}, 'Thời gian phần này'), this.timer)),
+      h('div', { class: 'exam-top' }, h('span', {}, ids.length === 1 ? sec.title : e.sections.length > 1 ? `${sec.title}, câu ${s.at + 1}/${ids.length}` : `Câu ${s.at + 1}/${ids.length}`), h('span', { class: 'exam-clock' }, sec.questions[0].kind === 'write' && h('small', {}, 'Thời gian phần này'), this.timer)),
       free ? h('nav', { class: 'exam-nav', 'aria-label': 'Danh sách câu' }, ids.map((id, i) => {
         const done = isAnswered(questionOf(e, id), s.answers[id]), flag = s.flags.includes(id), here = s.phase === 'questions' && i === s.at;
         return h('button', { type: 'button', class: `dot${done ? ' is-done' : s.spent[id] && !here ? ' is-seen' : ''}${flag ? ' is-flag' : ''}`, 'data-nav': i, 'aria-current': here && 'step', 'aria-label': `Câu ${i + 1}, ${done ? 'đã trả lời' : s.spent[id] ? 'đã xem, chưa trả lời' : 'chưa xem'}${flag ? ', đã đánh dấu' : ''}`, onclick: () => this.act((_, x) => goTo(e, x, i)) }, i + 1);
@@ -219,6 +219,8 @@ export class ExamPanel {
 
   private set(q: ExamQuestion, a: ExamAnswer | undefined) {
     if (!this.running) return;
+    // Vừa đổi câu trả lời thì lần bấm Bỏ qua trước đó không còn tính.
+    this.asking = false;
     if (a) this.now.answers[q.id] = a; else delete this.now.answers[q.id];
     this.o.persist();
     this.refresh();
@@ -262,7 +264,7 @@ export class ExamPanel {
       shown.length > 1 && h('nav', { class: 'data-tabs', 'aria-label': 'Chuyển dữ liệu' }, shown.map((x) => h('button', { type: 'button', class: 'ghost', 'data-tab': x.id, onclick: () => {
         const pane = document.querySelector<HTMLElement>('.exam-data')!, el = pane.querySelector<HTMLElement>(`[data-exhibit="${CSS.escape(x.id)}"]`)!;
         pane.scrollTop += el.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.querySelector<HTMLElement>('.data-tabs')!.offsetHeight - 8;
-      } }, x.title))),
+      } }, x.short ?? x.title))),
       shown.map((x) => exhibit(e, x)),
       older.length > 0 && h('details', { class: 'notebook' }, h('summary', {}, `Dữ liệu đã nhận (${older.length})`), older.map((x) => exhibit(e, x))));
     const free = !forwardOnly(sec);
@@ -394,7 +396,7 @@ export class ExamPanel {
       ].filter(Boolean).map((t) => h('li', {}, t as string))), worst && this.drillButton(worst.type, 'primary')),
       h('h2', {}, 'Theo dạng câu'),
       h('div', { class: 'table-wrap', tabindex: '0', role: 'group', 'aria-label': 'Kết quả theo dạng câu' }, h('table', { class: 'types' }, h('thead', {}, h('tr', {}, ['Dạng', 'Điểm', 'Mỗi câu'].map((t) => h('th', { scope: 'col' }, t)))),
-        h('tbody', {}, r.types.map((t) => h('tr', {}, h('th', { scope: 'row' }, t.type), h('td', {}, `${points(t.got)}/${t.max}`), h('td', {}, `${Math.round(t.seconds / t.count)} giây${t.target ? ` (nên ${Math.round(t.target / t.count)})` : ''}`)))))),
+        h('tbody', {}, r.types.map((t) => h('tr', {}, h('th', { scope: 'row' }, t.type), h('td', {}, `${points(t.got)}/${t.max}`), h('td', {}, `${Math.round(t.seconds / t.count)}s${t.target ? ` (chuẩn ${Math.round(t.target / t.count)}s)` : ''}`)))))),
       h('h2', {}, 'Từng câu và lời giải'),
       h('div', { class: 'row' }, tab('miss', `Câu cần xem lại (${miss.length})`), tab('all', `Tất cả (${r.rows.length})`)),
       ...rows.map((x) => this.solution(e, s, x, r.rows.indexOf(x) + 1)),

@@ -1,7 +1,7 @@
 import type { DrillBank } from '../engine/drill';
-import { drillExams, practiceExam, type Exam } from '../engine/exam';
+import { drillExams, practiceExam, type Exam, type Exhibit } from '../engine/exam';
 import type { Mission } from '../engine/types';
-import { EXAM_RULES, EXTRAS } from './extras';
+import { EXAM_RULES, EXHIBIT_SHORT, EXTRAS } from './extras';
 import khachSan from './consulting-khach-san.json' with { type: 'json' };
 import mayTrang from './consulting-may-trang.json' with { type: 'json' };
 import drills from './luyen-nhanh.json' with { type: 'json' };
@@ -26,7 +26,7 @@ function prepare(raw: unknown): Mission {
 
 export const MISSIONS: Mission[] = [hatNang, donSai, mayTrang, khachSan].map(prepare);
 /** Đề trong phòng thi, theo thứ tự hiện ra. */
-export const EXAMS = [lamQuen, mtTongHop, caseyKhoLanh, bainTestGorilla, mckinseySolve].map((e) => ({ ...(e as unknown as Exam), ...EXAM_RULES[e.id] }));
+export const EXAMS = [lamQuen, mtTongHop, caseyKhoLanh, bainTestGorilla, mckinseySolve].map((e) => ({ ...(e as unknown as Exam), ...EXAM_RULES[e.id], exhibits: (e.exhibits as Exhibit[]).map((x) => ({ ...x, short: EXHIBIT_SHORT[`${e.id}.${x.id}`] })) }));
 export const EXAM_PRACTICE = EXAMS.map(practiceExam);
 export const EXAM_DRILLS = drillExams(EXAMS);
 /** Mọi thứ mở được trong phòng thi. */

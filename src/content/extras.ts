@@ -64,3 +64,10 @@ export const EXAM_RULES: Record<string, Partial<Exam>> = {
   'bain-testgorilla': { loseUnsent: true },
   'casey-kho-lanh': { tip: 'Bài thật làm trên laptop có webcam. Làm trên điện thoại ở đây chỉ để luyện.' },
 };
+
+/** Tên ngắn trên nút chuyển, cho những câu dùng nhiều bảng cùng lúc. */
+export const EXHIBIT_SHORT: Record<string, string> = {
+  'lam-quen.doanh-so': 'Doanh số', 'lam-quen.chi-phi': 'Chi phí',
+  'casey-kho-lanh.now': 'Today', 'casey-kho-lanh.season': 'By month', 'casey-kho-lanh.small': 'New service',
+  'mckinsey-solve.trial': 'Trial', 'mckinsey-solve.cost': 'Cost',
+};

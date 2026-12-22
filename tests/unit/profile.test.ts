@@ -24,6 +24,9 @@ describe('hồ sơ kỹ năng', () => {
     expect(sold.find((s) => s.id === 'numbers')!.percent).toBeNull();
     expect(standouts(sold)?.weak?.id).toBe('prioritise');
   });
+  it('nhiệm vụ đã trọn điểm được gợi ý sau nhiệm vụ chưa chơi', () => {
+    for (const s of after([0, MT_BEST])) expect(s.mission?.id).not.toBe(MISSIONS[0].id);
+  });
   it('điểm thấp đều thì không khen', () => {
     expect(standouts(after([0, { brief: { kind: 'talk', option: 'target' } }]))?.best).toBeUndefined();
   });

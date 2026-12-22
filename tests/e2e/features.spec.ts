@@ -10,16 +10,20 @@ test('mẹo hiện một lần cho mỗi kiểu bước và tắt được', asy
   await openHome(page, '2d', '2d', true);
   await start(page, 'mt');
   await expect(page.locator('.tip')).toContainText('Chốt');
+  await expect(page.locator('.tip')).not.toContainText('Kéo');
   await page.click('#tip-ok');
-  await expect(page.locator('.tip')).toBeEmpty();
+  await expect(page.locator('.tip')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('.progress')).toBeVisible();
-  await expect(page.locator('.tip')).toBeEmpty();
+  await expect(page.locator('.tip')).toHaveCount(0);
   await answer(page, missionOf('mt').steps[0], MT_BEST);
   await finishStep(page, 0, 11);
-  await page.click('.tip >> text=Tắt mẹo');
+  await expect(page.locator('.tip')).toContainText('ghim');
+  await page.click('#settings');
+  await page.click('#set-tips');
+  await page.click('#settings-close');
   for (const i of [1, 2]) { await answer(page, missionOf('mt').steps[i], MT_BEST); await finishStep(page, i, 11); }
-  await expect(page.locator('.tip')).toBeEmpty();
+  await expect(page.locator('.tip')).toHaveCount(0);
 });
 
 test('cài đặt đổi ngay, giữ sau khi tải lại, và xoá được bài làm', async ({ page }) => {

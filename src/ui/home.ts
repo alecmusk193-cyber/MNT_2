@@ -52,6 +52,7 @@ const summary = ({ best, weak }: { best?: SkillScore; weak?: SkillScore }) => [
 
 export function profileView(save: Save, o: HomeActions): Node[] {
   const scores = profile(save, MISSIONS), known = standouts(scores);
+  const fresh = MISSIONS.find((m) => !save.history.some((a) => a.mission === m.id));
   const drillTitle = (id: string) => DRILLS.sets.find((s) => s.id === id)!.title;
   const advice = (s: SkillScore) => h('div', { class: 'row' },
     s.mission && h('button', { type: 'button', class: 'ghost', onclick: () => o.open(s.mission!.id, !!save.runs[s.mission!.id]?.done) }, `Chơi “${s.mission.title}”`),
@@ -59,7 +60,8 @@ export function profileView(save: Save, o: HomeActions): Node[] {
   return [
     h('h1', { tabindex: '-1' }, 'Hồ sơ kỹ năng'),
     h('p', { class: 'lead' }, known ? summary(known) : 'Chưa có đủ dữ liệu. Chơi xong một nhiệm vụ là hồ sơ bắt đầu có số.'),
-    ...(known?.weak ? [h('section', { class: 'band' }, h('h2', {}, 'Nên làm gì tiếp'), h('p', {}, known.weak.about), advice(known.weak))] : []),
+    ...(known?.weak ? [h('section', { class: 'band' }, h('h2', {}, 'Nên làm gì tiếp'), h('p', {}, known.weak.about), advice(known.weak))]
+      : known && fresh ? [h('section', { class: 'band' }, h('h2', {}, 'Nên làm gì tiếp'), h('p', {}, 'Thử một nhiệm vụ bạn chưa chơi.'), h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', onclick: () => o.open(fresh.id, false) }, `Chơi “${fresh.title}”`)))] : []),
     h('ul', { class: 'criteria' }, scores.map((s) => h('li', { class: s.percent === null ? 'is-empty' : '' },
       h('div', { class: 'crit-top' }, h('b', {}, s.name), h('span', {}, s.percent === null ? 'Chưa có' : `${s.percent}%`)),
       h('div', { class: 'meter' }, h('i', { style: `width:${s.percent ?? 0}%` })), h('p', {}, s.about)))),

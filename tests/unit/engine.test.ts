@@ -135,6 +135,14 @@ describe('diễn biến', () => {
     const say = (option: string) => linesOf(recall, { mai_talk: { kind: 'decide', option } }).map((l) => l.text).join(' ');
     expect(say('honest')).not.toBe(say('blame'));
   });
+  it('Quân phản biện theo đúng hướng đã chọn: chỉ nhận ngày thường thì lời và phương án đổi theo', () => {
+    const step = consulting2.steps.find((s) => s.id === 'defend') as StepOf<'decide'>;
+    const rec = CONSULTING2_BEST.recommendation as Extract<Answers[string], { kind: 'recommend' }>;
+    const at = (conclusion: string) => { const a: Answers = { recommendation: { ...rec, conclusion } }; return { line: linesOf(step, a).map((l) => l.text), cap: resolve(step, a).options.find((o) => o.id === 'cap')!.text }; };
+    expect(at('weekday').line).toHaveLength(1);
+    expect(at('weekday').line).not.toEqual(at('pilot').line);
+    expect(at('weekday').cap).not.toBe(at('pilot').cap);
+  });
   it('cảnh phản ứng với kế hoạch chia người', () => {
     const at = (plan: string) => moodAt(mt, mt.steps.findIndex((s) => s.id === 'plan') + 1, { plan: { kind: 'decide', option: plan } });
     expect(at('self_chiller')).toMatchObject({ chillerClosed: true, chillerAlarm: false, truck: false });

@@ -25,8 +25,8 @@ export function profile(save: Save, missions: Mission[]): SkillScore[] {
       if (!top) continue;
       const got = a ? cs.reduce((t, c) => t + (a.criteria[c.id] ?? 0), 0) : 0;
       if (a) { points += got; max += top; }
-      // Nhiệm vụ chưa chơi được gợi ý sau nhiệm vụ đã chơi mà còn mất điểm.
-      const gap = a ? 1 + top - got : 0.5;
+      // Nhiệm vụ chưa chơi được gợi ý sau nhiệm vụ đã chơi mà còn mất điểm, nhưng trước nhiệm vụ đã trọn điểm.
+      const gap = !a ? 0.5 : got < top ? 1 + top - got : 0;
       if (gap > room) { room = gap; mission = m; }
     }
     return { id: k.id, name: k.name, about: k.about, drill: k.drill, percent: max ? Math.round((points / max) * 100) : null, mission };

@@ -67,6 +67,20 @@ test.describe('điện thoại 390x844', () => {
       }
     });
   }
+  test('mẹo lần đầu không che ghim nào và vẫn thấy lựa chọn đầu tiên', async ({ page }) => {
+    await openHome(page, '2d', '2d', true);
+    await start(page, 'mt-don-sai');
+    const { steps } = missionOf('mt-don-sai');
+    const room = () => page.evaluate(() => document.querySelector('.cta')!.getBoundingClientRect().top - document.querySelector('.option, .source-closed')!.getBoundingClientRect().bottom);
+    await expect(page.locator('.tip')).toBeVisible();
+    expect(await room()).toBeGreaterThanOrEqual(0);
+    await answer(page, steps[0], MT2_BEST);
+    await finishStep(page, 0, steps.length);
+    await expect(page.locator('.tip')).toBeVisible();
+    expect(await room()).toBeGreaterThanOrEqual(0);
+    const hidden = await page.locator('.pin').evaluateAll((els) => els.filter((e) => { const r = e.getBoundingClientRect(); return !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }).length);
+    expect(hidden).toBe(0);
+  });
 });
 
 test('cỡ chữ rất lớn trên màn 360px không làm tràn ngang ở bước nào', async ({ page }) => {

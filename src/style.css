@@ -38,9 +38,9 @@ h1:focus-visible,.after:focus-visible,.panel:focus-visible{outline:none}
 .world-canvas,.world-plan{width:100%;height:100%;display:block}
 .world-canvas{touch-action:none}
 .overlay{position:absolute;left:12px;right:12px;top:12px;display:grid;gap:8px;justify-items:start;pointer-events:none}
-.notice:not(:empty),.tip:not(:empty){pointer-events:auto;display:grid;max-width:46ch;background:#fff;border-radius:12px;padding:12px 14px;gap:8px;justify-items:start;box-shadow:0 6px 20px rgba(18,41,43,.22)}
-.tip:not(:empty){border-left:5px solid var(--accent)}
-.tip .row{margin:0}
+.notice:not(:empty){pointer-events:auto;display:grid;max-width:46ch;background:#fff;border-radius:12px;padding:12px 14px;gap:8px;justify-items:start;box-shadow:0 6px 20px rgba(18,41,43,.22)}
+.tip{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--wash);border-left:5px solid var(--accent);border-radius:4px 10px 10px 4px;padding:6px 8px 6px 12px;font-size:14px;line-height:1.4}
+.tip .ghost{background:#fff;padding:6px 12px;white-space:nowrap}
 .facts{position:absolute;left:12px;right:12px;bottom:12px;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
 .facts:empty{display:none}
 .facts li{flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:rgba(18,41,43,.86);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
@@ -227,7 +227,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 @media(hover:none){.keys{display:none}}
 
 @media(max-width:820px){
-  #app .body{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--stage,26dvh) minmax(0,1fr)}
+  #app .body{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--stage,22dvh) minmax(0,1fr)}
   [data-screen=home]{--stage:28dvh}
   [data-screen=drill],[data-screen=profile]{--stage:0px}
   [data-screen=result]{--stage:17dvh}
@@ -245,7 +245,7 @@ details[open]>summary::before{transform:rotate(45deg)}
   .line{grid-template-columns:36px 1fr;gap:10px;line-height:1.45}
   .avatar{width:36px;height:36px}
   .prompt{font-size:16px;padding-top:0}
-  .option{padding:11px 12px;gap:10px;line-height:1.45}
+  .option{padding:9px 12px;gap:10px;line-height:1.45}
   .options{gap:7px}
   .pin{font-size:13px;padding:3px 9px;min-height:36px}
   [data-screen=home] .pin{font-size:16px;min-height:40px;padding:4px 12px}
@@ -258,8 +258,7 @@ details[open]>summary::before{transform:rotate(45deg)}
   .facts{left:0;right:0;bottom:6px;padding:0 8px;flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none}
   .facts li{font-size:13px;padding:2px 8px}
   .overlay{left:8px;right:8px;top:8px}
-  .notice:not(:empty),.tip:not(:empty){padding:8px 12px;gap:6px;font-size:14px;line-height:1.4}
-  .tip .primary,.tip .ghost{min-height:44px;padding:6px 14px}
+  .notice:not(:empty){padding:8px 12px;gap:6px;font-size:14px;line-height:1.4}
   .wide{left:8px;bottom:8px;font-size:14px;padding:6px 14px}
   .score{grid-template-columns:auto 1fr;gap:14px;padding:16px}
   .score-num b{font-size:60px}

@@ -16,7 +16,7 @@ import { pauseView, resultView } from './result';
 import { openSettings } from './settings';
 import { play, type Cue } from './sound';
 import { hasAftermath, StepPanel } from './step';
-import { TIPS } from './tips';
+import { tipFor } from './tips';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -49,7 +49,7 @@ export class App {
   start() {
     this.root.replaceChildren(
       h('header', { class: 'bar' }, this.homeBtn, this.crumb, this.viewBtn, this.settingsBtn),
-      h('div', { class: 'body' }, h('section', { class: 'stage-wrap', 'aria-label': 'Quang cảnh' }, this.stage, this.facts, this.wideBtn, h('div', { class: 'overlay' }, this.notice, this.tip)), this.panel),
+      h('div', { class: 'body' }, h('section', { class: 'stage-wrap', 'aria-label': 'Quang cảnh' }, this.stage, this.facts, this.wideBtn, h('div', { class: 'overlay' }, this.notice)), this.panel),
     );
     this.storageOk = writeSave(this.save);
     this.applySettings();
@@ -93,6 +93,7 @@ export class App {
     this.viewBtn.setAttribute('aria-label', `Xem bản ${other}`);
     this.viewBtn.hidden = this.no3d;
     this.applySettings();
+    this.showTip();
     this.syncWorld();
   }
 
@@ -138,9 +139,12 @@ export class App {
 
   private showTip() {
     const s = this.save.settings, kind = this.now?.kind;
-    if (!kind || s.tipsOff || s.tips.includes(kind) || this.run!.committed) { this.tip.replaceChildren(); return; }
-    const done = (off: boolean) => { if (off) s.tipsOff = true; else s.tips = [...new Set([...s.tips, kind])]; this.persist(); this.tip.replaceChildren(); };
-    this.tip.replaceChildren(h('p', {}, TIPS[kind]), h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'tip-ok', onclick: () => done(false) }, 'Đã hiểu'), h('button', { type: 'button', class: 'ghost', onclick: () => done(true) }, 'Tắt mẹo')));
+    this.tip.remove();
+    if (!kind || s.tipsOff || s.tips.includes(kind) || this.run!.committed) return;
+    this.tip.replaceChildren(h('p', {}, tipFor(kind, this.world?.kind ?? '2d')),
+      h('button', { type: 'button', class: 'ghost', id: 'tip-ok', onclick: () => { s.tips = [...new Set([...s.tips, kind])]; this.persist(); this.tip.remove(); } }, 'Đã hiểu'));
+    // Nằm trong khung chữ, dưới dòng tiến độ, để không che ghim trong cảnh.
+    this.panel.querySelector('.progress')?.after(this.tip);
   }
 
   /** Phím 1 đến 9 chọn phương án, Enter để chốt. */

@@ -2,7 +2,7 @@
  "id": "consulting-khach-san",
  "track": "Consulting",
  "site": "consulting",
- "version": 4,
+ "version": 5,
  "reviewed": false,
  "level": 2,
  "title": "Có nên giặt cho khách sạn?",
@@ -818,7 +818,7 @@
   {
    "id": "defend",
    "kind": "decide",
-   "title": "Quân lo cuối tuần",
+   "title": "Quân phản biện",
    "place": "screen",
    "onStage": "quan",
    "twist": true,
@@ -853,7 +853,7 @@
      "lines": [
       {
        "who": "quan",
-       "text": "Chỉ ngày thường thì được. Nhưng khách sạn mà năn nỉ thêm cuối tuần là đội tôi lại gánh."
+       "text": "Khách sạn nào cũng đòi giặt cả cuối tuần. Lúc họ năn nỉ, ai đứng ra từ chối?"
       }
      ]
     },
@@ -921,6 +921,19 @@
        },
        "text": "Tiếc thật anh ạ. Mình định ngày xem lại, anh giữ giúp em số máy trống mỗi tuần nhé.",
        "reason": "Bạn giữ khuyến nghị nhưng để ngỏ đường đổi ý, dựa trên con số do chính Quân theo dõi."
+      },
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "weekday"
+        ]
+       },
+       "text": "Anh nói đúng chỗ khó. Hợp đồng sẽ ghi rõ chỉ nhận ngày thường, anh giữ quyền từ chối nhé.",
+       "reply": {
+        "who": "quan",
+        "text": "Có giấy trắng mực đen thì tôi nói được."
+       }
       }
      ]
     },
@@ -948,6 +961,20 @@
         "who": "quan",
         "text": "Ừ, cũng phải. Mà chừng nào tính lại?"
        }
+      },
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "weekday"
+        ]
+       },
+       "text": "Ngày thường máy còn trống nhiều. Em chỉ nhận theo mức trống từ thứ Hai tới thứ Sáu.",
+       "reply": {
+        "who": "quan",
+        "text": "Tôi hỏi ai từ chối mà, em chưa trả lời."
+       },
+       "reason": "Dữ kiện đúng, nhưng Quân hỏi ai sẽ nói không với khách. Bạn chưa trả lời câu đó."
       }
      ]
     },

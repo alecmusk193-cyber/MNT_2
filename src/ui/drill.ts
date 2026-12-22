@@ -2,7 +2,7 @@ import { DRILLS } from '../content';
 import { drawRound, gradeQuestion, isMath, isPriority, record, type DrillSet, type Question, type Verdict } from '../engine/drill';
 import type { Save } from '../engine/save';
 import { h } from './dom';
-import { parseNumber } from './number';
+import { parseNumber } from '../engine/number';
 import { dataTable, numberBox, withUnit } from './parts';
 import type { Cue } from './sound';
 

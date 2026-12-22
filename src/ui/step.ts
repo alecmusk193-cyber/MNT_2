@@ -3,7 +3,7 @@ import type { Run } from '../engine/save';
 import type { Answer, AnswerOf, Mission, Option, Source, Step, StepOf } from '../engine/types';
 import { h } from './dom';
 import { hasIcon, icon } from './icons';
-import { parseNumber } from './number';
+import { parseNumber } from '../engine/number';
 import { dataTable, dialogue, numberBox, withUnit } from './parts';
 
 /** Những gì khung bước cần từ phần điều khiển. */

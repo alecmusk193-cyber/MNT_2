@@ -3,7 +3,7 @@ import { MISSIONS } from '../../src/content';
 import { gradeCalc, isComplete, linesOf, resolve, scoreMission, shuffled, usableCards } from '../../src/engine/engine';
 import { moodAt } from '../../src/engine/mood';
 import type { Answers, StepOf } from '../../src/engine/types';
-import { parseNumber } from '../../src/ui/number';
+import { parseNumber } from '../../src/engine/number';
 import { placeOf } from '../../src/world/layout';
 import { compareRoutes, strongRoute } from '../../src/engine/route';
 import { CONSULTING2_BEST, CONSULTING2_PLAUSIBLE, CONSULTING_BEST, CONSULTING_PLAUSIBLE, MT2_BEST, MT2_PLAUSIBLE, MT_BEST, MT_PLAUSIBLE } from '../paths';

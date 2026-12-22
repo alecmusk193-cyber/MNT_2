@@ -3,7 +3,7 @@ import { EXAMS, MISSIONS, SITTABLE } from '../../src/content';
 import { calculate } from '../../src/engine/calculator';
 import { advance, CAUSES, causesOf, blendGoals, currentId, examAttempt, goNext, goTo, gradeExam, newSitting, questionOf, readSitting, reportOf, shownOptions, submitSection, weakTypes, type BlendQ, type Exam } from '../../src/engine/exam';
 import { emptySave, parseSave } from '../../src/engine/save';
-import { parseLocal } from '../../src/ui/number';
+import { parseLocal } from '../../src/engine/number';
 import { perfect } from '../perfect';
 
 const LQ = EXAMS.find((e) => e.id === 'lam-quen')!;
@@ -155,5 +155,8 @@ it('đọc số theo ngôn ngữ của đề', () => {
   expect(['1,200', '1,234,567.8', '1.5', '0.125'].map((t) => parseLocal(t, 'en'))).toEqual([1200, 1234567.8, 1.5, 0.125]);
 });
 it('máy tính', () => {
-  expect(['1200*0,15', '(2+3)×4−6÷3', '-2*-3', '0.1+0.2', '5/0', '2+', '2 3)', ''].map(calculate)).toEqual([180, 18, 6, 0.3, null, null, null, null]);
+  expect(['1200*0,15', '(2+3)×4−6÷3', '-2*-3', '0.1+0.2', '5/0', '2+', '2 3)', ''].map((t) => calculate(t, 'vi'))).toEqual([180, 18, 6, 0.3, null, null, null, null]);
+  // Dấu ngăn hàng nghìn, theo ngôn ngữ của đề.
+  expect(['12,000*0.05', '1,200+300', '4,800-3,600', '1200*0,15', '1,234.5*2', '1,2,3'].map((t) => calculate(t, 'en'))).toEqual([600, 1500, 1200, 180, 2469, null]);
+  expect(['15.400/2', '1.200,5+1', '0,125*8', '0.125*8'].map((t) => calculate(t, 'vi'))).toEqual([7700, 1201.5, 1, 1]);
 });

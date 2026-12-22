@@ -12,7 +12,7 @@ import { DrillPanel } from './drill';
 import { ExamPanel } from './exam';
 import { homeView, profileView, type HomeActions } from './home';
 import { icon } from './icons';
-import { parseNumber } from './number';
+import { parseNumber } from '../engine/number';
 import { pauseView, resultView } from './result';
 import { openSettings } from './settings';
 import { play, type Cue } from './sound';

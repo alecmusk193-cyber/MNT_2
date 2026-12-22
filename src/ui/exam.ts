@@ -7,7 +7,7 @@ import {
 import type { Save } from '../engine/save';
 import { chart, figure } from './chart';
 import { h } from './dom';
-import { parseLocal } from './number';
+import { parseLocal } from '../engine/number';
 import type { Cue } from './sound';
 
 const HISTORY_MAX = 60;
@@ -258,7 +258,7 @@ export class ExamPanel {
           (q.say ?? []).map((t) => h('p', { class: 'bubble' }, t)),
           h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, q.text),
           this.inputs(e, s, q),
-          sec.calculator && calculatorBox(numbers(e)))),
+          sec.calculator && calculatorBox(e))),
       h('div', { class: 'cta' },
         free && h('button', { type: 'button', class: 'ghost', 'data-key': 'prev', disabled: s.at === 0, onclick: () => this.act((x, y) => goTo(x, y, y.at - 1)) }, 'Câu trước'),
         h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', onclick: () => this.go(q) }, this.goLabel(e, s, isAnswered(q, s.answers[q.id]))),
@@ -453,9 +453,9 @@ function exhibit(e: Exam, x: Exhibit): HTMLElement {
     x.note && h('p', { class: 'fine' }, x.note));
 }
 
-function calculatorBox(nf: (n: number) => string): HTMLElement {
+function calculatorBox(e: Exam): HTMLElement {
   const out = h('output', {}, '');
-  const show = () => { const v = calculate(input.value); out.textContent = v === null ? '' : `= ${nf(v)}`; };
+  const show = () => { const v = calculate(input.value, e.lang); out.textContent = v === null ? '' : `= ${numbers(e)(v)}`; };
   const input = h('input', { type: 'text', inputmode: 'text', autocomplete: 'off', 'aria-label': 'Phép tính', placeholder: 'Ví dụ 1200*0,15', oninput: show });
   const add = (t: string) => { const at = input.selectionStart ?? input.value.length; input.value = input.value.slice(0, at) + t + input.value.slice(input.selectionEnd ?? at); input.setSelectionRange(at + t.length, at + t.length); input.focus(); show(); };
   return h('details', { class: 'notebook calculator' }, h('summary', {}, 'Máy tính'), h('div', { class: 'calculator-row' }, input, out),

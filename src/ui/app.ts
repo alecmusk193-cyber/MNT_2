@@ -75,7 +75,8 @@ export class App {
 
   private async openWorld(kind: '3d' | '2d') {
     // Chữ trên biển hiệu vẽ bằng canvas nên phải có font trước.
-    await Promise.all(['700', '800'].map((w) => document.fonts.load(`${w} 24px Phudu`, 'Hạt Nắng Mây Trắng').catch(() => [])));
+    const fonts = Promise.all(['700', '800'].map((w) => document.fonts.load(`${w} 24px Phudu`, 'Hạt Nắng Mây Trắng').catch(() => [])));
+    await Promise.race([fonts, new Promise((done) => setTimeout(done, 3000))]);
     this.world?.dispose();
     this.world = null;
     if (kind === '3d') {

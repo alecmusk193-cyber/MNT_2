@@ -9,6 +9,24 @@
 </head>
 <body>
 <div id="app"><p class="boot">Đang mở phố…</p></div>
-<script type="module" src="/src/main.ts"></script>
+<script>
+// Game không khởi động được thì báo lỗi và cho mở bản 2D, thay vì đứng mãi ở màn chờ.
+(function () {
+  var why = '';
+  function rescue() {
+    var box = document.querySelector('.boot');
+    if (!box) return;
+    box.textContent = why ? 'Game chưa mở được. Lỗi: ' + why : 'Game mở lâu hơn thường lệ. Bạn có thể chờ thêm, hoặc mở bản 2D cho nhẹ.';
+    var link = document.createElement('a');
+    link.id = 'boot-2d'; link.href = '?view=2d'; link.textContent = 'Mở bản 2D';
+    box.append(document.createElement('br'), document.createElement('br'), link);
+  }
+  addEventListener('error', function (e) { if (e.message && !why) { why = e.message; rescue(); } });
+  setTimeout(function () { if (!why) rescue(); }, 6000);
+  // Trang web có thể đang phát thư mục gốc của mã nguồn; bản chơi được nằm trong docs/.
+  window.openPacked = function () { if (!document.querySelector('script[src*="@vite"]')) location.replace('docs/' + location.search); };
+})();
+</script>
+<script type="module" src="/src/main.ts" onerror="openPacked()"></script>
 </body>
 </html>

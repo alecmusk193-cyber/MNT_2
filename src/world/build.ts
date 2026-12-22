@@ -96,3 +96,19 @@ export function person(look: Look, mat: THREE.Material, seated = false): THREE.G
   g.add(b.mesh(mat));
   return g;
 }
+
+/** Vật hiện ra hoặc biến mất bằng một nhịp phóng ngắn thay vì nhảy đột ngột. */
+export class Pop {
+  private on = false;
+  private k = 0;
+  constructor(readonly obj: THREE.Object3D) { obj.visible = false; }
+  set(on: boolean) { this.on = on; if (on) this.obj.visible = true; }
+  tick(dt: number) {
+    const goal = this.on ? 1 : 0;
+    this.k += (goal - this.k) * Math.min(1, dt * 9);
+    if (Math.abs(goal - this.k) < 0.01) this.k = goal;
+    this.obj.visible = this.k > 0;
+    // Vượt nhẹ quá cỡ thật giữa chừng rồi về lại, tạo cảm giác nảy.
+    this.obj.scale.setScalar(Math.max(0.001, this.k * (1 + 0.6 * this.k * (1 - this.k))));
+  }
+}

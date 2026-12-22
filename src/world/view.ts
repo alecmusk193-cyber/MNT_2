@@ -30,11 +30,17 @@ export interface WorldMood {
   onlineBacklog: boolean;
   openSources: string[];
   board: BoardCard[];
+  /** Màn hình trình bày: tên hướng đã chọn và số bằng chứng đã ghim. */
+  slide: { title: string; evidence: number; ready: boolean } | null;
+  /** Hai cột thu và chi của một đơn giao nhận hiện trên bàn tính. */
+  costBars: boolean;
+  /** Người đang tham gia ở bước này, để cảnh đặt họ đúng chỗ. */
+  onStage: string | null;
 }
 
 export const CALM: WorldMood = {
   chillerAlarm: false, chillerClosed: false, queue: 2, truck: false, customerUpset: false,
-  onlineBacklog: false, openSources: [], board: [],
+  onlineBacklog: false, openSources: [], board: [], slide: null, costBars: false, onStage: null,
 };
 
 /** Cảnh 3D và sơ đồ 2D cùng làm theo hợp đồng này, nên phần nhiệm vụ không cần biết đang dùng bản nào. */

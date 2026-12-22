@@ -18,6 +18,12 @@ function surroundings(mat: THREE.Material): THREE.Mesh {
   for (const [x, z, s] of trees) b.cyl(0.16 * s, 0.22 * s, 1.5 * s, x, -0.35, z, '#7a5a3a', 7).ball(1.15 * s, x, 1.9 * s, z, '#2f8f5b').ball(0.8 * s, x + 0.5 * s, 2.7 * s, z + 0.2, '#3aa56b');
   // Xe máy dựng bên đường
   for (const x of [-15, -13.9, 6.5]) b.box(0.3, 0.35, 1, x, 0, 6.6, '#d8432e').box(0.26, 0.12, 0.5, x, 0.4, 6.4, '#22302f').roll(0.24, 0.12, x, -0.02, 7.15, '#22302f', 'x').roll(0.24, 0.12, x, -0.02, 6.1, '#22302f', 'x').box(0.5, 0.05, 0.05, x, 0.6, 7, '#22302f');
+  // Đèn đường, mây và nhà xa để đường chân trời bớt trống
+  for (const x of [-20, -3.2, 3.2, 20]) b.cyl(0.06, 0.09, 3.4, x, -0.3, 7.1, '#22302f', 7).box(0.8, 0.08, 0.18, x + 0.3, 3.05, 7.1, '#22302f').box(0.4, 0.08, 0.2, x + 0.5, 2.97, 7.1, '#ffe9a8');
+  for (const [x, z, w, ht, col] of [[-23, -14, 5, 5, '#f3c9b5'], [-15.5, -15.5, 4, 7, '#f7e3b0'], [-8.5, -16, 5, 4.6, '#c9dfe8'], [1, -17, 4.2, 6.4, '#f3c9b5'], [9, -16, 5, 5, '#f7e3b0'], [16.5, -15, 4.4, 7.4, '#c9dfe8'], [23, -12.5, 4, 4.4, '#f3c9b5']] as const) {
+    b.box(w, ht, 3, x, -0.4, z, col).box(w + 0.3, 0.3, 3.3, x, ht - 0.4, z, '#c4614a');
+    for (let i = 0; i < Math.floor(ht / 1.7); i++) for (let j = 0; j < 3; j++) b.box(0.7, 0.8, 0.06, x - w / 3 + (j * w) / 3, 0.5 + i * 1.6, z + 1.51, '#7fa7b8');
+  }
   // Ghế đá giữa hai toà nhà
   b.box(1.8, 0.12, 0.5, 0, 0.1, -1.6, '#f4f1e8').box(0.2, 0.45, 0.4, -0.6, -0.35, -1.6, '#cfc7b3').box(0.2, 0.45, 0.4, 0.6, -0.35, -1.6, '#cfc7b3');
   const m = b.mesh(mat);
@@ -48,6 +54,8 @@ export class World3D implements WorldView {
   private settled = false;
   private skip = false;
   private owed = 0;
+  /** Bóng đổ chỉ tính lại trong lúc cảnh đang đổi. */
+  private shadowFor = 0;
   private sun: THREE.DirectionalLight;
 
   constructor(private host: HTMLElement, private onLost: (why: 'lost' | 'slow') => void) {
@@ -91,7 +99,7 @@ export class World3D implements WorldView {
   }
 
   private shotFor(scene: SceneId, focus?: string): Shot {
-    if (scene === 'hub') return { target: new THREE.Vector3(0, 0.6, 0.5), dist: 46, yaw: 0, pitch: 0.62 };
+    if (scene === 'hub') return { target: new THREE.Vector3(0, 0.6, -1.6), dist: 44, yaw: 0, pitch: 0.62 };
     if (!focus) return { target: new THREE.Vector3(SITE_X[scene], 1, -0.4), dist: 21, yaw: 0, pitch: 0.72 };
     const p = placeOf(scene, focus);
     const [x, y, z] = p.at;
@@ -138,6 +146,7 @@ export class World3D implements WorldView {
   setMood(mood: WorldMood) {
     this.sites.mt.apply(mood);
     this.sites.consulting.apply(mood);
+    this.shadowFor = 1.6;
     // Khi người chơi tắt chuyển động, vẫn cần một nhịp để trạng thái mới hiện ra.
     if (this.calm) for (const site of Object.values(this.sites)) site.tick(0, 1);
     this.renderer.shadowMap.needsUpdate = true;
@@ -213,6 +222,10 @@ export class World3D implements WorldView {
     this.camera.lookAt(target);
     this.camera.updateMatrixWorld();
     if (!this.calm) for (const id of ['mt', 'consulting'] as const) if (this.sceneId === 'hub' || this.sceneId === id) this.sites[id].tick(t, dt);
+    if (this.shadowFor > 0) {
+      this.shadowFor -= dt;
+      this.renderer.shadowMap.needsUpdate = true;
+    }
     this.renderer.render(this.scene, this.camera);
     this.pins.place((pin) => {
       const v = this.sceneId === 'hub'

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Batch, person, sign } from './build';
+import { Batch, Pop, person, sign } from './build';
 import type { WorldMood } from './view';
 
 export interface Site {
@@ -71,6 +71,20 @@ export function buildMt(mat: THREE.Material): Site {
   for (const z of [-4.25, -1.75]) b.box(0.7, 2.1, 0.06, 7.4, 0, z, '#5b6f6e');
   for (let i = 0; i < 4; i++) b.box(0.42, 0.45, 0.4, 7.3, 0.56, -3.95 + i * 0.62, '#c99a62');
 
+  // Quầy trái cây ở lối giữa
+  for (const [x, z, c1, c2] of [[3.2, -2.4, '#e98a3a', '#d8432e'], [3.2, -0.6, '#8cc152', '#ffc23c']] as const) {
+    b.box(1.5, 0.55, 1.1, x, 0, z, '#8d6336').box(1.6, 0.12, 1.2, x, 0.55, z, '#b98a55');
+    for (let i = 0; i < 12; i++) b.ball(0.15, x - 0.55 + (i % 4) * 0.36, 0.76 + (i > 7 ? 0.1 : 0), z - 0.34 + Math.floor(i / 4) * 0.33, i % 4 < 2 ? c1 : c2, 1, 1);
+  }
+  // Dây cờ khuyến mãi trên tường sau
+  for (let i = 0; i < 17; i++) b.box(0.3, 0.3, 0.03, -7.4 + i * 0.42, 3.05 + Math.abs(((i + 2) % 6) - 3) * 0.07, -5.42, GOODS[i % 4], 0);
+  // Giỏ hàng, thảm cửa và xe đẩy
+  for (let i = 0; i < 5; i++) b.box(0.6, 0.1, 0.42, 2.3, 0.02 + i * 0.12, 4.7, i % 2 ? '#d8432e' : '#b5301f');
+  b.box(2.6, 0.03, 0.9, -2.2, 0.02, 4.9, '#1d6f73').box(2.2, 0.035, 0.5, -2.2, 0.02, 4.9, '#2f8f8f');
+  for (const x of [5.7, 6.4]) b.box(0.55, 0.4, 0.8, x, 0.45, -0.6, '#a9b8b6').box(0.5, 0.05, 0.7, x, 0.2, -0.6, '#5b6f6e').box(0.6, 0.06, 0.06, x, 0.95, -0.1, '#d8432e');
+  // Thùng rác, bình chữa cháy
+  b.cyl(0.22, 0.18, 0.6, -7.5, 0, 1.2, '#5b6f6e', 10).cyl(0.1, 0.1, 0.42, -7.8, 0.5, 0.2, '#d8432e', 8);
+
   // Cây trước cửa
   for (const x of [-7.2, 7.4]) b.cyl(0.28, 0.2, 0.45, x, 0, 5, '#d8432e', 10).ball(0.5, x, 0.85, 5, '#2f8f5b');
   g.add(b.mesh(mat));
@@ -133,6 +147,9 @@ export function buildMt(mat: THREE.Material): Site {
   const spots: [number, number][] = [[3.35, 2.1], [3.35, 3.05], [3.45, 4], [4.35, 4.5], [5.25, 4.6], [6.15, 4.5], [7.05, 4.6]];
   const queue = looks.map((l, i) => put(person(l, mat), spots[i][0], spots[i][1], i === 0 ? 1.4 : i < 3 ? Math.PI : -Math.PI / 2));
 
+  const queuePops = queue.map((p) => new Pop(p));
+  const bubblePop = new Pop(bubble);
+
   // Xe giao hàng
   const tb = new Batch();
   tb.box(3.4, 1.9, 2, 0, 0.75, 0, '#f8f2e2').box(1.3, 1.45, 1.9, -2.45, 0.55, 0, '#3f7fc1').box(0.1, 0.6, 1.6, -3.12, 1.25, 0, '#bfe3e6').box(4.8, 0.2, 1.7, -0.7, 0.45, 0, '#22302f');
@@ -150,6 +167,9 @@ export function buildMt(mat: THREE.Material): Site {
   pb.box(0.45, 0.45, 0.45, 6.5, 0, -4.4, '#c99a62').box(0.45, 0.4, 0.45, 6.5, 0.45, -4.4, '#d6ab74').box(0.45, 0.45, 0.45, 5.9, 0, -4.5, '#d6ab74');
   const backlog = pb.mesh(mat);
   g.add(backlog);
+  backlog.geometry.translate(-7, 0, 3.4);
+  backlog.position.set(7, 0, -3.4);
+  const backlogPop = new Pop(backlog);
 
   // Dây rào khi ngừng bán tủ mát
   const fb = new Batch();
@@ -157,6 +177,10 @@ export function buildMt(mat: THREE.Material): Site {
   for (let i = 0; i < 11; i++) for (const y of [0.55, 0.92]) fb.box(0.4, 0.13, 0.04, -5.2 + i * 0.4, y, -3.9, i % 2 ? '#ffffff' : '#d8432e');
   const fence = fb.mesh(mat);
   g.add(fence);
+  // Phóng quanh chân dây rào thay vì quanh tâm toà nhà.
+  fence.geometry.translate(3.2, 0, 3.9);
+  fence.position.set(-3.2, 0, -3.9);
+  const fencePop = new Pop(fence);
 
   let mood: WorldMood | null = null;
   let truckX = -11.2;
@@ -166,16 +190,17 @@ export function buildMt(mat: THREE.Material): Site {
     group: g,
     apply(m) {
       mood = m;
-      queue.forEach((p, i) => (p.visible = i < m.queue));
-      bubble.visible = m.customerUpset;
-      fence.visible = m.chillerClosed;
-      backlog.visible = m.onlineBacklog;
+      queuePops.forEach((p, i) => p.set(i < m.queue));
+      bubblePop.set(m.customerUpset);
+      fencePop.set(m.chillerClosed);
+      backlogPop.set(m.onlineBacklog);
       truckX = m.truck ? -11.2 : -34;
       khoa.visible = m.truck;
     },
     tick(t, dt) {
       if (!mood) return false;
       truck.position.x += (truckX - truck.position.x) * Math.min(1, dt * 2.2);
+      for (const p of [fencePop, backlogPop, bubblePop, ...queuePops]) p.tick(dt);
       const on = mood.chillerAlarm && Math.sin(t * 7) > -0.2;
       alarmMat.color.set(on ? '#ff3b22' : mood.chillerAlarm ? '#7a1f14' : '#5cc38a');
       alarm.scale.setScalar(on ? 1.35 : 1);

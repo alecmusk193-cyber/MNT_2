@@ -24,3 +24,9 @@ export const STEP_TITLE: Record<string, string> = {
 export const PLACE_STATUS: Record<string, string> = {
   chiller: 'Tủ mát 9°C', service: 'Cô Mai chờ từ 16:25', checkout: '14 khách chờ', dock: 'Xe đi lúc 16:50', online: '12 đơn, hẹn 17:30', kpi: 'Còn thiếu 42 triệu',
 };
+
+/** Tên rút gọn của từng khuyến nghị, hiện trên màn hình trình bày trong cảnh. */
+export const SLIDE_TITLE: Record<string, string> = {
+  flat_fee: 'Phí giao 10 nghìn', distance_fee: 'Phí cho đơn xa', near_only: 'Chỉ giao trong 3 km', batch: 'Gom chuyến',
+  test_both: 'Thử song song', stop: 'Dừng giao nhận', price_war: 'Giảm giá 10%', machines: 'Mua thêm máy',
+};

@@ -1,4 +1,5 @@
 import { CALM, type WorldMood } from '../world/view';
+import { SLIDE_TITLE } from '../content/titles';
 import { openedSources, picksOf } from './engine';
 import type { Answers, Mission } from './types';
 
@@ -14,6 +15,12 @@ export function moodAt(m: Mission, index: number, answers: Answers): WorldMood {
         mood.board = Object.entries(a.put).map(([id, bin]) => ({ id, column: s.bins.findIndex((b) => b.id === bin) }));
       }
     }
+    const now = m.steps[index];
+    const rec = m.steps.find((s) => s.kind === 'recommend');
+    const a = rec && answers[rec.id];
+    if (a?.kind === 'recommend') mood.slide = { title: SLIDE_TITLE[a.conclusion] ?? '', evidence: a.evidence.length, ready: !!a.next };
+    mood.costBars = past('calc_contribution') !== undefined || m.steps.findIndex((s) => s.id === 'calc_contribution') < index;
+    mood.onStage = now?.place === 'calc' ? 'nam' : now?.id === 'defend' ? 'quan' : null;
     return mood;
   }
   const plan = past('plan');

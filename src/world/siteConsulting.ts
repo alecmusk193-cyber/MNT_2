@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { Batch, person, sign } from './build';
+import { Batch, Pop, person, sign, type Draw } from './build';
 import type { Site } from './siteMt';
-import type { BoardCard } from './view';
+import type { BoardCard, WorldMood } from './view';
 
 const WALL = '#40528f';
 const TRIM = '#f7f8fb';
@@ -47,6 +47,22 @@ export function buildConsulting(mat: THREE.Material): Site {
   // Bàn ghi chép
   b.box(1.7, 0.08, 0.9, 4.7, 0.75, 3.2, '#c99a62').box(1.4, 0.75, 0.1, 4.7, 0, 3.2, '#8d6336');
   b.box(0.4, 0.05, 0.5, 4.4, 0.83, 3.2, '#2f8f5b', 0.2).box(0.4, 0.05, 0.5, 5, 0.83, 3.2, '#e8705f', -0.15).cyl(0.02, 0.02, 0.3, 4.7, 0.84, 3.1, '#22302f', 6);
+  // Thảm, đèn thả và kệ sách cho phòng họp
+  b.box(5.2, 0.03, 3.6, -4.2, 0.02, 0.2, '#e8705f').box(4.8, 0.035, 3.2, -4.2, 0.02, 0.2, '#f2a99a');
+  b.box(0.45, 2, 2.4, -7.7, 0, -1.6, '#8d6336');
+  for (let i = 0; i < 3; i++) {
+    b.box(0.5, 0.05, 2.3, -7.65, 0.55 + i * 0.6, -1.6, '#c99a62');
+    for (let j = 0; j < 9; j++) b.box(0.3, 0.32 + (j % 3) * 0.06, 0.14, -7.5, 0.6 + i * 0.6, -2.6 + j * 0.24, ['#ffc23c', '#f7f8fb', '#e8705f', '#5cc38a'][(i + j) % 4]);
+  }
+  // Góc máy giặt mẫu, nhắc đây là chuỗi giặt ủi
+  for (let i = 0; i < 3; i++) {
+    const x = 0.95 + i * 0.98;
+    b.box(0.9, 1.05, 0.85, x, 0, 4.4, '#ffffff').box(0.9, 0.18, 0.02, x, 0.84, 4.84, '#40528f').roll(0.3, 0.04, x, 0.48, 4.84, '#9fb0cc', 'z').roll(0.23, 0.05, x, 0.48, 4.85, '#3f7fc1', 'z').ball(0.04, x + 0.3, 0.93, 4.86, '#ffc23c');
+  }
+  b.box(0.7, 0.35, 0.5, 1.9, 1.05, 4.4, '#f2a99a').box(0.6, 0.12, 0.45, 1.9, 1.4, 4.4, '#ffffff').box(0.55, 0.1, 0.42, 1.9, 1.52, 4.4, '#9fd0e8');
+  // Máy pha cà phê
+  b.box(0.9, 0.85, 0.6, -0.45, 0, -4.95, '#f7f8fb').box(0.5, 0.45, 0.4, -0.5, 0.85, -5, '#2b3a55').cyl(0.06, 0.05, 0.12, -0.15, 0.85, -4.8, '#e8705f', 8);
+
   // Cây xanh
   for (const [x, z] of [[-7.4, -4.8], [7.4, 4.8]]) b.cyl(0.3, 0.22, 0.5, x, 0, z, '#f7f8fb', 10).ball(0.45, x, 0.85, z, '#2f8f5b').ball(0.3, x + 0.2, 1.3, z, '#3aa56b');
   g.add(b.mesh(mat));
@@ -80,11 +96,21 @@ export function buildConsulting(mat: THREE.Material): Site {
   board.position.set(-5.9, 2.05, -5.46);
   g.add(board);
 
-  const screen = sign(2.9, 1.8, (c, w, ht) => {
+  /** Bản trình bày đầy dần theo lựa chọn của người chơi. */
+  const drawSlide = (slide: WorldMood['slide']): Draw => (c, w, ht) => {
     c.fillStyle = '#1b2440'; c.fillRect(0, 0, w, ht);
-    c.fillStyle = '#f7f8fb'; c.font = `700 ${ht * 0.13}px Phudu`; c.fillText('Khuyến nghị', w * 0.08, ht * 0.22);
-    c.fillStyle = '#5b6ea8'; [0.7, 0.55, 0.62].forEach((v, i) => c.fillRect(w * 0.08, ht * (0.38 + i * 0.18), w * v, ht * 0.08));
-  });
+    c.fillStyle = slide?.title ? '#ffc23c' : '#f7f8fb'; c.font = `700 ${ht * 0.14}px Phudu`; c.textAlign = 'left';
+    c.fillText(slide?.title || 'Khuyến nghị', w * 0.08, ht * 0.23, w * 0.84);
+    for (let i = 0; i < 3; i++) {
+      const y = ht * (0.36 + i * 0.16), on = !!slide && i < slide.evidence;
+      c.fillStyle = on ? '#5cc38a' : '#34426f';
+      c.fillRect(w * 0.08, y, ht * 0.1, ht * 0.1);
+      c.fillStyle = on ? '#f7f8fb' : '#34426f';
+      c.fillRect(w * 0.18, y + ht * 0.02, w * (0.66 - i * 0.09), ht * 0.06);
+    }
+    c.fillStyle = slide?.ready ? '#ff9c8c' : '#34426f'; c.fillRect(w * 0.08, ht * 0.86, w * 0.84, ht * 0.06);
+  };
+  const screen = sign(2.9, 1.8, drawSlide(null));
   screen.position.set(-2, 2.05, -5.46);
   g.add(screen);
 
@@ -111,6 +137,20 @@ export function buildConsulting(mat: THREE.Material): Site {
     put(person({ hair: '#3a2019', top: '#e8705f', legs: '#33302f', long: true }, mat), -1.5, 1, -0.6),
   ];
 
+  // Nam sang bàn tính, Quân đứng cạnh màn hình khi tới lượt họ
+  const namAtDesk = put(person({ hair: '#2c1e18', top: '#7f90ad' }, mat), -4.45, 3.9, -0.5);
+  const quanUp = put(person({ hair: '#1b1412', top: '#2c4aa0', skin: '#cf9566' }, mat), -0.35, -4, -0.35);
+
+  // Thu 70, chi 72: chồng khối cao đúng tỷ lệ
+  const cb = new Batch();
+  let y = 0;
+  cb.box(0.34, 1.05, 0.34, 0, 0, 0, '#5cc38a');
+  for (const [v, col] of [[30, '#3f7fc1'], [28, '#e8705f'], [4, '#ffc23c'], [10, '#8b5fa8']] as const) { cb.box(0.34, v * 0.015, 0.34, 0.46, y, 0, col); y += v * 0.015; }
+  const bars = cb.mesh(mat);
+  bars.position.set(-6.6, 0.9, 3.85);
+  g.add(bars);
+  const barsPop = new Pop(bars);
+
   // Đèn báo nguồn đã mở
   const lamps: Record<string, THREE.Mesh<THREE.CylinderGeometry, THREE.MeshBasicMaterial>> = {};
   for (const [id, x, z] of [['pnl', 2.2, -4.6], ['orders', 4.7, -4], ['competitor', 7.1, -4.6], ['delivery', 2.2, 0.35], ['survey', 4.7, 0.35], ['capacity', 7, 0.35], ['staff', 4.7, 4.1]] as const) {
@@ -120,15 +160,24 @@ export function buildConsulting(mat: THREE.Material): Site {
     g.add(ring);
   }
 
-  let boardKey = '';
+  let boardKey = '', slideKey = 'null';
   return {
     group: g,
     apply(m) {
       for (const [id, l] of Object.entries(lamps)) l.material.color.set(m.openSources.includes(id) ? '#ffc23c' : '#b4c3d8');
       const key = JSON.stringify(m.board);
       if (key !== boardKey) { boardKey = key; board.redraw(drawBoard(m.board)); }
+      const sk = JSON.stringify(m.slide);
+      if (sk !== slideKey) { slideKey = sk; screen.redraw(drawSlide(m.slide)); }
+      barsPop.set(m.costBars);
+      namAtDesk.visible = m.onStage === 'nam';
+      people[2].visible = m.onStage !== 'nam';
+      quanUp.visible = m.onStage === 'quan';
+      people[1].visible = m.onStage !== 'quan';
     },
-    tick(t) {
+    tick(t, dt) {
+      barsPop.tick(dt);
+      quanUp.rotation.z = Math.sin(t * 5) * 0.03;
       people.forEach((p, i) => (p.scale.y = 1 + Math.sin(t * 1.8 + i * 1.9) * 0.012));
       return true;
     },

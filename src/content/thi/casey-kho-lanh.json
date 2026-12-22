@@ -1,0 +1,561 @@
+{
+ "id": "casey-kho-lanh",
+ "title": "Kho lạnh Northlight",
+ "family": "BCG Casey",
+ "track": "Consulting",
+ "about": "Một case dạng trò chuyện: 10 câu có điểm và một lời khuyến nghị 1 phút. Đề bằng tiếng Anh, giải thích bằng tiếng Việt. Được dùng máy tính bỏ túi và giấy nháp.",
+ "basis": "Bài tự viết, mô phỏng dạng thi; không phải đề thật hay đề chính thức của BCG. Kiểm tra ngày 22/12/2026. Hướng dẫn cho ứng viên của BCG (2024) cho biết: case 35 phút với 8–10 câu, rồi một bước riêng 5 phút để đọc, chuẩn bị và ghi một câu trả lời tối đa 1 phút, chỉ một lần; không quay lại câu trước; cần máy tính bỏ túi và laptop có webcam; các câu có thể có trọng số khác nhau. Trong game mỗi câu 1 điểm là quy ước riêng, và lời khuyến nghị do bạn tự chấm. Chưa xác nhận được văn phòng Việt Nam có dùng dạng này không.",
+ "lang": "en",
+ "exhibits": [
+  {
+   "id": "now",
+   "title": "Current business, monthly average",
+   "table": {
+    "columns": [
+     "Item",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Total capacity",
+      "10,000 pallet positions"
+     ],
+     [
+      "Occupied by seafood exporters",
+      "7,000 positions"
+     ],
+     [
+      "Price per position",
+      "VND 600 thousand"
+     ],
+     [
+      "Variable cost per position",
+      "VND 150 thousand"
+     ],
+     [
+      "Fixed cost",
+      "VND 2,400 million"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "season",
+   "title": "Positions used by seafood exporters, by month",
+   "chart": {
+    "kind": "line",
+    "x": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Oct",
+     "Nov",
+     "Dec"
+    ],
+    "series": [
+     {
+      "name": "Positions used",
+      "values": [
+       5200,
+       4800,
+       5600,
+       6400,
+       7200,
+       8200,
+       9000,
+       9400,
+       8800,
+       7600,
+       6200,
+       5600
+      ]
+     }
+    ],
+    "unit": "positions"
+   },
+   "note": "Capacity is 10,000 positions in every month. The pattern repeats each year."
+  },
+  {
+   "id": "small",
+   "title": "Proposed service for online food sellers",
+   "table": {
+    "columns": [
+     "Item",
+     "Value per month"
+    ],
+    "rows": [
+     [
+      "Price per position",
+      "VND 1,400 thousand"
+     ],
+     [
+      "Variable cost per position",
+      "VND 500 thousand"
+     ],
+     [
+      "Added fixed cost, up to 2,500 positions",
+      "VND 900 million"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "talks",
+   "title": "Notes from the talks",
+   "text": [
+    "Exporters: they will renew only if Northlight guarantees them 8,000 positions in every month.",
+    "Online sellers: 1,300 positions are signed. Another 1,200 are \"interested\" but unsigned.",
+    "For reference: 2,500 positions, if full all year, would add VND 13,725 million a year."
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "case",
+   "title": "Northlight",
+   "minutes": 35,
+   "navigation": "forward",
+   "calculator": true,
+   "layout": "chat",
+   "questions": [
+    {
+     "id": "c1",
+     "kind": "single",
+     "type": "Phán đoán kinh doanh",
+     "say": [
+      "Hello. Your client is Northlight, a cold-storage company that rents pallet positions to seafood exporters.",
+      "Some of its space is empty. The CEO wants profit to be VND 1,000 million a month higher, on average over a full year, without a new building.",
+      "One idea is to rent space to small sellers who sell food online."
+     ],
+     "text": "Which question should the team answer first?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Which competitor has the largest warehouse in the region?",
+       "reason": "Cần khi bàn về giá, chưa phải việc đầu tiên.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "How fast is online food shopping growing nationwide?",
+       "reason": "Hữu ích để biết xu hướng, nhưng chưa nói kho này bán thêm được bao nhiêu.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "How much of the empty space is free all year round?",
+       "reason": "Có biết chỗ trống nào dùng được thì mới tính được doanh thu thêm."
+      },
+      {
+       "id": "d",
+       "text": "How much did the client spend to build the warehouse?",
+       "reason": "Tiền đã chi, không đổi theo quyết định này.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "c",
+     "seconds": 60,
+     "explain": "Khách muốn tăng lợi nhuận mà không xây thêm, nên giới hạn chính là chỗ trống. Phải biết chỗ trống đó có quanh năm hay chỉ theo mùa."
+    },
+    {
+     "id": "c2",
+     "kind": "number",
+     "type": "Tính toán",
+     "exhibits": [
+      "now"
+     ],
+     "say": [
+      "Let's start with today's numbers."
+     ],
+     "text": "What is Northlight's average monthly profit today?",
+     "unit": "VND million",
+     "answer": 750,
+     "accept": [
+      746.25,
+      753.75
+     ],
+     "seconds": 90,
+     "explain": "7.000 vị trí × (600 − 150) nghìn = 3.150 triệu. Trừ chi phí cố định 2.400 triệu, còn 750 triệu mỗi tháng.",
+     "wrong": [
+      {
+       "value": 3150,
+       "cause": "step",
+       "reason": "Đây mới là lãi trước chi phí cố định 2.400 triệu."
+      },
+      {
+       "value": 1800,
+       "cause": "step",
+       "reason": "Đã quên trừ chi phí biến đổi 150 nghìn mỗi vị trí."
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "kind": "multi",
+     "type": "Phán đoán kinh doanh",
+     "text": "Before counting any exporters turned away, which THREE facts do you need to estimate the yearly profit of the new service on its own? Select three.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Price and variable cost per position",
+       "reason": "Đây là phần lãi trên mỗi vị trí."
+      },
+      {
+       "id": "b",
+       "text": "Total value of the online food market",
+       "reason": "Quá rộng, không cho biết kho này thu được bao nhiêu.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "Extra fixed cost for staff and software",
+       "reason": "Phải trừ khoản này mới ra lợi nhuận."
+      },
+      {
+       "id": "d",
+       "text": "Yearly export revenue of seafood customers",
+       "reason": "Là doanh thu của khách hàng, không phải của Northlight.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "e",
+       "text": "How many positions online sellers would fill",
+       "reason": "Đây là sản lượng."
+      }
+     ],
+     "answer": [
+      "a",
+      "c",
+      "e"
+     ],
+     "seconds": 75,
+     "explain": "Lợi nhuận = số vị trí × lãi mỗi vị trí − chi phí cố định tăng thêm. Ba dữ kiện đúng khớp với ba phần của công thức.",
+     "say": [
+      "Now think about the new service."
+     ]
+    },
+    {
+     "id": "c4",
+     "kind": "number",
+     "type": "Đọc bảng và biểu đồ",
+     "exhibits": [
+      "season"
+     ],
+     "say": [
+      "Seafood is seasonal. Please look at this chart."
+     ],
+     "text": "How many positions can Northlight promise online sellers in every month of the year without turning any exporter away?",
+     "unit": "positions",
+     "answer": 600,
+     "accept": [
+      597.0,
+      603.0
+     ],
+     "seconds": 60,
+     "explain": "Phải nhìn tháng cao nhất, không nhìn trung bình. Tháng 8 dùng 9.400 vị trí, nên chỉ còn 10.000 − 9.400 = 600 vị trí trống quanh năm. Lấy trung bình sẽ ra 3.000 và bị sai.",
+     "wrong": [
+      {
+       "value": 3000,
+       "cause": "base",
+       "reason": "Đây là chỗ trống trung bình. Tháng cao điểm chỉ còn 600."
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "kind": "number",
+     "type": "Tính toán",
+     "exhibits": [
+      "small"
+     ],
+     "say": [
+      "Here are the expected prices and costs."
+     ],
+     "text": "How many positions must online sellers rent for the service to break even, before counting any lost exporter business?",
+     "unit": "positions",
+     "answer": 1000,
+     "accept": [
+      995.0,
+      1005.0
+     ],
+     "seconds": 90,
+     "explain": "Mỗi vị trí lãi 1.400 − 500 = 900 nghìn. Cần 900 triệu ÷ 900 nghìn = 1.000 vị trí.",
+     "wrong": [
+      {
+       "value": 643,
+       "cause": "step",
+       "reason": "Đã chia cho giá thuê, chưa trừ chi phí biến đổi."
+      }
+     ]
+    },
+    {
+     "id": "c6",
+     "kind": "single",
+     "type": "Suy luận",
+     "exhibits": [
+      "season",
+      "small"
+     ],
+     "text": "What do your last two answers tell the client?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The service is profitable from the first month it opens",
+       "reason": "Chưa đủ, vì chỗ trống quanh năm thấp hơn điểm hòa vốn.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "With only year-round free space, it loses money",
+       "reason": "600 vị trí trống thấp hơn 1.000 vị trí hòa vốn."
+      },
+      {
+       "id": "c",
+       "text": "Exporters pay too little, so their price must rise first",
+       "reason": "Hai câu trước không cho biết gì về việc này.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "The service should be dropped, because no size can work",
+       "reason": "Đi quá xa: mới tính trường hợp không từ chối nhà xuất khẩu nào.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "b",
+     "seconds": 60,
+     "explain": "600 nhỏ hơn 1.000, nên nếu chỉ dùng chỗ trống quanh năm thì lỗ: 600 × 0,9 − 900 = −360 triệu mỗi tháng. Điều đó chưa loại trừ phương án lớn hơn, chấp nhận mất một ít khách mùa cao điểm."
+    },
+    {
+     "id": "c7",
+     "kind": "number",
+     "type": "Đọc bảng và biểu đồ",
+     "exhibits": [
+      "season",
+      "now"
+     ],
+     "say": [
+      "The CEO asks about a larger version. Exporters would be turned away in busy months.",
+      "Contribution per position means its price minus its variable cost."
+     ],
+     "text": "Suppose Northlight sets aside 2,000 positions for online sellers all year. How much contribution from exporters would it lose per year?",
+     "unit": "VND million",
+     "answer": 1530,
+     "accept": [
+      1522.35,
+      1537.65
+     ],
+     "seconds": 180,
+     "explain": "Nhà xuất khẩu chỉ còn 8.000 vị trí. Phần vượt là tháng 6: 200, tháng 7: 1.000, tháng 8: 1.400, tháng 9: 800, tổng 3.400 vị trí-tháng. Nhân lãi 450 nghìn mỗi vị trí, ra 1.530 triệu.",
+     "wrong": [
+      {
+       "value": 2040,
+       "cause": "step",
+       "reason": "Đã dùng giá thuê 600 thay vì lãi 450 nghìn mỗi vị trí."
+      },
+      {
+       "value": 3400,
+       "cause": "unit",
+       "reason": "Đây là số vị trí-tháng, chưa đổi ra tiền."
+      }
+     ]
+    },
+    {
+     "id": "c8",
+     "kind": "number",
+     "type": "Tính toán",
+     "exhibits": [
+      "small"
+     ],
+     "say": [
+      "Now combine the gain and the loss."
+     ],
+     "text": "With those 2,000 positions always full, how much would yearly profit change?",
+     "unit": "VND million",
+     "answer": 9270,
+     "accept": [
+      9223.65,
+      9316.35
+     ],
+     "seconds": 150,
+     "explain": "Lãi từ dịch vụ mới: 2.000 × 0,9 × 12 = 21.600 triệu. Trừ chi phí cố định 900 × 12 = 10.800 và phần mất từ nhà xuất khẩu 1.530, còn 9.270 triệu. Mục tiêu trung bình 1.000 triệu mỗi tháng tương đương 12.000 triệu một năm, nên mức 2.000 vị trí vẫn chưa đủ.",
+     "wrong": [
+      {
+       "value": 10800,
+       "cause": "missed",
+       "reason": "Chưa trừ phần mất từ nhà xuất khẩu."
+      },
+      {
+       "value": 772.5,
+       "cause": "unit",
+       "reason": "Đây là con số mỗi tháng, đề hỏi cả năm."
+      },
+      {
+       "value": 20070,
+       "cause": "step",
+       "reason": "Chưa trừ chi phí cố định tăng thêm."
+      }
+     ]
+    },
+    {
+     "id": "c9",
+     "kind": "number",
+     "type": "Tính toán",
+     "exhibits": [
+      "season",
+      "small",
+      "now"
+     ],
+     "say": [
+      "We have now spoken with online sellers.",
+      "Remember to count the exporters turned away."
+     ],
+     "text": "Sellers have signed for 1,300 positions. If Northlight sets aside exactly those 1,300 all year, how much does yearly profit change?",
+     "unit": "VND million",
+     "answer": 2745,
+     "accept": [
+      2731.28,
+      2758.72
+     ],
+     "seconds": 180,
+     "explain": "Lãi 1.300 × 0,9 × 12 = 14.040 triệu. Trừ chi phí cố định 10.800. Nhà xuất khẩu còn 8.700 vị trí, nên mất tháng 7: 300, tháng 8: 700, tháng 9: 100, tổng 1.100 vị trí-tháng × 0,45 = 495 triệu. Còn lại 2.745 triệu.",
+     "wrong": [
+      {
+       "value": 3240,
+       "cause": "missed",
+       "reason": "Chưa trừ phần mất từ nhà xuất khẩu."
+      },
+      {
+       "value": 228.75,
+       "cause": "unit",
+       "reason": "Đây là con số mỗi tháng, đề hỏi cả năm."
+      }
+     ]
+    },
+    {
+     "id": "c10",
+     "kind": "single",
+     "type": "Phán đoán kinh doanh",
+     "exhibits": [
+      "talks"
+     ],
+     "say": [
+      "Two things came out of our talks."
+     ],
+     "text": "How many positions should Northlight set aside for online sellers?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Stay at 600, the space that is free in every month of the year",
+       "reason": "Không đụng tới nhà xuất khẩu, nhưng lỗ 360 triệu mỗi tháng.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "Set aside 2,500 now, as only that size can reach the CEO goal",
+       "reason": "Đạt mục tiêu trên giấy, nhưng phá cam kết 8.000 vị trí và gần một nửa chưa ai ký.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Start with 1,300, and grow to 2,000 at most as sellers sign",
+       "reason": "Có lãi ngay, không giữ chỗ trống cho khách chưa ký, và giữ được cam kết với nhà xuất khẩu."
+      },
+      {
+       "id": "d",
+       "text": "Block all 2,000 positions from exporters now, even if 700 stay unsold",
+       "reason": "Vẫn có lãi, nhưng 700 vị trí bỏ không trong khi nhà xuất khẩu bị từ chối: chỉ thêm 1.710 triệu thay vì 2.745 triệu.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 120,
+     "explain": "Cam kết 8.000 vị trí cho nhà xuất khẩu đặt trần 2.000 cho người bán online. Trong trần đó, chỉ nên giữ chỗ khi có hợp đồng. Hệ quả phải nói thẳng: tối đa thêm 9.270 triệu một năm, chưa đạt mục tiêu 12.000 triệu."
+    }
+   ]
+  },
+  {
+   "id": "rec",
+   "title": "Khuyến nghị 1 phút",
+   "intro": "A separate step, with 5 minutes to read, prepare and answer once.",
+   "minutes": 5,
+   "navigation": "forward",
+   "calculator": true,
+   "layout": "chat",
+   "questions": [
+    {
+     "id": "c11",
+     "kind": "write",
+     "type": "Khuyến nghị",
+     "say": [
+      "The CEO joins the call and has one minute."
+     ],
+     "text": "Give your recommendation to the CEO in about 60 seconds. Say it aloud first (nothing is recorded), then write the main points.",
+     "seconds": 60,
+     "checklist": [
+      "Nêu khuyến nghị ngay câu đầu",
+      "Có ít nhất hai con số từ case",
+      "Nói thẳng là chưa đạt mục tiêu và còn thiếu bao nhiêu",
+      "Nêu một rủi ro",
+      "Nêu bước tiếp theo cụ thể"
+     ],
+     "sample": "Northlight should open the service now for the 1,300 positions already signed, and stop at 2,000. The first step adds about 2.7 billion dong of profit a year. At 2,000 positions, always full, it adds about 9.3 billion. That still misses your goal of 12 billion by about 2.7 billion a year. We cannot go further, because your exporters need 8,000 positions guaranteed. The main risk is demand: 1,200 more positions are only of interest, not signed. If those sellers never sign, we stay at the smaller gain. So sign the exporter guarantee this month. Then release more space only when contracts cover it, and review after three months. Meanwhile, we will look elsewhere for the rest of the goal.",
+     "rubric": [
+      {
+       "name": "Quyết định",
+       "levels": [
+        "Không chọn hướng nào",
+        "Có chọn, nhưng không nói khi nào làm",
+        "Nói rõ làm gì ngay và điều gì sẽ khiến bạn đổi ý"
+       ],
+       "mistake": "Kể lại case cho tới khi hết giờ."
+      },
+      {
+       "name": "Bằng chứng",
+       "levels": [
+        "Không có con số đúng và liên quan",
+        "Dùng đúng một con số",
+        "Ít nhất hai con số có đơn vị và kỳ tính, và nói rõ kế hoạch thiếu mục tiêu bao nhiêu"
+       ],
+       "mistake": "Lẫn doanh thu với lợi nhuận, hoặc con số năm với con số tháng."
+      },
+      {
+       "name": "Rủi ro",
+       "levels": [
+        "Bỏ qua, hoặc nói giả định như sự thật",
+        "Nêu một rủi ro cụ thể",
+        "Nêu rủi ro có thể làm đổi quyết định, và vì sao"
+       ],
+       "mistake": "Tính khách mới \"quan tâm\" như khách đã ký."
+      },
+      {
+       "name": "Bước tiếp theo",
+       "levels": [
+        "Chỉ nói \"tìm hiểu thêm\"",
+        "Nói rõ cần kiểm điều gì",
+        "Nói rõ cần kiểm điều gì và mốc nào thì làm tiếp"
+       ],
+       "mistake": "Mở rộng mà không có điểm dừng."
+      },
+      {
+       "name": "Trình bày",
+       "levels": [
+        "Hết 60 giây vẫn chưa rõ ý chính",
+        "Rõ, nhưng kết luận đến muộn hoặc ý quan trọng bị cắt",
+        "Kết luận, lý do, hành động gọn trong 60 giây"
+       ],
+       "mistake": "Đọc to từng bước tính."
+      }
+     ],
+     "explain": "Mẫu này đi theo thứ tự: khuyến nghị, hai con số, khoảng cách tới mục tiêu, rủi ro, bước tiếp theo. Một khuyến nghị khác vẫn được điểm tối đa nếu lập luận vững."
+    }
+   ]
+  }
+ ]
+}

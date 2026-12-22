@@ -1,4 +1,5 @@
 import { scoreMission } from './engine';
+import { readExamHistory, readSitting, type Exam, type ExamAttempt, type Sitting } from './exam';
 import type { Answers, Mission } from './types';
 
 export interface Run {
@@ -45,13 +46,18 @@ export interface Save {
   /** Màn đang mở, để tải lại trang là về đúng chỗ. */
   active?: string;
   practising?: boolean;
+  /** Lượt làm gần nhất của mỗi đề trong phòng thi. */
+  sittings: Record<string, Sitting>;
+  examHistory: ExamAttempt[];
+  /** Đề đang mở. */
+  sitting?: string;
 }
 
 const KEY = 'mnt2.save.v2';
 const OLD_KEY = 'mnt2.save.v1';
 const HISTORY_MAX = 40;
 
-export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false } });
+export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false }, sittings: {}, examHistory: [] });
 export const newRun = (seed = Math.floor(Math.random() * 2 ** 31)): Run => ({ seed, index: 0, answers: {}, committed: false, done: false, seconds: 0 });
 
 type Obj = Record<string, unknown>;
@@ -95,7 +101,7 @@ export function addAttempt(s: Save, a: Attempt) {
 }
 
 /** Đọc bản lưu bản 1 hoặc 2. Phần nào hỏng hoặc không khớp nhiệm vụ thì bỏ riêng phần đó. */
-export function parseSave(raw: string | null, missions: Mission[]): Save {
+export function parseSave(raw: string | null, missions: Mission[], exams: Exam[] = []): Save {
   const save = emptySave();
   if (!raw) return save;
   let d: unknown;
@@ -133,11 +139,18 @@ export function parseSave(raw: string | null, missions: Mission[]): Save {
     save.practice = { mission: pm.id, from: p.from, before: p.before, run: prun, ...(p.pause === true && { pause: true }) };
     if (d.practising === true && d.active === pm.id) { save.practising = true; save.active = pm.id; }
   }
+  for (const e of exams) {
+    const s = readSitting(e, obj(d.sittings)[e.id]);
+    if (!s) continue;
+    save.sittings[e.id] = s;
+    if (d.sitting === e.id) save.sitting = e.id;
+  }
+  save.examHistory = readExamHistory(d.examHistory, exams);
   return save;
 }
 
-export function loadSave(missions: Mission[]): Save {
-  try { return parseSave(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY), missions); } catch { return emptySave(); }
+export function loadSave(missions: Mission[], exams: Exam[]): Save {
+  try { return parseSave(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY), missions, exams); } catch { return emptySave(); }
 }
 
 /** Trả về false khi trình duyệt chặn lưu, để giao diện báo cho người chơi. */

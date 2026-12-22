@@ -1,11 +1,17 @@
 import type { DrillBank } from '../engine/drill';
+import { drillExams, practiceExam, type Exam } from '../engine/exam';
 import type { Mission } from '../engine/types';
-import { EXTRAS } from './extras';
+import { EXAM_RULES, EXTRAS } from './extras';
 import khachSan from './consulting-khach-san.json' with { type: 'json' };
 import mayTrang from './consulting-may-trang.json' with { type: 'json' };
 import drills from './luyen-nhanh.json' with { type: 'json' };
 import donSai from './mt-don-sai.json' with { type: 'json' };
 import hatNang from './mt-hat-nang.json' with { type: 'json' };
+import bainTestGorilla from './thi/bain-testgorilla.json' with { type: 'json' };
+import caseyKhoLanh from './thi/casey-kho-lanh.json' with { type: 'json' };
+import mckinseySolve from './thi/mckinsey-solve.json' with { type: 'json' };
+import mtTongHop from './thi/mt-tong-hop.json' with { type: 'json' };
+import lamQuen from './thi/lam-quen.json' with { type: 'json' };
 
 /** Ghép nội dung case với phần dành cho cảnh. */
 function prepare(raw: unknown): Mission {
@@ -19,4 +25,10 @@ function prepare(raw: unknown): Mission {
 }
 
 export const MISSIONS: Mission[] = [hatNang, donSai, mayTrang, khachSan].map(prepare);
+/** Đề trong phòng thi, theo thứ tự hiện ra. */
+export const EXAMS = [lamQuen, mtTongHop, caseyKhoLanh, bainTestGorilla, mckinseySolve].map((e) => ({ ...(e as unknown as Exam), ...EXAM_RULES[e.id] }));
+export const EXAM_PRACTICE = EXAMS.map(practiceExam);
+export const EXAM_DRILLS = drillExams(EXAMS);
+/** Mọi thứ mở được trong phòng thi. */
+export const SITTABLE = [...EXAMS, ...EXAM_PRACTICE, ...EXAM_DRILLS];
 export const DRILLS = drills as unknown as DrillBank;

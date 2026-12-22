@@ -12,7 +12,7 @@ export async function openHome(page: Page, view: '2d' | '3d', kind = view, tips 
   if (!tips) await page.addInitScript(() => localStorage.getItem('mnt2.save.v2') ?? localStorage.setItem('mnt2.save.v2', JSON.stringify({ version: 2, settings: { tipsOff: true } })));
   await page.goto(`/?view=${view}`);
   await expect(page.locator(`.stage[data-view="${kind}"]`)).toBeVisible();
-  await expect(page.locator('.pin')).toHaveCount(3);
+  await expect(page.locator('.pin')).toHaveCount(4);
 }
 export const start = (page: Page, key: MissionKey) => page.click(`[data-key=open-${missionOf(key).id}]`);
 

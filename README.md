@@ -1,6 +1,6 @@
 # MNT 2
 
-Game 3D chạy trên trình duyệt để luyện Management Trainee và Management Consulting. Có bốn nhiệm vụ, mỗi nhiệm vụ ước tính 5 đến 8 phút, và phần luyện nhanh khoảng hai phút một vòng.
+Game 3D chạy trên trình duyệt để luyện Management Trainee và Management Consulting. Có bốn nhiệm vụ, mỗi nhiệm vụ ước tính 5 đến 8 phút, phần luyện nhanh khoảng hai phút một vòng, và **phòng thi** để ôn bài test tuyển dụng có tính giờ.
 
 | Màn | Bạn là ai | Bạn luyện gì |
 |---|---|---|
@@ -10,6 +10,14 @@ Game 3D chạy trên trình duyệt để luyện Management Trainee và Managem
 | **Có nên giặt cho khách sạn?** (Consulting, khó hơn) | Vẫn chuỗi giặt ủi đó, đang muốn mở mảng mới | Ước lượng thị trường, tính hoà vốn, xử lý một hợp đồng hấp dẫn nhưng giá thấp |
 
 Ngoài ra có hồ sơ kỹ năng, lịch sử các lượt, so sánh với một cách chơi mạnh, và thử lại từ một bước bất kỳ mà không đổi điểm lượt chính.
+
+## Phòng thi
+
+Đề tự soạn, mô phỏng dạng thi, không phải đề chính thức của công ty nào. Mỗi đề ghi rõ mô phỏng dạng nào và điều gì chỉ là giả định.
+
+- Đồng hồ cho cả phần hoặc cho từng câu. Tuỳ đề, được quay lại câu trước hoặc không. Tải lại trang không mất bài.
+- Không báo đúng sai cho tới khi nộp. Báo cáo có điểm, thời gian từng câu, dạng còn yếu và lời giải.
+- Thêm đề: đặt một file JSON vào `src/content/thi`, khai báo trong `src/content/index.ts`, rồi chạy `npm test` để kiểm tra đáp án và dữ liệu.
 
 Cửa hàng, nhân vật, số liệu và quy định trong game đều là hư cấu.
 

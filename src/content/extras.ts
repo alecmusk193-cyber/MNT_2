@@ -1,3 +1,4 @@
+import type { Exam } from '../engine/exam';
 import type { MissionExtras } from '../engine/types';
 
 /**
@@ -56,4 +57,10 @@ export const EXTRAS: Record<string, MissionExtras> = {
       { after: 'defend', if: { step: 'defend', in: ['average'] }, set: { faces: { quan: 'angry' } } },
     ],
   },
+};
+
+/** Luật riêng của từng đề, ngoài phần câu hỏi. */
+export const EXAM_RULES: Record<string, Partial<Exam>> = {
+  'bain-testgorilla': { loseUnsent: true },
+  'casey-kho-lanh': { tip: 'Bài thật làm trên laptop có webcam. Làm trên điện thoại ở đây chỉ để luyện.' },
 };

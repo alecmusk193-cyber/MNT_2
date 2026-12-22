@@ -183,7 +183,7 @@ export class StepPanel {
       { name: 'Bước tiếp theo', have: a.next ? 1 : 0, need: 1, picked: text(step.next.options, a.next), body: () => [this.options(`${step.id}-next`, step.next.options, a.next, (x) => set({ next: x }), id(step.assumption ? 3 : 2))] },
     ];
     return [
-      ...(step.scenarioTable ? [h('details', { class: 'fold', open: innerWidth > 820 && innerHeight > 900 }, h('summary', {}, 'Bảng so sánh các hướng'), dataTable(step.scenarioTable.columns, step.scenarioTable.rows), h('p', { class: 'hint' }, `${step.scenarioTable.baseline}.`))] : []),
+      ...(step.scenarioTable ? [h('details', { class: 'fold fold-table', open: innerWidth > 820 && innerHeight > 900 }, h('summary', {}, 'Bảng so sánh các hướng'), dataTable(step.scenarioTable.columns, step.scenarioTable.rows), h('p', { class: 'hint' }, `${step.scenarioTable.baseline}.`))] : []),
       h('div', { class: 'parts' }, parts.map((p, i) => h('section', { class: `part ${p.have >= p.need ? 'is-done' : ''}` },
         h('button', { type: 'button', class: 'part-head', id: id(i), 'data-key': `part-${i}`, 'aria-expanded': String(at === i), onclick: () => { this.part = at === i ? -1 : i; this.host.redraw(); } },
           h('b', {}, `${p.have}/${p.need}`), h('span', {}, p.name, at !== i && p.picked && h('small', {}, p.picked))),

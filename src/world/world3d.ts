@@ -14,7 +14,7 @@ function surroundings(mat: THREE.Material): THREE.Mesh {
   b.box(46, 0.1, 1.2, 0, -0.35, 6.5, '#d9cdb4');
   for (let i = 0; i < 11; i++) b.box(1.6, 0.02, 0.16, -20 + i * 4, -0.29, 9.4, '#f7f3e6');
   b.box(12, 0.06, 4.2, -26, -0.36, -2.1, '#55686b').box(5, 0.06, 4.2, -22.6, -0.355, -2.1, '#55686b');
-  const trees: [number, number, number][] = [[-22, -8, 1.3], [-16, -9.5, 1], [-4, -9, 1.2], [2.5, -10, 1.4], [9, -9, 1], [17, -9.5, 1.3], [23, -6, 1], [24, 3, 1.2], [-24, 4, 1.1], [0, -4.6, 0.8], [-10, 14, 1], [9, 14.5, 1.2], [-2, 15.5, 0.9]];
+  const trees: [number, number, number][] = [[-22, -8, 1.3], [-16, -9.5, 1], [-4, -9, 1.2], [4.4, -10, 1.4], [9, -9, 1], [17, -9.5, 1.3], [23, -6, 1], [24, 3, 1.2], [-24, 4, 1.1], [-10, 14, 1], [9, 14.5, 1.2], [-2, 15.5, 0.9]];
   for (const [x, z, s] of trees) b.cyl(0.16 * s, 0.22 * s, 1.5 * s, x, -0.35, z, '#7a5a3a', 7).ball(1.15 * s, x, 1.9 * s, z, '#2f8f5b').ball(0.8 * s, x + 0.5 * s, 2.7 * s, z + 0.2, '#3aa56b');
   // Xe máy dựng bên đường
   for (const x of [-15, -13.9, 6.5]) b.box(0.3, 0.35, 1, x, 0, 6.6, '#d8432e').box(0.26, 0.12, 0.5, x, 0.4, 6.4, '#22302f').roll(0.24, 0.12, x, -0.02, 7.15, '#22302f', 'x').roll(0.24, 0.12, x, -0.02, 6.1, '#22302f', 'x').box(0.5, 0.05, 0.05, x, 0.6, 7, '#22302f').box(0.46, 0.4, 0.46, x, 0.52, 6.2, '#f7f8f4').box(0.5, 0.06, 0.5, x, 0.92, 6.2, '#dfe6e2').ball(0.15, x + 0.24, 0.68, 6.95, '#3f7fc1', 0.8);
@@ -26,6 +26,11 @@ function surroundings(mat: THREE.Material): THREE.Mesh {
   }
   // Ghế đá giữa hai toà nhà
   b.box(1.8, 0.12, 0.5, 0, 0.1, -1.6, '#f4f1e8').box(0.2, 0.45, 0.4, -0.6, -0.35, -1.6, '#cfc7b3').box(0.2, 0.45, 0.4, 0.6, -0.35, -1.6, '#cfc7b3');
+  // Phòng thi: toà nhà nhỏ có tháp đồng hồ ở cuối quảng trường
+  b.box(4.6, 2.8, 3, 0, -0.35, -7.4, '#f7f3e6').box(5, 0.3, 3.4, 0, 2.45, -7.4, '#12292b').box(1.6, 1.9, 1.6, 0, 2.75, -7.2, '#f7f3e6').box(1.9, 0.25, 1.9, 0, 4.65, -7.2, '#c23520');
+  b.roll(0.58, 0.08, 0, 3.7, -6.38, '#12292b', 'z').roll(0.5, 0.1, 0, 3.7, -6.36, '#ffffff', 'z').box(0.07, 0.36, 0.04, 0, 3.7, -6.3, '#12292b').box(0.28, 0.07, 0.04, 0.12, 3.67, -6.3, '#12292b');
+  b.box(1.1, 1.7, 0.08, 0, -0.35, -5.88, '#12494b').box(2.2, 0.16, 0.7, 0, -0.35, -5.6, '#cfc7b3');
+  for (const x of [-1.6, 1.6]) b.box(0.8, 1, 0.08, x, 0.7, -5.88, '#7fa7b8');
   const m = b.mesh(mat);
   m.castShadow = true;
   return m;
@@ -142,6 +147,7 @@ export class World3D implements WorldView {
       this.hits.push(m);
     };
     if (this.sceneId === 'hub') for (const id of ['mt', 'consulting'] as const) add(id, 16.4, 5, 11.4, SITE_X[id], 2, 0);
+    if (this.sceneId === 'hub') add('hall', 5, 5, 3.4, 0, 2, -7.4);
     else for (const [id, p] of Object.entries(PLACES[this.sceneId])) if (id !== 'dataroom') add(id, 2, p.at[1], 1.8, SITE_X[this.sceneId] + p.at[0], p.at[1] / 2, p.at[2]);
   }
 
@@ -209,7 +215,8 @@ export class World3D implements WorldView {
 
   private loop = (ms: number) => {
     this.raf = requestAnimationFrame(this.loop);
-    if (document.hidden) { this.last = 0; return; }
+    // Trong lúc làm bài thi cảnh bị ẩn, không cần vẽ.
+    if (document.hidden || !this.host.clientWidth) { this.last = 0; return; }
     const gap = this.last ? (ms - this.last) / 1000 : 0.016;
     this.last = ms;
     this.watchSpeed(gap);

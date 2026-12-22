@@ -24,7 +24,8 @@ export const SITE_X: Record<SiteId, number> = { mt: -12, consulting: 12 };
 export const HUB_PINS: Record<string, { at: [x: number, y: number, z: number]; plan: [x: number, z: number] }> = {
   mt: { at: [-10.5, 7.4, -5], plan: [-9.6, -1] },
   consulting: { at: [13.5, 7.4, -5], plan: [9.6, -1] },
-  square: { at: [0, 1.6, -1.6], plan: [0, 7.6] },
+  hall: { at: [0, 6.9, -6.2], plan: [0, -6.6] },
+  square: { at: [0, 1.6, 2.6], plan: [0, 7.6] },
 };
 export const ROOM = { halfW: 8, halfD: 5.5 };
 

@@ -86,6 +86,7 @@ export class World2D implements WorldView {
     this.svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
     const layer: SVGElement[] = [];
     if (hub) {
+      layer.push(box(0, -6.6, 4.4, 3, '#f7f3e6', 0.2), box(0, -5.3, 4.4, 0.3, '#12292b', 0));
       layer.push(s('rect', { x: -60, y: 6.6, width: 120, height: 3, fill: '#55686b' }));
       for (const [id, cx, fill, roof, name] of [['mt', -9.6, '#1d6f73', '#ffc23c', 'Hạt Nắng'], ['consulting', 9.6, '#40528f', '#f7f8fb', 'Mây Trắng']] as const) {
         const plan = id === 'mt' ? planMt(this.mood) : planConsulting(this.mood);

@@ -55,8 +55,8 @@ export function pauseView(step: Step, before: StepResult, after: StepResult, o: 
     h('p', { class: 'lead' }, `Bước “${step.title}”: ${pts(before.points, before.max)} ở lượt chính, ${pts(after.points, after.max)} ở lần thử này. Điểm lượt chính giữ nguyên.`),
     h('h2', {}, 'Lần thử này'), ...after.items.map((i) => reason(i)),
     h('h2', {}, 'Lượt chính'), ...before.items.map((i) => reason(i)),
-    h('div', { class: 'cta' }, h('button', { type: 'button', class: 'primary', id: 'leave-practice', onclick: o.leavePractice }, 'Về phản hồi'),
-      h('button', { type: 'button', class: 'ghost', id: 'retry-again', onclick: o.retry }, 'Thử cách khác nữa'), h('button', { type: 'button', class: 'ghost', id: 'go-on', onclick: o.goOn }, 'Chơi tiếp từ đây')),
+    h('div', { class: 'cta' }, h('button', { type: 'button', class: 'primary', id: 'go-on', onclick: o.goOn }, 'Chơi tiếp từ đây'),
+      h('button', { type: 'button', class: 'ghost', id: 'retry-again', onclick: o.retry }, 'Thử cách khác'), h('button', { type: 'button', class: 'ghost', id: 'leave-practice', onclick: o.leavePractice }, 'Quay lại kết quả')),
   ];
 }
 

@@ -1,4 +1,4 @@
-import { DRILLS, MISSIONS } from '../content';
+import { DRILLS, EXAMS, MISSIONS } from '../content';
 import { profile, standouts, type SkillScore } from '../engine/profile';
 import type { Save } from '../engine/save';
 import type { Mission } from '../engine/types';
@@ -12,6 +12,7 @@ export interface HomeActions {
   askRestart(id: string): void;
   drill(set: string): void;
   profile(): void;
+  hall(): void;
   home(): void;
 }
 
@@ -33,6 +34,8 @@ export function homeView(save: Save, asking: string | null, o: HomeActions): Nod
   return [
     h('h1', { tabindex: '-1' }, 'Hôm nay bạn nhận ca hay nhận case?'),
     h('p', { class: 'lead' }, 'Thử sức với tình huống Management Trainee và Consulting. Tự ra quyết định, xem hậu quả và nhận góp ý về cách bạn suy nghĩ.'),
+    h('section', { class: 'band band-hall', id: 'hall' }, h('h2', {}, 'Phòng thi'), h('p', {}, 'Ôn bài test tuyển dụng: đề có tính giờ, chấm điểm và lời giải từng câu.'),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-key': 'hall', onclick: () => o.hall() }, save.examHistory.length ? 'Vào phòng thi' : `Xem ${EXAMS.length} đề`))),
     ...TRACKS.map((t) => h('article', { class: `ticket ticket-${t.site}`, id: `track-${t.site}` }, h('p', { class: 'ticket-track' }, t.name), h('p', { class: 'ticket-learn' }, t.learn),
       MISSIONS.filter((m) => m.site === t.site).map((m) => missionRow(save, m, t.start, asking, o)))),
     h('section', { class: 'band', id: 'drills' }, h('h2', {}, 'Luyện nhanh'), h('p', {}, 'Năm câu, khoảng hai phút. Câu nào sai sẽ được hỏi lại ở vòng sau.'),
@@ -65,7 +68,7 @@ export function profileView(save: Save, o: HomeActions): Node[] {
     h('ul', { class: 'criteria' }, scores.map((s) => h('li', { class: s.percent === null ? 'is-empty' : '' },
       h('div', { class: 'crit-top' }, h('b', {}, s.name), h('span', {}, s.percent === null ? 'Chưa có' : `${s.percent}%`)),
       h('div', { class: 'meter' }, h('i', { style: `width:${s.percent ?? 0}%` })), h('p', {}, s.about)))),
-    h('p', { class: 'fine' }, 'Tính từ lượt gần nhất của mỗi nhiệm vụ. Lượt luyện lại từ giữa màn không tính vào đây.'),
+    h('p', { class: 'fine' }, `Dựa trên ${new Set(save.history.map((a) => a.mission)).size}/${MISSIONS.length} nhiệm vụ đã chơi, lấy lượt gần nhất của mỗi nhiệm vụ. Lượt luyện lại từ giữa màn không tính vào đây.`),
     h('h2', {}, 'Luyện nhanh'),
     h('ul', { class: 'plain' }, DRILLS.sets.map((s) => { const d = save.drills[s.id]; return h('li', {}, h('b', {}, s.title), h('span', {}, d ? `Đúng ${d.right}/${d.seen} lượt trả lời${d.missed.length ? `, còn ${d.missed.length} câu cần hỏi lại` : ''}` : 'Chưa thử')); })),
     ...historyView(save, MISSIONS),

@@ -1,4 +1,4 @@
-import { MISSIONS } from '../content';
+import { MISSIONS, SITTABLE } from '../content';
 import { isComplete, picksOf, resolve, scoreMission, scoreStep } from '../engine/engine';
 import { knownFacts, moodAt } from '../engine/mood';
 import { compareRoutes } from '../engine/route';
@@ -9,6 +9,7 @@ import { CALM, type Pin, type WorldView } from '../world/view';
 import { World2D } from '../world/world2d';
 import { h } from './dom';
 import { DrillPanel } from './drill';
+import { ExamPanel } from './exam';
 import { homeView, profileView, type HomeActions } from './home';
 import { icon } from './icons';
 import { parseNumber } from './number';
@@ -21,9 +22,9 @@ import { tipFor } from './tips';
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 export class App {
-  private save: Save = loadSave(MISSIONS);
+  private save: Save = loadSave(MISSIONS, SITTABLE);
   private world: WorldView | null = null;
-  private side: 'home' | 'drill' | 'profile' = 'home';
+  private side: 'home' | 'drill' | 'profile' | 'hall' = 'home';
   private askingRestart: string | null = null;
   private no3d = false;
   private storageOk = true;
@@ -43,6 +44,8 @@ export class App {
     answer: (a) => this.answer(a), commit: () => this.commit(), next: () => this.next(), openSource: (id) => this.openSource(id), redraw: () => this.render(),
   });
   private drill = new DrillPanel(this.save, { redraw: (top) => this.render(top), persist: () => this.persist(), home: () => this.goHome(), cue: (c) => this.cue(c) });
+
+  private exams = new ExamPanel(this.save, { redraw: (top) => this.render(top), persist: () => this.persist(), home: () => this.openHall(), cue: (c) => this.cue(c) });
 
   constructor(private root: HTMLElement) {}
 
@@ -131,7 +134,7 @@ export class App {
       change: () => { this.persist(); this.applySettings(); this.showTip(); },
       toggleView: this.no3d ? null : () => this.toggleView(),
       viewLabel: this.world?.kind === '3d' ? 'Chuyển sang bản 2D' : 'Chuyển sang bản 3D',
-      erase: () => { Object.assign(this.save, emptySave(), { practice: undefined, active: undefined, practising: undefined, settings: this.save.settings }); this.goHome(); },
+      erase: () => { Object.assign(this.save, emptySave(), { practice: undefined, active: undefined, practising: undefined, sitting: undefined, settings: this.save.settings }); this.goHome(); },
     });
   }
 
@@ -150,7 +153,7 @@ export class App {
   /** Phím 1 đến 9 chọn phương án, Enter để chốt. */
   private shortcut(e: KeyboardEvent) {
     const at = e.target as HTMLElement;
-    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (at instanceof HTMLInputElement && at.type === 'text')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || at instanceof HTMLTextAreaElement || (at instanceof HTMLInputElement && at.type === 'text')) return;
     if (/^[1-9]$/.test(e.key)) this.panel.querySelectorAll<HTMLInputElement>('.option input')[Number(e.key) - 1]?.click();
     else if (e.key === 'Enter' && !at.closest('button, summary, a')) { e.preventDefault(); this.panel.querySelector<HTMLButtonElement>('#go')?.click(); }
   }
@@ -188,11 +191,13 @@ export class App {
     askRestart: (id) => { this.askingRestart = id; this.render(); },
     drill: (set) => { this.leaveMission(); this.side = 'drill'; this.drill.start(set); this.enter(); },
     profile: () => { this.side = 'profile'; this.enter(); },
+    hall: () => this.openHall(),
     home: () => this.goHome(),
   };
 
   private leaveMission() { Object.assign(this.save, { active: undefined, practising: undefined }); }
-  private goHome() { this.leaveMission(); this.side = 'home'; this.enter(); }
+  private openHall() { this.leaveMission(); this.exams.leave(); this.side = 'hall'; this.enter(); }
+  private goHome() { this.leaveMission(); this.exams.leave(); this.side = 'home'; this.enter(); }
 
   private enter() {
     this.askingRestart = null;
@@ -272,7 +277,7 @@ export class App {
     if (!m || !r) {
       w.setMood({ ...CALM, queue: 4, truck: true });
       w.show('hub');
-      if (this.side !== 'home') { w.setPins([]); return; }
+      if (this.side !== 'home' || this.exams.exam) { w.setPins([]); return; }
       const enter = (site: SiteId) => {
         const list = MISSIONS.filter((x) => x.site === site);
         if (list.length === 1) this.actions.open(list[0].id, !!this.save.runs[list[0].id]?.done);
@@ -282,6 +287,7 @@ export class App {
         { id: 'mt', place: 'mt', label: 'Ca trực MT', state: 'open', onPick: () => enter('mt') },
         { id: 'consulting', place: 'consulting', label: 'Ca tư vấn', state: 'open', onPick: () => enter('consulting') },
         { id: 'drill', place: 'square', label: 'Luyện nhanh', state: 'open', onPick: () => this.actions.drill('mix') },
+        { id: 'hall', place: 'hall', label: 'Phòng thi', state: 'open', onPick: () => this.actions.hall() },
       ]);
       return;
     }
@@ -330,11 +336,12 @@ export class App {
     const active = document.activeElement as HTMLElement | null;
     const focusKey = active?.dataset?.key;
     const caret = active instanceof HTMLInputElement && active.type === 'text' ? active.selectionStart : null;
-    const screen = !m || !r ? this.side : r.done ? 'result' : 'step';
-    Object.assign(this.root.dataset, { site: m?.site ?? 'home', screen, kind: step?.kind ?? '', stage: step && r!.committed ? 'reply' : '' });
+    const exam = this.exams.exam;
+    const screen = exam ? 'exam' : !m || !r ? this.side : r.done ? 'result' : 'step';
+    Object.assign(this.root.dataset, { site: exam ? 'exam' : m?.site ?? 'home', screen, kind: step?.kind ?? '', stage: step && r!.committed ? 'reply' : '' });
     this.homeBtn.textContent = screen === 'home' ? 'MNT 2' : '‹ Về phố';
-    this.crumb.textContent = m ? `${m.title}${this.save.practising ? ' (đang luyện)' : ''}` : screen === 'drill' ? 'Luyện nhanh' : screen === 'profile' ? 'Hồ sơ kỹ năng' : '';
-    this.panel.replaceChildren(...(m && r ? (pause ? this.paused(m, r) : step ? this.step.view(m, r, step) : this.done(m, r))
+    this.crumb.textContent = exam ? exam.title : screen === 'hall' ? 'Phòng thi' : m ? `${m.title}${this.save.practising ? ' (đang luyện)' : ''}` : screen === 'drill' ? 'Luyện nhanh' : screen === 'profile' ? 'Hồ sơ kỹ năng' : '';
+    this.panel.replaceChildren(...(exam ? this.exams.view() : screen === 'hall' ? this.exams.hall() : m && r ? (pause ? this.paused(m, r) : step ? this.step.view(m, r, step) : this.done(m, r))
       : screen === 'drill' ? this.drill.view() : screen === 'profile' ? profileView(this.save, this.actions) : homeView(this.save, this.askingRestart, this.actions)));
     if (!this.storageOk) this.panel.prepend(h('p', { class: 'warn' }, 'Trình duyệt đang chặn lưu dữ liệu. Bạn vẫn chơi được, nhưng tải lại trang sẽ mất bài.'));
     this.showTip();

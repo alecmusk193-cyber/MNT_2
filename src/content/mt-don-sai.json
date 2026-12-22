@@ -2,7 +2,7 @@
  "id": "mt-don-sai",
  "track": "MT",
  "site": "mt",
- "version": 4,
+ "version": 5,
  "reviewed": false,
  "level": 2,
  "title": "Ai làm sai đơn?",
@@ -425,7 +425,7 @@
     },
     {
      "id": "mai",
-     "text": "Đổi đúng sữa cho cô Mai",
+     "text": "Đổi đúng sữa cho cô Mai, cô kiêng đường và đang chờ",
      "place": "service"
     },
     {
@@ -609,7 +609,7 @@
      "value": 1.25,
      "tolerance": 0.05,
      "points": 2,
-     "reason": "Bạn bớt 75% của cả 40 đơn. Tách kệ chỉ giảm 24 đơn nhầm món."
+     "reason": "Bạn bớt 75% của cả 40 đơn. Tách kệ chỉ tác động lên 24 đơn nhầm món, tức bớt 18 đơn."
     },
     {
      "value": 22,

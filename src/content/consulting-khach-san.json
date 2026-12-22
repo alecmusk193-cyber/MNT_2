@@ -2,7 +2,7 @@
  "id": "consulting-khach-san",
  "track": "Consulting",
  "site": "consulting",
- "version": 5,
+ "version": 6,
  "reviewed": false,
  "level": 2,
  "title": "Có nên giặt cho khách sạn?",
@@ -798,7 +798,19 @@
       "id": "trial",
       "text": "Kiểm ba tháng, đo từng tuần, định sẵn mốc làm tiếp và mốc dừng.",
       "points": 3,
-      "reason": "Biết trước con số nào khiến mình tiếp tục hay dừng, nên không bị cuốn theo."
+      "reason": "Biết trước con số nào khiến mình tiếp tục hay dừng, nên không bị cuốn theo.",
+      "variants": [
+       {
+        "if": {
+         "step": "recommendation",
+         "in": [
+          "no_go"
+         ]
+        },
+        "text": "Đo số máy trống ngày thường mỗi tuần, hẹn ba tháng nữa xem lại.",
+        "reason": "Chưa làm nhưng vẫn gom số, và có ngày rõ ràng để quyết lại."
+       }
+      ]
      },
      {
       "id": "ask_more",
@@ -810,7 +822,19 @@
       "id": "prepare",
       "text": "Tuyển đội giao và đặt xe ngay để lúc cần là có sẵn, khỏi lỡ cơ hội.",
       "points": 1,
-      "reason": "Bạn bắt đầu trả 60 triệu mỗi tháng trước khi có kg đồ nào."
+      "reason": "Bạn bắt đầu trả 60 triệu mỗi tháng trước khi có kg đồ nào.",
+      "variants": [
+       {
+        "if": {
+         "step": "recommendation",
+         "in": [
+          "no_go"
+         ]
+        },
+        "points": 0,
+        "reason": "Bạn vừa khuyên chưa làm mảng này, nên chi 60 triệu mỗi tháng để chờ là tự mâu thuẫn."
+       }
+      ]
      }
     ]
    }
@@ -920,7 +944,11 @@
         ]
        },
        "text": "Tiếc thật anh ạ. Mình định ngày xem lại, anh giữ giúp em số máy trống mỗi tuần nhé.",
-       "reason": "Bạn giữ khuyến nghị nhưng để ngỏ đường đổi ý, dựa trên con số do chính Quân theo dõi."
+       "reason": "Bạn giữ khuyến nghị nhưng để ngỏ đường đổi ý, dựa trên con số do chính Quân theo dõi.",
+       "reply": {
+        "who": "quan",
+        "text": "Được, mỗi tuần tôi gửi em số máy trống."
+       }
       },
       {
        "if": {
@@ -1040,12 +1068,11 @@
     "step": "recommendation",
     "in": [
      "full",
-     "anchor_deal",
      "machines"
     ]
    },
    "capTotal": 74,
-   "reason": "Tổng điểm bị giới hạn ở 74 vì hướng bạn chọn phạm điều chị Diệp đã dặn: đừng để khách lẻ chờ lâu, và không vượt 300 triệu hay lỗ kéo dài."
+   "reason": "Tổng điểm bị giới hạn ở 74 vì hướng bạn chọn phạm điều chị Diệp đã dặn: đừng để khách lẻ chờ lâu, và không vượt 300 triệu."
   }
  ],
  "bands": [

@@ -1,6 +1,8 @@
 // Phòng thi: đề mô phỏng các bài test tuyển dụng. Phần này không đụng tới giao diện.
 
 import { shuffled } from './engine';
+import { newSite, siteReady, siteScore, siteSteps, sitePool } from './site';
+import { isStudy, readStudy, stateOf, timeKey, toStage } from './study';
 
 export type Shape = 'circle' | 'square' | 'triangle' | 'diamond' | 'arrow';
 export interface FigureCell { shape: Shape; fill: 'solid' | 'empty' | 'half'; turn?: number; size?: 1 | 2 }
@@ -28,15 +30,41 @@ export const CAUSES = {
 export type Cause = keyof typeof CAUSES;
 export interface Choice { id: string; text: string; reason?: string; figure?: Figure; cause?: Cause }
 export interface SingleQ extends Base { kind: 'single'; options: Choice[]; answer: string }
-export interface MultiQ extends Base { kind: 'multi'; options: Choice[]; answer: string[] }
+export interface MultiQ extends Base { kind: 'multi'; options: Choice[]; answer: string[]; /** Đề nói rõ phải chọn mấy ý. */ pick?: number }
 export interface NumberQ extends Base { kind: 'number'; unit: string; answer: number; accept: [number, number]; allowNegative?: boolean; /** Những kết quả sai hay gặp. */ wrong?: { value: number; cause: Cause; reason: string }[] }
 export interface JudgeQ extends Base { kind: 'judge'; options: { id: string; text: string; value: number; reason: string; cause?: Cause }[] }
 export interface BlendItem { id: string; name: string; stats: Record<string, number>; tag?: string | string[] }
 export interface BlendQ extends Base { kind: 'blend'; pick: number; items: BlendItem[]; goals: { stat: string; lo: number; hi: number }[]; needTag?: string; avoidTag?: string }
-/** Xếp thứ tự; answer là thứ tự đúng, đủ mọi mã. */
-export interface RankQ extends Base { kind: 'rank'; options: Choice[]; answer: string[] }
-export interface WriteQ extends Base { kind: 'write'; checklist: string[]; sample: string; /** Thang tự chấm, mỗi dòng 0 đến 2. */ rubric?: { name: string; levels: string[]; mistake: string }[] }
-export type ExamQuestion = SingleQ | MultiQ | NumberQ | JudgeQ | BlendQ | RankQ | WriteQ;
+/** Xếp thứ tự; answer là thứ tự đúng. Có pick thì chỉ chọn bấy nhiêu ý rồi mới xếp. */
+export interface RankQ extends Base { kind: 'rank'; options: Choice[]; answer: string[]; pick?: number }
+/** 'short' là câu trả lời viết ngắn, có giới hạn số từ. */
+export interface WriteQ extends Base { kind: 'write' | 'short'; checklist?: string[]; maxWords?: number; sample: string; /** Thang tự chấm, mỗi dòng 0 đến 2. */ rubric?: { name: string; levels: string[]; mistake: string }[] }
+/** Nhiều ý hỏi chung một bộ dữ liệu, gửi cùng lúc. Mã của từng ý chỉ cần khác nhau trong câu. */
+export interface PartsQ extends Base { kind: 'parts'; parts: PartQ[] }
+export type PartQ = (SingleQ | MultiQ | NumberQ) & { type?: string; explain?: string };
+export type Blank = { kind: 'number'; answer: number; accept: [number, number]; unit: string } | { kind: 'choice'; options: string[]; answer: number };
+/** Đoạn văn có chỗ trống {{mã}}. */
+export interface FillQ extends Base { kind: 'fill'; blanks: Record<string, Blank> }
+export const PLOTS = { bar: 'Cột', line: 'Đường', pie: 'Tròn' } as const;
+export type Plot = keyof typeof PLOTS;
+export interface ChartQ extends Base { kind: 'chart'; types: Plot[]; answer: Plot; unit: string; points: { label: string; answer: number; accept: [number, number] }[] }
+export type Bin = 'here' | 'next' | 'reject';
+export interface SiteQ extends Base {
+  kind: 'site'; name: string; attrs: string[]; goals: { stat: string; lo: number; hi: number }[]; traits: string[]; needTag?: string; avoidTag?: string;
+  profile: { pick: number; /** Đặc điểm nào trong đây cũng hợp lý. */ accept: string[]; /** Chỉ là một gợi ý. */ best: string[]; explain: string };
+  sort: { /** Quy tắc phân loại, viết đủ để mỗi thẻ chỉ có một đáp án. */ text: string; next?: { name: string; goals: { stat: string; lo: number; hi: number }[]; needTag?: string; avoidTag?: string }; items: BlendItem[]; answer: Record<string, Bin>; explain: string };
+  pool: { given: BlendItem[]; rounds: BlendItem[][] };
+  bestScore: number; bestPath: { rounds: string[]; picks: string[] };
+}
+export type ExamQuestion = SingleQ | MultiQ | NumberQ | JudgeQ | BlendQ | RankQ | WriteQ | PartsQ | FillQ | ChartQ | SiteQ;
+/** Câu tự chấm, đứng ngoài điểm bài thi. */
+export const selfRated = (q: ExamQuestion): q is WriteQ => q.kind === 'write' || q.kind === 'short';
+
+/** Dữ kiện ghi được vào sổ. Nằm ở {{mã}} trong lời văn, hoặc ở ô [dòng, cột] của bảng. */
+export interface Fact { id: string; label: string; value: number | string; unit?: string; needed: boolean; cell?: [number, number] }
+export interface Study { objective: string; blocks: { id: string; title: string; text?: string[]; exhibit?: string; facts: Fact[] }[] }
+export interface JournalEntry { id: string; label: string; value: number | string; unit?: string }
+export interface StudyState { stage: 'investigate' | 'analysis' | 'report' | 'cases'; journal: JournalEntry[] }
 
 export interface ExamSection {
   id: string; title: string; intro?: string;
@@ -46,7 +74,10 @@ export interface ExamSection {
   calculator?: boolean;
   /** Mỗi lượt rút ngẫu nhiên bấy nhiêu câu. */
   draw?: number;
-  layout?: 'list' | 'chat';
+  layout?: 'list' | 'chat' | 'study';
+  study?: Study; phases?: { analysis: string[]; report: string[]; cases: string[] };
+  /** Số phút nên dùng cho từng bước của phần nghiên cứu. */
+  pace?: number[];
   questions: ExamQuestion[];
 }
 export interface Exam {
@@ -55,6 +86,10 @@ export interface Exam {
   wrongPenalty?: number;
   /** Hết giờ thì câu đang làm mà chưa bấm sang câu kế không được tính. */
   loseUnsent?: boolean;
+  /** Luật và quy ước riêng của đề, hiện trước khi vào thi. */
+  rules?: string[];
+  /** Ví dụ xem trước khi tính giờ. */
+  example?: { title: string; text: string[] };
   /** Nhắc thêm trước khi vào thi. */
   tip?: string;
   /** Bản luyện: không tính giờ, được quay lại. */
@@ -62,9 +97,11 @@ export interface Exam {
   sections: ExamSection[]; exhibits: Exhibit[];
 }
 
+export interface SiteAnswer { kind: 'site'; step: number; focus: string[]; /** Khoảng người chơi đặt cho chỉ số đang theo dõi. */ ranges: Record<string, [number, number]>; sort: Record<string, Bin>; pool: string[]; picks: string[] }
 export type ExamAnswer =
+  | SiteAnswer | { kind: 'parts'; parts: Record<string, ExamAnswer> } | { kind: 'fill'; blanks: Record<string, number> } | { kind: 'chart'; plot?: Plot; values: (number | null)[] }
   | { kind: 'single'; pick: string } | { kind: 'multi'; picks: string[] } | { kind: 'number'; value: number }
-  | { kind: 'judge'; most?: string; least?: string } | { kind: 'blend' | 'rank'; picks: string[] } | { kind: 'write'; text: string; ticks: number[] };
+  | { kind: 'judge'; most?: string; least?: string } | { kind: 'blend' | 'rank'; picks: string[] } | { kind: 'write' | 'short'; text: string; ticks: number[] };
 
 /** Một lượt làm bài. Thời gian tính bằng mili giây đã dùng, nên tải lại trang vẫn tiếp tục được. */
 export interface Sitting {
@@ -79,15 +116,17 @@ export interface Sitting {
   spent: Record<string, number>;
   answers: Record<string, ExamAnswer>;
   flags: string[];
+  /** Bước đang làm và sổ ghi của phần nghiên cứu. */
+  study?: Record<string, StudyState>;
 }
 
 /** types chỉ tính câu có trả lời, để không coi việc hết giờ là yếu một dạng. */
 export interface ExamAttempt { exam: string; at: number; got: number; max: number; seconds: number; types: Record<string, { got: number; max: number }> }
 
-export const forwardOnly = (s: ExamSection) => s.navigation === 'forward' || s.layout === 'chat' || !!s.secondsPerQuestion;
+export const forwardOnly = (s: ExamSection) => s.navigation === 'forward' || s.layout === 'chat' || isStudy(s) || s.questions.some((q) => q.kind === 'site') || !!s.secondsPerQuestion;
 export const questionOf = (e: Exam, id: string): ExamQuestion => e.sections.flatMap((s) => s.questions).find((q) => q.id === id)!;
 export const currentId = (s: Sitting) => s.order[s.section][s.at];
-export const countOf = (s: ExamSection) => (s.layout === 'chat' ? s.questions.length : Math.min(s.draw ?? Infinity, s.questions.length));
+export const countOf = (s: ExamSection) => (s.layout === 'chat' || isStudy(s) ? s.questions.length : Math.min(s.draw ?? Infinity, s.questions.length));
 
 /** "known": những câu đã làm đúng, chỉ rút tới khi hết câu khác. */
 export function newSitting(e: Exam, random: () => number = Math.random, known: ReadonlySet<string> = new Set()): Sitting {
@@ -102,9 +141,9 @@ export function newSitting(e: Exam, random: () => number = Math.random, known: R
 }
 
 /** Phương án theo thứ tự hiện trên màn hình ở lượt này. */
-export function shownOptions(s: Sitting, q: ExamQuestion): Choice[] {
+export function shownOptions(s: Sitting, q: ExamQuestion | PartQ): Choice[] {
   if (!('options' in q)) return [];
-  return q.keepOrder || q.kind === 'rank' ? q.options : shuffled(q.options, [...q.id].reduce((n, c) => (Math.imul(n, 31) + c.charCodeAt(0)) | 0, s.seed));
+  return q.keepOrder ? q.options : shuffled(q.options, [...q.id].reduce((n, c) => (Math.imul(n, 31) + c.charCodeAt(0)) | 0, s.seed));
 }
 
 function endSection(e: Exam, s: Sitting) {
@@ -115,9 +154,28 @@ function endSection(e: Exam, s: Sitting) {
 /** Sang câu kế. Hết phần thì tới màn kiểm tra lại, hoặc nộp luôn nếu phần này không cho quay lại. */
 export function goNext(e: Exam, s: Sitting) {
   if (s.phase !== 'questions') return;
+  const sec = e.sections[s.section];
+  if (isStudy(sec)) {
+    const { stage } = stateOf(s, sec);
+    if (stage !== 'cases' && (stage !== 'report' || sec.phases.cases.length)) { toStage(s, sec, stage === 'investigate' ? 'analysis' : stage === 'analysis' ? 'report' : 'cases'); return; }
+    if (stage === 'report') { endSection(e, s); return; }
+  }
+  const q = questionOf(e, currentId(s));
+  if (q.kind === 'site') {
+    const a = (s.answers[q.id] ??= newSite()) as SiteAnswer;
+    if (a.step + 1 < siteSteps(q)) { if (siteReady(q, a)) a.step++; return; }
+  }
+  leaveQuestion(e, s);
+}
+function leaveQuestion(e: Exam, s: Sitting) {
   if (s.at + 1 < s.order[s.section].length) s.at++;
   else if (forwardOnly(e.sections[s.section])) endSection(e, s);
   else s.phase = 'check';
+}
+/** Bỏ qua câu đang làm. Không giữ câu trả lời dở; với địa điểm thì các bước đã chốt vẫn được xem lại. */
+export function skipQuestion(e: Exam, s: Sitting) {
+  dropUnsent(e, s);
+  if (questionOf(e, currentId(s)).kind === 'site') leaveQuestion(e, s); else goNext(e, s);
 }
 export function goTo(e: Exam, s: Sitting, at: number) {
   if ((s.phase !== 'questions' && s.phase !== 'check') || forwardOnly(e.sections[s.section]) || !s.order[s.section][at]) return;
@@ -135,6 +193,13 @@ export function remaining(e: Exam, s: Sitting): { section: number | null; questi
   };
 }
 
+/** Bỏ câu đang làm dở. Với địa điểm thì giữ các bước đã chốt để xem lại, chỉ bỏ bước cuối; các màn chung của phần nghiên cứu luôn được giữ. */
+export function dropUnsent(e: Exam, s: Sitting) {
+  const sec = e.sections[s.section], id = currentId(s), a = s.answers[id];
+  if (isStudy(sec) && stateOf(s, sec).stage !== 'cases') return;
+  if (a?.kind === 'site') a.picks = []; else delete s.answers[id];
+}
+
 /** Cho đồng hồ chạy thêm ms. Trả về true khi hết giờ làm đổi câu hoặc đổi phần. */
 export function advance(e: Exam, s: Sitting, ms: number): boolean {
   let moved = false;
@@ -142,10 +207,10 @@ export function advance(e: Exam, s: Sitting, ms: number): boolean {
     const left = remaining(e, s);
     const step = Math.min(ms, left.section ?? Infinity, left.question ?? Infinity);
     s.used[s.section] += step;
-    if (s.phase === 'questions') s.spent[currentId(s)] = (s.spent[currentId(s)] ?? 0) + step;
+    if (s.phase === 'questions') { const key = timeKey(s, e.sections[s.section]); s.spent[key] = (s.spent[key] ?? 0) + step; }
     ms -= step;
     if (left.section !== null && left.section <= step) {
-      if (e.loseUnsent && s.phase === 'questions') delete s.answers[currentId(s)];
+      if (e.loseUnsent && s.phase === 'questions') dropUnsent(e, s);
       endSection(e, s); moved = true;
     } else if (left.question !== null && left.question <= step) { goNext(e, s); moved = true; }
   }
@@ -154,14 +219,20 @@ export function advance(e: Exam, s: Sitting, ms: number): boolean {
 
 // ---- Chấm ----
 
-export function isAnswered(q: ExamQuestion, a: ExamAnswer | undefined): boolean {
+/** Đếm từ theo khoảng trắng. */
+export const wordsIn = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+export function isAnswered(q: ExamQuestion | PartQ, a: ExamAnswer | undefined): boolean {
   if (!a || a.kind !== q.kind) return false;
   switch (a.kind) {
-    case 'multi': return a.picks.length > 0;
+    case 'multi': return (q as MultiQ).pick ? a.picks.length === (q as MultiQ).pick : a.picks.length > 0;
     case 'judge': return !!a.most && !!a.least;
     case 'blend': return a.picks.length === (q as BlendQ).pick;
-    case 'rank': return a.picks.length === (q as RankQ).options.length;
-    case 'write': return a.text.trim().length > 0;
+    case 'rank': return a.picks.length === (q as RankQ).answer.length;
+    case 'write': case 'short': return a.text.trim().length > 0;
+    case 'parts': return (q as PartsQ).parts.every((p) => isAnswered(p, a.parts[p.id]));
+    case 'fill': return Object.keys((q as FillQ).blanks).every((b) => a.blanks[b] !== undefined);
+    case 'chart': return !!a.plot && (q as ChartQ).points.every((_, i) => typeof a.values[i] === 'number');
+    case 'site': return a.step === siteSteps(q as SiteQ) - 1 && siteReady(q as SiteQ, a);
     default: return true;
   }
 }
@@ -192,16 +263,23 @@ export function bestBlend(q: BlendQ): { picks: string[]; met: number } {
   return best;
 }
 
+const within = (v: number | null | undefined, [lo, hi]: [number, number]) => typeof v === 'number' && v >= lo - 1e-9 && v <= hi + 1e-9;
+/** Từng ý của câu có nhiều ý, để chấm và để hiện trong lời giải. */
+export const blankRight = (b: Blank, v: number | undefined) => (b.kind === 'number' ? within(v, b.accept) : v === b.answer);
+export const pointRight = (q: ChartQ, a: ExamAnswer | undefined, i: number) => a?.kind === 'chart' && within(a.values[i], q.points[i].accept);
+/** Làm dở vẫn được chấm phần đã làm. */
+const hasSome = (a: ExamAnswer) => (a.kind === 'judge' ? !!(a.most || a.least) : a.kind === 'parts' ? Object.keys(a.parts).length > 0 : a.kind === 'fill' ? Object.keys(a.blanks).length > 0 : a.kind === 'chart' && (!!a.plot || a.values.some((v) => typeof v === 'number')));
+const mean = (list: number[]) => list.reduce((x, y) => x + y, 0) / (list.length || 1);
 export type Mark = 'right' | 'part' | 'wrong' | 'blank' | 'self';
 /** Điểm từ 0 đến 1. Phần viết do người chơi tự chấm nên không tính điểm. */
-export function gradeExam(q: ExamQuestion, a: ExamAnswer | undefined): { got: number; mark: Mark } {
-  if (q.kind === 'write') return { got: 0, mark: 'self' };
-  if (!a || a.kind !== q.kind || (!isAnswered(q, a) && !(a.kind === 'judge' && (a.most || a.least)))) return { got: 0, mark: 'blank' };
+export function gradeExam(q: ExamQuestion | PartQ, a: ExamAnswer | undefined): { got: number; mark: Mark } {
+  if (q.kind === 'write' || q.kind === 'short') return { got: 0, mark: 'self' };
+  if (!a || a.kind !== q.kind || (!isAnswered(q, a) && !hasSome(a))) return { got: 0, mark: 'blank' };
   let got = 0;
   switch (q.kind) {
     case 'single': got = Number((a as { pick: string }).pick === q.answer); break;
     case 'multi': { const p = (a as { picks: string[] }).picks; got = Number(p.length === q.answer.length && q.answer.every((x) => p.includes(x))); break; }
-    case 'number': { const v = (a as { value: number }).value; got = Number(v >= q.accept[0] - 1e-9 && v <= q.accept[1] + 1e-9); break; }
+    case 'number': { const v = (a as { value: number }).value; got = Number(within(v, q.accept)); break; }
     case 'judge': {
       const { most, least } = a as { most?: string; least?: string }, all = q.options.map((o) => o.value);
       const value = (id?: string) => q.options.find((o) => o.id === id)?.value;
@@ -209,6 +287,10 @@ export function gradeExam(q: ExamQuestion, a: ExamAnswer | undefined): { got: nu
       break;
     }
     case 'rank': { const p = (a as { picks: string[] }).picks; got = q.answer.filter((x, i) => p[i] === x).length / q.answer.length; break; }
+    case 'parts': { const { parts } = a as { parts: Record<string, ExamAnswer> }; got = mean(q.parts.map((p) => gradeExam(p, parts[p.id]).got)); break; }
+    case 'fill': { const { blanks } = a as { blanks: Record<string, number> }; got = mean(Object.entries(q.blanks).map(([id, b]) => Number(blankRight(b, blanks[id])))); break; }
+    case 'chart': got = Number((a as { plot?: Plot }).plot === q.answer) / 2 + mean(q.points.map((_, i) => Number(pointRight(q, a, i)))) / 2; break;
+    case 'site': { const { pool, picks } = a as SiteAnswer; got = siteScore(q, sitePool(q, pool), picks); break; }
     case 'blend': { const goals = blendGoals(q, (a as { picks: string[] }).picks); got = goals.filter((g) => g.met).length / goals.length; }
   }
   return { got, mark: got >= 1 ? 'right' : got > 0 ? 'part' : 'wrong' };
@@ -216,10 +298,11 @@ export function gradeExam(q: ExamQuestion, a: ExamAnswer | undefined): { got: nu
 
 const nearest = (q: NumberQ, v: number) => q.wrong?.find((w) => Math.abs(w.value - v) <= Math.abs(w.value) * 0.005 + 1e-9);
 /** Lời giải thích riêng cho con số sai mà nhiều người hay ra. */
-export const slipOf = (q: ExamQuestion, a: ExamAnswer | undefined) => (q.kind === 'number' && a?.kind === 'number' && gradeExam(q, a).got === 0 ? nearest(q, a.value) : undefined);
+export const slipOf = (q: ExamQuestion | PartQ, a: ExamAnswer | undefined) => (q.kind === 'number' && a?.kind === 'number' && gradeExam(q, a).got === 0 ? nearest(q, a.value) : undefined);
 /** Lỗi đằng sau câu trả lời sai, khi nhận ra được. Câu tình huống chỉ xét cách được chọn là hiệu quả nhất. */
-export function causesOf(q: ExamQuestion, a: ExamAnswer | undefined): Cause[] {
+export function causesOf(q: ExamQuestion | PartQ, a: ExamAnswer | undefined): Cause[] {
   if (!a || gradeExam(q, a).got >= 1) return [];
+  if (q.kind === 'parts') return a.kind === 'parts' ? [...new Set(q.parts.flatMap((p) => causesOf(p, a.parts[p.id])))] : [];
   const picked = a.kind === 'single' ? [a.pick] : a.kind === 'multi' ? a.picks : a.kind === 'judge' ? [a.most] : [];
   const found = 'options' in q ? (q.options as Choice[]).filter((o) => picked.includes(o.id)).map((o) => o.cause) : [slipOf(q, a)?.cause];
   return [...new Set(found.filter((c): c is Cause => !!c && c in CAUSES))];
@@ -233,7 +316,7 @@ export interface ExamReport { got: number; max: number; percent: number; penalty
 export function reportOf(e: Exam, s: Sitting): ExamReport {
   const rows = e.sections.flatMap((sec, i) => s.order[i].map((id): ExamRow => {
     const q = questionOf(e, id), grade = gradeExam(q, s.answers[id]), seconds = Math.round((s.spent[id] ?? 0) / 1000);
-    return { q, section: sec.title, ...grade, seconds, slow: !!q.seconds && seconds > q.seconds * 1.3, rushed: grade.mark === 'wrong' && !!q.seconds && seconds < q.seconds * 0.4 };
+    return { q, section: sec.title, ...grade, seconds, slow: !!q.seconds && seconds > q.seconds * 1.3, rushed: grade.mark === 'wrong' && !!q.seconds && seconds > 0 && seconds < q.seconds * 0.4 };
   }));
   const scored = rows.filter((r) => r.mark !== 'self');
   const raw = scored.reduce((n, r) => n + r.got, 0), penalty = (e.wrongPenalty ?? 0) * scored.filter((r) => r.mark === 'wrong').length;
@@ -255,7 +338,7 @@ export function reportOf(e: Exam, s: Sitting): ExamReport {
 /** Bản luyện của một đề: cùng câu hỏi nhưng không tính giờ và được quay lại. */
 export const practiceExam = (e: Exam): Exam => ({
   ...e, id: `tap:${e.id}`, title: `${e.title} (luyện)`, practice: true, loseUnsent: false,
-  sections: e.sections.map((s) => ({ ...s, minutes: undefined, secondsPerQuestion: undefined, navigation: s.layout === 'chat' ? 'forward' : 'free' })),
+  sections: e.sections.map((s) => ({ ...s, minutes: undefined, secondsPerQuestion: undefined, navigation: forwardOnly({ ...s, navigation: 'free', secondsPerQuestion: undefined }) ? 'forward' : 'free' })),
 });
 
 const DRILL_SIZE = 5;
@@ -263,8 +346,8 @@ const DRILL_SIZE = 5;
 export function drillExams(exams: Exam[]): Exam[] {
   const pools = new Map<string, { from: Exam; section: ExamSection; q: ExamQuestion }[]>();
   for (const from of exams) for (const section of from.sections) {
-    if (section.layout === 'chat') continue;
-    for (const q of section.questions) if (q.kind !== 'write') { const key = `${from.lang}:${q.type}`; pools.set(key, [...(pools.get(key) ?? []), { from, section, q }]); }
+    if (section.layout === 'chat' || isStudy(section)) continue;
+    for (const q of section.questions) if (!selfRated(q) && q.kind !== 'site') { const key = `${from.lang}:${q.type}`; pools.set(key, [...(pools.get(key) ?? []), { from, section, q }]); }
   }
   return [...pools].filter(([, list]) => list.length >= DRILL_SIZE).map(([key, list]): Exam => {
     const id = (e: Exam, x: string) => `${e.id}.${x}`, { type } = list[0].q, sources = [...new Set(list.map((x) => x.from))];
@@ -305,7 +388,7 @@ const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object
 const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 const known = (list: { id: string }[], ids: unknown) => Array.isArray(ids) && ids.every((x) => list.some((o) => o.id === x));
 
-function validExamAnswer(q: ExamQuestion | undefined, a: unknown): boolean {
+function validExamAnswer(q: ExamQuestion | PartQ | undefined, a: unknown): boolean {
   if (!q || !isObj(a) || a.kind !== q.kind) return false;
   switch (q.kind) {
     case 'single': return known(q.options, [a.pick]);
@@ -313,13 +396,22 @@ function validExamAnswer(q: ExamQuestion | undefined, a: unknown): boolean {
     case 'number': return isNum(a.value);
     case 'judge': return known(q.options, [a.most, a.least].filter((x) => x !== undefined));
     case 'blend': return known(q.items, a.picks);
-    case 'write': return typeof a.text === 'string' && Array.isArray(a.ticks) && a.ticks.every(isNum);
+    case 'parts': return isObj(a.parts) && Object.entries(a.parts).every(([id, x]) => validExamAnswer(q.parts.find((p) => p.id === id), x));
+    case 'fill': return isObj(a.blanks) && Object.entries(a.blanks).every(([id, v]) => id in q.blanks && isNum(v));
+    case 'chart': return (a.plot === undefined || q.types.includes(a.plot as Plot)) && Array.isArray(a.values) && a.values.length <= q.points.length && a.values.every((v) => v === null || isNum(v));
+    case 'site': return isNum(a.step) && a.step >= 0 && a.step < siteSteps(q) && Array.isArray(a.focus) && a.focus.every((f) => [...q.attrs, ...q.traits].includes(f as string))
+      && isObj(a.ranges) && Object.entries(a.ranges).every(([k, r]) => q.attrs.includes(k) && Array.isArray(r) && r.length === 2 && r.every(isNum))
+      && isObj(a.sort) && known(q.sort.items, Object.keys(a.sort)) && Object.values(a.sort).every((v) => ['here', 'next', 'reject'].includes(v as string))
+      && Array.isArray(a.pool) && a.pool.length <= q.pool.rounds.length && a.pool.every((id, i) => known(q.pool.rounds[i], [id])) && known(sitePool(q, a.pool as string[]), a.picks);
+    case 'write': case 'short': return typeof a.text === 'string' && Array.isArray(a.ticks) && a.ticks.every(isNum);
   }
 }
 
 /** Lượt làm không còn khớp đề hiện tại thì trả về null. */
 export function readSitting(e: Exam, raw: unknown): Sitting | null {
   if (!isObj(raw) || !Array.isArray(raw.order) || raw.order.length !== e.sections.length || !isNum(raw.section) || !isNum(raw.at)) return null;
+  const study = readStudy(e, raw.study);
+  if (!study) return null;
   if (!['intro', 'questions', 'check', 'done'].includes(raw.phase as string)) return null;
   const order = raw.order as unknown[];
   if (!e.sections.every((s, i) => known(s.questions, order[i]) && (order[i] as string[]).length === countOf(s))) return null;
@@ -329,6 +421,7 @@ export function readSitting(e: Exam, raw: unknown): Sitting | null {
   return {
     exam: e.id, seed: isNum(raw.seed) ? raw.seed : 1, order: order as string[][], section: raw.section, at: raw.at, phase: raw.phase as Sitting['phase'], used: raw.used, spent: raw.spent as Record<string, number>,
     answers: raw.answers as Record<string, ExamAnswer>, flags: Array.isArray(raw.flags) ? raw.flags.filter((x): x is string => typeof x === 'string') : [],
+    ...(Object.keys(study).length ? { study } : {}),
   };
 }
 

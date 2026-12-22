@@ -3,8 +3,12 @@
  "title": "Đề ba phần kiểu TestGorilla",
  "family": "Bain TestGorilla",
  "track": "Consulting",
- "about": "Ba phần: số, tư duy phản biện, đọc dữ liệu. 24 câu trong 20 phút. Đề bằng tiếng Anh, giải thích bằng tiếng Việt. Được dùng máy tính bỏ túi và giấy nháp.",
- "basis": "Bài tự viết, mô phỏng dạng thi; không phải đề thật hay đề chính thức của Bain hay TestGorilla. Kiểm tra ngày 22/12/2026. Trang của Bain xác nhận dùng TestGorilla hoặc Sova tùy văn phòng, khoảng 30–40 phút, được dùng máy tính. Trang luyện thi strategycase.com cho biết bản ba phần có 40 câu trong 32 phút (12, 16 và 12 câu); hướng dẫn tuyển dụng của Bain Seoul ghi khoảng 52 phút. Trang hỗ trợ của TestGorilla (cập nhật 20/7/2026) cho biết không quay lại câu trước, sai không bị trừ điểm, và câu chưa gửi khi hết giờ thì không tính. Đề này ngắn hơn nhưng giữ nhịp tương tự, khoảng 45–50 giây mỗi câu. Chưa xác nhận được bài thi cho vị trí Associate Consultant ở TP.HCM.",
+ "about": "Ba phần: số, tư duy phản biện, đọc dữ liệu. 40 câu trong 32 phút, đúng số câu và thời gian mà ứng viên kể lại. Đề bằng tiếng Anh, giải thích bằng tiếng Việt. Được dùng máy tính bỏ túi và giấy nháp.",
+ "basis": "Bài tự viết, mô phỏng dạng thi; không phải đề thật hay đề chính thức của Bain hay TestGorilla. Kiểm tra ngày 22/12/2026. Trang của Bain xác nhận dùng TestGorilla hoặc Sova tùy văn phòng, khoảng 30–40 phút, được dùng máy tính. Trang luyện thi strategycase.com cho biết bản ba phần có 40 câu trong 32 phút (12, 16 và 12 câu); hướng dẫn tuyển dụng của Bain Seoul ghi khoảng 52 phút. Trang hỗ trợ của TestGorilla (cập nhật 20/7/2026) cho biết không quay lại câu trước, sai không bị trừ điểm, và câu chưa gửi khi hết giờ thì không tính. Đề này giữ đúng số câu và thời gian đó. TestGorilla xác nhận bài tính toán và bài đọc dữ liệu dài 10 phút, bài tư duy phản biện dài 12 phút. Câu chọn nhiều đáp án ở phần cuối dựa trên lời kể, chưa được xác nhận. Ở TP.HCM, trang của Bain chỉ nói rõ TestGorilla cho vị trí thực tập hè MBA; trang của vị trí Associate Consultant không nhắc tới bài thi nào.",
+ "rules": [
+  "Mỗi phần có đồng hồ riêng: 10, 12 và 10 phút. Không quay lại câu trước, và trả lời sai không bị trừ điểm.",
+  "Số 16 câu của phần tư duy phản biện là theo lời kể ứng viên, chưa được xác nhận."
+ ],
  "lang": "en",
  "exhibits": [
   {
@@ -133,6 +137,116 @@
      ]
     ]
    }
+  },
+  {
+   "id": "gyms",
+   "title": "Four gyms",
+   "table": {
+    "columns": [
+     "Gym",
+     "Members in January",
+     "Members in December",
+     "Monthly fee, VND thousand"
+    ],
+    "rows": [
+     [
+      "Riverside",
+      "800",
+      "1,000",
+      "400"
+     ],
+     [
+      "Station",
+      "1,200",
+      "1,260",
+      "350"
+     ],
+     [
+      "Hilltop",
+      "500",
+      "650",
+      "600"
+     ],
+     [
+      "Market",
+      "1,500",
+      "1,350",
+      "300"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "times",
+   "title": "Nine deliveries, in minutes",
+   "table": {
+    "columns": [
+     "Order",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "rows": [
+     [
+      "Minutes",
+      "22",
+      "24",
+      "25",
+      "25",
+      "26",
+      "28",
+      "30",
+      "31",
+      "95"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "score",
+   "title": "Customer satisfaction score by month",
+   "chart": {
+    "kind": "line",
+    "x": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ],
+    "series": [
+     {
+      "name": "North",
+      "values": [
+       72,
+       74,
+       73,
+       76,
+       78,
+       80
+      ]
+     },
+     {
+      "name": "South",
+      "values": [
+       84,
+       83,
+       81,
+       80,
+       79,
+       78
+      ]
+     }
+    ],
+    "unit": "points out of 100"
+   }
   }
  ],
  "sections": [
@@ -140,7 +254,7 @@
    "id": "num",
    "title": "Số",
    "intro": "Choose one answer. A calculator is allowed.",
-   "minutes": 7,
+   "minutes": 10,
    "navigation": "forward",
    "calculator": true,
    "questions": [
@@ -383,6 +497,134 @@
      "answer": "d",
      "seconds": 50,
      "explain": "Có 95 người mua ít nhất một loại. 70 + 45 − 95 = 20 người mua cả hai."
+    },
+    {
+     "id": "a9",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "gyms"
+     ],
+     "text": "Which gym earned the most from monthly fees in December?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Riverside"
+      },
+      {
+       "id": "b",
+       "text": "Market",
+       "reason": "Nhiều hội viên nhất, nhưng phí thấp nhất.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "Hilltop",
+       "reason": "Phí cao nhất, nhưng ít hội viên nhất.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "Station"
+      }
+     ],
+     "answer": "d",
+     "seconds": 55,
+     "explain": "Station: 1.260 × 350 nghìn = 441 triệu. Market 405, Riverside 400, Hilltop 390."
+    },
+    {
+     "id": "a10",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "gyms"
+     ],
+     "text": "By what percentage did the total number of members in the four gyms change from January to December?",
+     "options": [
+      {
+       "id": "a",
+       "text": "6.5%"
+      },
+      {
+       "id": "b",
+       "text": "12.5%",
+       "reason": "Đây là trung bình cộng của bốn tỷ lệ, sai vì các phòng có quy mô khác nhau.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "26.0%"
+      },
+      {
+       "id": "d",
+       "text": "6.1%",
+       "reason": "Đã chia cho số cuối năm thay vì số đầu năm.",
+       "cause": "base"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "Từ 4.000 lên 4.260 hội viên: 260 ÷ 4.000 = 6,5%."
+    },
+    {
+     "id": "a11",
+     "kind": "single",
+     "type": "Số",
+     "text": "A tank is three-eighths full. After 45 litres are added, it is three-quarters full. How much does the full tank hold?",
+     "options": [
+      {
+       "id": "a",
+       "text": "180 litres"
+      },
+      {
+       "id": "b",
+       "text": "120 litres"
+      },
+      {
+       "id": "c",
+       "text": "90 litres"
+      },
+      {
+       "id": "d",
+       "text": "60 litres",
+       "reason": "Đã lấy 45 chia cho ba phần tư, mà quên phần nước có sẵn.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "Phần thêm vào là 6/8 − 3/8 = 3/8 bể. 45 ÷ 3/8 = 120 lít."
+    },
+    {
+     "id": "a12",
+     "kind": "single",
+     "type": "Số",
+     "text": "A machine makes 250 parts an hour, and 4% of them are faulty. How many hours does it need to make 1,200 good parts?",
+     "options": [
+      {
+       "id": "a",
+       "text": "5.0"
+      },
+      {
+       "id": "b",
+       "text": "4.8",
+       "reason": "Đã bỏ qua phần lỗi: 1.200 ÷ 250.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "5.2"
+      },
+      {
+       "id": "d",
+       "text": "4.6",
+       "reason": "Đã tính như thể máy làm nhanh hơn 4%.",
+       "cause": "step"
+      }
+     ],
+     "answer": "a",
+     "seconds": 55,
+     "explain": "Mỗi giờ có 250 × 0,96 = 240 linh kiện đạt. 1.200 ÷ 240 = 5 giờ."
     }
    ]
   },
@@ -390,7 +632,7 @@
    "id": "crit",
    "title": "Tư duy phản biện",
    "intro": "Judge each argument only by what it says.",
-   "minutes": 6,
+   "minutes": 12,
    "navigation": "forward",
    "calculator": true,
    "questions": [
@@ -648,6 +890,251 @@
      "seconds": 55,
      "explain": "Chỉ có hai thứ tự hợp lệ: B, D, A, C, E và A, B, D, C, E. Cả hai đều có C ở vị trí thứ tư.",
      "keepOrder": true
+    },
+    {
+     "id": "b9",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "All of the finalists speak English. Some people who speak English also speak French. Which statement must follow?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is possible that no finalist speaks French"
+      },
+      {
+       "id": "b",
+       "text": "Everyone who speaks French also speaks English",
+       "reason": "Câu thứ hai chỉ nói về một số người.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "At least one finalist speaks both English and French",
+       "reason": "Những người nói tiếng Pháp có thể đều nằm ngoài nhóm chung kết.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "People who do not speak French cannot be finalists",
+       "reason": "Không câu nào đòi hỏi tiếng Pháp.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "a",
+     "seconds": 45,
+     "explain": "Nhóm nói cả hai thứ tiếng có thể không có ai vào chung kết, nên chỉ kết luận được là có khả năng đó."
+    },
+    {
+     "id": "b10",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "Whenever the supplier raises its price, the recipe is changed. Whenever the recipe is changed, new labels are printed. No new labels were printed last year. Which statement must follow?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The supplier will raise its price this year",
+       "reason": "Không câu nào nói về năm nay.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "Whenever new labels are printed, the supplier has raised its price",
+       "reason": "Đã đảo chiều. Nhãn có thể được in vì lý do khác.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "The recipe was changed, but the labels were not",
+       "reason": "Trái với câu thứ hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "The supplier did not raise its price last year"
+      }
+     ],
+     "answer": "d",
+     "seconds": 50,
+     "explain": "Không in nhãn thì không đổi công thức, và không đổi công thức thì nhà cung cấp không tăng giá."
+    },
+    {
+     "id": "b11",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "Statement 1: Umbrella sales in the south doubled in May. Statement 2: The south had twice its usual rainfall in May. How does the second statement relate to the first?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It is a likely result of the first"
+      },
+      {
+       "id": "b",
+       "text": "It makes the first less likely"
+      },
+      {
+       "id": "c",
+       "text": "It has no bearing on the first"
+      },
+      {
+       "id": "d",
+       "text": "It is a likely cause of the first"
+      }
+     ],
+     "answer": "d",
+     "seconds": 35,
+     "explain": "Mưa nhiều làm người ta mua ô. Chiều ngược lại không hợp lý."
+    },
+    {
+     "id": "b12",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "\"Sunday brings in less revenue than any other day, so closing on Sundays will raise our profit.\" What does this argument assume?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Most of the staff would prefer not to work on Sundays",
+       "reason": "Có thể đúng, nhưng không cần cho kết luận về lợi nhuận.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "Sunday sales do not cover the cost of opening on Sunday"
+      },
+      {
+       "id": "c",
+       "text": "Most other shops in the area are also closed on Sundays",
+       "reason": "Không cần cho kết luận về lợi nhuận.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "d",
+       "text": "Sunday revenue has been falling over the last few years",
+       "reason": "Lập luận so các ngày với nhau, không nói về xu hướng.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "Doanh thu thấp nhất chưa có nghĩa là lỗ. Đóng cửa chỉ làm lãi tăng nếu ngày đó không bù được chi phí mở cửa."
+    },
+    {
+     "id": "b13",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "New staff trained by video in spring made errors on 4% of orders. New staff trained in a classroom in winter made errors on 7%. Which fact most strengthens the claim that video training works better?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Error rates also fell among experienced staff from winter to spring",
+       "reason": "Làm lập luận yếu đi: có thể mọi người đều ít sai hơn vào mùa xuân.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "Most new staff said that they enjoyed learning from the videos",
+       "reason": "Thích chưa có nghĩa là làm đúng hơn.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "Video training costs less for each person than classroom training",
+       "reason": "Nói về chi phí, không nói về hiệu quả.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "d",
+       "text": "Both groups had the same experience and handled similar orders"
+      }
+     ],
+     "answer": "d",
+     "seconds": 50,
+     "explain": "Hai nhóm giống nhau thì khác biệt dễ quy cho cách đào tạo hơn."
+    },
+    {
+     "id": "b14",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "After a new junction was built, accidents there fell from 40 to 30 a year. What would best show whether the junction caused the fall?",
+     "options": [
+      {
+       "id": "a",
+       "text": "How many drivers say they feel safer when they use the new junction",
+       "reason": "Cảm giác an toàn không cho biết nguyên nhân.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "How much the city spent on the new junction in each of those years",
+       "reason": "Chi phí không cho biết tác dụng.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "How long the work took, and how much of it was finished on time"
+      },
+      {
+       "id": "d",
+       "text": "How accidents changed at similar junctions nearby over the same years"
+      }
+     ],
+     "answer": "d",
+     "seconds": 45,
+     "explain": "Nếu nơi khác cũng giảm như vậy, nguyên nhân có thể là điều chung, không phải nút giao mới."
+    },
+    {
+     "id": "b15",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "\"Either we cut our prices or we lose this market. We cannot afford to lose this market, so we must cut our prices.\" What is the main flaw?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It treats the result of a price cut as its cause"
+      },
+      {
+       "id": "b",
+       "text": "It relies on figures from a different market"
+      },
+      {
+       "id": "c",
+       "text": "It takes one unusual customer as typical of all"
+      },
+      {
+       "id": "d",
+       "text": "It ignores other ways of keeping the market"
+      }
+     ],
+     "answer": "d",
+     "seconds": 40,
+     "explain": "Câu mở đầu chỉ cho hai lựa chọn, trong khi còn cách khác như dịch vụ hay sản phẩm."
+    },
+    {
+     "id": "b16",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "Lan, Minh, Nga and Phuc each visit a different city: Hue, Da Nang, Can Tho or Da Lat. Minh visits Can Tho. Lan visits neither Hue nor Da Lat. Nga does not visit Hue. Who visits Hue?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Lan"
+      },
+      {
+       "id": "b",
+       "text": "Minh"
+      },
+      {
+       "id": "c",
+       "text": "Nga"
+      },
+      {
+       "id": "d",
+       "text": "Phuc"
+      }
+     ],
+     "answer": "d",
+     "seconds": 50,
+     "explain": "Minh đi Cần Thơ, nên Lan chỉ còn Đà Nẵng. Nga không đi Huế nên đi Đà Lạt. Phuc đi Huế.",
+     "keepOrder": true
     }
    ]
   },
@@ -655,7 +1142,7 @@
    "id": "data",
    "title": "Đọc dữ liệu",
    "intro": "Use the tables and the chart.",
-   "minutes": 7,
+   "minutes": 10,
    "navigation": "forward",
    "calculator": true,
    "questions": [
@@ -935,6 +1422,150 @@
      "answer": "a",
      "seconds": 45,
      "explain": "Chi 20 triệu để thêm khoảng 27 triệu doanh số chỉ có lời khi biên lãi góp (sau chi phí biến đổi) trên 75%. Vì vậy phải biết con số này."
+    },
+    {
+     "id": "d9",
+     "kind": "single",
+     "type": "Đọc dữ liệu",
+     "exhibits": [
+      "times"
+     ],
+     "text": "Which figure best describes a typical delivery in this list?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The range, 73 minutes",
+       "reason": "Cho biết độ trải, không cho biết đơn điển hình.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "The mean, 34 minutes",
+       "reason": "Một đơn 95 phút kéo trung bình lên cao hơn 8 trong 9 đơn.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "The longest time, 95 minutes"
+      },
+      {
+       "id": "d",
+       "text": "The median, 26 minutes"
+      }
+     ],
+     "answer": "d",
+     "seconds": 40,
+     "explain": "Tám trong chín đơn mất từ 22 đến 31 phút. Trung vị không bị đơn 95 phút kéo lệch."
+    },
+    {
+     "id": "d10",
+     "kind": "single",
+     "type": "Đọc dữ liệu",
+     "exhibits": [
+      "times"
+     ],
+     "text": "The 95 turns out to be a typing error for 25. What happens when it is corrected?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The mean falls by about 8 minutes and the median by 1"
+      },
+      {
+       "id": "b",
+       "text": "The mean stays the same, and the median falls by 1"
+      },
+      {
+       "id": "c",
+       "text": "The mean and the median both fall by about 8 minutes",
+       "reason": "Trung vị chỉ phụ thuộc vào thứ tự.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "The mean falls by about 8 minutes, and the median stays the same",
+       "reason": "Sau khi sửa, số đứng giữa là 25 chứ không còn 26.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 55,
+     "explain": "Tổng giảm 70, nên trung bình giảm từ 34 xuống khoảng 26,2. Trung vị giảm từ 26 xuống 25."
+    },
+    {
+     "id": "d11",
+     "kind": "single",
+     "type": "Đọc dữ liệu",
+     "exhibits": [
+      "score"
+     ],
+     "text": "By how many points did the average score of the South branch exceed that of the North over the six months?",
+     "options": [
+      {
+       "id": "a",
+       "text": "5.3"
+      },
+      {
+       "id": "b",
+       "text": "12.0",
+       "reason": "Đây là khoảng cách của riêng tháng 1.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "6.7"
+      },
+      {
+       "id": "d",
+       "text": "2.0",
+       "reason": "Đây là khoảng cách của tháng 6, và khi đó North cao hơn.",
+       "cause": "base"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "South: 485 ÷ 6 = 80,8. North: 453 ÷ 6 = 75,5. Chênh khoảng 5,3 điểm."
+    },
+    {
+     "id": "d12",
+     "kind": "multi",
+     "type": "Đọc dữ liệu",
+     "exhibits": [
+      "score"
+     ],
+     "text": "Which statements does the chart support? Select all that apply.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The gap between the branches was widest in January"
+      },
+      {
+       "id": "b",
+       "text": "The North score rose in four of the five monthly changes"
+      },
+      {
+       "id": "c",
+       "text": "The South lost points because the North improved",
+       "reason": "Hai đường đi ngược nhau chưa phải là nguyên nhân.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "The South score fell every month"
+      },
+      {
+       "id": "e",
+       "text": "In June, the North had more satisfied customers than the South",
+       "reason": "Điểm số không cho biết số khách.",
+       "cause": "infer"
+      }
+     ],
+     "answer": [
+      "a",
+      "b",
+      "d"
+     ],
+     "seconds": 40,
+     "explain": "Ba câu đúng đọc được thẳng từ biểu đồ. Hai câu còn lại cần thêm số khách hoặc bằng chứng về nguyên nhân."
     }
    ]
   }

@@ -1,21 +1,33 @@
 import { EXAM_DRILLS, EXAMS, SITTABLE } from '../content';
-import { calculate } from '../engine/calculator';
 import {
-  advance, bestBlend, blendGoals, CAUSES, causesOf, countOf, currentId, examAttempt, forwardOnly, goNext, goTo, isAnswered, newSitting, questionOf, remaining, reportOf, shownOptions, slipOf, solvedIds, submitSection, tagsOf, weakTypes,
-  type Choice, type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type Exhibit, type Mark, type Sitting,
+  advance, blendGoals, CAUSES, causesOf, countOf, currentId, skipQuestion, examAttempt, forwardOnly, goNext, gradeExam, goTo, isAnswered, newSitting, pointRight, questionOf, remaining, reportOf, selfRated, slipOf, solvedIds, submitSection, weakTypes, wordsIn,
+  type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type ExamSection, type Mark, type Sitting, type WriteQ,
 } from '../engine/exam';
-import type { Save } from '../engine/save';
-import { chart, figure } from './chart';
-import { h } from './dom';
 import { parseLocal } from '../engine/number';
+import type { Save } from '../engine/save';
+import { newSite, siteReady, siteStage, siteSteps } from '../engine/site';
+import { blankIn, isStudy, stateOf, STAGES, toStage, type Stage, type StudySection } from '../engine/study';
+import { answerInputs, answerText, calculatorBox, exhibit, keyText, nameOf, numbers, spell } from './answer';
+import { figure, plot } from './chart';
+import { h } from './dom';
+import { siteNeed, siteSolution, siteStep } from './site';
 import type { Cue } from './sound';
+import { studyPage, studyReview } from './study';
 
 const HISTORY_MAX = 60;
 const clock = (ms: number) => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
-const spell = (sec: number) => (sec < 60 ? `${sec} giây` : `${Math.floor(sec / 60)} phút${sec % 60 ? ` ${sec % 60} giây` : ''}`);
 const points = (n: number) => (Math.round(n * 100) / 100).toLocaleString('vi-VN');
 const MARKS: Record<Mark, string> = { right: 'Đúng', part: 'Đúng một phần', wrong: 'Sai', blank: 'Bỏ qua', self: 'Tự chấm' };
-const numbers = (e: Exam) => (n: number) => n.toLocaleString(e.lang === 'en' ? 'en-US' : 'vi-VN', { maximumFractionDigits: 6 });
+
+const STAGE_NAMES: Record<Stage, string> = { investigate: 'Dữ kiện', analysis: 'Phân tích', report: 'Báo cáo', cases: 'Câu rời' };
+const hasSites = (s: ExamSection) => s.questions.some((q) => q.kind === 'site');
+/** Số câu của một phần, gọi đúng tên thứ người chơi sẽ gặp. */
+const amount = (s: ExamSection) => `${countOf(s)} ${hasSites(s) ? 'địa điểm' : 'câu'}`;
+/** Tên câu trong danh sách xem lại. */
+const titleOf = (q: ExamQuestion) => (q.kind === 'site' ? q.name : q.text.replace(/\{\{.+?\}\}/g, '…'));
+
+/** Thời gian viết gọn cho ô bảng. */
+const short = (sec: number) => (sec < 120 ? `${Math.round(sec)}s` : clock(sec * 1000));
 
 const drillFor = (type: string) => EXAM_DRILLS.find((e) => e.sections[0].questions[0].type === type);
 
@@ -29,7 +41,7 @@ export class ExamPanel {
   private sinceSave = 0;
   private asking = false;
   private filter: 'all' | 'miss' = 'miss';
-  private text = '';
+  private texts: Record<string, string> = {};
   private timer = h('b', { class: 'timer', role: 'timer' });
   private alert = h('p', { class: 'sr', role: 'status' });
   private told = '';
@@ -59,8 +71,7 @@ export class ExamPanel {
     this.told = '';
     this.last = Date.now();
     if (s.phase === 'questions') {
-      const a = s.answers[currentId(s)];
-      this.text = a?.kind === 'number' ? numbers(this.exam!)(a.value) : '';
+      this.texts = {};
     }
     this.o.persist();
     this.o.redraw(true);
@@ -75,7 +86,7 @@ export class ExamPanel {
   private fit() {
     const panel = document.querySelector<HTMLElement>('.panel'), ask = panel?.querySelector('.ask'), head = panel?.querySelector<HTMLElement>('.exam-head');
     if (!panel || !ask || !head) return;
-    const list = ask.querySelectorAll('.option, .rank-item, .statement'), target = ask.querySelector('#calc-input, #write') ?? list[Math.min(1, list.length - 1)];
+    const list = ask.querySelectorAll('.option, .rank-item, .statement'), target = ask.querySelector('#calc-input, #write, .part-q:first-child :is(.calc, .option)') ?? list[Math.min(1, list.length - 1)];
     if (!target) return;
     const need = target.getBoundingClientRect().bottom - ask.getBoundingClientRect().top;
     panel.style.setProperty('--data-max', `${Math.max(160, panel.clientHeight - head.offsetHeight - panel.querySelector<HTMLElement>('.cta')!.offsetHeight - need - 34)}px`);
@@ -147,13 +158,13 @@ export class ExamPanel {
 
   private card(e: Exam): HTMLElement {
     const s = this.save.sittings[e.id], tries = this.save.examHistory.filter((x) => x.exam === e.id), last = tries.at(-1);
-    const n = e.sections.reduce((a, x) => a + countOf(x), 0);
+    const n = e.sections.reduce((a, x) => a + countOf(x), 0), unit = e.sections.every(hasSites) ? 'địa điểm' : 'câu';
     const min = e.sections.reduce((a, x) => a + (x.minutes ?? ((x.secondsPerQuestion ?? 0) * countOf(x)) / 60), 0);
     const timed = e.sections.every((x) => x.minutes || x.secondsPerQuestion);
     const going = s && s.phase !== 'done' && (s.section > 0 || s.phase !== 'intro');
     return h('article', { class: 'band', 'data-exam': e.id },
       h('p', { class: 'exam-family' }, e.family), h('h3', {}, e.title), h('p', {}, e.about),
-      h('p', { class: 'fine' }, `${n} câu, ${timed ? `${Math.round(min)} phút` : 'không giới hạn giờ'}${e.sections.length > 1 ? `, ${e.sections.length} phần` : ''}${e.lang === 'en' ? ', tiếng Anh' : ''}.`,
+      h('p', { class: 'fine' }, `${n} ${unit}, ${timed ? `${Math.round(min)} phút` : 'không giới hạn giờ'}${e.sections.length > 1 ? `, ${e.sections.length} phần` : ''}${e.lang === 'en' ? ', tiếng Anh' : ''}.`,
         last && ` Lần gần nhất ${points(last.got)}/${last.max}${tries.length > 1 ? `, cao nhất ${points(Math.max(...tries.map((t) => t.got)))}/${last.max}` : ''}.`),
       h('div', { class: 'row' },
         h('button', { type: 'button', class: 'primary', 'data-key': `exam-${e.id}`, onclick: () => this.open(e.id, !going) }, going ? 'Làm tiếp' : last ? 'Làm lại' : 'Vào thi'),
@@ -174,23 +185,39 @@ export class ExamPanel {
     if (s.phase === 'done') return this.report(e, s);
     if (s.phase === 'intro') return this.intro(e, s);
     if (this.paused) {
-      return [h('h1', { tabindex: '-1' }, 'Bài đang tạm dừng'), h('p', { class: 'lead' }, `${e.sections[s.section].title}, câu ${s.at + 1}/${s.order[s.section].length}. Đồng hồ đang đứng và sẽ chạy lại khi bạn làm tiếp.`),
+      return [h('h1', { tabindex: '-1' }, 'Bài đang tạm dừng'), h('p', { class: 'lead' }, `${e.sections[s.section].title}. ${this.place(e, s)}. Đồng hồ đang đứng và sẽ chạy lại khi bạn làm tiếp.`),
         h('div', { class: 'cta' }, h('button', { type: 'button', class: 'primary', id: 'go', onclick: () => { this.paused = false; this.moved(); } }, 'Làm tiếp'))];
     }
     this.showTime();
-    return s.phase === 'check' ? this.check(e, s) : this.question(e, s);
+    if (s.phase === 'check') return this.check(e, s);
+    const sec = e.sections[s.section];
+    return isStudy(sec) && stateOf(s, sec).stage !== 'cases' ? this.study(e, s, sec) : this.question(e, s);
+  }
+
+  /** Đang ở đâu trong phần này. */
+  private place(e: Exam, s: Sitting): string {
+    const sec = e.sections[s.section], ids = s.order[s.section], q = questionOf(e, ids[s.at]), a = s.answers[q.id];
+    if (q.kind === 'site') return `Địa điểm ${s.at + 1}/${ids.length}, bước ${siteStage(q, a?.kind === 'site' ? a.step : 0)}/4`;
+    if (!isStudy(sec)) return `Câu ${s.at + 1}/${ids.length}`;
+    const { stage } = stateOf(s, sec), { cases } = sec.phases;
+    return stage === 'cases' ? `Câu rời ${cases.indexOf(q.id) + 1}/${cases.length}` : `Bước ${STAGES.indexOf(stage) + 1}/4`;
   }
 
   private intro(e: Exam, s: Sitting): Node[] {
-    const sec = e.sections[s.section], n = s.order[s.section].length;
+    const sec = e.sections[s.section], n = s.order[s.section].length, sites = hasSites(sec), study = isStudy(sec);
     const rules = [
-      `${n} câu${sec.minutes ? ` trong ${sec.minutes} phút` : ''}${sec.secondsPerQuestion ? `, mỗi câu ${sec.secondsPerQuestion} giây` : ''}${!sec.minutes && !sec.secondsPerQuestion ? ', không giới hạn giờ' : ''}.`,
-      sec.minutes && n > 1 && `Trung bình ${Math.round((sec.minutes * 60) / n)} giây mỗi câu.`,
+      `${amount(sec)}${sec.minutes ? ` trong ${sec.minutes} phút` : ''}${sec.secondsPerQuestion ? `, mỗi câu ${sec.secondsPerQuestion} giây` : ''}${!sec.minutes && !sec.secondsPerQuestion ? ', không giới hạn giờ' : ''}.`,
+      sec.minutes && sites && n > 1 && `Cả ${n} địa điểm chung một đồng hồ, khoảng ${Math.round(sec.minutes / n)} phút mỗi nơi.`,
+      sites && 'Mỗi địa điểm có bốn bước. Đã chốt bước nào thì không sửa lại được, và không có báo đúng sai cho tới khi nộp. Chỉ bước cuối được tính điểm.',
+      study && 'Bốn bước: tìm dữ kiện, phân tích, báo cáo, rồi các câu rời. Từ bước phân tích vẫn quay lại tài liệu được, nhưng đã mở báo cáo thì không.',
+      study && sec.pace && `Nên chia giờ ${sec.pace.join(', ')} phút cho bốn bước.`,
+      sec.minutes && n > 1 && !sites && !study && `Trung bình ${Math.round((sec.minutes * 60) / n)} giây mỗi câu.`,
       sec.minutes && (e.loseUnsent ? 'Hết giờ thì phần này tự nộp. Câu đang làm mà chưa bấm gửi sẽ không được tính.' : 'Hết giờ thì phần này tự nộp với những câu đã trả lời.'),
       sec.secondsPerQuestion && 'Hết giờ thì tự sang câu kế, câu đó giữ đúng những gì bạn đã chọn.',
-      forwardOnly(sec) ? 'Đã qua câu nào thì không quay lại được.' : 'Được bỏ qua, đánh dấu và quay lại câu trước.',
-      sec.calculator === false ? 'Không dùng máy tính bỏ túi, được dùng giấy nháp.' : sec.calculator && 'Được dùng máy tính. Có sẵn một cái ngay dưới câu hỏi.',
+      sites || study ? undefined : forwardOnly(sec) ? 'Đã qua câu nào thì không quay lại được.' : 'Được bỏ qua, đánh dấu và quay lại câu trước.',
+      sec.calculator === false ? 'Không dùng máy tính bỏ túi, được dùng giấy nháp.' : sec.calculator && `Được dùng máy tính. Có sẵn một cái ${study ? 'trong sổ ghi' : 'ngay dưới câu hỏi'}.`,
       e.tip,
+      ...(s.section === 0 ? e.rules ?? [] : []),
       e.wrongPenalty ? `Câu sai bị trừ ${points(e.wrongPenalty)} điểm, bỏ trống không bị trừ.` : 'Sai không bị trừ điểm, nên đừng bỏ trống.',
       (sec.minutes || sec.secondsPerQuestion) && 'Đồng hồ vẫn chạy khi bạn chuyển sang ứng dụng khác. Về phố hoặc tải lại trang thì đồng hồ dừng.',
     ].filter((x): x is string => !!x);
@@ -198,23 +225,72 @@ export class ExamPanel {
       h('p', { class: 'fine' }, `${e.sections.length > 1 ? `Phần ${s.section + 1}/${e.sections.length}. ` : ''}Đề mô phỏng do MNT 2 tự biên soạn.`),
       h('h1', { tabindex: '-1' }, sec.title), sec.intro && h('p', { class: 'lead' }, sec.intro),
       h('ul', { class: 'rules' }, rules.map((r) => h('li', {}, r))),
+      s.section === 0 && e.example && h('div', { class: 'context' }, h('h2', {}, e.example.title), e.example.text.map((t) => h('p', {}, t))),
       h('div', { class: 'cta' }, h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', onclick: () => { s.phase = 'questions'; this.paused = false; this.moved(); } }, sec.minutes || sec.secondsPerQuestion ? 'Bắt đầu tính giờ' : 'Bắt đầu')),
       this.alert,
     ].filter((x) => x instanceof Node);
   }
 
   private head(e: Exam, s: Sitting): HTMLElement {
-    const sec = e.sections[s.section], ids = s.order[s.section], free = !forwardOnly(sec);
+    const sec = e.sections[s.section], ids = s.order[s.section], free = !forwardOnly(sec), where = this.place(e, s), alone = ids.length === 1 && !hasSites(sec);
     const head = h('div', { class: 'exam-head' },
-      h('div', { class: 'exam-top' }, h('span', {}, ids.length === 1 ? sec.title : e.sections.length > 1 ? `${sec.title}, câu ${s.at + 1}/${ids.length}` : `Câu ${s.at + 1}/${ids.length}`), h('span', { class: 'exam-clock' }, sec.questions[0].kind === 'write' && h('small', {}, 'Thời gian phần này'), this.timer)),
+      h('div', { class: 'exam-top' }, h('span', {}, alone ? sec.title : e.sections.length > 1 ? `${sec.title}. ${where}` : where), h('span', { class: 'exam-clock' }, sec.questions[0].kind === 'write' && h('small', {}, 'Thời gian phần này'), this.timer)),
       free ? h('nav', { class: 'exam-nav', 'aria-label': 'Danh sách câu' }, ids.map((id, i) => {
         const done = isAnswered(questionOf(e, id), s.answers[id]), flag = s.flags.includes(id), here = s.phase === 'questions' && i === s.at;
         return h('button', { type: 'button', class: `dot${done ? ' is-done' : s.spent[id] && !here ? ' is-seen' : ''}${flag ? ' is-flag' : ''}`, 'data-nav': i, 'aria-current': here && 'step', 'aria-label': `Câu ${i + 1}, ${done ? 'đã trả lời' : s.spent[id] ? 'đã xem, chưa trả lời' : 'chưa xem'}${flag ? ', đã đánh dấu' : ''}`, onclick: () => this.act((_, x) => goTo(e, x, i)) }, i + 1);
-      })) : h('div', { class: 'one-way' }, h('progress', { max: ids.length, value: s.at, 'aria-label': 'Tiến độ' }), h('span', {}, 'Không quay lại câu trước')),
+      })) : isStudy(sec) ? this.stages(s, sec) : h('div', { class: 'one-way' }, h('progress', { ...this.progress(e, s), 'aria-label': 'Tiến độ' }), h('span', {}, hasSites(sec) ? 'Không quay lại bước trước' : 'Không quay lại câu trước')),
       this.alert);
     // Khung dữ liệu dính ngay dưới dòng này, mà chiều cao của nó đổi theo đề và cỡ chữ.
     new ResizeObserver(() => { head.parentElement?.style.setProperty('--head', `${head.offsetHeight}px`); this.fit(); }).observe(head);
     return head;
+  }
+
+  /** Case dạng chat: câu dài chiếm phần dài hơn trên thanh tiến độ. */
+  private progress(e: Exam, s: Sitting): { max: number; value: number } {
+    const ids = s.order[s.section], weights = ids.map((id) => (e.sections[s.section].layout === 'chat' && questionOf(e, id).seconds) || 60), sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+    return { max: sum(weights), value: sum(weights.slice(0, s.at)) + weights[s.at] * this.within(e, s) };
+  }
+
+  /** Phần đã đi qua của địa điểm đang làm, từ 0 đến 1. */
+  private within(e: Exam, s: Sitting): number {
+    const q = questionOf(e, currentId(s)), a = s.answers[q.id];
+    return q.kind === 'site' && a?.kind === 'site' ? a.step / siteSteps(q) : 0;
+  }
+
+  /** Bốn bước của phần nghiên cứu, kèm mốc giờ nên sang bước kế. */
+  private stages(s: Sitting, sec: StudySection): HTMLElement {
+    const { stage } = stateOf(s, sec), now = STAGES.indexOf(stage), { pace } = sec;
+    const until = pace && sec.minutes ? sec.minutes - pace.slice(0, now + 1).reduce((a, b) => a + b, 0) : null;
+    return h('div', { class: 'stages' }, h('ol', {}, STAGES.map((x, i) => h('li', { class: i < now && 'is-done', 'aria-current': i === now && 'step' }, now < 2 && i < 2 && i !== now
+      ? h('button', { type: 'button', 'data-stage': x, onclick: () => this.act((_, y) => { toStage(y, sec, x); }) }, STAGE_NAMES[x]) : STAGE_NAMES[x]))),
+      until !== null && until > 0 && h('span', { class: 'fine' }, `Nên sang bước kế khi đồng hồ còn ${until}:00`));
+  }
+
+  /** Ba bước đầu của phần nghiên cứu. */
+  private study(e: Exam, s: Sitting, sec: StudySection): Node[] {
+    const { stage } = stateOf(s, sec);
+    const press = () => {
+      // Hai lần sang bước sau không sửa lại được bước trước, nên hỏi lại một lần.
+      if (stage !== 'investigate' && !this.asking) {
+        const blank = stage === 'analysis' || stage === 'report' ? blankIn(e, s, sec.phases[stage]) : 0;
+        this.asking = true;
+        document.querySelector('#need')!.textContent = `${blank ? `Còn ${blank} câu chưa xong. ` : ''}${stage === 'analysis' ? 'Mở báo cáo rồi thì không sửa phân tích và không xem lại tài liệu được.' : 'Gửi báo cáo rồi thì không sửa được.'} Bấm lần nữa để tiếp tục.`;
+        return;
+      }
+      this.act(goNext);
+    };
+    return [this.head(e, s), studyPage({ e, s, texts: this.texts }, sec, { save: () => this.o.persist(), set: (q, a) => this.set(q, a) }),
+      h('div', { class: 'cta' },
+        stage === 'analysis' && h('button', { type: 'button', class: 'ghost', 'data-key': 'prev', onclick: () => this.act((_, y) => { toStage(y, sec, 'investigate'); }) }, 'Đọc lại tài liệu'),
+        h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', onclick: press }, { investigate: 'Sang phân tích', analysis: 'Mở báo cáo', report: 'Gửi báo cáo', cases: '' }[stage]),
+        h('span', { class: 'cta-need', id: 'need', role: 'status' }, this.studyNeed(e, s, sec)))];
+  }
+
+  private studyNeed(e: Exam, s: Sitting, sec: StudySection): string {
+    const { stage } = stateOf(s, sec);
+    if (stage === 'investigate' || stage === 'cases') return '';
+    const ids = sec.phases[stage];
+    return `Đã xong ${ids.length - blankIn(e, s, ids)}/${ids.length} câu.`;
   }
 
   private set(q: ExamQuestion, a: ExamAnswer | undefined) {
@@ -228,7 +304,9 @@ export class ExamPanel {
 
   /** Cập nhật tại chỗ sau mỗi lần chọn, để không mất vị trí cuộn và ô đang gõ. */
   private refresh() {
-    const e = this.exam!, s = this.now, q = questionOf(e, currentId(s)), a = s.answers[q.id], done = isAnswered(q, a);
+    const e = this.exam!, s = this.now, sec = e.sections[s.section];
+    if (isStudy(sec) && stateOf(s, sec).stage !== 'cases') { document.querySelector('#need')!.textContent = this.studyNeed(e, s, sec); return; }
+    const q = questionOf(e, currentId(s)), a = s.answers[q.id], done = this.ready(q, a);
     const dot = document.querySelector(`[data-nav="${s.at}"]`);
     dot?.classList.toggle('is-done', done);
     dot?.classList.toggle('is-flag', s.flags.includes(q.id));
@@ -238,18 +316,32 @@ export class ExamPanel {
     if (go) { go.textContent = this.goLabel(e, s); go.disabled = forwardOnly(e.sections[s.section]) && !done; }
   }
 
+  /** Đủ để bấm nút chính. */
+  private ready(q: ExamQuestion, a: ExamAnswer | undefined): boolean {
+    if (q.kind === 'site') return siteReady(q, a?.kind === 'site' ? a : newSite());
+    if (q.kind === 'short' && q.maxWords && a?.kind === 'short' && wordsIn(a.text) > q.maxWords) return false;
+    return isAnswered(q, a);
+  }
+
   private need(q: ExamQuestion, a: ExamAnswer | undefined): string {
     if (q.kind === 'judge') return a?.kind === 'judge' && a.most && a.least ? '' : 'Chọn một cách hiệu quả nhất và một cách kém nhất.';
     if (q.kind === 'blend') return `Đã chọn ${a?.kind === 'blend' ? a.picks.length : 0}/${q.pick}.`;
-    if (q.kind === 'rank') return a?.kind === 'rank' && a.picks.length === q.options.length ? '' : 'Bấm lần lượt từ hạng 1.';
-    if (q.kind === 'multi') return 'Có thể chọn nhiều đáp án.';
-    if (q.kind === 'number' && this.text.trim()) { const v = parseLocal(this.text, this.exam!.lang); return v === null ? 'Chỉ nhập số.' : `Ghi nhận: ${numbers(this.exam!)(v)} ${q.unit}`; }
+    if (q.kind === 'rank') return a?.kind === 'rank' && a.picks.length === q.answer.length ? '' : q.pick ? `Chọn ${q.pick} ý, bấm lần lượt từ ý đầu tiên.` : 'Bấm lần lượt từ hạng 1.';
+    if (q.kind === 'site') return siteNeed(q, a?.kind === 'site' ? a : newSite());
+    if (q.kind === 'parts') return `Đã trả lời ${q.parts.filter((p) => isAnswered(p, a?.kind === 'parts' ? a.parts[p.id] : undefined)).length}/${q.parts.length} ý.`;
+    if (q.kind === 'fill') return `Đã điền ${a?.kind === 'fill' ? Object.keys(a.blanks).length : 0}/${Object.keys(q.blanks).length} chỗ.`;
+    if (q.kind === 'chart') return isAnswered(q, a) ? '' : 'Chọn kiểu biểu đồ và nhập đủ số.';
+    if (q.kind === 'short' && q.maxWords && a?.kind === 'short' && wordsIn(a.text) > q.maxWords) return `Rút còn ${q.maxWords} từ để gửi.`;
+    if (q.kind === 'multi') return q.pick ? `Đã chọn ${a?.kind === 'multi' ? a.picks.length : 0}/${q.pick}.` : 'Có thể chọn nhiều đáp án.';
+    if (q.kind === 'number' && this.texts[q.id]?.trim()) { const v = parseLocal(this.texts[q.id], this.exam!.lang); return v === null ? 'Chỉ nhập số.' : `Ghi nhận: ${numbers(this.exam!)(v)} ${q.unit}`; }
     return '';
   }
   private goLabel(e: Exam, s: Sitting): string {
     const sec = e.sections[s.section], last = s.at + 1 === s.order[s.section].length;
     if (!forwardOnly(sec)) return last ? 'Xem lại và nộp' : 'Câu tiếp';
-    if (!last) return 'Gửi câu trả lời';
+    const q = questionOf(e, currentId(s)), a = s.answers[q.id], step = a?.kind === 'site' ? a.step : 0;
+    if (q.kind === 'site' && step + 1 < siteSteps(q)) return siteStage(q, step) !== 3 ? 'Chốt bước này' : 'Lấy thẻ này';
+    if (!last) return q.kind === 'site' ? 'Gửi nhóm này' : 'Gửi câu trả lời';
     const next = e.sections[s.section + 1];
     return !next ? 'Gửi và nộp bài' : next.questions[0].kind === 'write' ? 'Gửi và sang phần khuyến nghị' : 'Gửi và nộp phần này';
   }
@@ -259,14 +351,14 @@ export class ExamPanel {
     // Phần khuyến nghị nối tiếp case nên vẫn xem lại được mọi thứ đã nhận.
     const past = chat ? [...e.sections.flatMap((x, i) => (i < s.section && x.layout === 'chat' ? s.order[i] : [])), ...ids.slice(0, s.at)] : [];
     const seen = past.flatMap((id) => questionOf(e, id).exhibits ?? []);
-    const older = e.exhibits.filter((x) => seen.includes(x.id) && !q.exhibits?.includes(x.id)), shown = e.exhibits.filter((x) => q.exhibits?.includes(x.id));
-    const data = (shown.length > 0 || older.length > 0) && h('section', { class: 'exam-data', 'data-key': shown.map((x) => x.id).join(), 'aria-label': 'Dữ liệu' },
+    // Trong case, dữ liệu đã nhận luôn nằm cạnh câu hỏi; phần câu này cần thì đứng trước.
+    const shown = [...e.exhibits.filter((x) => q.exhibits?.includes(x.id)), ...e.exhibits.filter((x) => seen.includes(x.id) && !q.exhibits?.includes(x.id))];
+    const data = shown.length > 0 && h('section', { class: 'exam-data', 'data-key': shown.map((x) => x.id).join(), 'aria-label': 'Dữ liệu' },
       shown.length > 1 && h('nav', { class: 'data-tabs', 'aria-label': 'Chuyển dữ liệu' }, shown.map((x) => h('button', { type: 'button', class: 'ghost', 'data-tab': x.id, onclick: () => {
         const pane = document.querySelector<HTMLElement>('.exam-data')!, el = pane.querySelector<HTMLElement>(`[data-exhibit="${CSS.escape(x.id)}"]`)!;
         pane.scrollTop += el.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.querySelector<HTMLElement>('.data-tabs')!.offsetHeight - 8;
       } }, x.short ?? x.title))),
-      shown.map((x) => exhibit(e, x)),
-      older.length > 0 && h('details', { class: 'notebook' }, h('summary', {}, `Dữ liệu đã nhận (${older.length})`), older.map((x) => exhibit(e, x))));
+      shown.map((x) => exhibit(e, x)));
     const free = !forwardOnly(sec);
     return [
       this.head(e, s),
@@ -275,13 +367,14 @@ export class ExamPanel {
         data,
         h('section', { class: 'ask', 'aria-label': 'Câu hỏi' },
           (q.say ?? []).map((t) => h('p', { class: 'bubble' }, t)),
-          h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, q.text),
-          this.inputs(e, s, q),
-          sec.calculator && calculatorBox(e))),
+          q.kind === 'site' ? siteStep(e, q, s.answers[q.id], (a) => this.set(q, a)) : [
+            h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, q.kind === 'fill' ? 'Điền vào chỗ trống' : q.text),
+            answerInputs({ e, s, texts: this.texts, solo: true }, q, s.answers[q.id], (a) => this.set(q, a))],
+          sec.calculator && calculatorBox(e).el)),
       h('div', { class: 'cta' },
         free && h('button', { type: 'button', class: 'ghost', 'data-key': 'prev', disabled: s.at === 0, onclick: () => this.act((x, y) => goTo(x, y, y.at - 1)) }, 'Câu trước'),
-        !free && h('button', { type: 'button', class: 'ghost', id: 'skip', 'data-key': 'skip', onclick: () => this.skip(q) }, 'Bỏ qua'),
-        h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', disabled: !free && !isAnswered(q, s.answers[q.id]), onclick: () => this.act(goNext) }, this.goLabel(e, s)),
+        !free && h('button', { type: 'button', class: 'ghost', id: 'skip', 'data-key': 'skip', onclick: () => this.skip(q) }, q.kind === 'site' ? 'Bỏ địa điểm này' : 'Bỏ qua'),
+        h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', disabled: !free && !this.ready(q, s.answers[q.id]), onclick: () => this.act(goNext) }, this.goLabel(e, s)),
         free && h('button', { type: 'button', class: 'ghost', 'data-key': 'flag', 'aria-pressed': String(s.flags.includes(q.id)), onclick: (ev: Event) => {
           s.flags = s.flags.includes(q.id) ? s.flags.filter((x) => x !== q.id) : [...s.flags, q.id];
           (ev.currentTarget as HTMLElement).setAttribute('aria-pressed', String(s.flags.includes(q.id)));
@@ -296,69 +389,10 @@ export class ExamPanel {
   private skip(q: ExamQuestion) {
     if (!this.asking) {
       this.asking = true;
-      document.querySelector('#need')!.textContent = 'Bỏ qua thì không quay lại câu này được. Bấm lần nữa để bỏ qua.';
+      document.querySelector('#need')!.textContent = q.kind === 'site' ? 'Bỏ địa điểm này thì mất hết điểm của nó. Bấm lần nữa để bỏ.' : 'Bỏ qua thì không quay lại câu này được. Bấm lần nữa để bỏ qua.';
       return;
     }
-    this.act((e, s) => { delete s.answers[q.id]; goNext(e, s); });
-  }
-
-  private inputs(e: Exam, s: Sitting, q: ExamQuestion): HTMLElement {
-    const a = s.answers[q.id];
-    const option = (type: string, id: string, checked: boolean, body: (Node | string)[], on: (el: HTMLInputElement) => void) => h('label', { class: 'option' },
-      h('input', { type, name: q.id, checked, 'data-key': `${q.id}-${id}`, onchange: (ev: Event) => on(ev.target as HTMLInputElement) }), h('span', {}, body));
-    const body = (o: Choice) => (o.figure ? [figure(o.figure, nameOf(s, q, o)), nameOf(s, q, o)] : [o.text]);
-    const group = (cls: string, role: string, ...kids: Node[]) => h('div', { class: cls, role, 'aria-labelledby': 'prompt' }, kids);
-    switch (q.kind) {
-      case 'single':
-        return group(`options${q.options.some((o) => o.figure) ? ' options-fig' : ''}`, 'radiogroup', ...shownOptions(s, q).map((o) => option('radio', o.id, a?.kind === 'single' && a.pick === o.id, body(o), () => this.set(q, { kind: 'single', pick: o.id }))));
-      case 'multi': {
-        const picks = new Set(a?.kind === 'multi' ? a.picks : []);
-        return group('options', 'group', ...shownOptions(s, q).map((o) => option('checkbox', o.id, picks.has(o.id), body(o), (el) => { if (el.checked) picks.add(o.id); else picks.delete(o.id); this.set(q, picks.size ? { kind: 'multi', picks: [...picks] } : undefined); })));
-      }
-      case 'number': {
-        const input = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', id: 'calc-input', 'data-key': 'calc', value: this.text, 'aria-labelledby': 'prompt', 'aria-describedby': 'need', placeholder: 'Số',
-          oninput: () => { this.text = input.value; const v = parseLocal(input.value, e.lang); this.set(q, v === null ? undefined : { kind: 'number', value: v }); },
-          onkeydown: (ev: KeyboardEvent) => { if (ev.key === 'Enter') { ev.preventDefault(); document.querySelector<HTMLButtonElement>('#go')?.click(); } } });
-        return h('div', { class: 'calc' }, q.allowNegative && h('button', { type: 'button', class: 'ghost', 'aria-label': 'Đổi dấu âm dương', onclick: () => { input.value = /^\s*[-−]/.test(input.value) ? input.value.replace(/^\s*[-−]/, '') : `-${input.value}`; input.dispatchEvent(new Event('input')); input.focus(); } }, '±'), input, h('span', {}, q.unit));
-      }
-      case 'judge': {
-        const cur: { most?: string; least?: string } = a?.kind === 'judge' ? { most: a.most, least: a.least } : {};
-        const side = (id: string, k: 'most' | 'least', name: string) => h('label', { class: `bin judge-${k}` }, h('input', { type: 'radio', name: `${q.id}-${k}`, checked: cur[k] === id, 'data-key': `${k}-${id}`, onchange: () => {
-          const other = k === 'most' ? 'least' : 'most';
-          cur[k] = id;
-          // Một cách không thể vừa tốt nhất vừa kém nhất.
-          if (cur[other] === id) { cur[other] = undefined; document.querySelector<HTMLInputElement>(`[data-key="${other}-${id}"]`)!.checked = false; }
-          this.set(q, { kind: 'judge', ...cur });
-        } }), name);
-        return group('judge', 'group', ...shownOptions(s, q).map((o) => h('fieldset', { class: 'statement' }, h('legend', {}, o.text), h('div', { class: 'bins bins-2' }, side(o.id, 'most', 'Hiệu quả nhất'), side(o.id, 'least', 'Kém nhất')))));
-      }
-      case 'rank': {
-        let picks = a?.kind === 'rank' ? [...a.picks] : [];
-        const list = q.options.map((o) => h('button', { type: 'button', class: 'rank-item', 'data-key': `rank-${o.id}`, onclick: () => { picks = picks.includes(o.id) ? picks.filter((x) => x !== o.id) : [...picks, o.id]; draw(); this.set(q, picks.length ? { kind: 'rank', picks } : undefined); } }, h('b', {}), h('span', {}, o.text)));
-        const draw = () => q.options.forEach((o, i) => { const n = picks.indexOf(o.id) + 1; list[i].querySelector('b')!.textContent = n ? String(n) : ''; list[i].classList.toggle('is-in', n > 0); list[i].setAttribute('aria-label', `${o.text}, ${n ? `hạng ${n}` : 'chưa xếp'}`); });
-        draw();
-        return group('options', 'group', ...list);
-      }
-      case 'blend': {
-        const picks = new Set(a?.kind === 'blend' ? a.picks : []), stats = q.goals.map((g) => g.stat), tagged = q.items.some((i) => tagsOf(i).length), nf = numbers(e);
-        const boxes = q.items.map((i) => h('input', { type: 'checkbox', checked: picks.has(i.id), 'data-key': `${q.id}-${i.id}`, onchange: (ev: Event) => {
-          if ((ev.target as HTMLInputElement).checked) picks.add(i.id); else picks.delete(i.id);
-          lock();
-          this.set(q, picks.size ? { kind: 'blend', picks: [...picks] } : undefined);
-        } }));
-        const lock = () => boxes.forEach((b) => (b.disabled = !b.checked && picks.size >= q.pick));
-        lock();
-        return h('div', { class: 'blend' },
-          h('div', { class: 'goals' }, h('p', {}, `Trung bình của ${q.pick} thứ đã chọn:`), h('ul', {}, q.goals.map((g) => h('li', {}, `${g.stat} ${nf(g.lo)} đến ${nf(g.hi)}`)), q.needTag && h('li', {}, `Có ${q.needTag}`), q.avoidTag && h('li', {}, `Không ${q.avoidTag}`))),
-          h('div', { class: 'table-wrap', tabindex: '0', role: 'group', 'aria-label': 'Các lựa chọn' }, h('table', {}, h('thead', {}, h('tr', {}, ['Tên', ...stats].map((t) => h('th', { scope: 'col' }, t)))),
-            h('tbody', {}, q.items.map((i, k) => h('tr', {}, h('th', { scope: 'row' }, h('label', { class: 'blend-pick' }, boxes[k], h('span', {}, i.name, tagged && h('small', {}, tagsOf(i).join(', ') || 'Không đặc điểm')))), stats.map((t) => h('td', {}, nf(i.stats[t] ?? 0)))))))));
-      }
-      case 'write': {
-        const box: HTMLTextAreaElement = h('textarea', { id: 'write', rows: 7, 'data-key': 'write', 'aria-labelledby': 'prompt', placeholder: 'Viết như đang nói với người ra quyết định', oninput: () => this.set(q, box.value.trim() ? { kind: 'write', text: box.value, ticks: [] } : undefined) });
-        box.value = a?.kind === 'write' ? a.text : '';
-        return h('div', {}, box, talkTimer(q.seconds ?? 60), h('p', { class: 'fine' }, `${q.seconds ? `Nên gói trong ${spell(q.seconds)}. ` : ''}Phần này bạn tự chấm sau khi nộp, không tính vào điểm.`));
-      }
-    }
+    this.act(skipQuestion);
   }
 
   private check(e: Exam, s: Sitting): Node[] {
@@ -394,9 +428,10 @@ export class ExamPanel {
         r.blank > 0 && r.blank <= lost && `${r.blank} câu bỏ trống.${e.wrongPenalty ? '' : ' Sai không bị trừ, nên hãy đoán trước khi hết giờ.'}`,
         r.penalty > 0 && `Bị trừ ${points(r.penalty)} điểm vì câu sai.`,
       ].filter(Boolean).map((t) => h('li', {}, t as string))), worst && this.drillButton(worst.type, 'primary')),
+      ...e.sections.filter(isStudy).map((x) => studyReview(e, s, x)),
       h('h2', {}, 'Theo dạng câu'),
       h('div', { class: 'table-wrap', tabindex: '0', role: 'group', 'aria-label': 'Kết quả theo dạng câu' }, h('table', { class: 'types' }, h('thead', {}, h('tr', {}, ['Dạng', 'Điểm', 'Mỗi câu'].map((t) => h('th', { scope: 'col' }, t)))),
-        h('tbody', {}, r.types.map((t) => h('tr', {}, h('th', { scope: 'row' }, t.type), h('td', {}, `${points(t.got)}/${t.max}`), h('td', {}, `${Math.round(t.seconds / t.count)}s${t.target ? ` (chuẩn ${Math.round(t.target / t.count)}s)` : ''}`)))))),
+        h('tbody', {}, r.types.map((t) => h('tr', {}, h('th', { scope: 'row' }, t.type), h('td', {}, `${points(t.got)}/${t.max}`), h('td', {}, !t.seconds ? '' : `${short(t.seconds / t.count)}${t.target ? ` (chuẩn ${short(t.target / t.count)})` : ''}`)))))),
       h('h2', {}, 'Từng câu và lời giải'),
       h('div', { class: 'row' }, tab('miss', `Câu cần xem lại (${miss.length})`), tab('all', `Tất cả (${r.rows.length})`)),
       ...rows.map((x) => this.solution(e, s, x, r.rows.indexOf(x) + 1)),
@@ -408,15 +443,18 @@ export class ExamPanel {
     const { q } = x, a = s.answers[q.id], nf = numbers(e), slip = slipOf(q, a), causes = causesOf(q, a);
     const reasons = q.kind === 'judge' ? [...q.options].sort((p, r) => r.value - p.value) : q.kind === 'single' || q.kind === 'multi' || q.kind === 'rank' ? q.options.filter((o) => o.reason) : [];
     const goals = q.kind === 'blend' ? blendGoals(q, a?.kind === 'blend' ? a.picks : []) : [];
-    return h('details', { class: `review mark-${x.mark}`, 'data-row': q.id }, h('summary', {}, h('span', {}, `${n}. ${q.text}`), h('b', {}, x.mark === 'blank' ? `Bỏ qua${q.seconds ? ` (chuẩn ${q.seconds} giây)` : ''}` : `${MARKS[x.mark]}, ${x.seconds} giây${x.slow ? ' (chậm)' : ''}`)),
+    return h('details', { class: `review mark-${x.mark}`, 'data-row': q.id }, h('summary', {}, h('span', {}, `${n}. ${titleOf(q)}`), h('b', {}, x.mark === 'blank' ? `Bỏ qua${q.seconds ? ` (chuẩn ${spell(q.seconds)})` : ''}` : `${MARKS[x.mark]}${x.seconds ? `, ${spell(x.seconds)}` : ''}${x.slow ? ' (chậm)' : ''}`)),
       h('div', { class: 'solution' },
         e.exhibits.filter((d) => q.exhibits?.includes(d.id)).map((d) => exhibit(e, d)),
-        q.kind !== 'write' && h('dl', {}, h('dt', {}, 'Bạn trả lời'), h('dd', {}, answerText(e, s, q, a)), h('dt', {}, 'Đáp án'), h('dd', {}, keyText(e, s, q), q.kind === 'single' && q.options.filter((o) => o.id === q.answer && o.figure).map((o) => figure(o.figure!, nameOf(s, q, o))))),
+        q.kind !== 'site' && !selfRated(q) && h('dl', {}, h('dt', {}, 'Bạn trả lời'), h('dd', {}, answerText(e, s, q, a)), h('dt', {}, 'Đáp án'), h('dd', {}, keyText(e, s, q), q.kind === 'single' && q.options.filter((o) => o.id === q.answer && o.figure).map((o) => figure(o.figure!, nameOf(s, q, o))))),
         goals.length > 0 && a && h('ul', {}, goals.map((g) => h('li', {}, `${g.label}${g.value === undefined ? '' : `: trung bình ${nf(Math.round(g.value * 100) / 100)}`}, ${g.met ? 'đạt' : 'chưa đạt'}`))),
         slip && h('p', {}, slip.reason), causes.length > 0 && h('p', {}, h('strong', {}, 'Kiểu lỗi: '), `${causes.map((c) => CAUSES[c]).join(', ')}.`),
-        h('p', {}, q.explain),
+        q.kind === 'site' ? siteSolution(e, q, a?.kind === 'site' ? a : null) : h('p', {}, q.explain),
+        q.kind === 'parts' && h('ol', { type: 'a' }, q.parts.map((p) => { const mine = a?.kind === 'parts' ? a.parts[p.id] : undefined; return h('li', {}, h('strong', {}, p.text), ` ${MARKS[gradeExam(p, mine).mark]}.`, p.explain && ` ${p.explain}`, ' ', slipOf(p, mine)?.reason, p.kind !== 'number' && h('ul', {}, p.options.filter((o) => o.reason).map((o) => h('li', {}, h('strong', {}, `${nameOf(s, p, o)}: `), o.reason ?? '')))); })),
+        q.kind === 'chart' && a && h('p', {}, `Số nhập đúng: ${q.points.filter((_, i) => pointRight(q, a, i)).length}/${q.points.length}.`),
+        q.kind === 'chart' && plot(q.answer, q.points.map((p) => p.label), q.points.map((p) => p.answer), q.unit, 'Biểu đồ đúng', nf),
         reasons.length > 0 && h('ul', {}, reasons.map((o) => h('li', {}, h('strong', {}, `${nameOf(s, q, o)}: `), o.reason ?? ''))),
-        q.kind === 'write' && this.selfCheck(q, s)));
+        selfRated(q) && this.selfCheck(q, s)));
   }
 
   private rubric(rows: { name: string; levels: string[]; mistake: string }[], w: { ticks: number[] }): HTMLElement {
@@ -428,75 +466,11 @@ export class ExamPanel {
         h('p', { class: 'fine' }, `Lỗi hay gặp: ${r.mistake}`))), h('p', { class: 'practice' }, total));
   }
 
-  private selfCheck(q: ExamQuestion & { kind: 'write' }, s: Sitting): HTMLElement {
-    const a = s.answers[q.id], w = a?.kind === 'write' ? a : null;
+  private selfCheck(q: WriteQ, s: Sitting): HTMLElement {
+    const a = s.answers[q.id], w = a?.kind === 'write' || a?.kind === 'short' ? a : null;
     return h('div', { class: 'solution' }, h('p', { class: 'context' }, w?.text ?? 'Bạn chưa viết gì.'),
       w && q.rubric && this.rubric(q.rubric, w),
-      w && !q.rubric && h('div', { class: 'options' }, q.checklist.map((t, i) => h('label', { class: 'option' }, h('input', { type: 'checkbox', checked: w.ticks.includes(i), 'data-key': `tick-${i}`, onchange: (ev: Event) => { w.ticks = (ev.target as HTMLInputElement).checked ? [...w.ticks, i] : w.ticks.filter((k) => k !== i); this.o.persist(); } }), h('span', {}, t)))),
+      w && !q.rubric && h('div', { class: 'options' }, q.checklist?.map((t, i) => h('label', { class: 'option' }, h('input', { type: 'checkbox', checked: w.ticks.includes(i), 'data-key': `tick-${i}`, onchange: (ev: Event) => { w.ticks = (ev.target as HTMLInputElement).checked ? [...w.ticks, i] : w.ticks.filter((k) => k !== i); this.o.persist(); } }), h('span', {}, t)))),
       h('p', {}, h('strong', {}, 'Bài mẫu: '), q.sample));
   }
-}
-
-/** Lựa chọn bằng hình thường không có chữ, nên gọi theo thứ tự: Hình A, Hình B. */
-const nameOf = (s: Sitting, q: ExamQuestion, o: { id: string; text: string }) => o.text || `Hình ${String.fromCharCode(65 + shownOptions(s, q).findIndex((x) => x.id === o.id))}`;
-
-function answerText(e: Exam, s: Sitting, q: ExamQuestion, a: ExamAnswer | undefined): string {
-  if (!a) return 'Bỏ trống';
-  const name = (id?: string) => ('options' in q ? q.options : q.kind === 'blend' ? q.items.map((i) => ({ id: i.id, text: i.name })) : []).filter((o) => o.id === id).map((o) => nameOf(s, q, o))[0] ?? 'bỏ trống';
-  switch (a.kind) {
-    case 'single': return name(a.pick);
-    case 'multi': case 'blend': return a.picks.map(name).join('; ');
-    case 'rank': return a.picks.map((p, i) => `${i + 1}. ${name(p)}`).join('  ');
-    case 'number': return `${numbers(e)(a.value)} ${(q as { unit: string }).unit}`;
-    case 'judge': return `Hiệu quả nhất: ${name(a.most)}. Kém nhất: ${name(a.least)}`;
-    case 'write': return a.text;
-  }
-}
-
-function keyText(e: Exam, s: Sitting, q: ExamQuestion): string {
-  switch (q.kind) {
-    case 'single': return answerText(e, s, q, { kind: 'single', pick: q.answer });
-    case 'multi': return answerText(e, s, q, { kind: 'multi', picks: q.answer });
-    case 'rank': return answerText(e, s, q, { kind: 'rank', picks: q.answer });
-    case 'number': return answerText(e, s, q, { kind: 'number', value: q.answer });
-    case 'blend': return `${answerText(e, s, q, { kind: 'blend', picks: bestBlend(q).picks })} (có thể có tổ hợp khác cũng đạt)`;
-    case 'judge': { const by = [...q.options].sort((a, b) => b.value - a.value); return answerText(e, s, q, { kind: 'judge', most: by[0].id, least: by.at(-1)!.id }); }
-    case 'write': return q.sample;
-  }
-}
-
-function exhibit(e: Exam, x: Exhibit): HTMLElement {
-  const nf = numbers(e), cell = (c: string | number) => (typeof c === 'number' ? nf(c) : c);
-  return h('article', { class: 'exhibit', 'data-exhibit': x.id }, h('h3', {}, x.title), (x.text ?? []).map((t) => h('p', {}, t)),
-    x.table && h('div', { class: 'table-wrap', tabindex: '0', role: 'group', 'aria-label': x.title }, h('table', { class: 'data' }, h('thead', {}, h('tr', {}, x.table.columns.map((c) => h('th', { scope: 'col' }, c)))),
-      h('tbody', {}, x.table.rows.map((r) => h('tr', {}, r.map((c, i) => (i ? h('td', {}, cell(c)) : h('th', { scope: 'row' }, cell(c))))))))),
-    x.chart && chart(x.chart, x.title, nf),
-    x.figures && h('div', { class: `figs${x.figures.length === 1 ? ' figs-one' : ''}`, style: `--n:${x.figures.length}` }, x.figures.map((f, i) => figure(f, `Hình ${i + 1}`))),
-    x.note && h('p', { class: 'fine' }, x.note));
-}
-
-function calculatorBox(e: Exam): HTMLElement {
-  const out = h('output', {}, '');
-  const show = () => { const v = calculate(input.value, e.lang); out.textContent = v === null ? '' : `= ${numbers(e)(v)}`; };
-  const input = h('input', { type: 'text', inputmode: 'text', autocomplete: 'off', 'aria-label': 'Phép tính', placeholder: 'Ví dụ 1200*0,15', oninput: show });
-  const add = (t: string) => { const at = input.selectionStart ?? input.value.length; input.value = input.value.slice(0, at) + t + input.value.slice(input.selectionEnd ?? at); input.setSelectionRange(at + t.length, at + t.length); input.focus(); show(); };
-  return h('details', { class: 'notebook calculator' }, h('summary', {}, 'Máy tính'), h('div', { class: 'calculator-row' }, input, out),
-    h('div', { class: 'calculator-keys' }, ['+', '−', '×', '÷', '(', ')'].map((k) => h('button', { type: 'button', class: 'ghost', 'aria-label': k, onclick: () => add(k) }, k)), h('button', { type: 'button', class: 'ghost', onclick: () => { input.value = ''; show(); input.focus(); } }, 'Xoá')));
-}
-
-/** Đồng hồ nhỏ để tập nói, không ảnh hưởng tới giờ của phần thi. */
-function talkTimer(seconds: number): HTMLElement {
-  const name = `Bấm giờ nói ${seconds} giây`;
-  let id = 0;
-  const btn = h('button', { type: 'button', class: 'ghost', 'data-key': 'talk', onclick: () => {
-    if (id) { clearInterval(id); id = 0; btn.textContent = name; return; }
-    const end = Date.now() + seconds * 1000;
-    const show = () => {
-      const left = Math.ceil((end - Date.now()) / 1000);
-      if (left <= 0 || !btn.isConnected) { clearInterval(id); id = 0; btn.textContent = `Hết ${seconds} giây, bấm để nói lại`; } else btn.textContent = `Đang nói, còn ${left} giây`;
-    };
-    id = window.setInterval(show, 250);
-    show();
-  } }, name);
-  return btn;
 }

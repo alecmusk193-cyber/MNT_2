@@ -1,4 +1,4 @@
-import type { ChartData, Figure } from '../engine/exam';
+import type { ChartData, Figure, Plot } from '../engine/exam';
 import { h } from './dom';
 
 // Bốn màu đã kiểm tra phân biệt được với người mù màu; luôn đi kèm chú thích và số ghi trên hình.
@@ -69,6 +69,24 @@ export function chart(c: ChartData, title: string, fmt: (n: number) => string): 
     h('figcaption', { class: 'fine' }, `${c.series.length === 1 ? `${c.series[0].name}, đơn vị` : 'Đơn vị'}: ${c.unit}`),
     tight && h('dl', { class: 'chart-values' }, c.series[0].values.map((v, i) => h('div', {}, h('dt', {}, c.x[i]), h('dd', {}, fmt(v))))),
     svg as unknown as Node);
+}
+
+/** Vẽ một dãy số theo kiểu người chơi chọn. */
+export function plot(kind: Plot, labels: string[], values: number[], unit: string, title: string, fmt: (n: number) => string): HTMLElement {
+  if (kind !== 'pie') return chart({ kind, x: labels, series: [{ name: title, values }], unit }, title, fmt);
+  const sum = values.reduce((a, v) => a + Math.max(0, v), 0) || 1, at = (t: number) => `${100 + 92 * Math.sin(t * 2 * Math.PI)} ${100 - 92 * Math.cos(t * 2 * Math.PI)}`;
+  // Miếng cuối nằm cạnh miếng đầu nên không được trùng màu.
+  const color = (i: number) => COLORS[i === values.length - 1 && i % 4 === 0 && i ? 1 : i % 4];
+  const svg = s('svg', { viewBox: '0 0 200 200', class: 'chart pie', role: 'img', 'aria-label': `${title}. ${labels.map((l, i) => `${l} ${fmt(values[i])}`).join('; ')}. Đơn vị ${unit}.` });
+  let from = 0;
+  values.forEach((v, i) => {
+    const part = Math.max(0, v) / sum;
+    if (part >= 1 - 1e-9) svg.append(s('circle', { cx: 100, cy: 100, r: 92, fill: color(i) }));
+    else if (part > 0) svg.append(s('path', { d: `M100 100L${at(from)}A92 92 0 ${part > 0.5 ? 1 : 0} 1 ${at(from + part)}Z`, fill: color(i), stroke: '#fff', 'stroke-width': 2 }));
+    from += part;
+  });
+  return h('figure', { class: 'chart-box' }, h('figcaption', { class: 'fine' }, `${title}, đơn vị: ${unit}`), svg as unknown as Node,
+    h('ul', { class: 'legend' }, labels.map((l, i) => h('li', {}, h('i', { style: `background:${color(i)}` }), `${l}: ${fmt(values[i])}`))));
 }
 
 const FILL: Record<string, string> = { solid: '#12292b', empty: '#fff', half: 'url(#half)' };

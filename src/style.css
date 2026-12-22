@@ -383,6 +383,68 @@ textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--brand)
 .solution{display:grid;gap:10px;padding-bottom:12px}
 .solution dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
 .solution dt{font-weight:600}.solution dd{margin:0}
+/* Chọn mẫu cho địa điểm */
+.site-goals{display:grid;gap:6px}
+.site-goals ul{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.next-goals li{background:none;box-shadow:inset 0 0 0 1px var(--rule)}
+.site-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.site-cards .statement{padding:10px 12px;align-content:space-between}
+.site-cards legend{float:left;width:100%;padding:0}
+.site-card{display:grid;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:14px;font-weight:400}
+.chips>span{border:1px solid var(--rule);border-radius:7px;padding:1px 8px;background:#fff}
+.chips .trait{background:var(--wash)}
+.chips>.is-focus{background:var(--accent);border-color:var(--ink);color:var(--ink)}
+td.is-focus{background:#ffeebd!important}
+small .is-focus{background:#ffeebd;color:var(--ink);font-weight:600}
+.is-met{color:var(--good)}.is-miss{color:var(--bad)}
+.solution h3{font-size:16px;margin:6px 0 0}
+.site-ranges{display:grid;gap:8px}
+.site-ranges select{height:46px;min-width:64px;font:inherit;font-weight:600;padding:0 8px;border:2px solid var(--brand);border-radius:12px;background:#fff;color:var(--ink)}
+/* Câu nhiều ý, điền chỗ trống, dựng biểu đồ, viết ngắn */
+.parts{display:grid;gap:20px}
+.part-q{display:grid;gap:10px}
+.part-q h2,.study-q h2{font:600 17px/1.45 'Be Vietnam Pro',sans-serif;text-wrap:pretty}
+.part-q+.part-q{border-top:1px solid var(--rule);padding-top:16px}
+.calc-small{display:inline-flex;align-items:center;gap:8px;margin:0}
+.calc-small input{width:112px;height:46px;font-size:18px;padding:0 10px}
+.calc input[aria-invalid]{border-color:var(--bad)}
+.fill{white-space:pre-line;line-height:2.9}
+.fill .calc-small{margin:0 4px;line-height:1.4}
+.fill select{height:46px;max-width:100%;font:inherit;font-weight:600;padding:0 8px;margin:0 4px;border:2px solid var(--brand);border-radius:12px;background:#fff;color:var(--ink)}
+.plotter{display:grid;gap:14px}
+.plot-values{display:grid;gap:8px}
+.plot-value{display:grid;grid-template-columns:minmax(90px,1fr) auto;gap:10px;align-items:center}
+.pie{max-width:220px;justify-self:center}
+.write{display:grid;gap:8px;justify-items:start}
+.words{font-variant-numeric:tabular-nums}.words.is-over{color:var(--bad)}
+/* Phần nghiên cứu: tài liệu hoặc câu hỏi bên trái, sổ ghi bên phải */
+.exam-grid.study{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}
+.study-main,.study-q,.doc{display:grid;gap:14px;min-width:0}
+.study-main{gap:24px}
+.study-q+.study-q,.doc+.doc{border-top:1px solid var(--rule);padding-top:20px}
+.doc h2{font-size:20px}
+.fact{min-height:44px;min-width:44px;padding:2px 10px;margin:2px 0;border:0;border-bottom:3px solid var(--brand);border-radius:8px 8px 2px 2px;background:var(--wash);font-weight:600;color:var(--ink);cursor:pointer}
+.fact[aria-pressed=true]{background:var(--accent);border-color:var(--ink)}
+.fact:disabled{border-color:var(--rule);cursor:default;opacity:1;color:var(--ink)}
+.journal{position:sticky;top:calc(var(--head,100px) + 10px);max-height:calc(100cqh - var(--head,100px) - 110px);overflow-y:auto;background:#fff;border:1.5px solid var(--brand);border-radius:14px;padding:0 14px}
+.journal>summary{position:sticky;top:0;background:#fff;z-index:1}
+.journal-body{display:grid;gap:10px;padding-bottom:12px}
+.journal .calculator{border:0;padding:0}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.notes li:not(.fine){display:grid;gap:4px;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.notes input{width:100%;min-height:40px;font:inherit;font-size:15px;border:1px solid transparent;border-radius:8px;padding:0 8px;background:none;text-overflow:ellipsis}
+.notes input:hover,.notes input:focus{border-color:var(--rule);background:#fff}
+.note-row{display:flex;gap:6px;align-items:center}
+.note-row .fact{margin-right:auto;text-align:left}
+.note-row .nudge{width:44px;flex:none}
+.stages{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.stages ol{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+.stages li{display:grid;place-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--soft);font-weight:600}
+.stages li:has(button){padding:0}
+.stages button{min-height:44px;padding:0 12px;border:1.5px solid var(--rule);border-radius:10px;background:#fff;font-weight:600}
+.stages .is-done{color:var(--ink)}
+.stages [aria-current]{background:var(--brand);color:#fff}
 .mark-right>summary b{color:var(--good)}.mark-wrong>summary b,.mark-blank>summary b{color:var(--bad)}
 @media(max-width:820px){
   #app[data-screen=exam] .body{grid-template-rows:minmax(0,1fr)}
@@ -408,6 +470,16 @@ textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--brand)
   .blend table{font-size:14px}
   .blend th,.blend td{padding:6px 5px}
   .goals{font-size:14px}
+  .site-goals{padding:4px 0;gap:4px;font-size:13px;line-height:1.35}
+  .site-goals{display:block}
+  .site-goals p,.site-goals ul{display:inline}
+  .site-goals li{display:inline-block;margin:2px 5px 2px 0;padding:1px 7px}
+  .site-goals p{margin-right:6px}
+  .site-cards{grid-template-columns:minmax(0,1fr)}
+  .exam-grid.study{grid-template-columns:minmax(0,1fr)}
+  .journal{order:-1;top:var(--head,96px);z-index:2;max-height:55cqh;margin:-6px -6px 0}
+  .stages li,.stages button{padding:0 8px}
+  .stages ol{gap:2px}
   .figs-one{grid-template-columns:150px}
   .exam-nav{scrollbar-width:none}
   [data-screen=exam] .cta{gap:8px}

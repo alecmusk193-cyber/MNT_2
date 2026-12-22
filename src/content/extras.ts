@@ -69,5 +69,4 @@ export const EXAM_RULES: Record<string, Partial<Exam>> = {
 export const EXHIBIT_SHORT: Record<string, string> = {
   'lam-quen.doanh-so': 'Doanh số', 'lam-quen.chi-phi': 'Chi phí',
   'casey-kho-lanh.now': 'Today', 'casey-kho-lanh.season': 'By month', 'casey-kho-lanh.small': 'New service',
-  'mckinsey-solve.trial': 'Trial', 'mckinsey-solve.cost': 'Cost',
 };

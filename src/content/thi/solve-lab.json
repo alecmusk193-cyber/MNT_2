@@ -1,0 +1,450 @@
+{
+ "id": "solve-lab",
+ "title": "Dẫn dắt dự án xe buýt",
+ "family": "McKinsey Solve",
+ "track": "Consulting",
+ "about": "13 tình huống nối tiếp trong một dự án sáu tuần: 1 câu sắp thứ tự và 12 câu chọn cách xử lý. 20 phút, không quay lại. Đề bằng tiếng Anh, giải thích bằng tiếng Việt.",
+ "basis": "Bài tự viết, mô phỏng dạng bài mà các trang luyện thi gọi là Sustainable Futures Lab; không phải đề thật hay đề chính thức của McKinsey. Kiểm tra ngày 22/12/2026. McKinsey không công bố nội dung hay cách chấm. Theo acethesolve.com và các trang luyện thi khác, chỉ một số thư mời có phần này: 20 phút, 1 câu xếp hạng và 12 câu tình huống. Từ tháng 8/2026 có ứng viên kể về một bản mới 30 phút, dẫn dắt một nhóm qua ba ngày; đề này chưa mô phỏng bản đó. Đáp án là đánh giá của người viết theo cách làm tư vấn thông thường.",
+ "lang": "en",
+ "exhibits": [],
+ "sections": [
+  {
+   "id": "lab",
+   "title": "Dự án Lakeside Buses",
+   "intro": "You lead a team of three: Linh (data), Omar (interviews) and Priya (finance). Your client is Lakeside Buses, and your sponsor is Helen Duarte, the operations director. Read each situation and choose what you would do. You cannot go back.",
+   "minutes": 20,
+   "navigation": "forward",
+   "calculator": false,
+   "questions": [
+    {
+     "id": "g1",
+     "kind": "rank",
+     "type": "Sắp thứ tự ưu tiên",
+     "text": "Week 1. Your team has six weeks to advise Lakeside Buses. Ridership has fallen by 18% in two years, and nobody agrees on why. Put these four actions in the order that will give the most reliable advice, from first to last.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Agree with the sponsor on what the project must achieve and what cannot change"
+      },
+      {
+       "id": "b",
+       "text": "Find which routes, hours and rider groups account for most of the fall"
+      },
+      {
+       "id": "c",
+       "text": "Interview riders and drivers where the fall is largest, to learn the reasons"
+      },
+      {
+       "id": "d",
+       "text": "Compare the cost and effect of measures that address the confirmed reasons"
+      }
+     ],
+     "answer": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "seconds": 92,
+     "explain": "Mỗi bước cần kết quả của bước trước: biết mục tiêu, rồi biết sụt giảm nằm ở đâu, rồi hỏi lý do đúng chỗ, rồi mới so các cách sửa."
+    },
+    {
+     "id": "g2",
+     "kind": "single",
+     "type": "Sắp thứ tự ưu tiên",
+     "text": "Week 1. The sponsor, Helen Duarte, wants the budget to stay the same. Your team now has to decide how to divide up the question of why ridership fell. How do you organise the first analysis?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You recommend asking everyone on the team to list the causes they think are likely, and then voting. The team starts work on the three causes that receive the most votes, so that everyone supports the plan.",
+       "reason": "Cả nhóm đồng lòng, nhưng phiếu bầu dựa trên phỏng đoán, chưa có số liệu nào.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "You recommend separating the change in active riders from the change in trips per active rider. The team then tests whether reduced service explains either of them, starting with the larger change."
+      },
+      {
+       "id": "c",
+       "text": "You recommend starting with late buses, because the sponsor has mentioned them twice. The team collects punctuality data for all 60 routes, and turns to other causes only if this one proves to be wrong.",
+       "reason": "Có thể đúng, nhưng đi vào một nguyên nhân trước khi biết sụt giảm nằm ở đâu.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "You recommend comparing Lakeside with bus companies in five other cities. The team studies what those cities did when their ridership fell, and lists the measures that Lakeside has not tried so far.",
+       "reason": "Cho ý tưởng giải pháp, nhưng chưa trả lời vì sao Lakeside mất khách.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "b",
+     "seconds": 92,
+     "explain": "Số chuyến = số người còn đi × số chuyến mỗi người. Hai phần này giải thích hết mức giảm. Việc cắt chuyến là một nguyên nhân có thể nằm sau cả hai, nên được kiểm ở bước sau."
+    },
+    {
+     "id": "g3",
+     "kind": "single",
+     "type": "Xử lý dữ liệu",
+     "text": "Week 2. For evening trips, the ticket system shows a fall of 30%, while the drivers' own counts show a fall of 10%. Evening trips matter for your advice. What do you do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You decide to compare the two sources on a few routes on the same evenings, and then to find out which riders each one misses. Neither of the figures goes into the advice until the team can explain the gap."
+      },
+      {
+       "id": "b",
+       "text": "You decide to show both figures to the sponsor and ask which one the company normally trusts. The team then uses that figure for all its work, so that the advice matches the company's own reports.",
+       "reason": "Chuyển một câu hỏi về dữ liệu cho khách, trong khi nhóm tự kiểm được.",
+       "cause": "role"
+      },
+      {
+       "id": "c",
+       "text": "You decide to work with a fall of about 20%, halfway between the two sources. This keeps the analysis moving, and it limits the size of the error whichever of the two sources turns out to be right.",
+       "reason": "Số trung bình của hai cách đếm khác nhau không có ý nghĩa rõ ràng.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "You decide to use the ticket system, because it covers every route and records each ticket automatically. You mention in a note that the drivers' counts were lower, in case somebody asks about it later on.",
+       "reason": "Tự động chưa có nghĩa là đủ: vé tháng hoặc máy hỏng có thể không được ghi.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "a",
+     "seconds": 92,
+     "explain": "Chênh 20 điểm đủ để đổi lời khuyên. So cùng tuyến, cùng buổi sẽ cho biết mỗi nguồn bỏ sót ai."
+    },
+    {
+     "id": "g4",
+     "kind": "single",
+     "type": "Xử lý dữ liệu",
+     "text": "Week 2. Five of the 60 routes account for 70% of the lost riders. In four days, Helen expects the main reasons for the fall and a short view of the whole network. Linh would like three of those days to build a detailed model of all 60 routes. What do you decide?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You ask Linh to study only the five routes and to test each reason with a second source. The main findings will be very solid, and you tell Helen that the other 55 routes will be covered in a later phase.",
+       "reason": "Phần chính rất chắc, nhưng thiếu cái nhìn toàn mạng mà Helen đã yêu cầu.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "You ask Linh to spend the same short time on each of the 60 routes and to mark the ones that need more work. Helen gets an even view of the network, and the team can choose where to go deeper later.",
+       "reason": "Có cái nhìn toàn mạng, nhưng quá mỏng ở năm tuyến chiếm 70% mức giảm.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "You ask Linh to study the five routes in detail and to run one quick check of the other 55 for anything unusual. The team accepts that it will know much less about those routes for now."
+      },
+      {
+       "id": "d",
+       "text": "You agree to the model, and ask Linh to check it against the company's own figures. It would answer almost any question about the network, although the interviews about the reasons must wait until next week.",
+       "reason": "Biết rất rõ con số, nhưng tới buổi họp chưa có lý do, là điều Helen chờ nhất.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 92,
+     "explain": "Đào sâu ở nơi quyết định kết quả, kiểm nhanh phần còn lại. Cách này đáp ứng cả hai điều Helen chờ."
+    },
+    {
+     "id": "g5",
+     "kind": "single",
+     "type": "Xử lý dữ liệu",
+     "text": "Week 3. A report is due to Helen tonight. It says that one measure saves 4.0 million a year, against a target of 3.5 million. Priya has just found that some fuel costs may be missing, so the saving could be 3.1 million. The rest of the report is verified and does not depend on this figure. What do you do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You send the report tonight with 4.0 million, the only figure that has been fully worked out. You note the open question about fuel in the appendix, and check it with the finance team in the morning.",
+       "reason": "Có kiểm lại, nhưng điều có thể làm đổi quyết định lại nằm trong phụ lục.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "You tell Helen tonight that the report will come tomorrow, once the finance team has confirmed the fuel costs. Helen then receives one complete version, and nobody has to compare two sets of figures.",
+       "reason": "Gọn hơn cho người đọc, nhưng giữ lại cả phần đã kiểm và không bị ảnh hưởng.",
+       "cause": "timing"
+      },
+      {
+       "id": "c",
+       "text": "You send the report tonight without a final figure for this measure, and say that it may miss the target. You promise the checked figure after speaking to the finance team in the morning."
+      },
+      {
+       "id": "d",
+       "text": "You send the report tonight with 3.1 million, and say that it replaces the earlier estimate. A cautious figure protects Helen from a bad surprise, and it can still go up after the check in the morning.",
+       "reason": "Thận trọng, nhưng đưa một số chưa kiểm như thể đã chắc.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "c",
+     "seconds": 92,
+     "explain": "Sai lệch này vượt qua mốc 3,5 triệu, nên phải nói ngay ở chỗ dễ thấy. Phần còn lại đã kiểm thì vẫn gửi đúng hẹn."
+    },
+    {
+     "id": "g6",
+     "kind": "single",
+     "type": "Dẫn dắt nhóm",
+     "text": "Week 3. In a team meeting, Linh called Omar's interview notes \"too vague to use\". Since then, Omar has said little, and two interviews are late. The team needs both of them. What do you do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You leave it for now, because both of them are experienced and the deadline is close. If a third interview is late, you will speak to Omar about the dates and about what the team expects from everyone.",
+       "reason": "Hai buổi trễ đã là dấu hiệu. Chờ thêm thì vừa mất lịch vừa mất người.",
+       "cause": "timing"
+      },
+      {
+       "id": "b",
+       "text": "You raise it at the next team meeting, so that everything is in the open. You ask Linh to explain the comment and Omar to respond, and then the whole team agrees on how to give feedback from now on.",
+       "reason": "Đưa chuyện của hai người ra trước cả nhóm có thể làm Omar thu mình hơn.",
+       "cause": "role"
+      },
+      {
+       "id": "c",
+       "text": "You give the two late interviews to Priya, who has some time this week, and let Omar work on something else. This protects the schedule, and it gives both of them some distance until the project is over.",
+       "reason": "Giữ được lịch, nhưng vấn đề còn nguyên và Omar mất phần việc của mình.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "You talk to Omar and Linh separately today to hear how each of them sees it. Then the three of you agree on what useful interview notes should contain, and on new dates for the two late interviews."
+      }
+     ],
+     "answer": "d",
+     "seconds": 92,
+     "explain": "Nghe riêng từng người trước, rồi cùng thống nhất hai việc cụ thể: ghi chú thế nào là dùng được, và lịch mới."
+    },
+    {
+     "id": "g7",
+     "kind": "single",
+     "type": "Làm việc với khách hàng",
+     "text": "Week 3. Helen says: \"For me, success is 5% more riders by June.\" The budget must stay the same. Priya points out that free weekend tickets would reach 5%, but at a loss, and only for as long as the offer lasts. What do you do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You keep the target as Helen worded it, and compare all measures on riders gained by June. The final report shows the cost of each one, so that Helen can still turn down a measure that loses money.",
+       "reason": "Tôn trọng lời khách, nhưng để tới cuối mới lộ ra rằng thước đo và ngân sách mâu thuẫn.",
+       "cause": "timing"
+      },
+      {
+       "id": "b",
+       "text": "You suggest keeping the 5% target and adding two conditions: the gain fits the budget, and it lasts after any offer ends. This leaves fewer measures to choose from, so you ask Helen to agree first."
+      },
+      {
+       "id": "c",
+       "text": "You keep the target in the plan, and have the team drop any measure that loses money. This respects the budget and saves a meeting, and you explain the choice to Helen when you present the final list.",
+       "reason": "Kết quả hợp lý, nhưng nhóm tự đổi thước đo mà khách chưa biết.",
+       "cause": "role"
+      },
+      {
+       "id": "d",
+       "text": "You suggest replacing the target with yearly profit, and ask Helen to agree first. Profit is harder to raise with short offers, and one clear measure makes it easier to compare very different ideas.",
+       "reason": "Có hỏi Helen, nhưng bỏ mất mục tiêu tăng khách, là lý do của dự án.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "b",
+     "seconds": 92,
+     "explain": "Mục tiêu của khách vẫn giữ, chỉ thêm điều kiện để không đạt nó bằng cách có hại. Khách xác nhận trước khi nhóm so các biện pháp."
+    },
+    {
+     "id": "g8",
+     "kind": "single",
+     "type": "Làm việc với khách hàng",
+     "text": "Week 4. Helen has told all staff that some routes are under review. A drivers' representative stops you and asks: \"Are you here to cut our routes?\" No decision has been made. Helen has cleared you to explain the scope of the review and to ask staff for input. What do you say?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You say that you cannot discuss the project, and that all questions should go to Helen's office. This is the correct channel, and it avoids any risk that your words will be repeated in a different form.",
+       "reason": "Helen đã cho phép bạn nói về phạm vi rà soát và hỏi ý kiến, nên từ chối nói chỉ làm người ta lo thêm.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "You say that the five weakest routes are the ones most at risk, since they account for most of the fall. The drivers will respect an honest answer, and they can begin to prepare for what may happen.",
+       "reason": "Năm tuyến đó mất nhiều khách nhất, nhưng chưa ai đề xuất cắt. Đây là suy đoán.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "You say that there is nothing to worry about, and that the aim of the project is to bring riders back. You would like the drivers to stay calm, because the team still needs their help with the interviews.",
+       "reason": "Bạn chưa biết có tuyến nào bị cắt không, nên không thể trấn an như vậy.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "You say that some routes are under review and nothing has been decided. You explain what the team is looking at, and ask what the drivers see on those routes. Afterwards, you let Helen know about the conversation."
+      }
+     ],
+     "answer": "d",
+     "seconds": 92,
+     "explain": "Nói đúng điều đã công bố, nói rõ điều chưa quyết, hỏi thêm thông tin, và báo cho người tài trợ để không ai bị bất ngờ."
+    },
+    {
+     "id": "g9",
+     "kind": "single",
+     "type": "Làm việc với khách hàng",
+     "text": "Week 4. The head of marketing asks your team to redesign the company's app as well: \"It is a small job, and riders keep complaining about it.\" You have two weeks left and no spare time. Helen has asked to see any new request that competes with the agreed work. What do you do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You agree to do a light version of the redesign, since the app affects riders too. The team can fit it in by shortening the route analysis a little, and the head of marketing will support your final advice.",
+       "reason": "Cắt vào phần việc chính mà người tài trợ không biết.",
+       "cause": "role"
+      },
+      {
+       "id": "b",
+       "text": "You say no, because the team was hired to study ridership and the plan has been signed. If the marketing team would like help with the app, it can start a separate project once this one is finished.",
+       "reason": "Giữ được phạm vi, nhưng Helen đã dặn muốn xem những yêu cầu như vậy trước.",
+       "cause": "role"
+      },
+      {
+       "id": "c",
+       "text": "You ask Linh and Omar whether they would be willing to work on the app in the evenings. If they both agree, nothing in the plan has to move, and two parts of the client's company are satisfied.",
+       "reason": "Dồn việc cho nhóm để tránh một cuộc nói chuyện về phạm vi.",
+       "cause": "role"
+      },
+      {
+       "id": "d",
+       "text": "You thank them for the idea and say that it is outside the current plan. You then show Helen which parts of the work the redesign would delay, and leave the decision about the plan there."
+      }
+     ],
+     "answer": "d",
+     "seconds": 92,
+     "explain": "Người tài trợ là người đổi được kế hoạch. Việc của bạn là cho họ thấy cái giá của thay đổi."
+    },
+    {
+     "id": "g10",
+     "kind": "single",
+     "type": "Sắp thứ tự ưu tiên",
+     "text": "Week 4. In interviews on the five weakest routes, 60% of former riders name late buses as their reason for leaving, 15% name fares and 5% name the app. The budget covers one pilot on these five routes. Which do you recommend?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You recommend one pilot with better punctuality and lower fares together, judged by the change in riders. It covers the reasons given by three in four former riders, so it has the best chance of a gain.",
+       "reason": "Dễ có kết quả hơn, nhưng không biết điều nào có tác dụng, và ngân sách chỉ đủ cho một biện pháp.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "You recommend a punctuality pilot, judged by the change in riders on each route. It will take some weeks to show anything, but it tests whether the reason named most often is the real one."
+      },
+      {
+       "id": "c",
+       "text": "You recommend a fare pilot, judged by the change in riders on each route. Lower fares can start next week and are easy to reverse, so Helen would see a first result well before the end of the project.",
+       "reason": "Nhanh và dễ đảo ngược, nhưng chỉ 15% nêu lý do giá vé.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "d",
+       "text": "You recommend a punctuality pilot, judged by the share of buses that arrive on time. This can be measured from the first day, and it shows clearly whether the company has done what it promised.",
+       "reason": "Đúng biện pháp, nhưng xe đúng giờ chưa cho biết khách có quay lại không.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "b",
+     "seconds": 92,
+     "explain": "Lời kể trong phỏng vấn chưa chứng minh được tác dụng. Vì vậy thử đúng lý do được nêu nhiều nhất, và đo điều mình thật sự muốn: số khách."
+    },
+    {
+     "id": "g11",
+     "kind": "single",
+     "type": "Xử lý dữ liệu",
+     "text": "Week 5. Buses are now more punctual on all five routes. Riders are up on three routes, where a bus comes every 10 minutes. They are unchanged on the other two, where one comes every 40 minutes. Helen wants to tell staff about the pilot today. What do you advise?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You advise saying that punctuality is better on all five routes and riders are up on three. The message is less simple, but it can add that the team is looking into the two others."
+      },
+      {
+       "id": "b",
+       "text": "You advise waiting for one more month of data. Staff would then hear one firm message, and the team would have time to find out why riders have not come back on the two routes with long waits.",
+       "reason": "Chắc hơn, nhưng giữ lại kết quả đã có, trong khi Helen có thể nói đúng mức ngay hôm nay.",
+       "cause": "timing"
+      },
+      {
+       "id": "c",
+       "text": "You advise saying that riders are up on average across the five routes. The message is true, short and good for morale, and staff can read the result for each route in next month's full report.",
+       "reason": "Đúng về con số, nhưng che mất hai tuyến không đổi cho tới tháng sau.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "You advise saying that punctuality wins riders back only where buses are frequent. All five routes fit this pattern, and it gives staff a clear lesson, which the team can go on to test on more routes.",
+       "reason": "Năm tuyến khớp với ý này, nhưng chúng còn có thể khác nhau ở điểm khác. Đây mới là giả thuyết.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "a",
+     "seconds": 92,
+     "explain": "Nói đúng phần đã thấy, nói rõ phần chưa đạt, và chưa gọi lời giải thích là kết luận."
+    },
+    {
+     "id": "g12",
+     "kind": "single",
+     "type": "Xử lý dữ liệu",
+     "text": "Week 6. The final meeting is in two days and cannot be moved. Helen must decide only whether to extend the pilot, which can be reversed. Linh finds that a road closure near one of the three improved routes may have pushed drivers onto the bus. What do you do?",
+     "options": [
+      {
+       "id": "a",
+       "text": "You advise Helen not to extend the pilot yet, and suggest measuring the route again after the road has opened. Waiting costs little, and the decision would then rest on three routes without any doubt.",
+       "reason": "Quyết định này đảo ngược được, và hai tuyến còn lại vẫn là bằng chứng.",
+       "cause": "timing"
+      },
+      {
+       "id": "b",
+       "text": "You compare the results with and without that route, and check whether the advice still holds. In the meeting, you show both, although this makes the evidence look weaker than before."
+      },
+      {
+       "id": "c",
+       "text": "You base the advice on the two other routes only, and leave the third one out of the slides. The remaining evidence is clean, and the meeting can stay with the decision instead of a side question.",
+       "reason": "Bằng chứng sạch hơn, nhưng Helen đã biết có ba tuyến và cần được nghe vì sao còn hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "You keep the three routes as they are, since nobody can show how much the closure mattered. You ask Linh to prepare a short answer, so that the team is ready if somebody raises it in the meeting.",
+       "reason": "Có chuẩn bị, nhưng biết điểm yếu mà chờ người khác hỏi thì dễ mất lòng tin.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 92,
+     "explain": "Xem kết luận có đứng vững khi thiếu tuyến đó không, rồi cho người quyết định thấy cả hai cách tính."
+    },
+    {
+     "id": "g13",
+     "kind": "single",
+     "type": "Làm việc với khách hàng",
+     "text": "Week 6. Without the affected route, two routes still support your advice. Both have a bus every 10 minutes. The two routes with a bus every 40 minutes gained no riders. You have one minute to open the final meeting. Which opening do you choose?",
+     "options": [
+      {
+       "id": "a",
+       "text": "\"We tested punctuality on five routes over several weeks. Riders rose on three, but a road closure may explain one of them. We will take you through each route, and then come to our recommendation.\"",
+       "reason": "Trung thực và đủ dữ kiện, nhưng hết một phút mà người nghe chưa biết nên làm gì.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "\"Extend the punctuality work to other frequent routes first. Riders rose on two such routes after buses became punctual. On infrequent routes we saw no gain, so test shorter waits there.\""
+      },
+      {
+       "id": "c",
+       "text": "\"Extend the punctuality work to all 60 routes, and review the results in June. Riders rose on two routes after buses became punctual, and late buses are the reason that former riders name most often.\"",
+       "reason": "Rõ và có mốc xem lại, nhưng bỏ qua việc hai tuyến ít chuyến không tăng khách.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "\"Start with shorter waits on infrequent routes, where punctuality alone brought no gain. Riders already rose on two frequent routes, so the larger opportunity is now in the rest of the network.\"",
+       "reason": "Đặt điều chưa thử lên trước điều đã có bằng chứng, và chưa có số nào về cơ hội lớn hơn.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "b",
+     "seconds": 92,
+     "explain": "Nói việc cần làm trước, rồi bằng chứng, rồi giới hạn và bước tiếp theo. Lời khuyên chỉ rộng bằng bằng chứng."
+    }
+   ]
+  }
+ ]
+}

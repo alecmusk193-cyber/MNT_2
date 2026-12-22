@@ -9,7 +9,9 @@ import donSai from './mt-don-sai.json' with { type: 'json' };
 import hatNang from './mt-hat-nang.json' with { type: 'json' };
 import bainTestGorilla from './thi/bain-testgorilla.json' with { type: 'json' };
 import caseyKhoLanh from './thi/casey-kho-lanh.json' with { type: 'json' };
-import mckinseySolve from './thi/mckinsey-solve.json' with { type: 'json' };
+import solveDamLay from './thi/solve-dam-lay.json' with { type: 'json' };
+import solveDao from './thi/solve-dao.json' with { type: 'json' };
+import solveLab from './thi/solve-lab.json' with { type: 'json' };
 import mtTongHop from './thi/mt-tong-hop.json' with { type: 'json' };
 import lamQuen from './thi/lam-quen.json' with { type: 'json' };
 
@@ -26,7 +28,7 @@ function prepare(raw: unknown): Mission {
 
 export const MISSIONS: Mission[] = [hatNang, donSai, mayTrang, khachSan].map(prepare);
 /** Đề trong phòng thi, theo thứ tự hiện ra. */
-export const EXAMS = [lamQuen, mtTongHop, caseyKhoLanh, bainTestGorilla, mckinseySolve].map((e) => ({ ...(e as unknown as Exam), ...EXAM_RULES[e.id], exhibits: (e.exhibits as Exhibit[]).map((x) => ({ ...x, short: EXHIBIT_SHORT[`${e.id}.${x.id}`] })) }));
+export const EXAMS = [lamQuen, mtTongHop, solveDamLay, solveDao, solveLab, caseyKhoLanh, bainTestGorilla].map((e) => ({ ...(e as unknown as Exam), ...EXAM_RULES[e.id], exhibits: (e.exhibits as Exhibit[]).map((x) => ({ ...x, short: x.short ?? EXHIBIT_SHORT[`${e.id}.${x.id}`] })) }));
 export const EXAM_PRACTICE = EXAMS.map(practiceExam);
 export const EXAM_DRILLS = drillExams(EXAMS);
 /** Mọi thứ mở được trong phòng thi. */

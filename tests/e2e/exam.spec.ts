@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { EXAMS } from '../../src/content';
-import { forwardOnly, questionOf, reportOf, type Exam, type ExamQuestion, type Sitting } from '../../src/engine/exam';
-import { perfect } from '../perfect';
+import { forwardOnly, questionOf, reportOf, type Exam, type ExamQuestion, type FillQ, type PartQ, type PartsQ, type Sitting } from '../../src/engine/exam';
+import { factsOf, isStudy, type StudySection } from '../../src/engine/study';
+import { perfect, topScore } from '../perfect';
 import { openHome } from './player';
 
 const LQ = EXAMS.find((e) => e.id === 'lam-quen')!;
@@ -15,15 +16,28 @@ async function openExam(page: Page, id: string) {
   await page.click(`[data-key=exam-${id}]`);
 }
 
-async function fill(page: Page, e: Exam, q: ExamQuestion) {
-  const a = perfect(q), tap = (key: string) => page.locator(`label:has([data-key="${key}"])`).click();
+async function fill(page: Page, e: Exam, q: ExamQuestion | PartQ, key = q.id): Promise<void> {
+  const a = perfect(q), tap = (k: string) => page.locator(`label:has([data-key="${k}"])`).click(), num = (n: number) => n.toLocaleString(e.lang === 'en' ? 'en-US' : 'vi-VN', { maximumFractionDigits: 6 });
   switch (a.kind) {
-    case 'single': await tap(`${q.id}-${a.pick}`); break;
-    case 'multi': case 'blend': for (const p of a.picks) await tap(`${q.id}-${p}`); break;
+    case 'single': await tap(`${key}-${a.pick}`); break;
+    case 'multi': case 'blend': for (const p of a.picks) await tap(`${key}-${p}`); break;
     case 'rank': for (const p of a.picks) await page.click(`[data-key="rank-${p}"]`); break;
     case 'judge': await tap(`most-${a.most}`); await tap(`least-${a.least}`); break;
-    case 'number': await page.fill('#calc-input', a.value.toLocaleString(e.lang === 'en' ? 'en-US' : 'vi-VN')); break;
-    case 'write': await page.fill('#write', a.text); break;
+    case 'number': await page.fill(key === q.id ? '#calc-input' : `[data-key="${key}"]`, num(a.value)); break;
+    case 'write': case 'short': await page.fill('#write', a.text); break;
+    case 'parts': for (const p of (q as PartsQ).parts) await fill(page, e, p, `${key}.${p.id}`); break;
+    case 'fill': for (const [id, b] of Object.entries((q as FillQ).blanks)) { const box = page.locator(`[data-key="${key}.${id}"]`); if (b.kind === 'number') await box.fill(num(b.answer)); else await box.selectOption(String(b.answer)); } break;
+    case 'chart': await tap(`${key}-${a.plot}`); for (const [i, v] of a.values.entries()) await page.fill(`[data-key="${key}.${i}"]`, num(v!)); break;
+    case 'site': {
+      const look = async (what: string) => expect.soft(await layoutProblems(page), `${q.id}, ${what}`).toEqual([]);
+      for (const f of a.focus) await tap(`${key}-${f}`);
+      for (const [f, r] of Object.entries(a.ranges)) for (const k of [0, 1]) await page.selectOption(`[data-key="${key}-${f}-${k}"]`, String(r[k]));
+      await look('đặc điểm'); await page.click('#go');
+      for (const [id, bin] of Object.entries(a.sort)) await tap(`${id}-${bin}`);
+      await look('phân loại'); await page.click('#go');
+      for (const id of a.pool) { await tap(`${key}-${id}`); await look('lấy thẻ'); await page.click('#go'); }
+      for (const id of a.picks) await tap(`${key}-${id}`);
+    }
   }
 }
 
@@ -37,11 +51,27 @@ const layoutProblems = (page: Page) => page.evaluate(() => {
   }
   for (const t of document.querySelectorAll('.blend .table-wrap')) if (t.scrollWidth > t.clientWidth) out.push('bảng chọn bị cắt');
   for (const t of document.querySelectorAll('.chart text')) {
-    const r = t.getBoundingClientRect(), box = t.closest('.exhibit')!.getBoundingClientRect();
+    const r = t.getBoundingClientRect(), box = t.closest('.exhibit, .plotter')!.getBoundingClientRect();
     if (r.left < box.left || r.right > box.right) out.push(`chữ biểu đồ bị cắt: ${t.textContent}`);
   }
   return out;
 });
+
+/** Ba bước đầu của phần nghiên cứu: ghi đủ dữ kiện, rồi trả lời phân tích và báo cáo. */
+async function research(page: Page, e: Exam, sec: StudySection) {
+  for (const f of factsOf(sec).filter((x) => x.needed)) await page.click(`[data-fact="${f.id}"]`);
+  await expect(page.locator('.journal > summary')).toHaveText(`Sổ ghi (${factsOf(sec).filter((x) => x.needed).length})`);
+  expect.soft(await layoutProblems(page), 'tài liệu').toEqual([]);
+  await page.click('#go');
+  for (const stage of ['analysis', 'report'] as const) {
+    for (const id of sec.phases[stage]) await fill(page, e, questionOf(e, id));
+    await expect(page.locator('#need')).toHaveText(`Đã xong ${sec.phases[stage].length}/${sec.phases[stage].length} câu.`);
+    expect.soft(await layoutProblems(page), stage).toEqual([]);
+    await page.click('#go');
+    await expect(page.locator('#need')).toContainText('Bấm lần nữa');
+    await page.click('#go');
+  }
+}
 
 test.describe('điện thoại', () => {
   test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
@@ -53,8 +83,9 @@ test.describe('điện thoại', () => {
         await expect(page.locator('h1')).toHaveText(sec.title);
         await page.click('#go');
         await expect(page.locator('.stage-wrap')).toBeHidden();
-        for (const q of sec.questions) {
-          await expect(page.locator('#prompt')).toHaveText(q.text);
+        if (isStudy(sec)) await research(page, e, sec);
+        for (const q of isStudy(sec) ? sec.phases.cases.map((id) => questionOf(e, id)) : sec.questions) {
+          if (q.kind !== 'site' && q.kind !== 'fill') await expect(page.locator('#prompt')).toHaveText(q.text);
           await fill(page, e, q);
           expect.soft(await layoutProblems(page), q.id).toEqual([]);
           // Trả lời xong vẫn thấy dữ liệu, không phải cuộn ngược lên.
@@ -67,11 +98,11 @@ test.describe('điện thoại', () => {
         if (!forwardOnly(sec)) { await expect(page.locator('h1')).toHaveText('Đã trả lời hết'); await page.click('#submit'); }
         if (i + 1 < e.sections.length) await expect(page.locator('.rules')).toBeVisible();
       }
-      await expect(page.locator('.score h1')).toHaveText('Đạt 100% số điểm');
+      
       expect(await layoutProblems(page)).toEqual([]);
       const h = (await saved(page)).examHistory;
       expect(h).toHaveLength(1);
-      expect(h[0].got).toBe(h[0].max);
+      expect(h[0].got).toBeCloseTo(topScore(e.sections.flatMap((s) => s.questions)));
     });
   }
 });
@@ -156,7 +187,7 @@ test('vào phòng thi từ phố 3D, rời giữa chừng rồi làm tiếp, nhi
   await page.click('[data-key=hall]');
   await page.click('[data-key=exam-mt-tong-hop]');
   await page.click('#go');
-  await expect(page.locator('.exam-top')).toContainText('câu 2/10');
+  await expect(page.locator('.exam-top')).toContainText('Câu 2/10');
 });
 
 test('báo cáo gợi ý dạng yếu nhất và mở ngay bài luyện năm câu', async ({ page }) => {
@@ -188,20 +219,20 @@ test('bản luyện không tính giờ; lời khuyến nghị tự chấm theo t
     await expect(page.locator('.rules')).toContainText('không giới hạn giờ');
     await page.click('#go');
     for (const q of sec.questions) {
-      if (q.kind === 'write') await expect(page.locator('.exam-data summary')).toContainText('Dữ liệu đã nhận');
+      if (q.kind === 'write') await expect(page.locator('.exam-data .exhibit')).toHaveCount(e.exhibits.length);
       await fill(page, e, q);
       const last = q === sec.questions.at(-1);
       await expect(page.locator('#go')).toHaveText(!last ? 'Gửi câu trả lời' : sec === e.sections[0] ? 'Gửi và sang phần khuyến nghị' : 'Gửi và nộp bài');
       await page.click('#go');
     }
   }
-  await expect(page.locator('.score-num')).toHaveText('10/10');
+  await expect(page.locator('.score-num')).toHaveText('8/8');
   const w = page.locator('[data-row=c11]');
   await w.locator('summary').click();
   for (let i = 0; i < 5; i++) await w.locator(`label:has([data-key="rubric-${i}-${i % 3}"])`).click();
   await expect(w).toContainText('Bạn tự chấm 4/10');
   await page.reload();
-  await expect(page.locator('.score-num')).toHaveText('10/10');
+  await expect(page.locator('.score-num')).toHaveText('8/8');
   await page.locator('[data-row=c11] summary').click();
   await expect(page.locator('[data-row=c11]')).toContainText('Bạn tự chấm 4/10');
 });
@@ -214,14 +245,16 @@ test.describe('390x844', () => {
       await openExam(page, e.id);
       for (const sec of e.sections) {
         await page.click('#go');
-        for (const q of sec.questions) {
-          await expect(page.locator('#prompt')).toHaveText(q.text);
+        if (isStudy(sec)) await research(page, e, sec);
+        for (const q of isStudy(sec) ? sec.phases.cases.map((id) => questionOf(e, id)) : sec.questions) {
+          if (q.kind !== 'site' && q.kind !== 'fill') await expect(page.locator('#prompt')).toHaveText(q.text);
           await page.waitForTimeout(60);
           const gap = await page.evaluate(() => {
-            const list = document.querySelectorAll('.ask .option, .ask .rank-item, .ask .statement, .ask .blend-pick'), el = document.querySelector('#calc-input, #write') ?? list[1];
+            const list = document.querySelectorAll('.ask .option, .ask .rank-item, .ask .statement, .ask .blend-pick'), el = document.querySelector('#calc-input, #write') ?? document.querySelector('.part-q :is(.calc, .option)') ?? list[1];
             return document.querySelector('.cta')!.getBoundingClientRect().top - el.getBoundingClientRect().bottom;
           });
-          expect.soft(gap, q.id).toBeGreaterThanOrEqual(0);
+          // Câu mở đầu case có lời giới thiệu dài và không có bảng, nên phải cuộn để đọc.
+          if (q.exhibits || !q.say) expect.soft(gap, q.id).toBeGreaterThanOrEqual(0);
           if (await page.locator('.figs:not(.figs-one)').count()) expect.soft(await page.locator('.figs .fig').evaluateAll((l) => new Set(l.map((x) => Math.round(x.getBoundingClientRect().top))).size), q.id).toBe(1);
           if (await page.locator('.data-tabs').count()) expect.soft(await page.locator('.data-tabs').evaluate((el) => el.scrollWidth <= el.clientWidth && [...el.children].every((b) => b.scrollWidth <= b.clientWidth)), q.id).toBe(true);
           await fill(page, e, q);

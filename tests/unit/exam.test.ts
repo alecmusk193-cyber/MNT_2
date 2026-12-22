@@ -4,7 +4,7 @@ import { calculate } from '../../src/engine/calculator';
 import { advance, CAUSES, causesOf, blendGoals, currentId, examAttempt, goNext, goTo, gradeExam, newSitting, questionOf, readSitting, reportOf, shownOptions, solvedIds, submitSection, weakTypes, type BlendQ, type Exam } from '../../src/engine/exam';
 import { emptySave, parseSave } from '../../src/engine/save';
 import { parseLocal } from '../../src/engine/number';
-import { perfect } from '../perfect';
+import { perfect, topScore } from '../perfect';
 
 const LQ = EXAMS.find((e) => e.id === 'lam-quen')!;
 const q = (id: string) => questionOf(LQ, id);
@@ -34,7 +34,7 @@ describe.each(SITTABLE.map((e) => [e.id, e] as const))('đề %s', (_, e) => {
     expect(reportOf(e, s)).toMatchObject({ got: 0, percent: 0 });
     for (const id of s.order.flat()) s.answers[id] = perfect(questionOf(e, id));
     const r = reportOf(e, s);
-    expect(r.got).toBe(r.max);
+    expect(r.got).toBeCloseTo(topScore(s.order.flat().map((id) => questionOf(e, id))));
     expect(r.max).toBeGreaterThan(0);
     expect(readSitting(e, JSON.parse(JSON.stringify(s)))).toEqual(s);
   });

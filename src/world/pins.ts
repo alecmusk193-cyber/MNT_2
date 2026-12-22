@@ -1,4 +1,5 @@
 import { h } from '../ui/dom';
+import { icon } from '../ui/icons';
 import type { Pin } from './view';
 
 /** Ghim là nút HTML thật nên bấm được bằng chuột, cảm ứng và bàn phím ở cả hai bản. */
@@ -20,9 +21,9 @@ export class PinLayer {
         this.els.set(p.id, el);
         this.root.append(el);
       }
-      el.className = `pin pin-${p.state}`;
+      el.className = `pin pin-${p.state} ${p.icon ? 'has-icon' : ''}`;
       el.disabled = !p.onPick;
-      el.replaceChildren(...(p.badge ? [h('span', { class: 'pin-badge' }, p.badge)] : []), h('span', { class: 'pin-label' }, p.label));
+      el.replaceChildren(...(p.badge ? [h('span', { class: 'pin-badge' }, p.badge)] : []), ...(p.icon ? [icon(p.icon)] : []), h('span', { class: 'pin-label' }, p.label));
     }
   }
 

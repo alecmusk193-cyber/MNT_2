@@ -1,4 +1,4 @@
-import type { SiteId } from '../world/layout';
+import { scoreMission } from './engine';
 import type { Answers, Mission } from './types';
 
 export interface Run {
@@ -11,62 +11,133 @@ export interface Run {
   done: boolean;
   seconds: number;
 }
-export interface Save {
-  version: 1;
-  runs: Partial<Record<SiteId, Run>>;
-  best: Partial<Record<SiteId, number>>;
-  view?: '3d' | '2d';
-  /** Nhiệm vụ đang mở, để tải lại trang là về đúng chỗ. */
-  active?: SiteId;
+
+/** Lượt luyện từ giữa màn. Không ghi vào điểm cao nhất hay lịch sử. */
+export interface Practice {
+  mission: string; from: number; before: number; run: Run;
+  /** Vừa thử xong bước "from", đang chọn thử tiếp hay chơi tới cuối. */
+  pause?: boolean;
 }
 
-const KEY = 'mnt2.save.v1';
-export const emptySave = (): Save => ({ version: 1, runs: {}, best: {} });
+export interface Attempt { mission: string; at: number; total: number; seconds: number; criteria: Record<string, number> }
+
+export interface DrillStat { right: number; seen: number; /** Mã câu trả lời sai lần gần nhất, lần sau hỏi lại trước. */ missed: string[] }
+
+export interface Settings {
+  text: 0 | 1 | 2;
+  /** null: theo cài đặt của máy. */
+  calm: boolean | null;
+  sound: boolean;
+  /** Mẹo đã đọc, theo loại bước. */
+  tips: string[];
+  tipsOff: boolean;
+}
+
+export interface Save {
+  version: 2;
+  runs: Record<string, Run>;
+  best: Record<string, number>;
+  history: Attempt[];
+  practice?: Practice;
+  drills: Record<string, DrillStat>;
+  settings: Settings;
+  view?: '3d' | '2d';
+  /** Màn đang mở, để tải lại trang là về đúng chỗ. */
+  active?: string;
+  practising?: boolean;
+}
+
+const KEY = 'mnt2.save.v2';
+const OLD_KEY = 'mnt2.save.v1';
+const HISTORY_MAX = 40;
+
+export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false } });
 export const newRun = (seed = Math.floor(Math.random() * 2 ** 31)): Run => ({ seed, index: 0, answers: {}, committed: false, done: false, seconds: 0 });
 
-const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+type Obj = Record<string, unknown>;
+const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
+const obj = (x: unknown): Obj => (isObj(x) ? x : {});
 const isList = (x: unknown): x is string[] => Array.isArray(x) && x.every((v) => typeof v === 'string');
+const isNum = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 
+/** Câu trả lời còn dùng được với nội dung hiện tại không: đúng loại, và mọi mã đều còn tồn tại. */
 function validAnswer(m: Mission, id: string, a: unknown): boolean {
-  if (!isObj(a) || m.steps.find((s) => s.id === id)?.kind !== a.kind) return false;
-  switch (a.kind) {
-    case 'talk': return a.option === undefined || typeof a.option === 'string';
-    case 'decide': return typeof a.option === 'string';
-    case 'inspect': return isList(a.opened);
-    case 'rank': return isList(a.order);
-    case 'calc': return typeof a.value === 'number';
-    case 'classify': return isObj(a.put);
-    case 'recommend': return typeof a.conclusion === 'string' && typeof a.next === 'string' && isList(a.evidence);
-    default: return false;
+  const s = m.steps.find((x) => x.id === id);
+  if (!s || !isObj(a) || s.kind !== a.kind) return false;
+  const known = (list: { id: string }[], ids: unknown[]) => ids.every((x) => x === '' || list.some((o) => o.id === x));
+  switch (s.kind) {
+    case 'talk': return a.option === undefined || known(s.choice?.options ?? [], [a.option]);
+    case 'decide': return known(s.options, [a.option]);
+    case 'inspect': return isList(a.opened) && known(s.items, a.opened);
+    case 'rank': return isList(a.order) && known(s.items, a.order);
+    case 'calc': return isNum(a.value);
+    case 'classify': return isObj(a.put) && known(s.items, Object.keys(a.put)) && known(s.bins, Object.values(a.put));
+    case 'recommend':
+      return known(s.conclusions.options, [a.conclusion]) && known(s.next.options, [a.next]) && isList(a.evidence) && known(s.evidence.cards, a.evidence)
+        && (a.assumption === undefined || known(s.assumption?.options ?? [], [a.assumption]));
   }
 }
 
-/** Đọc bản lưu; lượt chơi hỏng hoặc không khớp nhiệm vụ thì bỏ riêng lượt đó. */
+function readRun(m: Mission, r: unknown): Run | null {
+  if (!isObj(r) || !isObj(r.answers) || !isNum(r.index) || !m.steps[r.index]) return null;
+  if (!Object.entries(r.answers).every(([id, a]) => validAnswer(m, id, a))) return null;
+  return { seed: Number(r.seed) || 1, index: r.index, answers: r.answers as Answers, committed: r.committed === true, done: r.done === true, seconds: Number(r.seconds) || 0 };
+}
+
+export function attemptOf(m: Mission, run: Run, at: number): Attempt {
+  const r = scoreMission(m, run.answers);
+  return { mission: m.id, at, total: r.total, seconds: run.seconds, criteria: Object.fromEntries(r.criteria.map((c) => [c.id, c.points])) };
+}
+
+export function addAttempt(s: Save, a: Attempt) {
+  s.history = [...s.history, a].slice(-HISTORY_MAX);
+  s.best[a.mission] = Math.max(a.total, s.best[a.mission] ?? 0);
+}
+
+/** Đọc bản lưu bản 1 hoặc 2. Phần nào hỏng hoặc không khớp nhiệm vụ thì bỏ riêng phần đó. */
 export function parseSave(raw: string | null, missions: Mission[]): Save {
   const save = emptySave();
   if (!raw) return save;
   let d: unknown;
   try { d = JSON.parse(raw); } catch { return save; }
-  if (!isObj(d) || d.version !== 1) return save;
+  if (!isObj(d) || (d.version !== 1 && d.version !== 2)) return save;
+  const old = d.version === 1;
   if (d.view === '2d' || d.view === '3d') save.view = d.view;
+
   for (const m of missions) {
-    const best = isObj(d.best) ? d.best[m.site] : undefined;
-    if (typeof best === 'number') save.best[m.site] = best;
-    const r = isObj(d.runs) ? d.runs[m.site] : undefined;
-    if (!isObj(r) || !isObj(r.answers) || typeof r.index !== 'number' || !m.steps[r.index]) continue;
-    if (!Object.entries(r.answers).every(([id, a]) => validAnswer(m, id, a))) continue;
-    save.runs[m.site] = {
-      seed: Number(r.seed) || 1, index: r.index, answers: r.answers as Answers,
-      committed: r.committed === true, done: r.done === true, seconds: Number(r.seconds) || 0,
-    };
+    // Bản 1 chỉ có một nhiệm vụ mỗi hướng và ghi theo tên hướng.
+    if (old && missions.find((x) => x.site === m.site) !== m) continue;
+    const key = old ? m.site : m.id;
+    const best = obj(d.best)[key];
+    if (isNum(best)) save.best[m.id] = best;
+    const run = readRun(m, obj(d.runs)[key]);
+    if (!run) continue;
+    save.runs[m.id] = run;
+    if (d.active === key) save.active = m.id;
+    if (old && run.done) addAttempt(save, attemptOf(m, run, 0));
   }
-  const active = missions.find((m) => m.site === d.active)?.site;
-  if (active && save.runs[active]) save.active = active;
+  if (old) return save;
+
+  if (Array.isArray(d.history)) {
+    save.history = d.history.filter((h): h is Attempt => isObj(h) && missions.some((m) => m.id === h.mission) && isNum(h.at) && isNum(h.total) && isNum(h.seconds) && isObj(h.criteria) && Object.values(h.criteria).every(isNum)).slice(-HISTORY_MAX);
+  }
+  for (const [k, v] of Object.entries(obj(d.drills))) if (isObj(v) && isNum(v.right) && isNum(v.seen) && isList(v.missed)) save.drills[k] = { right: v.right, seen: v.seen, missed: v.missed };
+  const st = obj(d.settings);
+  save.settings = {
+    text: st.text === 1 || st.text === 2 ? st.text : 0, calm: typeof st.calm === 'boolean' ? st.calm : null,
+    sound: st.sound === true, tips: isList(st.tips) ? st.tips : [], tipsOff: st.tipsOff === true,
+  };
+  const p = obj(d.practice), pm = missions.find((m) => m.id === p.mission);
+  const prun = pm && readRun(pm, p.run);
+  if (pm && prun && isNum(p.from) && isNum(p.before)) {
+    save.practice = { mission: pm.id, from: p.from, before: p.before, run: prun, ...(p.pause === true && { pause: true }) };
+    if (d.practising === true && d.active === pm.id) { save.practising = true; save.active = pm.id; }
+  }
   return save;
 }
 
 export function loadSave(missions: Mission[]): Save {
-  try { return parseSave(localStorage.getItem(KEY), missions); } catch { return emptySave(); }
+  try { return parseSave(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY), missions); } catch { return emptySave(); }
 }
 
 /** Trả về false khi trình duyệt chặn lưu, để giao diện báo cho người chơi. */

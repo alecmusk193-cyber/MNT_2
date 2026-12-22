@@ -1,0 +1,919 @@
+{
+ "id": "luyen-nhanh",
+ "version": 2,
+ "reviewed": false,
+ "disclaimer": "Tình huống và số liệu đều là hư cấu.",
+ "bins": [
+  {
+   "id": "fact",
+   "label": "Đã có bằng chứng"
+  },
+  {
+   "id": "hypothesis",
+   "label": "Còn là giả thuyết"
+  },
+  {
+   "id": "contradicted",
+   "label": "Dữ liệu không ủng hộ"
+  }
+ ],
+ "sets": [
+  {
+   "id": "math",
+   "title": "Tính nhanh",
+   "about": "Phép tính kinh doanh hay gặp, mỗi câu một bẫy.",
+   "questions": [
+    {
+     "id": "m01",
+     "level": 1,
+     "skill": "numbers",
+     "text": "Tháng trước có 240 đơn, tháng này 300 đơn. Số đơn tăng bao nhiêu phần trăm?",
+     "unit": "%",
+     "answer": 25,
+     "accept": [
+      25,
+      25
+     ],
+     "explain": "Tăng 60 đơn, chia cho mốc cũ 240, được 25%.",
+     "wrong": [
+      {
+       "value": 20,
+       "tolerance": 0.1,
+       "reason": "Bạn chia cho 300. Câu này so với tháng trước, nên chia cho 240."
+      },
+      {
+       "value": 60,
+       "tolerance": 0,
+       "reason": "60 là số đơn tăng thêm, chưa đổi ra phần trăm."
+      }
+     ],
+     "topic": "Tăng trưởng"
+    },
+    {
+     "id": "m02",
+     "level": 2,
+     "skill": "numbers",
+     "text": "Tỷ lệ giao trễ giảm từ 8% xuống 6%. So với mức cũ, tỷ lệ này đã giảm bao nhiêu phần trăm?",
+     "unit": "%",
+     "answer": 25,
+     "accept": [
+      25,
+      25
+     ],
+     "explain": "Giảm 2 điểm phần trăm. So với mốc 8% thì 2 chia 8 là 25%.",
+     "wrong": [
+      {
+       "value": 2,
+       "tolerance": 0,
+       "reason": "2 là số điểm phần trăm. Câu hỏi so với mức cũ, nên lấy 2 chia 8."
+      },
+      {
+       "value": 33.3,
+       "tolerance": 0.5,
+       "reason": "Bạn chia cho mức mới 6%. Mốc so sánh là mức cũ 8%."
+      }
+     ],
+     "topic": "Phần trăm và điểm phần trăm"
+    },
+    {
+     "id": "m03",
+     "level": 1,
+     "skill": "numbers",
+     "text": "Một món bán 50 nghìn đồng, giá vốn 35 nghìn. Biên lãi gộp trên giá bán là bao nhiêu phần trăm?",
+     "unit": "%",
+     "answer": 30,
+     "accept": [
+      30,
+      30
+     ],
+     "explain": "Lãi gộp 15 nghìn, chia giá bán 50 nghìn, được 30%.",
+     "wrong": [
+      {
+       "value": 42.9,
+       "tolerance": 0.5,
+       "reason": "Bạn chia cho giá vốn, đó là tỷ lệ cộng thêm vào vốn. Biên lãi chia cho giá bán."
+      },
+      {
+       "value": 15,
+       "tolerance": 0,
+       "reason": "15 là số tiền lãi gộp, tính bằng nghìn đồng. Chia cho 50 để ra phần trăm."
+      },
+      {
+       "value": 70,
+       "tolerance": 0,
+       "reason": "70% là phần giá vốn. Phần còn lại, 30%, mới là lãi gộp."
+      }
+     ],
+     "topic": "Biên lãi gộp"
+    },
+    {
+     "id": "m04",
+     "level": 2,
+     "skill": "numbers",
+     "text": "Quán tốn 36 triệu đồng chi phí cố định mỗi tháng. Mỗi ly bán 60 nghìn, tốn 40 nghìn nguyên liệu. Bán bao nhiêu ly thì hoà vốn?",
+     "unit": "ly",
+     "answer": 1800,
+     "accept": [
+      1800,
+      1800
+     ],
+     "explain": "Mỗi ly góp 20 nghìn. 36 triệu chia 20 nghìn là 1.800 ly.",
+     "wrong": [
+      {
+       "value": 600,
+       "tolerance": 0,
+       "reason": "Bạn chia cho giá bán. Phải trừ 40 nghìn nguyên liệu trước, mỗi ly chỉ góp 20 nghìn."
+      },
+      {
+       "value": 900,
+       "tolerance": 0,
+       "reason": "Bạn chia cho tiền nguyên liệu. Cần chia cho phần góp mỗi ly, 20 nghìn."
+      }
+     ],
+     "topic": "Hoà vốn"
+    },
+    {
+     "id": "m05",
+     "level": 2,
+     "skill": "numbers",
+     "text": "Cửa hàng A có 200 khách, mỗi người chi 90 nghìn. Cửa hàng B có 300 khách, mỗi người chi 60 nghìn. Tính chung, mỗi khách chi bao nhiêu nghìn đồng?",
+     "unit": "nghìn đồng",
+     "answer": 72,
+     "accept": [
+      72,
+      72
+     ],
+     "explain": "Tổng 18 cộng 18 là 36 triệu, chia 500 khách được 72 nghìn.",
+     "wrong": [
+      {
+       "value": 75,
+       "tolerance": 0,
+       "reason": "Bạn lấy trung bình của 90 và 60. Cửa hàng B đông khách hơn nên kéo con số xuống 72."
+      }
+     ],
+     "topic": "Trung bình có trọng số"
+    },
+    {
+     "id": "m06",
+     "level": 3,
+     "skill": "numbers",
+     "text": "Món hàng bán 100 nghìn, vốn 60 nghìn. Nếu giảm giá 10%, số lượng bán phải tăng bao nhiêu phần trăm để giữ nguyên tổng lãi? Làm tròn một chữ số thập phân.",
+     "unit": "%",
+     "answer": 33.3,
+     "accept": [
+      33,
+      33.4
+     ],
+     "explain": "Lãi mỗi món từ 40 còn 30 nghìn. 40 chia 30 là 1,333, tức phải bán thêm khoảng 33,3%.",
+     "wrong": [
+      {
+       "value": 10,
+       "tolerance": 0,
+       "reason": "Giảm giá 10% nhưng lãi mỗi món giảm tới 25%, nên bán thêm 10% là chưa đủ."
+      },
+      {
+       "value": 25,
+       "tolerance": 0,
+       "reason": "25% là mức giảm của lãi mỗi món. 40 chia 30 là 1,33 lần số lượng cũ, tức tăng 33,3%."
+      }
+     ],
+     "topic": "Giảm giá"
+    },
+    {
+     "id": "m07",
+     "level": 1,
+     "skill": "numbers",
+     "text": "Một máy làm xong một sản phẩm trong 45 giây. Ca chạy 7,5 giờ liên tục làm được bao nhiêu sản phẩm?",
+     "unit": "sản phẩm",
+     "answer": 600,
+     "accept": [
+      600,
+      600
+     ],
+     "explain": "7,5 giờ là 27.000 giây, chia 45 được 600.",
+     "wrong": [
+      {
+       "value": 640,
+       "tolerance": 0,
+       "reason": "Bạn tính cho 8 giờ. Ca này chỉ chạy 7,5 giờ."
+      },
+      {
+       "value": 10,
+       "tolerance": 0,
+       "reason": "10 là kết quả của 7,5 giờ đổi ra 450 phút rồi chia 45. Cần đổi ra giây."
+      }
+     ],
+     "topic": "Công suất"
+    },
+    {
+     "id": "m08",
+     "level": 1,
+     "skill": "numbers",
+     "text": "Có 2.000 khách ghé, 15% thử đồ, và 40% số người thử thì mua. Có bao nhiêu khách mua?",
+     "unit": "khách",
+     "answer": 120,
+     "accept": [
+      120,
+      120
+     ],
+     "explain": "2.000 nhân 15% là 300 người thử, nhân 40% là 120 người mua.",
+     "wrong": [
+      {
+       "value": 800,
+       "tolerance": 0,
+       "reason": "Bạn lấy 40% của tất cả khách ghé. 40% chỉ tính trên 300 người đã thử."
+      },
+      {
+       "value": 1100,
+       "tolerance": 0,
+       "reason": "Hai tỷ lệ nối tiếp nhau nên phải nhân, không cộng."
+      },
+      {
+       "value": 300,
+       "tolerance": 0,
+       "reason": "300 mới là số người thử đồ."
+      }
+     ],
+     "topic": "Phễu bán hàng"
+    },
+    {
+     "id": "m09",
+     "level": 2,
+     "skill": "numbers",
+     "text": "Sau khi giảm 20%, đôi giày còn 240 nghìn đồng. Giá trước khi giảm là bao nhiêu nghìn đồng?",
+     "unit": "nghìn đồng",
+     "answer": 300,
+     "accept": [
+      300,
+      300
+     ],
+     "explain": "240 là 80% của giá cũ. 240 chia 0,8 là 300.",
+     "wrong": [
+      {
+       "value": 288,
+       "tolerance": 0,
+       "reason": "Bạn cộng lại 20% của 240. Mức giảm 20% tính trên giá cũ, nên phải chia cho 0,8."
+      }
+     ],
+     "topic": "Tính ngược"
+    },
+    {
+     "id": "m10",
+     "level": 2,
+     "skill": "numbers",
+     "text": "Doanh số tăng 10% trong tháng 1 rồi giảm 10% trong tháng 2. So với ban đầu, doanh số thay đổi bao nhiêu phần trăm? Giảm thì nhập số âm.",
+     "unit": "%",
+     "answer": -1,
+     "accept": [
+      -1,
+      -1
+     ],
+     "explain": "1,1 nhân 0,9 là 0,99, tức giảm 1%. Mức giảm 10% tính trên con số đã lớn hơn.",
+     "wrong": [
+      {
+       "value": 0,
+       "tolerance": 0,
+       "reason": "Hai mức 10% tính trên hai con số khác nhau nên không triệt tiêu nhau."
+      },
+      {
+       "value": 1,
+       "tolerance": 0,
+       "reason": "Đúng độ lớn nhưng ngược dấu: 0,99 nhỏ hơn 1, nên là giảm 1%."
+      }
+     ],
+     "allowNegative": true,
+     "topic": "Thay đổi nối tiếp"
+    },
+    {
+     "id": "m11",
+     "level": 1,
+     "skill": "numbers",
+     "text": "Kho còn 900 thùng, mỗi ngày bán 60 thùng. Hàng mới 10 ngày nữa mới về. Lúc hàng về, kho còn bao nhiêu thùng?",
+     "unit": "thùng",
+     "answer": 300,
+     "accept": [
+      300,
+      300
+     ],
+     "explain": "10 ngày bán 600 thùng, 900 trừ 600 còn 300.",
+     "wrong": [
+      {
+       "value": 600,
+       "tolerance": 0,
+       "reason": "600 là số thùng bán ra trong 10 ngày. Phần còn lại mới là đáp án."
+      },
+      {
+       "value": 15,
+       "tolerance": 0,
+       "reason": "15 là số ngày bán được với 900 thùng, chưa phải số thùng còn lại."
+      }
+     ],
+     "topic": "Tồn kho"
+    },
+    {
+     "id": "m12",
+     "level": 3,
+     "skill": "numbers",
+     "text": "Đầu tư 240 triệu mua máy. Mỗi tháng máy đem về thêm 25 triệu nhưng tốn 5 triệu bảo trì. Mất bao nhiêu tháng để hoàn vốn?",
+     "unit": "tháng",
+     "answer": 12,
+     "accept": [
+      12,
+      12
+     ],
+     "explain": "Mỗi tháng thực thêm 20 triệu. 240 chia 20 là 12 tháng.",
+     "wrong": [
+      {
+       "value": 9.6,
+       "tolerance": 0.1,
+       "reason": "Bạn chưa trừ 5 triệu bảo trì mỗi tháng."
+      },
+      {
+       "value": 8,
+       "tolerance": 0,
+       "reason": "Bạn cộng tiền bảo trì vào thay vì trừ đi."
+      }
+     ],
+     "topic": "Hoàn vốn"
+    }
+   ]
+  },
+  {
+   "id": "fact",
+   "title": "Thật hay đoán?",
+   "about": "Câu nào đã chứng minh, câu nào còn đoán, câu nào sai.",
+   "questions": [
+    {
+     "id": "f01",
+     "level": 1,
+     "skill": "evidence",
+     "context": [
+      "Đơn tháng 5: 1.200. Đơn tháng 6: 1.080."
+     ],
+     "text": "Số đơn tháng 6 giảm 10% so với tháng 5.",
+     "answer": "fact",
+     "explain": "Giảm 120 trên 1.200, đúng 10%. Tính được ngay từ số đang có.",
+     "topic": "Đọc đúng dữ kiện"
+    },
+    {
+     "id": "f02",
+     "level": 1,
+     "skill": "evidence",
+     "context": [
+      "Đơn tháng 6 giảm 10%.",
+      "Tháng 6 mưa nhiều hơn tháng 5."
+     ],
+     "text": "Đơn giảm vì trời mưa.",
+     "answer": "hypothesis",
+     "explain": "Hai việc xảy ra cùng lúc chưa cho biết việc này gây ra việc kia. Hãy so ngày mưa với ngày khô cùng thứ trong tuần, khuyến mãi như nhau.",
+     "topic": "Nguyên nhân"
+    },
+    {
+     "id": "f03",
+     "level": 2,
+     "skill": "evidence",
+     "context": [
+      "Hai cửa hàng tương đương, cùng khu.",
+      "Nơi có khuyến mãi: doanh số tăng 5%. Nơi không khuyến mãi: cũng tăng 5%."
+     ],
+     "text": "Khuyến mãi giúp doanh số tăng nhiều hơn.",
+     "answer": "contradicted",
+     "explain": "Hai nơi tương đương và tăng bằng nhau, nên số liệu không cho thấy khuyến mãi giúp tăng thêm.",
+     "topic": "So sánh nhóm"
+    },
+    {
+     "id": "f04",
+     "level": 2,
+     "skill": "evidence",
+     "context": [
+      "80% khách trong khảo sát nói sẽ mua lại.",
+      "Chưa có số mua lại thực tế."
+     ],
+     "text": "Phần lớn khách sẽ mua lại.",
+     "answer": "hypothesis",
+     "explain": "Lời nói chưa phải hành vi. Cần xem số khách thật sự quay lại.",
+     "topic": "Ý định và hành vi"
+    },
+    {
+     "id": "f05",
+     "level": 1,
+     "skill": "evidence",
+     "context": [
+      "Kho đóng được tối đa 500 đơn mỗi ngày.",
+      "Hôm qua kho đóng 470 đơn."
+     ],
+     "text": "Hôm qua kho đã chạy hết công suất.",
+     "answer": "contradicted",
+     "explain": "470 trên 500 là 94%, vẫn còn trống 30 đơn.",
+     "topic": "Đọc đúng dữ kiện"
+    },
+    {
+     "id": "f06",
+     "level": 2,
+     "skill": "evidence",
+     "context": [
+      "Ca sáng: 20 lỗi trên 1.000 đơn.",
+      "Ca tối: 15 lỗi trên 500 đơn."
+     ],
+     "text": "Ca tối có tỷ lệ lỗi cao hơn ca sáng.",
+     "answer": "fact",
+     "explain": "Ca sáng 2%, ca tối 3%. Số lỗi ít hơn nhưng tỷ lệ cao hơn.",
+     "topic": "Tỷ lệ và số tuyệt đối"
+    },
+    {
+     "id": "f07",
+     "level": 3,
+     "skill": "evidence",
+     "context": [
+      "Thời gian giao trung bình: 30 phút, đúng mục tiêu.",
+      "Không có số liệu theo từng quận."
+     ],
+     "text": "Quận nào cũng được giao đúng mục tiêu.",
+     "answer": "hypothesis",
+     "explain": "Trung bình đạt không có nghĩa nơi nào cũng đạt. Cần tách số theo quận.",
+     "topic": "Trung bình che khuất"
+    },
+    {
+     "id": "f08",
+     "level": 2,
+     "skill": "evidence",
+     "context": [
+      "Điểm hài lòng trung bình ba cửa hàng: 4,2.",
+      "Cửa hàng A 4,8. Cửa hàng B 4,6. Cửa hàng C 3,2."
+     ],
+     "text": "Cả ba cửa hàng đều lệch không quá 0,5 điểm so với 4,2.",
+     "answer": "contradicted",
+     "explain": "A lệch 0,6 và C lệch tới 1,0 điểm. Trung bình đã che mất cửa hàng C.",
+     "topic": "Trung bình che khuất"
+    },
+    {
+     "id": "f09",
+     "level": 3,
+     "skill": "evidence",
+     "context": [
+      "Doanh thu tăng từ 500 lên 600 triệu.",
+      "Tổng chi phí tăng từ 400 lên 520 triệu."
+     ],
+     "text": "Lợi nhuận đã giảm.",
+     "answer": "fact",
+     "explain": "Lợi nhuận từ 100 còn 80 triệu. Doanh thu tăng nhưng chi phí tăng nhanh hơn.",
+     "topic": "Doanh thu và lợi nhuận"
+    },
+    {
+     "id": "f10",
+     "level": 3,
+     "skill": "evidence",
+     "context": [
+      "Khảo sát 50 khách đứng ở quầy lúc 10 giờ sáng thứ Ba.",
+      "45 người nói giờ mở cửa hiện tại là tiện."
+     ],
+     "text": "Đa số khách của cửa hàng thấy giờ mở cửa tiện.",
+     "answer": "hypothesis",
+     "explain": "Người không tới được vào giờ đó thì không có mặt để trả lời. Mẫu này có nguy cơ không đại diện.",
+     "topic": "Chọn mẫu"
+    },
+    {
+     "id": "f11",
+     "level": 2,
+     "skill": "evidence",
+     "context": [
+      "Nhân viên nói: tuần nào cũng thiếu hàng.",
+      "Nhật ký kho 8 tuần: 2 tuần có thiếu hàng."
+     ],
+     "text": "Tuần nào cũng thiếu hàng.",
+     "answer": "contradicted",
+     "explain": "Nhật ký ghi 2 trên 8 tuần. Vẫn đáng xử lý, nhưng không phải tuần nào cũng vậy.",
+     "topic": "Kiểm lời khẳng định"
+    },
+    {
+     "id": "f12",
+     "level": 3,
+     "skill": "evidence",
+     "context": [
+      "Mỗi đơn thu 40 nghìn đồng, chi phí biến đổi mỗi đơn là 45 nghìn.",
+      "Giá và chi phí không đổi theo số đơn."
+     ],
+     "text": "Với giá và chi phí này, thêm đơn sẽ làm lỗ thêm.",
+     "answer": "fact",
+     "explain": "Mỗi đơn hụt 5 nghìn đồng, và đề nói rõ hai con số không đổi. Đây là kết luận tính ra được.",
+     "topic": "Suy ra từ dữ kiện"
+    }
+   ]
+  },
+  {
+   "id": "priority",
+   "title": "Việc nào trước?",
+   "about": "Chọn việc làm trước tiên và biết vì sao.",
+   "questions": [
+    {
+     "id": "p01",
+     "level": 1,
+     "skill": "prioritise",
+     "text": "Bạn trực ca. Bốn việc tới cùng lúc. Làm gì trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Lau vũng dầu giữa lối đi đông khách",
+       "points": 2,
+       "reason": "Lối đi đang đông, ai cũng có thể trượt ngã ngay lúc này."
+      },
+      {
+       "id": "b",
+       "text": "Trả lời khách đang giận ở quầy đổi hàng",
+       "points": 1,
+       "reason": "Khách cần phản hồi sớm, nhưng nguy cơ trượt ngã đang có ngay lúc này."
+      },
+      {
+       "id": "c",
+       "text": "Nộp báo cáo doanh số hạn cuối giờ chiều",
+       "points": 0,
+       "reason": "Còn nhiều giờ nữa mới tới hạn."
+      },
+      {
+       "id": "d",
+       "text": "Sắp lại kệ khuyến mãi cho ngày mai",
+       "points": 0,
+       "reason": "Quan trọng cho ngày mai, không phải bây giờ."
+      }
+     ],
+     "explain": "Việc để trễ thì có người bị hại luôn đi trước việc để trễ thì có người khó chịu.",
+     "topic": "An toàn trước"
+    },
+    {
+     "id": "p02",
+     "level": 1,
+     "skill": "prioritise",
+     "text": "Bây giờ là 14:00. Việc nào nên làm trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Ký nhận xe hàng, 14:15 xe rời đi",
+       "points": 2,
+       "reason": "14:15 là hạn cứng gần nhất."
+      },
+      {
+       "id": "b",
+       "text": "Gọi lại khách hẹn trước 15:00",
+       "points": 1,
+       "reason": "Cần làm sớm, nhưng vẫn kịp sau khi ký xe hàng."
+      },
+      {
+       "id": "c",
+       "text": "Duyệt lịch ca, hạn 17:00 hôm nay",
+       "points": 0,
+       "reason": "Còn ba tiếng, làm sau vẫn kịp."
+      },
+      {
+       "id": "d",
+       "text": "Soạn thư cho quản lý, ghi gấp nhưng không có hạn",
+       "points": 0,
+       "reason": "Thư không có hạn. Nhắn một dòng hỏi hạn, rồi soạn đầy đủ sau."
+      }
+     ],
+     "explain": "So giờ hết hạn và cái giá khi lỡ, đừng so ai giục to hơn.",
+     "topic": "Hạn chót"
+    },
+    {
+     "id": "p03",
+     "level": 2,
+     "skill": "prioritise",
+     "text": "Quy trình đóng gói có bốn khâu nối tiếp. Bạn có thêm một người. Đưa vào đâu trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Khâu dán nhãn: 40 đơn mỗi giờ, đang ùn",
+       "points": 2,
+       "reason": "Cả dây chuyền chỉ nhanh bằng khâu chậm nhất."
+      },
+      {
+       "id": "b",
+       "text": "Khâu gói hàng: 55 đơn mỗi giờ, hơi bận",
+       "points": 1,
+       "reason": "Chỉ đáng thêm người khi khâu dán nhãn đã vượt 55 đơn mỗi giờ."
+      },
+      {
+       "id": "c",
+       "text": "Khâu nhặt hàng: 70 đơn mỗi giờ, thoáng",
+       "points": 0,
+       "reason": "Nhặt nhanh hơn chỉ làm hàng ùn thêm trước khâu dán nhãn."
+      },
+      {
+       "id": "d",
+       "text": "Khâu bàn giao: 90 đơn mỗi giờ, đang chờ",
+       "points": 0,
+       "reason": "Khâu này đang rảnh vì chờ khâu trước."
+      }
+     ],
+     "explain": "Thêm sức ở khâu không nghẽn thì tổng đầu ra không đổi.",
+     "topic": "Điểm nghẽn"
+    },
+    {
+     "id": "p04",
+     "level": 2,
+     "skill": "prioritise",
+     "text": "Còn 30 phút trước cuộc họp. Nhân viên cần mức đền bù trong 5 phút để trả lời khách. Bạn tự làm việc nào trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Chốt mức đền bù mà chỉ bạn được duyệt",
+       "points": 2,
+       "reason": "Không ai khác có quyền, và hạn chỉ còn 5 phút."
+      },
+      {
+       "id": "b",
+       "text": "Đối chiếu lại số liệu mà đồng nghiệp đã kiểm",
+       "points": 1,
+       "reason": "Đáng làm trước cuộc họp, nhưng đã có người kiểm một lượt và vẫn kịp làm sau."
+      },
+      {
+       "id": "c",
+       "text": "In tài liệu và chuẩn bị phòng họp",
+       "points": 0,
+       "reason": "Ai cũng làm được. Giao ngay cho người khác."
+      },
+      {
+       "id": "d",
+       "text": "Nhập dữ liệu tồn kho của buổi sáng",
+       "points": 0,
+       "reason": "Việc này có người phụ trách sẵn."
+      }
+     ],
+     "explain": "Tự làm việc chỉ mình có quyền hoặc có thông tin. Phần còn lại thì giao.",
+     "topic": "Giao việc"
+    },
+    {
+     "id": "p05",
+     "level": 2,
+     "skill": "adapt",
+     "text": "Báo giá gửi khách sáng nay bị sai, và khách sắp duyệt. Tính lại mất ít nhất 30 phút. Làm gì trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Gọi khách, báo có lỗi và hẹn giờ gửi bản đúng",
+       "points": 2,
+       "reason": "Khách sắp quyết bằng con số sai. Báo ngay thì chặn được."
+      },
+      {
+       "id": "b",
+       "text": "Soạn bản báo giá đúng rồi gửi kèm lời xin lỗi",
+       "points": 1,
+       "reason": "Cần làm ngay sau đó. Nhưng trong 30 phút tính lại, khách có thể đã duyệt số sai."
+      },
+      {
+       "id": "c",
+       "text": "Tìm xem ai trong nhóm nhập sai con số",
+       "points": 0,
+       "reason": "Tìm nguyên nhân để sau. Lúc này khách cần biết trước."
+      },
+      {
+       "id": "d",
+       "text": "Chờ xem khách có phát hiện và hỏi lại không",
+       "points": 0,
+       "reason": "Khách tự thấy thì bạn mất cả niềm tin lẫn thời gian."
+      }
+     ],
+     "explain": "Chặn hậu quả trước, sửa sau đó, rồi mới tìm nguyên nhân.",
+     "topic": "Tin xấu"
+    },
+    {
+     "id": "p06",
+     "level": 3,
+     "skill": "adapt",
+     "text": "Hai nhân viên cãi nhau trước mặt khách. Làm gì trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Mời một người ra sau, tự đứng vào phục vụ khách",
+       "points": 2,
+       "reason": "Tách được hai người và khách được phục vụ ngay, chưa cần phân xử."
+      },
+      {
+       "id": "b",
+       "text": "Mời cả hai ra khỏi quầy, hẹn nói chuyện khi đã bình tĩnh",
+       "points": 1,
+       "reason": "Tách khỏi khách là đúng, nhưng quầy bị bỏ trống trong lúc khách đang chờ."
+      },
+      {
+       "id": "c",
+       "text": "Hỏi khách xem ai là người sai trước",
+       "points": 0,
+       "reason": "Kéo khách vào chuyện nội bộ làm mọi thứ tệ hơn."
+      },
+      {
+       "id": "d",
+       "text": "Nhắc cả hai giữ thái độ rồi quay lại việc",
+       "points": 0,
+       "reason": "Lời nhắc giữa lúc nóng thường không dừng được cuộc cãi."
+      }
+     ],
+     "explain": "Tách ra, giữ việc chạy, rồi nghe từng người khi đã nguội.",
+     "topic": "Con người"
+    },
+    {
+     "id": "p07",
+     "level": 1,
+     "skill": "frame",
+     "text": "Khách hàng nói: \"Giúp tôi tăng trưởng.\" Bạn làm gì trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Hỏi tăng trưởng tính bằng gì và tới khi nào",
+       "points": 2,
+       "reason": "Doanh thu, lợi nhuận hay số khách sẽ dẫn tới ba bài toán khác nhau."
+      },
+      {
+       "id": "b",
+       "text": "Xin số liệu bán hàng ba năm gần nhất",
+       "points": 1,
+       "reason": "Sẽ cần tới, nhưng chưa biết mục tiêu thì chưa biết xem số nào."
+      },
+      {
+       "id": "c",
+       "text": "Liệt kê mười ý tưởng tăng trưởng để khách chọn",
+       "points": 0,
+       "reason": "Ý tưởng chưa có đích thì khó biết cái nào tốt."
+      },
+      {
+       "id": "d",
+       "text": "So sánh khách với ba đối thủ lớn nhất",
+       "points": 0,
+       "reason": "Có thể hữu ích, nhưng chưa biết so để trả lời câu gì."
+      }
+     ],
+     "explain": "Chốt đích đến và mốc thời gian trước khi xin dữ liệu.",
+     "topic": "Làm rõ đề"
+    },
+    {
+     "id": "p08",
+     "level": 2,
+     "skill": "frame",
+     "text": "Lợi nhuận giảm 22 triệu. Xem khoản nào trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Chi phí giao hàng, tăng từ 30 lên 48 triệu",
+       "points": 2,
+       "reason": "Riêng khoản này tăng 18 triệu, chiếm phần lớn mức giảm 22 triệu."
+      },
+      {
+       "id": "b",
+       "text": "Doanh thu, giảm từ 400 xuống 397 triệu",
+       "points": 1,
+       "reason": "Có góp phần, nhưng chỉ 3 triệu."
+      },
+      {
+       "id": "c",
+       "text": "Tiền thuê nhà, giữ nguyên 60 triệu",
+       "points": 0,
+       "reason": "Khoản lớn nhưng không đổi, nên không giải thích được mức giảm."
+      },
+      {
+       "id": "d",
+       "text": "Văn phòng phẩm, tăng gấp đôi từ 1 lên 2 triệu",
+       "points": 0,
+       "reason": "Tăng 100% nghe to, nhưng chỉ thêm 1 triệu."
+      }
+     ],
+     "explain": "Tìm khoản thay đổi nhiều nhất bằng tiền, không phải khoản lớn nhất hay tăng phần trăm cao nhất.",
+     "topic": "Chọn phân tích"
+    },
+    {
+     "id": "p09",
+     "level": 2,
+     "skill": "evidence",
+     "text": "Bạn ngờ rằng giá cao làm mất khách. Xem gì trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Tỷ lệ rời đi: nhóm tăng giá so với nhóm giữ giá",
+       "points": 2,
+       "reason": "Có nhóm để so, nên tách được phần do giá với phần do lý do khác."
+      },
+      {
+       "id": "b",
+       "text": "Lý do rời đi mà khách cũ tự ghi trong phiếu góp ý",
+       "points": 1,
+       "reason": "Có gợi ý tốt, nhưng chỉ gồm những người chịu ghi góp ý."
+      },
+      {
+       "id": "c",
+       "text": "Bảng giá đầy đủ của tất cả đối thủ",
+       "points": 0,
+       "reason": "Cho biết bạn đắt hay rẻ, chưa cho biết khách có đi vì giá không."
+      },
+      {
+       "id": "d",
+       "text": "Doanh thu theo tháng của cả công ty",
+       "points": 0,
+       "reason": "Doanh thu trộn nhiều nguyên nhân nên khó tách phần do giá."
+      }
+     ],
+     "explain": "Chọn dữ liệu có thể chứng minh mình sai.",
+     "topic": "Kiểm giả thuyết"
+    },
+    {
+     "id": "p10",
+     "level": 3,
+     "skill": "prioritise",
+     "text": "Sếp muốn thấy tiền tiết kiệm trong hai tuần tới. Làm sáng kiến nào trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Sửa mẫu nhắc hẹn: 3 ngày, bớt 12 triệu mỗi tháng",
+       "points": 2,
+       "reason": "Kịp hạn, và bắt đầu tiết kiệm sau 3 ngày."
+      },
+      {
+       "id": "b",
+       "text": "Đàm phán lại nhà cung cấp: 2 tuần, bớt 15 triệu mỗi tháng",
+       "points": 1,
+       "reason": "Về lâu dài lợi hơn một chút, nhưng hết hai tuần mới xong nên chưa kịp thấy tiền."
+      },
+      {
+       "id": "c",
+       "text": "Thay phần mềm: 3 tháng, bớt 40 triệu mỗi tháng",
+       "points": 0,
+       "reason": "Đáng làm, nhưng không thể xong trong hai tuần."
+      },
+      {
+       "id": "d",
+       "text": "Đổi màu logo: 2 ngày, chưa rõ lợi ích",
+       "points": 0,
+       "reason": "Làm nhanh không có nghĩa là đáng làm."
+      }
+     ],
+     "explain": "Đặt lợi ích cạnh công sức và hạn chót, rồi mới chọn.",
+     "topic": "Tác động và công sức"
+    },
+    {
+     "id": "p11",
+     "level": 3,
+     "skill": "conclude",
+     "text": "Khách muốn câu trả lời chiều nay, bạn mới có 70% dữ liệu. Làm gì trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Xem 30% còn thiếu có thể đổi kết luận không",
+       "points": 2,
+       "reason": "Nếu không đổi thì trả lời được ngay. Nếu có thì biết chính xác phải lấy gì."
+      },
+      {
+       "id": "b",
+       "text": "Đưa kết luận tạm, nói rõ phần chưa chắc",
+       "points": 1,
+       "reason": "Trung thực và kịp giờ, nhưng nên biết trước phần thiếu nặng tới đâu."
+      },
+      {
+       "id": "c",
+       "text": "Xin lùi hạn tới khi đủ dữ liệu, chưa cần xem thiếu gì",
+       "points": 0,
+       "reason": "Có thể phần thiếu không ảnh hưởng gì tới quyết định."
+      },
+      {
+       "id": "d",
+       "text": "Trả lời chắc chắn để khách yên tâm",
+       "points": 0,
+       "reason": "Tự tin quá mức bằng chứng thì sau này khó sửa."
+      }
+     ],
+     "explain": "Hỏi phần thiếu có làm đổi quyết định không, rồi mới quyết chờ hay trả lời.",
+     "topic": "Thiếu dữ liệu"
+    },
+    {
+     "id": "p12",
+     "level": 3,
+     "skill": "conclude",
+     "text": "Bạn đã kiểm: bỏ dòng C thì hết lỗ 30 triệu mỗi tháng, không ảnh hưởng A và B. Giám đốc hỏi nên làm gì với dòng C. Nói gì trước?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Nên dừng dòng C, sẽ hết lỗ 30 triệu mỗi tháng",
+       "points": 2,
+       "reason": "Trả lời thẳng câu hỏi kèm lý do chính. Giám đốc biết ngay cần quyết gì."
+      },
+      {
+       "id": "b",
+       "text": "Dòng C đang lỗ 30 triệu mỗi tháng, còn A và B có lãi",
+       "points": 1,
+       "reason": "Có số đúng, nhưng giám đốc phải tự đoán bạn đề nghị gì."
+      },
+      {
+       "id": "c",
+       "text": "Nhóm đã phân tích sáu nguồn dữ liệu trong ba tuần",
+       "points": 0,
+       "reason": "Nói về công sức, chưa nói về kết quả."
+      },
+      {
+       "id": "d",
+       "text": "Bối cảnh thị trường gần đây có nhiều biến động",
+       "points": 0,
+       "reason": "Giám đốc hỏi về dòng C, mà câu này chưa trả lời."
+      }
+     ],
+     "explain": "Kết luận trước, lý do sau. Chỉ nói chắc như vậy khi đã kiểm chi phí nào thật sự mất đi, như ở đây.",
+     "topic": "Trình bày"
+    }
+   ]
+  }
+ ]
+}

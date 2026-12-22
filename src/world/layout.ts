@@ -12,29 +12,38 @@ export interface Place {
   zoom: number;
   /** Điểm máy quay nhìn vào, khi khác chỗ gắn nhãn. */
   look?: [x: number, y: number, z: number];
+  /** Góc quay ngang và độ nghiêng của máy quay, khi góc mặc định bị che. */
+  yaw?: number;
+  pitch?: number;
   /** Tên ngắn trên ghim khi cả cụm vị trí hiện cùng lúc. */
   short?: string;
 }
 
 export const SITE_X: Record<SiteId, number> = { mt: -12, consulting: 12 };
+/** Ghim ngoài phố; toạ độ theo cảnh chung. */
+export const HUB_PINS: Record<string, { at: [x: number, y: number, z: number]; plan: [x: number, z: number] }> = {
+  mt: { at: [-10.5, 7.4, -5], plan: [-9.6, -1] },
+  consulting: { at: [13.5, 7.4, -5], plan: [9.6, -1] },
+  square: { at: [0, 1.6, -1.6], plan: [0, 5] },
+};
 export const ROOM = { halfW: 8, halfD: 5.5 };
 
 export const PLACES: Record<SiteId, Record<string, Place>> = {
   mt: {
     desk: { name: 'Bàn trưởng ca', at: [0.2, 1.9, 3.9], look: [0, 0.4, 0.4], zoom: 16.5 },
-    kpi: { name: 'Bảng chỉ tiêu', at: [3.2, 3.2, -5.1], zoom: 9 },
+    kpi: { name: 'Bảng chỉ tiêu', at: [3.2, 3.2, -5.1], zoom: 6 },
     chiller: { name: 'Tủ mát sữa', at: [-3.2, 2.9, -4.7], zoom: 7.5 },
     checkout: { name: 'Quầy thu ngân', at: [5.2, 2.2, 2.2], zoom: 8.5 },
     service: { name: 'Quầy dịch vụ', at: [-5, 2.3, 3.2], zoom: 7 },
     dock: { name: 'Cửa nhận hàng', at: [-8.4, 3, -2.2], zoom: 9.5 },
-    online: { name: 'Kệ đơn online', at: [6.9, 2.7, -3], zoom: 7 },
+    online: { name: 'Kệ đơn online', at: [6.9, 2.7, -3], look: [6.2, 1.15, -3.6], zoom: 7, yaw: -0.62, pitch: 0.42 },
   },
   consulting: {
     table: { name: 'Bàn họp', at: [-4.2, 1.9, 0.4], zoom: 8.5 },
     dataroom: { name: 'Phòng dữ liệu', at: [4.6, 3.2, -1], zoom: 12.5 },
     board: { name: 'Bảng trắng', at: [-5.9, 3.3, -5.1], zoom: 6.6 },
-    calc: { name: 'Bàn tính', at: [-6, 1.9, 4], zoom: 7 },
-    screen: { name: 'Màn hình trình bày', at: [-2, 3.3, -5.1], zoom: 6.6 },
+    calc: { name: 'Bàn tính', at: [-6, 2.1, 4], look: [-6, 1, 3.9], zoom: 5, pitch: 0.6 },
+    screen: { name: 'Màn hình trình bày', at: [-2, 3.3, -5.1], look: [-2, 1.95, -5.1], zoom: 5.4, yaw: 0.14, pitch: 0.1 },
     pnl: { name: 'Màn hình lãi lỗ', short: 'Lãi lỗ', at: [2.2, 3, -5.1], zoom: 6 },
     orders: { name: 'Tủ nhật ký đơn', short: 'Nhật ký đơn', at: [4.7, 2.5, -4.7], zoom: 6 },
     competitor: { name: 'Bảng giá đối thủ', short: 'Giá đối thủ', at: [7, 3, -5.1], zoom: 6 },

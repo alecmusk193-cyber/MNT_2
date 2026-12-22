@@ -1,0 +1,986 @@
+{
+ "id": "consulting-khach-san",
+ "track": "Consulting",
+ "site": "consulting",
+ "version": 1,
+ "reviewed": false,
+ "level": 2,
+ "title": "Có nên giặt cho khách sạn?",
+ "tagline": "Thị trường trông rất lớn. Khách hàng muốn ký ngay chiều nay. Con số có đồng ý không?",
+ "disclaimer": "Doanh nghiệp, nhân vật và số liệu trong nhiệm vụ này đều là hư cấu.",
+ "durationMin": [
+  5,
+  8
+ ],
+ "units": "nghìn đồng mỗi kg, triệu đồng mỗi tháng",
+ "characters": [
+  {
+   "id": "diep",
+   "name": "Diệp",
+   "role": "Giám đốc chuỗi giặt ủi Mây Trắng"
+  },
+  {
+   "id": "quan",
+   "name": "Quân",
+   "role": "Giám đốc vận hành"
+  },
+  {
+   "id": "nam",
+   "name": "Nam",
+   "role": "Phân tích tài chính"
+  },
+  {
+   "id": "linh",
+   "name": "Linh",
+   "role": "Trưởng nhóm tư vấn của bạn"
+  }
+ ],
+ "places": [
+  {
+   "id": "table",
+   "label": "Bàn họp"
+  },
+  {
+   "id": "pnl",
+   "label": "Chi phí mỗi kg"
+  },
+  {
+   "id": "orders",
+   "label": "Hồ sơ thị trường"
+  },
+  {
+   "id": "delivery",
+   "label": "Lịch xe giao"
+  },
+  {
+   "id": "competitor",
+   "label": "Các xưởng khác"
+  },
+  {
+   "id": "survey",
+   "label": "Phỏng vấn khách sạn"
+  },
+  {
+   "id": "capacity",
+   "label": "Chỗ trống của xưởng"
+  },
+  {
+   "id": "staff",
+   "label": "Ghi chép phỏng vấn"
+  },
+  {
+   "id": "board",
+   "label": "Bảng trắng"
+  },
+  {
+   "id": "calc",
+   "label": "Bàn tính"
+  },
+  {
+   "id": "screen",
+   "label": "Màn hình trình bày"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "clarify",
+   "label": "Làm rõ đề bài",
+   "max": 5,
+   "about": "Chốt mục tiêu và mốc so sánh trước khi phân tích."
+  },
+  {
+   "id": "data",
+   "label": "Chọn dữ liệu",
+   "max": 16,
+   "about": "Mở nguồn có thể xác nhận hoặc bác bỏ giả thuyết, không mở cho đủ."
+  },
+  {
+   "id": "fact",
+   "label": "Tách sự thật và giả thuyết",
+   "max": 17,
+   "about": "Biết điều gì đã được chứng minh, điều gì chưa, điều gì sai."
+  },
+  {
+   "id": "numbers",
+   "label": "Tính và hiểu con số",
+   "max": 17,
+   "about": "Tính đúng và nói được con số đó nghĩa là gì."
+  },
+  {
+   "id": "adapt",
+   "label": "Phản ứng khi đề đổi",
+   "max": 10,
+   "about": "Gắn thông tin mới vào phân tích thay vì bỏ qua."
+  },
+  {
+   "id": "recommend",
+   "label": "Khuyến nghị có bằng chứng",
+   "max": 25,
+   "about": "Chọn hướng đi, kèm bằng chứng đúng và bước kiểm chứng."
+  },
+  {
+   "id": "defend",
+   "label": "Bảo vệ lập luận",
+   "max": 10,
+   "about": "Tiếp nhận phản biện mà không buông bằng chứng."
+  }
+ ],
+ "placeStatus": {
+  "pnl": "Tốn 9 nghìn mỗi kg",
+  "orders": "120 khách sạn nhỏ",
+  "delivery": "Hai vòng xe mỗi ngày",
+  "competitor": "Giá 13 đến 15 nghìn",
+  "survey": "14 trên 20 thuê ngoài",
+  "capacity": "Cuối tuần trống 500 kg",
+  "staff": "Cuối tuần hết hơi"
+ },
+ "steps": [
+  {
+   "id": "brief",
+   "kind": "talk",
+   "title": "Ý định mới",
+   "place": "table",
+   "lines": [
+    {
+     "who": "diep",
+     "text": "Khách lẻ của Mây Trắng chững rồi. Chị muốn giặt thêm cho khách sạn nhỏ trong thành phố. Nên làm không em?"
+    }
+   ],
+   "choice": {
+    "criterion": "clarify",
+    "max": 5,
+    "prompt": "Hỏi chị Diệp một câu trước khi xem dữ liệu.",
+    "options": [
+     {
+      "id": "when",
+      "text": "Bao lâu thì chị cần mảng này có lãi ạ?",
+      "points": 5,
+      "reason": "Bạn có mốc thời gian để loại bớt phương án, cùng một ràng buộc về khách lẻ.",
+      "reply": {
+       "who": "diep",
+       "text": "Sáu tháng. Và đừng để khách lẻ phải chờ lâu hơn."
+      }
+     },
+     {
+      "id": "budget",
+      "text": "Chị chịu chi tối đa bao nhiêu để thử ạ?",
+      "points": 5,
+      "reason": "Bạn biết mức chịu lỗ, nên phân biệt được bước thử vừa sức với canh bạc.",
+      "reply": {
+       "who": "diep",
+       "text": "300 triệu cho năm đầu. Và đừng để khách lẻ phải chờ lâu hơn."
+      }
+     },
+     {
+      "id": "contacts",
+      "text": "Chị quen khách sạn nào để em gọi trước ạ?",
+      "points": 1,
+      "reason": "Có ích khi đi bán, nhưng bạn chưa biết thế nào là đáng làm.",
+      "reply": {
+       "who": "diep",
+       "text": "Chị quen vài chỗ. Nhưng em xem có đáng không đã."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "dataroom",
+   "kind": "inspect",
+   "title": "Phòng dữ liệu",
+   "place": "orders",
+   "criterion": "data",
+   "max": 16,
+   "minOpen": 4,
+   "maxOpen": 4,
+   "lines": [
+    {
+     "who": "linh",
+     "text": "Kịp mở 4 trong 7 nguồn. Mình cần biết thị trường, tiền lãi, và mình làm nổi không."
+    }
+   ],
+   "prompt": "Mở đúng 4 nguồn.",
+   "items": [
+    {
+     "id": "orders",
+     "place": "orders",
+     "title": "Thị trường khách sạn nhỏ",
+     "info": [
+      "120 khách sạn, trung bình 25 phòng, kín 60%.",
+      "Mỗi phòng có khách thải ra 4 kg đồ một ngày."
+     ],
+     "points": 5,
+     "reason": "Có đủ số để tự tính thị trường thay vì tin chữ \"rất lớn\"."
+    },
+    {
+     "id": "pnl",
+     "place": "pnl",
+     "title": "Chi phí mỗi kg",
+     "info": [
+      "Giá thị trường 14 nghìn một kg.",
+      "Giặt 6, giao 2, hao đồ vải 1.",
+      "Thêm đội và xe: 60 triệu mỗi tháng."
+     ],
+     "points": 5,
+     "reason": "Cho biết phải giặt bao nhiêu mới hoà vốn."
+    },
+    {
+     "id": "capacity",
+     "place": "capacity",
+     "title": "Chỗ trống của xưởng",
+     "info": [
+      "Ngày thường trống 1.000 kg, cuối tuần chỉ 500 kg.",
+      "Đồ khách sạn cuối tuần gấp 1,3 lần mức trung bình."
+     ],
+     "points": 4,
+     "reason": "Nút thắt nằm ở cuối tuần, đúng lúc khách sạn cần nhất."
+    },
+    {
+     "id": "survey",
+     "place": "survey",
+     "title": "Phỏng vấn 20 khách sạn",
+     "info": [
+      "14 nơi đang thuê giặt ngoài.",
+      "Điều họ cần nhất là giao đúng giờ, giá đứng thứ hai.",
+      "9 nơi nói sẽ cân nhắc đổi."
+     ],
+     "points": 2,
+     "reason": "Cho biết khách cần gì, nhưng \"sẽ cân nhắc\" chưa phải hợp đồng."
+    },
+    {
+     "id": "competitor",
+     "place": "competitor",
+     "title": "Các xưởng khác",
+     "info": [
+      "Hai xưởng lớn giữ khoảng nửa thị trường, giá 13 đến 15 nghìn.",
+      "Hay bị than giao trễ sáng thứ Hai."
+     ],
+     "points": 2,
+     "reason": "Cho biết mức giá thật và chỗ hở của đối thủ."
+    },
+    {
+     "id": "delivery",
+     "place": "delivery",
+     "title": "Lịch xe giao",
+     "info": [
+      "Xe chạy hai vòng: 5 đến 7 giờ và 14 đến 16 giờ.",
+      "Mỗi vòng ghé được khoảng 12 nơi."
+     ],
+     "points": 1,
+     "reason": "Cần khi triển khai, chưa quyết định được có nên làm hay không."
+    },
+    {
+     "id": "staff",
+     "place": "staff",
+     "title": "Nhân viên xưởng nói gì",
+     "info": [
+      "\"Ga trải giường thì ủi máy là xong.\"",
+      "\"Cuối tuần tụi em chạy hết hơi rồi.\""
+     ],
+     "points": 1,
+     "reason": "Gợi ý đúng chỗ nghẽn, nhưng cần con số để biết nghẽn tới đâu."
+    }
+   ],
+   "missed": {
+    "capacity": "Bạn chưa xem chỗ trống của xưởng, nên chưa thấy cuối tuần chỉ nhận thêm được 500 kg.",
+    "pnl": "Bạn chưa xem chi phí, nên Nam phải đưa số cho bạn ở bước tính.",
+    "orders": "Bạn chưa xem hồ sơ thị trường, nên Linh phải đưa số cho bạn."
+   }
+  },
+  {
+   "id": "calc_market",
+   "kind": "calc",
+   "title": "Thị trường lớn cỡ nào?",
+   "place": "calc",
+   "criterion": "numbers",
+   "max": 5,
+   "table": [
+    [
+     "Khách sạn",
+     "120"
+    ],
+    [
+     "Phòng mỗi nơi",
+     "25"
+    ],
+    [
+     "Kín phòng",
+     "60%"
+    ],
+    [
+     "Đồ mỗi phòng có khách",
+     "4 kg một ngày"
+    ],
+    [
+     "Thuê giặt ngoài",
+     "70%"
+    ]
+   ],
+   "prompt": "Các khách sạn này thuê giặt ngoài bao nhiêu kg mỗi ngày?",
+   "unit": "kg một ngày",
+   "answer": 5040,
+   "accept": [
+    5000,
+    5100
+   ],
+   "correct": "1.800 phòng có khách, 7.200 kg đồ, 70% thuê ngoài là 5.040 kg mỗi ngày.",
+   "wrong": [
+    {
+     "value": 7200,
+     "tolerance": 0,
+     "points": 3,
+     "reason": "Đây là toàn bộ đồ giặt. Chỉ 70% được thuê ngoài, tức 5.040 kg."
+    },
+    {
+     "value": 8400,
+     "tolerance": 0,
+     "points": 3,
+     "reason": "Bạn tính như phòng nào cũng có khách. Chỉ kín 60%, nên còn 5.040 kg."
+    },
+    {
+     "value": 12000,
+     "tolerance": 0,
+     "points": 2,
+     "reason": "Còn thiếu hai bước: phòng kín 60% và 70% thuê ngoài. Kết quả là 5.040 kg."
+    },
+    {
+     "value": 2160,
+     "tolerance": 0,
+     "points": 2,
+     "reason": "Đây là phần khách sạn tự giặt, 30%. Phần thuê ngoài là 5.040 kg."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "120 nhân 25 nhân 60% là 1.800 phòng có khách. Nhân 4 kg, rồi nhân 70%, được 5.040 kg."
+   }
+  },
+  {
+   "id": "calc_breakeven",
+   "kind": "calc",
+   "title": "Bao nhiêu thì hoà vốn?",
+   "place": "calc",
+   "onStage": "nam",
+   "criterion": "numbers",
+   "max": 12,
+   "lines": [
+    {
+     "who": "nam",
+     "text": "Bán 14 nghìn một kg, giặt giao hết 9. Đội và xe thêm 60 triệu mỗi tháng."
+    }
+   ],
+   "prompt": "Cần bao nhiêu kg mỗi ngày để hoà vốn? Một tháng tính 30 ngày.",
+   "unit": "kg một ngày",
+   "answer": 400,
+   "tolerance": 0,
+   "correct": "Mỗi kg góp 5 nghìn, cần 12.000 kg một tháng, tức 400 kg mỗi ngày. Bằng khoảng 8% thị trường thuê ngoài, chừng 7 khách sạn.",
+   "wrong": [
+    {
+     "value": 12000,
+     "tolerance": 0,
+     "points": 8,
+     "reason": "Đúng số kg cho cả tháng. Chia 30 ngày thì được 400."
+    },
+    {
+     "value": 143,
+     "tolerance": 1,
+     "points": 5,
+     "reason": "Bạn chia cho giá bán 14. Mỗi kg còn tốn 9 nghìn, nên chỉ góp 5. Kết quả là 400."
+    },
+    {
+     "value": 222,
+     "tolerance": 1,
+     "points": 3,
+     "reason": "Bạn chia cho chi phí 9. Cần chia cho phần góp mỗi kg, tức 5 nghìn. Kết quả là 400."
+    },
+    {
+     "value": 4286,
+     "tolerance": 2,
+     "points": 3,
+     "reason": "Bạn chia cho giá bán và chưa chia ra ngày. 60 triệu chia 5 nghìn, rồi chia 30, được 400."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "14 trừ 9 là 5 nghìn mỗi kg. 60 triệu chia 5 nghìn là 12.000 kg một tháng, chia 30 được 400 kg."
+   }
+  },
+  {
+   "id": "facts",
+   "kind": "classify",
+   "title": "Thật hay còn đoán?",
+   "place": "board",
+   "criterion": "fact",
+   "max": 17,
+   "prompt": "Xếp từng câu vào đúng cột. Chưa xem nguồn thì để là giả thuyết.",
+   "bins": [
+    {
+     "id": "fact",
+     "label": "Đã có bằng chứng"
+    },
+    {
+     "id": "hypothesis",
+     "label": "Còn là giả thuyết"
+    },
+    {
+     "id": "contradicted",
+     "label": "Dữ liệu không ủng hộ"
+    }
+   ],
+   "scoring": {
+    "sourceSeen": {
+     "correct": 3,
+     "incorrect": 0
+    },
+    "sourceNotSeen": {
+     "hypothesis": 2,
+     "correctButUnseen": 1,
+     "incorrect": 0
+    },
+    "note": "Khi source là null, đáp án luôn là hypothesis và được 3 điểm.",
+    "unseenHypothesisReason": "Bạn chưa mở nguồn cho câu này nên để là giả thuyết là đúng mực. Muốn đủ điểm thì phải kiểm bằng nguồn.",
+    "unseenGuessReason": "Câu trả lời đúng, nhưng bạn chưa xem nguồn nào chứng minh. Trước khách hàng, đó vẫn là đoán.",
+    "clamp": "Sáu câu cộng lại tối đa 18, tính vào tiêu chí tối đa 17."
+   },
+   "items": [
+    {
+     "id": "s1",
+     "text": "Ở giá 14 nghìn, mỗi kg góp được 5 nghìn.",
+     "source": "pnl",
+     "answer": "fact",
+     "reason": "14 trừ giặt 6, giao 2, hao đồ 1 là 5 nghìn."
+    },
+    {
+     "id": "s2",
+     "text": "Giành 15% thị trường thì xưởng vẫn đủ chỗ mọi ngày.",
+     "source": "capacity",
+     "answer": "contradicted",
+     "reason": "15% là 756 kg một ngày, cuối tuần lên khoảng 983 kg, mà cuối tuần chỉ trống 500."
+    },
+    {
+     "id": "s3",
+     "text": "Đa số khách sạn được hỏi đang thuê giặt ngoài.",
+     "source": "survey",
+     "answer": "fact",
+     "reason": "14 trên 20 nơi. Câu này chỉ nói về những nơi được hỏi nên đứng vững."
+    },
+    {
+     "id": "s4",
+     "text": "Với khách sạn được hỏi, giá rẻ là điều quan trọng nhất.",
+     "source": "survey",
+     "answer": "contradicted",
+     "reason": "Họ xếp giao đúng giờ lên trước, giá đứng thứ hai."
+    },
+    {
+     "id": "s5",
+     "text": "Mây Trắng sẽ giành được 15% thị trường trong sáu tháng.",
+     "source": null,
+     "answer": "hypothesis",
+     "reason": "Chưa có khách sạn nào ký. 9 nơi mới chỉ nói sẽ cân nhắc."
+    },
+    {
+     "id": "s6",
+     "text": "Khách sạn sẽ trả tiền đúng hạn.",
+     "source": null,
+     "answer": "hypothesis",
+     "reason": "Không nguồn nào nói về cách họ trả tiền. Đây là điều nên hỏi trước khi ký."
+    }
+   ]
+  },
+  {
+   "id": "twist_deal",
+   "kind": "decide",
+   "title": "Sao Biển muốn ký ngay",
+   "place": "table",
+   "twist": true,
+   "criterion": "adapt",
+   "max": 10,
+   "lines": [
+    {
+     "who": "diep",
+     "text": "Chuỗi khách sạn Sao Biển vừa gọi: 300 kg mỗi ngày, giá 11 nghìn, trả tiền sau 45 ngày. Ký luôn nhé em?"
+    }
+   ],
+   "prompt": "Bạn trả lời thế nào?",
+   "options": [
+    {
+     "id": "counter",
+     "text": "Giá đó góp 18 triệu một tháng, đội xe tốn 60. Mình thử đề nghị 13 nghìn, trả sau 15 ngày.",
+     "points": 10,
+     "reason": "Bạn chỉ ra khoảng hụt và đưa lời đề nghị lại thay vì chỉ nói không. Ở 13 nghìn, riêng Sao Biển góp 36 triệu, vẫn cần thêm khách khác.",
+     "reply": {
+      "who": "diep",
+      "text": "Để chị gọi lại. Trả giá thì chị quen rồi."
+     }
+    },
+    {
+     "id": "anchor",
+     "text": "Nhận được nếu có thêm khách trả 14 nghìn. Cần chừng 280 kg mỗi ngày nữa mới hoà vốn.",
+     "points": 10,
+     "reason": "Bạn cho thấy hợp đồng này chỉ hợp lý khi nằm trong một nhóm khách. Nhớ rằng tổng 580 kg thì cuối tuần sẽ vượt chỗ trống.",
+     "reply": {
+      "who": "diep",
+      "text": "Vậy là chưa đủ, phải tìm thêm khách đã."
+     }
+    },
+    {
+     "id": "sign",
+     "text": "Ký luôn ạ. Mình cần 400 kg để hoà vốn, riêng Sao Biển đã cho 300 kg, tức ba phần tư rồi.",
+     "points": 1,
+     "reason": "Mốc 400 kg tính theo giá 14 nghìn. Ở giá 11, mỗi kg chỉ góp 2 nghìn, nên phải có 1.000 kg một ngày mới hoà vốn.",
+     "reply": {
+      "who": "diep",
+      "text": "Tuyệt, chị gọi họ liền!"
+     }
+    },
+    {
+     "id": "refuse",
+     "text": "Mình từ chối thôi ạ. Giá thấp hơn thị trường 14 nghìn thì giặt kg nào là lỗ kg đó.",
+     "points": 3,
+     "reason": "Thận trọng, nhưng lý do sai: mỗi kg tốn 9 nghìn nên giá 11 vẫn góp 2. Vấn đề là chưa đủ trả đội xe.",
+     "reply": {
+      "who": "nam",
+      "text": "Khoan, mỗi kg mình tốn có 9 nghìn thôi mà."
+     }
+    }
+   ]
+  },
+  {
+   "id": "recommendation",
+   "kind": "recommend",
+   "title": "Khuyến nghị",
+   "place": "screen",
+   "criterion": "recommend",
+   "max": 25,
+   "lines": [
+    {
+     "who": "diep",
+     "text": "Chị có 300 triệu cho năm đầu, muốn có lãi trong sáu tháng, và đừng để khách lẻ chờ lâu."
+    }
+   ],
+   "scenarioTable": {
+    "columns": [
+     "Hướng",
+     "Nếu",
+     "Lãi mỗi tháng"
+    ],
+    "baseline": "Chưa làm: 0 triệu",
+    "rows": [
+     [
+      "Thử 6 khách sạn",
+      "360 kg mỗi ngày",
+      "lỗ 6 triệu"
+     ],
+     [
+      "Chỉ nhận ngày thường",
+      "700 kg, 22 ngày",
+      "17 triệu"
+     ],
+     [
+      "Thuê xưởng bạn cuối tuần",
+      "giành 15%, xưởng bạn tính thêm 7 nghìn mỗi kg",
+      "26 triệu"
+     ],
+     [
+      "Tự làm hết",
+      "giành 15%, chưa tính cuối tuần quá tải",
+      "53 triệu"
+     ],
+     [
+      "Ký Sao Biển trước",
+      "300 kg, giá 11 nghìn",
+      "lỗ 42 triệu"
+     ]
+    ]
+   },
+   "prompt": "Chọn hướng nên làm trước.",
+   "conclusions": {
+    "max": 10,
+    "options": [
+     {
+      "id": "pilot",
+      "text": "Thử ba tháng với 6 khách sạn gần xưởng, rồi mới mở rộng",
+      "points": 10,
+      "reason": "Cuối tuần khoảng 468 kg, vẫn vừa chỗ trống. Lỗ nhẹ chừng 18 triệu cho cả đợt thử, đổi lại biết khách có thật sự chuyển sang không.",
+      "reply": {
+       "who": "diep",
+       "text": "Lỗ chút để biết chắc, chị chịu được."
+      },
+      "short": "Thử 6 nơi"
+     },
+     {
+      "id": "weekday",
+      "text": "Chỉ nhận đồ từ thứ Hai tới thứ Sáu, chừa cuối tuần cho khách lẻ",
+      "points": 10,
+      "reason": "Dùng đúng lúc máy trống và không đụng khách lẻ. Đổi lại, nhiều khách sạn có thể không chịu tách hai nơi giặt.",
+      "reply": {
+       "who": "quan",
+       "text": "Vậy thì đội tôi thở được."
+      },
+      "short": "Chỉ ngày thường"
+     },
+     {
+      "id": "partner",
+      "text": "Nhận cả tuần, phần dư cuối tuần thì thuê xưởng khác giặt",
+      "points": 10,
+      "reason": "Khách sạn được phục vụ trọn tuần. Đổi lại, bạn chịu trách nhiệm cho chất lượng của người khác và lãi mỏng hơn.",
+      "reply": {
+       "who": "diep",
+       "text": "Thuê người khác giặt, mà tên mình đứng ra nhé."
+      },
+      "short": "Thuê thêm xưởng"
+     },
+     {
+      "id": "no_go",
+      "text": "Chưa làm mảng khách sạn, dồn sức giữ và tăng khách lẻ",
+      "points": 6,
+      "reason": "Thận trọng và không tốn gì, nhưng bạn bỏ qua 1.000 kg trống mỗi ngày thường mà chưa thử. Hướng khách lẻ cũng chưa có số nào chứng minh.",
+      "reply": {
+       "who": "diep",
+       "text": "Vậy khách lẻ chững thì mình làm gì đây em?"
+      },
+      "short": "Chưa làm"
+     },
+     {
+      "id": "full",
+      "text": "Tự làm hết, nhắm ngay 15% thị trường cho đủ lớn",
+      "points": 4,
+      "reason": "Con số đẹp nhất bảng, nhưng cuối tuần cần khoảng 983 kg trong khi chỉ trống 500. Khách lẻ sẽ phải chờ, đúng điều chị Diệp không muốn.",
+      "reply": {
+       "who": "quan",
+       "text": "Cuối tuần lấy máy đâu ra mà giặt?"
+      },
+      "short": "Nhắm 15% ngay"
+     },
+     {
+      "id": "anchor_deal",
+      "text": "Ký Sao Biển giá 11 nghìn trước, rồi tìm thêm khách sau",
+      "points": 3,
+      "reason": "Có khách ngay, nhưng mỗi tháng lỗ 42 triệu cho tới khi có thêm khách giá tốt. Giá 11 cũng thành mốc cho người sau mặc cả.",
+      "reply": {
+       "who": "nam",
+       "text": "Tháng đầu mình đã lỗ 42 triệu rồi chị ạ."
+      },
+      "short": "Ký Sao Biển"
+     },
+     {
+      "id": "machines",
+      "text": "Mua thêm máy, 900 triệu, để cuối tuần không bị nghẽn",
+      "points": 0,
+      "reason": "Gấp ba lần số tiền chị Diệp chịu chi, khi chưa có khách sạn nào ký.",
+      "reply": {
+       "who": "diep",
+       "text": "Chị nói 300 triệu mà em."
+      },
+      "short": "Mua thêm máy"
+     }
+    ]
+   },
+   "evidence": {
+    "pick": 3,
+    "max": 9,
+    "cards": [
+     {
+      "id": "e_breakeven",
+      "text": "Hoà vốn ở 400 kg, khoảng 8% thị trường",
+      "points": 3,
+      "reason": "Biến câu hỏi \"có nên làm\" thành một mốc kiểm được.",
+      "requires": null
+     },
+     {
+      "id": "e_market",
+      "text": "Thị trường thuê ngoài khoảng 5.040 kg mỗi ngày",
+      "points": 3,
+      "reason": "Cho thấy mốc hoà vốn không quá xa so với thị trường.",
+      "requires": null
+     },
+     {
+      "id": "e_weekend",
+      "text": "Cuối tuần chỉ trống 500 kg",
+      "points": 3,
+      "reason": "Đây là giới hạn thật của mọi phương án.",
+      "requires": "capacity"
+     },
+     {
+      "id": "e_deal",
+      "text": "Giá 11 nghìn chỉ góp 2 nghìn mỗi kg",
+      "points": 2,
+      "reason": "Giải thích vì sao chưa nên ký Sao Biển, nhưng chưa ủng hộ hướng bạn chọn.",
+      "requires": null
+     },
+     {
+      "id": "e_ontime",
+      "text": "Khách sạn cần giao đúng giờ hơn giá rẻ",
+      "points": 2,
+      "reason": "Cho biết nên cạnh tranh bằng gì. Mẫu chỉ có 20 nơi.",
+      "requires": "survey"
+     },
+     {
+      "id": "e_consider",
+      "text": "9 trên 20 khách sạn nói sẽ cân nhắc đổi",
+      "points": 1,
+      "reason": "Có tín hiệu, nhưng cân nhắc chưa phải là ký.",
+      "requires": "survey"
+     },
+     {
+      "id": "e_big",
+      "text": "Sao Biển là chuỗi có tiếng",
+      "points": 0,
+      "reason": "Tên tuổi không trả được tiền đội xe.",
+      "requires": null
+     }
+    ]
+   },
+   "assumption": {
+    "max": 3,
+    "prompt": "Điều nào sai thì hướng của bạn hỏng trước tiên?",
+    "note": "Tra pointsBy theo id của kết luận, không có thì 0.",
+    "options": [
+     {
+      "id": "a_switch",
+      "text": "Đủ khách sạn chịu đổi sang mình với giá 14 nghìn.",
+      "pointsBy": {
+       "pilot": 3,
+       "full": 2,
+       "partner": 2,
+       "weekday": 2,
+       "anchor_deal": 3
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất: chưa nơi nào ký, mọi con số đều dựa vào việc họ chịu đổi.",
+      "reasonMid": "Quan trọng, nhưng hướng của bạn còn một điều dễ đổ hơn ngay trong cách làm.",
+      "reasonLow": "Hướng bạn chọn không dựa vào việc khách sạn đổi sang mình."
+     },
+     {
+      "id": "a_split",
+      "text": "Khách sạn chịu gửi đồ chỉ vào ngày thường.",
+      "pointsBy": {
+       "weekday": 3
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất: nếu họ muốn một nơi giặt cả tuần, hướng này không có khách.",
+      "reasonLow": "Hướng bạn chọn không yêu cầu khách tách ngày gửi."
+     },
+     {
+      "id": "a_partner",
+      "text": "Xưởng thuê ngoài giao đúng giờ và giặt đạt yêu cầu.",
+      "pointsBy": {
+       "partner": 3
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất: khách sạn cần đúng giờ nhất, mà cuối tuần lại do người khác giữ.",
+      "reasonLow": "Hướng bạn chọn không thuê xưởng ngoài."
+     },
+     {
+      "id": "a_peak",
+      "text": "Đồ khách sạn cuối tuần không vượt chỗ trống.",
+      "pointsBy": {
+       "full": 3,
+       "pilot": 2
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất, và số liệu cho thấy nó đã vượt: khoảng 983 so với 500 kg.",
+      "reasonMid": "Đáng theo dõi vì 468 khá sát 500 kg. Nhưng trước hết phải có khách chịu đổi đã.",
+      "reasonLow": "Hướng bạn chọn đã tránh hoặc chưa đụng tới chỗ nghẽn cuối tuần."
+     },
+     {
+      "id": "a_retail",
+      "text": "Khách lẻ sẽ tăng lại khi mình tập trung vào họ.",
+      "pointsBy": {
+       "no_go": 3
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất: khách lẻ đang chững và bạn chưa có số nào cho thấy họ sẽ tăng lại.",
+      "reasonLow": "Hướng bạn chọn không dựa vào khách lẻ tăng thêm."
+     }
+    ]
+   },
+   "next": {
+    "max": 3,
+    "options": [
+     {
+      "id": "trial",
+      "text": "Làm nhỏ ba tháng, đo từng tuần, định sẵn mốc tiếp tục và mốc dừng.",
+      "points": 3,
+      "reason": "Biết trước con số nào khiến mình tiếp tục hay dừng, nên không bị cuốn theo."
+     },
+     {
+      "id": "ask_more",
+      "text": "Gọi thêm 40 khách sạn để hỏi kỹ nhu cầu và mức giá, rồi mới quyết.",
+      "points": 2,
+      "reason": "Hiểu khách hơn, nhưng vẫn là lời nói. Một hợp đồng nhỏ cho biết nhiều hơn."
+     },
+     {
+      "id": "prepare",
+      "text": "Tuyển đội giao và đặt xe ngay để lúc cần là có sẵn, khỏi lỡ cơ hội.",
+      "points": 1,
+      "reason": "Bạn bắt đầu trả 60 triệu mỗi tháng trước khi có kg đồ nào."
+     }
+    ]
+   }
+  },
+  {
+   "id": "defend",
+   "kind": "decide",
+   "title": "Quân lo cuối tuần",
+   "place": "screen",
+   "onStage": "quan",
+   "twist": true,
+   "criterion": "defend",
+   "max": 10,
+   "lines": [],
+   "conditional": [
+    {
+     "if": {
+      "step": "recommendation",
+      "notIn": [
+       "no_go"
+      ]
+     },
+     "lines": [
+      {
+       "who": "quan",
+       "text": "Cuối tuần đội tôi đã hết hơi. Thêm khách sạn là khách lẻ chờ dài cổ cho xem."
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "recommendation",
+      "in": [
+       "no_go"
+      ]
+     },
+     "lines": [
+      {
+       "who": "quan",
+       "text": "Đội tôi đỡ mệt thật. Nhưng ngày thường máy nằm không, tiếc lắm em ạ."
+      }
+     ]
+    }
+   ],
+   "prompt": "Bạn đáp lại Quân ra sao?",
+   "options": [
+    {
+     "id": "cap",
+     "text": "Anh nói đúng chỗ khó nhất. Mình đặt trần kg cuối tuần, anh giữ quyền dừng nhận nhé.",
+     "points": 10,
+     "reason": "Bạn nhận phần đúng, biến nỗi lo thành một quy tắc và trao quyền cho người chịu hậu quả.",
+     "reply": {
+      "who": "quan",
+      "text": "Được, trần bao nhiêu để tôi tính."
+     },
+     "variants": [
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "no_go"
+        ]
+       },
+       "text": "Tiếc thật anh ạ. Mình định ngày xem lại, anh giữ giúp em số máy trống mỗi tuần nhé.",
+       "reason": "Bạn giữ khuyến nghị nhưng để ngỏ đường đổi ý, dựa trên con số do chính Quân theo dõi."
+      }
+     ]
+    },
+    {
+     "id": "range",
+     "text": "Ngày thường còn trống nhiều, cuối tuần thì ít. Em sẽ nhận theo đúng mức trống từng ngày.",
+     "points": 7,
+     "reason": "Dùng dữ kiện để thu hẹp nỗi lo. Nhưng Quân chưa biết ai quyết khi thực tế khác kế hoạch.",
+     "reply": {
+      "who": "quan",
+      "text": "Nói thì dễ. Lúc dồn đồ ai đứng ra từ chối?"
+     },
+     "variants": [
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "no_go"
+        ]
+       },
+       "text": "Ngày thường trống thật, nhưng cuối tuần khách sạn đông nhất thì mình lại kín chỗ anh ạ.",
+       "reason": "Bạn giải thích đúng nút thắt. Nhưng Quân chưa biết khi nào mình sẽ xem lại quyết định này.",
+       "reply": {
+        "who": "quan",
+        "text": "Ừ, cũng phải. Mà chừng nào tính lại?"
+       }
+      }
+     ]
+    },
+    {
+     "id": "average",
+     "text": "Anh yên tâm, tính trung bình cả tuần thì xưởng vẫn còn dư chỗ, đội mình làm được mà.",
+     "points": 1,
+     "reason": "Trung bình che mất cuối tuần, đúng chỗ Quân đang lo. Người vận hành sẽ thấy ngay.",
+     "reply": {
+      "who": "quan",
+      "text": "Tôi giặt theo ngày, có giặt theo trung bình đâu."
+     },
+     "variants": [
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "no_go"
+        ]
+       },
+       "text": "Máy trống thì cũng đâu tốn thêm tiền anh, mình cứ để vậy cho đội nghỉ cũng được mà.",
+       "reason": "Bạn gạt đi câu hỏi hay nhất trong phòng: phần máy trống đó đáng giá bao nhiêu.",
+       "reply": {
+        "who": "quan",
+        "text": "Vậy em tư vấn kiểu gì vậy?"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fold",
+     "text": "Vậy mình bỏ luôn mảng khách sạn cho chắc, em không muốn đội anh phải khổ thêm.",
+     "points": 0,
+     "reason": "Quân nêu một ràng buộc, không phải lý do để bỏ. Bạn chưa thử giải nó đã buông cả phân tích.",
+     "reply": {
+      "who": "diep",
+      "text": "Ơ, mới nói nên làm mà em?"
+     },
+     "variants": [
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "no_go"
+        ]
+       },
+       "text": "Vậy em đổi ý, mình nhận khách sạn luôn cho máy chạy đều, anh sắp người giúp em nhé.",
+       "reason": "Quân chỉ nói tiếc. Đổi khuyến nghị mà không có dữ liệu mới thì chị Diệp sẽ không biết tin lúc nào.",
+       "reply": {
+        "who": "diep",
+        "text": "Ơ, mới nói chưa nên làm mà em?"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "world": [],
+ "gates": [],
+ "bands": [
+  {
+   "min": 88,
+   "title": "Tư vấn biết điểm dừng",
+   "text": "Bạn thấy cơ hội, thấy cả nút thắt, và biết cần kiểm điều gì trước."
+  },
+  {
+   "min": 75,
+   "title": "Phân tích vững",
+   "text": "Con số và hướng đi đều ổn. Xem lại chỗ mất điểm để lời khuyên khó lung lay hơn."
+  },
+  {
+   "min": 60,
+   "title": "Thấy lớn, chưa thấy nghẽn",
+   "text": "Bạn nắm được thị trường, nhưng còn bỏ sót giới hạn hoặc điều kiện."
+  },
+  {
+   "min": 0,
+   "title": "Nên tính lại từ đầu",
+   "text": "Thử lại với câu hỏi: cần bao nhiêu kg mỗi ngày, và ngày nào thì không nhận nổi?"
+  }
+ ]
+}

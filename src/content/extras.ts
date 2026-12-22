@@ -1,0 +1,59 @@
+import type { MissionExtras } from '../engine/types';
+
+/**
+ * Phần chỉ thuộc về cảnh, không thuộc nội dung case: nét mặt, ai đứng ở đâu, đồ vật trên bàn.
+ * Luật ở đây chạy sau các luật "world" trong file nhiệm vụ nên ghi đè được.
+ */
+export const EXTRAS: Record<string, MissionExtras> = {
+  'mt-hat-nang': {
+    world: [
+      { set: { faces: { mai: 'worried' } } },
+      // Tủ vẫn hỏng chừng nào chưa rào, dù chuông đã bị che bằng biển tạm.
+      { after: 'plan', if: { step: 'plan', in: ['queue_first'] }, set: { chillerAlarm: true } },
+      { after: 'mai_talk', if: { step: 'mai_talk', in: ['honest'] }, set: { faces: { mai: 'relieved' } } },
+      { after: 'mai_talk', if: { step: 'mai_talk', in: ['voucher'] }, set: { faces: { mai: 'normal' } } },
+      { after: 'mai_talk', if: { step: 'mai_talk', in: ['wait_manager', 'blame'] }, set: { faces: { mai: 'angry' } } },
+      { after: 'mai_talk', set: { chillerAlarm: false } },
+      { after: 'mai_talk', if: { step: 'plan', in: ['queue_first'] }, set: { chillerClosed: true } },
+      { after: 'kpi_conflict', if: { step: 'kpi_conflict', in: ['run_promo', 'sell_cold'] }, set: { chillerAlarm: true, chillerClosed: false } },
+      { after: 'recall', set: { chillerAlarm: false, chillerClosed: true } },
+      { after: 'recall', if: { step: 'recall', in: ['contact_now'] }, set: { faces: { mai: 'relieved' } } },
+    ],
+  },
+  'mt-don-sai': {
+    world: [
+      { set: { faces: { vy: 'worried', loc: 'worried', mai: 'worried' } } },
+      { after: 'calc_shift', set: { faces: { vy: 'angry', loc: 'angry' } } },
+      { after: 'dispute', if: { step: 'dispute', in: ['separate', 'joint'] }, set: { faces: { vy: 'normal', loc: 'normal' } } },
+      { after: 'dispute', if: { step: 'dispute', in: ['side'] }, set: { faces: { loc: 'normal' } } },
+      { after: 'rank', set: { faces: { mai: 'normal' } } },
+      { after: 'answer_hanh', set: { faces: { vy: 'worried' } } },
+      { after: 'vy_talk', if: { step: 'vy_talk', in: ['both', 'coach'] }, set: { faces: { vy: 'relieved', loc: 'relieved' } } },
+    ],
+  },
+  'consulting-may-trang': {
+    onStage: { calc_contribution: 'nam', calc_share: 'nam', defend: 'quan' },
+    props: { calc_contribution: 'bag', calc_share: 'chain' },
+    world: [
+      { set: { faces: { diep: 'worried' } } },
+      { after: 'calc_contribution', set: { costBars: true } },
+      { after: 'twist_investor', if: { step: 'twist_investor', in: ['reframe', 'density'] }, set: { faces: { diep: 'normal' } } },
+      { after: 'twist_investor', if: { step: 'twist_investor', in: ['dodge'] }, set: { faces: { diep: 'angry' } } },
+      { after: 'recommendation', set: { faces: { quan: 'angry' } } },
+      { after: 'defend', if: { step: 'defend', in: ['test_together'] }, set: { faces: { quan: 'relieved', diep: 'relieved' } } },
+      { after: 'defend', if: { step: 'defend', in: ['breakdown'] }, set: { faces: { quan: 'normal' } } },
+    ],
+  },
+  'consulting-khach-san': {
+    onStage: { calc_market: 'nam' },
+    props: { calc_market: 'chain', calc_breakeven: 'bag' },
+    world: [
+      { after: 'twist_deal', if: { step: 'twist_deal', in: ['refuse'] }, set: { faces: { diep: 'worried' } } },
+      { after: 'twist_deal', if: { step: 'twist_deal', in: ['sign'] }, set: { faces: { diep: 'relieved' } } },
+      { after: 'recommendation', set: { faces: { quan: 'worried' } } },
+      { after: 'defend', if: { step: 'defend', in: ['cap'] }, set: { faces: { quan: 'relieved' } } },
+      { after: 'defend', if: { step: 'defend', in: ['range'] }, set: { faces: { quan: 'normal' } } },
+      { after: 'defend', if: { step: 'defend', in: ['average'] }, set: { faces: { quan: 'angry' } } },
+    ],
+  },
+};

@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
-import { CONSULTING_BEST, MT_BEST } from '../paths';
-import { openHome, playAll, score, start } from './player';
+import { CONSULTING2_BEST, CONSULTING_BEST, MT2_BEST, MT_BEST } from '../paths';
+import { answer, finishStep, missionOf, openHome, playAll, score, start } from './player';
 
 test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
 
-for (const [site, best, view] of [['mt', MT_BEST, '3d'], ['consulting', CONSULTING_BEST, '3d'], ['mt', MT_BEST, '2d'], ['consulting', CONSULTING_BEST, '2d']] as const) {
+for (const [site, best, view] of [['mt', MT_BEST, '3d'], ['consulting', CONSULTING_BEST, '3d'], ['mt', MT_BEST, '2d'], ['consulting', CONSULTING_BEST, '2d'], ['mt-don-sai', MT2_BEST, '2d'], ['consulting-khach-san', CONSULTING2_BEST, '2d']] as const) {
   test(`mobile ${view}: ${site} trọn màn, không tràn ngang, vùng bấm đủ lớn, ghim không đè nhau`, async ({ page }) => {
     await openHome(page, view);
     await start(page, site);
@@ -47,3 +47,24 @@ for (const [site, best, view] of [['mt', MT_BEST, '3d'], ['consulting', CONSULTI
     expect(overlaps).toEqual([]);
   });
 }
+
+test.describe('điện thoại 390x844', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  for (const [site, best] of [['mt', MT_BEST], ['mt-don-sai', MT2_BEST], ['consulting', CONSULTING_BEST], ['consulting-khach-san', CONSULTING2_BEST]] as const) {
+    test(`${site}: mở bước nào cũng thấy ngay một lựa chọn hoặc ô nhập`, async ({ page }) => {
+      await openHome(page, '2d');
+      await start(page, site);
+      const { steps } = missionOf(site);
+      for (let i = 0; i < steps.length; i++) {
+        await expect(page.locator('.progress')).toContainText(`Bước ${i + 1}/`);
+        const gap = await page.evaluate(() => {
+          const el = document.querySelector('#calc-input, .option, .source-closed, .unranked .rank-item, .bin, .part-head');
+          return el ? document.querySelector('.cta')!.getBoundingClientRect().top - el.getBoundingClientRect().bottom : 0;
+        });
+        if (steps[i].kind !== 'calc') expect.soft(gap, steps[i].id).toBeGreaterThanOrEqual(0);
+        await answer(page, steps[i], best);
+        await finishStep(page, i, steps.length);
+      }
+    });
+  }
+});

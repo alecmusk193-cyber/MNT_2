@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import type { Face } from './view';
 
 /** Gom khối tĩnh cùng chất liệu thành một mesh để giảm số lần vẽ. */
 export class Batch {
@@ -110,5 +111,62 @@ export class Pop {
     this.obj.visible = this.k > 0;
     // Vượt nhẹ quá cỡ thật giữa chừng rồi về lại, tạo cảm giác nảy.
     this.obj.scale.setScalar(Math.max(0.001, this.k * (1 + 0.6 * this.k * (1 - this.k))));
+  }
+}
+
+/** Lông mày và miệng cho từng nét mặt, vẽ bằng vài thanh nhỏ đặt trước mặt. */
+function faceShape(face: Face): THREE.BufferGeometry {
+  const bar = (w: number, x: number, y: number, tilt: number) => new THREE.BoxGeometry(w, 0.022, 0.02).rotateZ(tilt).translate(x, y, 0.222);
+  const brow = { normal: 0, worried: 0.45, angry: -0.45, relieved: 0.12 }[face];
+  const bend = { normal: 0, worried: -0.35, angry: -0.55, relieved: 0.6 }[face];
+  const parts = [bar(0.08, -0.08, 0.075, brow), bar(0.08, 0.08, 0.075, -brow), bar(0.055, -0.024, -0.09, -bend), bar(0.055, 0.024, -0.09, bend)];
+  const geo = mergeGeometries(parts);
+  parts.forEach((p) => p.dispose());
+  return geo;
+}
+
+/** Người có thể sang chỗ khác, đổi nét mặt và phản ứng ngắn. Mọi chuyển động đều dừng đúng ở tư thế cuối. */
+export class Actor {
+  private face: Face = 'normal';
+  private features: THREE.Mesh;
+  private spot: { x: number; z: number; ry: number };
+  private next: { x: number; z: number; ry: number } | null = null;
+  private move = 1;
+  private react = 1;
+  private first = true;
+
+  constructor(readonly obj: THREE.Group, private seed: number, seated = false) {
+    this.spot = { x: obj.position.x, z: obj.position.z, ry: obj.rotation.y };
+    this.features = new THREE.Mesh(faceShape('normal'), new THREE.MeshBasicMaterial({ color: '#22201f' }));
+    this.features.position.y = (seated ? 0.45 : 0.62) + 0.78;
+    obj.add(this.features);
+  }
+
+  set(face: Face, spot: { x: number; z: number; ry: number }) {
+    if (face !== this.face) {
+      this.face = face;
+      this.features.geometry.dispose();
+      this.features.geometry = faceShape(face);
+      if (!this.first) this.react = 0;
+    }
+    const at = this.next ?? this.spot;
+    if (at.x !== spot.x || at.z !== spot.z || at.ry !== spot.ry) {
+      if (this.first) this.jump(spot); else { this.next = spot; this.move = 0; }
+    }
+    this.first = false;
+  }
+
+  private jump(s: { x: number; z: number; ry: number }) { this.spot = s; this.obj.position.x = s.x; this.obj.position.z = s.z; this.obj.rotation.y = s.ry; }
+
+  tick(t: number, dt: number) {
+    // Thu nhỏ ở chỗ cũ rồi hiện ra ở chỗ mới, để không đi xuyên qua kệ.
+    this.move = Math.min(1, this.move + dt * 2.2);
+    if (this.next && this.move >= 0.5) { this.jump(this.next); this.next = null; }
+    this.react = Math.min(1, this.react + dt * 1.5);
+    const beat = Math.sin(this.react * Math.PI);
+    this.obj.rotation.x = this.face === 'relieved' ? beat * 0.22 : this.face === 'angry' ? -beat * 0.12 : 0;
+    this.obj.rotation.z = this.face === 'worried' || this.face === 'angry' ? Math.sin(this.react * Math.PI * 4) * 0.06 * (1 - this.react) : 0;
+    const s = Math.max(0.001, Math.abs(1 - 2 * this.move));
+    this.obj.scale.set(s, s * (1 + Math.sin(t * 2 + this.seed * 1.7) * 0.012), s);
   }
 }

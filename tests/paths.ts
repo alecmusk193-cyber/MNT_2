@@ -46,3 +46,48 @@ export const CONSULTING_PLAUSIBLE: Answers = {
   recommendation: { kind: 'recommend', conclusion: 'stop', evidence: ['e_shift', 'e_survey', 'e_quote'], assumption: 'a_return', next: 'rollout' },
   defend: { kind: 'decide', option: 'survey_claim' },
 };
+
+export const MT2_BEST: Answers = {
+  brief: { kind: 'talk', option: 'since' },
+  scan: { kind: 'inspect', opened: ['online', 'chiller', 'kpi', 'dock'] },
+  calc_shift: { kind: 'calc', value: 1.6 },
+  dispute: { kind: 'decide', option: 'joint' },
+  twist_cause: { kind: 'talk' },
+  rank: { kind: 'rank', order: ['check', 'mai', 'split', 'ideas', 'numbers', 'warn'] },
+  assign: { kind: 'decide', option: 'pair' },
+  calc_fix: { kind: 'calc', value: 2.75 },
+  answer_hanh: { kind: 'decide', option: 'system' },
+  vy_talk: { kind: 'decide', option: 'coach' },
+  handover: { kind: 'recommend', conclusion: 'cause', evidence: ['types', 'timing', 'shifts'], next: 'measure' },
+};
+
+/** Sai nhưng có lý: quản lý đòi một cái tên thì đưa một cái tên. */
+export const MT2_PLAUSIBLE: Answers = {
+  ...MT2_BEST,
+  brief: { kind: 'talk', option: 'suspect' },
+  calc_shift: { kind: 'calc', value: -4 },
+  dispute: { kind: 'decide', option: 'firm' },
+  assign: { kind: 'decide', option: 'swap' },
+  answer_hanh: { kind: 'decide', option: 'name_vy' },
+  vy_talk: { kind: 'decide', option: 'record' },
+};
+
+export const CONSULTING2_BEST: Answers = {
+  brief: { kind: 'talk', option: 'when' },
+  dataroom: { kind: 'inspect', opened: ['orders', 'pnl', 'capacity', 'survey'] },
+  calc_market: { kind: 'calc', value: 5040 },
+  calc_breakeven: { kind: 'calc', value: 400 },
+  facts: { kind: 'classify', put: { s1: 'fact', s2: 'contradicted', s3: 'fact', s4: 'contradicted', s5: 'hypothesis', s6: 'hypothesis' } },
+  twist_deal: { kind: 'decide', option: 'anchor' },
+  recommendation: { kind: 'recommend', conclusion: 'pilot', evidence: ['e_breakeven', 'e_market', 'e_weekend'], assumption: 'a_switch', next: 'trial' },
+  defend: { kind: 'decide', option: 'cap' },
+};
+
+/** Sai nhưng có lý: thị trường lớn, một khách đã cho ba phần tư, vậy ký ngay. */
+export const CONSULTING2_PLAUSIBLE: Answers = {
+  ...CONSULTING2_BEST,
+  calc_market: { kind: 'calc', value: 7200 },
+  twist_deal: { kind: 'decide', option: 'sign' },
+  recommendation: { kind: 'recommend', conclusion: 'anchor_deal', evidence: ['e_big', 'e_deal', 'e_consider'], assumption: 'a_switch', next: 'prepare' },
+  defend: { kind: 'decide', option: 'average' },
+};

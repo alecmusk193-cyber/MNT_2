@@ -1,37 +1,41 @@
 import { CALM, type WorldMood } from '../world/view';
-import { SLIDE_TITLE } from '../content/titles';
-import { openedSources, picksOf } from './engine';
+import { holds, openedSources, resolve } from './engine';
 import type { Answers, Mission } from './types';
 
-/** Thế giới trông ra sao ở bước hiện tại, suy ra từ các lựa chọn đã chốt trước bước đó. */
-export function moodAt(m: Mission, index: number, answers: Answers): WorldMood {
-  const past = (id: string) => (m.steps.findIndex((s) => s.id === id) < index ? picksOf(answers[id])[0] : undefined);
+/** Thế giới trông ra sao ở bước "index", suy ra từ các lựa chọn đã chốt. "committed": câu trả lời của chính bước này đã chốt. */
+export function moodAt(m: Mission, index: number, answers: Answers, committed = false): WorldMood {
   const mood: WorldMood = { ...CALM };
-  if (m.site === 'consulting') {
-    mood.openSources = openedSources(m, answers).map((s) => s.place);
-    for (const s of m.steps) {
-      const a = answers[s.id];
-      if (s.kind === 'classify' && a?.kind === 'classify') {
-        mood.board = Object.entries(a.put).map(([id, bin]) => ({ id, column: s.bins.findIndex((b) => b.id === bin) }));
-      }
-    }
-    const now = m.steps[index];
-    const rec = m.steps.find((s) => s.kind === 'recommend');
-    const a = rec && answers[rec.id];
-    if (a?.kind === 'recommend') mood.slide = { title: SLIDE_TITLE[a.conclusion] ?? '', evidence: a.evidence.length, ready: !!a.next };
-    mood.costBars = past('calc_contribution') !== undefined || m.steps.findIndex((s) => s.id === 'calc_contribution') < index;
-    mood.onStage = now?.place === 'calc' ? 'nam' : now?.id === 'defend' ? 'quan' : null;
-    return mood;
+  const passed = index + (committed ? 1 : 0);
+  // Chỉ xét câu trả lời đã chốt, để cảnh không lộ hậu quả khi người chơi mới đang cân nhắc.
+  const settled: Answers = Object.fromEntries(m.steps.slice(0, passed).filter((s) => answers[s.id]).map((s) => [s.id, answers[s.id]]));
+  for (const rule of m.world) {
+    const reached = !rule.after || m.steps.findIndex((s) => s.id === rule.after) < passed;
+    if (!reached || (rule.if && !holds(rule.if, settled))) continue;
+    Object.assign(mood, rule.set, { cast: { ...mood.cast, ...rule.set.cast }, faces: { ...mood.faces, ...rule.set.faces } });
   }
-  const plan = past('plan');
-  const fenced = plan === 'self_chiller' || plan === 'delegate_chiller';
-  const stopped = ['stop_alt', 'stop_escalate'].includes(past('kpi_conflict') ?? '');
-  mood.truck = !plan;
-  mood.queue = { delegate_chiller: 4, queue_first: 3 }[plan ?? ''] ?? 7;
-  // Lộc phát hiện nhật ký tủ ở bước twist_log; từ đó tủ được rào, trừ khi người chơi quyết bán tiếp.
-  mood.chillerClosed = (fenced || past('mai_talk') !== undefined || stopped) && !['run_promo', 'sell_cold'].includes(past('kpi_conflict') ?? '');
-  mood.chillerAlarm = !mood.chillerClosed;
-  mood.customerUpset = past('mai_talk') !== 'honest' && past('mai_talk') !== 'voucher';
-  mood.onlineBacklog = !(fenced && past('recall') !== undefined);
+  const here = m.steps[Math.min(index, m.steps.length - 1)];
+  const seen = openedSources(m, answers).map((s) => s.place);
+  mood.clock = here.clock ?? '';
+  mood.kpiNote = seen.includes('kpi') ? m.placeStatus.kpi ?? '' : '';
+  mood.onStage = m.steps[index]?.onStage ?? null;
+  mood.prop = m.steps[index]?.prop ?? null;
+  mood.openSources = m.site === 'consulting' ? seen : [];
+  for (const raw of m.steps) {
+    const a = answers[raw.id], s = resolve(raw, answers);
+    if (s.kind === 'classify' && a?.kind === 'classify') {
+      mood.board = Object.entries(a.put).map(([id, bin]) => ({ id, column: s.bins.findIndex((b) => b.id === bin) }));
+    }
+    if (s.kind === 'recommend' && a?.kind === 'recommend' && m.site === 'consulting') {
+      mood.slide = { title: s.conclusions.options.find((o) => o.id === a.conclusion)?.short ?? '', evidence: a.evidence.length, ready: !!a.next };
+    }
+  }
   return mood;
+}
+
+/** Những con số người chơi đã biết và tình hình chưa đổi kể từ đầu ca. Chỉ nêu dữ kiện, không xếp việc nào gấp hơn. */
+export function knownFacts(m: Mission, mood: WorldMood, answers: Answers): { place: string; text: string }[] {
+  if (m.site !== 'mt') return [];
+  const start = moodAt(m, 0, {});
+  const watch: Record<string, keyof WorldMood> = { chiller: 'chillerAlarm', dock: 'truck', checkout: 'queue', online: 'onlineBacklog', service: 'customerUpset' };
+  return openedSources(m, answers).filter((s) => m.placeStatus[s.place] && (!watch[s.place] || mood[watch[s.place]] === start[watch[s.place]])).map((s) => ({ place: s.place, text: m.placeStatus[s.place] }));
 }

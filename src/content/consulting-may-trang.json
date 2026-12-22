@@ -1,7 +1,7 @@
 {
  "id": "consulting-may-trang",
  "track": "Consulting",
- "version": 6,
+ "version": 7,
  "title": "Mây Trắng giặt gì mà lỗ?",
  "tagline": "Doanh thu tăng, lợi nhuận mất một nửa. Khách hàng đã có sẵn thủ phạm. Bạn có tin không?",
  "disclaimer": "Doanh nghiệp, nhân vật và số liệu trong nhiệm vụ này đều là hư cấu.",
@@ -130,29 +130,21 @@
    "lines": [
     {
      "who": "diep",
-     "text": "Chuỗi chị có 12 cửa hàng. Từ tháng 3 tới tháng 9, doanh thu tăng mà lợi nhuận tụt."
-    },
-    {
-     "who": "diep",
-     "text": "Chị nghĩ là do Giặt Vèo. Họ giảm giá, giành khách của mình."
+     "text": "12 cửa hàng của chị doanh thu tăng mà lợi nhuận tụt. Chắc do Giặt Vèo giảm giá, giành khách."
     },
     {
      "who": "quan",
-     "text": "Tôi thì nghĩ thiếu máy. Từ khi có giao nhận tận nhà, đơn dồn dập."
-    },
-    {
-     "who": "linh",
-     "text": "Mình hỏi khách một câu trước khi vào phòng dữ liệu nhé."
+     "text": "Tôi thì nghĩ thiếu máy. Từ khi có giao nhận, đơn dồn dập."
     }
    ],
    "choice": {
     "criterion": "clarify",
     "max": 5,
-    "prompt": "Bạn hỏi chị Diệp câu nào?",
+    "prompt": "Hỏi chị Diệp một câu trước khi xem dữ liệu.",
     "options": [
      {
       "id": "goal",
-      "text": "Nếu phải chọn một, chị ưu tiên lợi nhuận hay đà tăng đơn?",
+      "text": "Nếu phải chọn, chị ưu tiên lợi nhuận hay đà tăng đơn?",
       "points": 5,
       "reply": {
        "who": "diep",
@@ -162,7 +154,7 @@
      },
      {
       "id": "baseline",
-      "text": "Lợi nhuận chị nói tính theo số nào, và so tháng nào với tháng nào ạ?",
+      "text": "Lợi nhuận tính theo số nào, so tháng nào với tháng nào ạ?",
       "points": 5,
       "reply": {
        "who": "diep",
@@ -172,7 +164,7 @@
      },
      {
       "id": "rival",
-      "text": "Giặt Vèo đang giảm giá bao nhiêu phần trăm, và bắt đầu từ khi nào ạ?",
+      "text": "Giặt Vèo đang giảm giá bao nhiêu, và bắt đầu từ khi nào ạ?",
       "points": 1,
       "reply": {
        "who": "diep",
@@ -181,7 +173,8 @@
       "reason": "Câu hỏi này đi theo thủ phạm khách đã chọn sẵn. Bạn chưa biết mục tiêu là gì và cũng chưa kiểm giả thuyết đó."
      }
     ]
-   }
+   },
+   "title": "Gặp khách hàng"
   },
   {
    "id": "dataroom",
@@ -194,7 +187,7 @@
    "lines": [
     {
      "who": "linh",
-     "text": "Mình chỉ kịp mở 4 trong 7 nguồn. Ưu tiên nguồn có thể bác được giả thuyết của mình nhé."
+     "text": "Mình chỉ kịp mở 4 trong 7 nguồn. Ưu tiên nguồn có thể chứng minh mình sai nhé."
     }
    ],
    "prompt": "Mở đúng 4 nguồn.",
@@ -204,8 +197,8 @@
      "place": "survey",
      "title": "Khảo sát khách giao nhận",
      "info": [
-      "62% nói sẵn sàng trả phí giao từ 10 đến 15 nghìn đồng.",
-      "120 người trả lời, toàn khách đang dùng app và tự bấm điền."
+      "62% nói sẵn sàng trả phí giao từ 10 đến 15 nghìn.",
+      "120 người trả lời, đều đang dùng app và tự bấm điền."
      ],
      "points": 1,
      "reason": "Có gợi ý về phí giao, nhưng mẫu nhỏ, tự chọn, và là lời nói chứ chưa phải hành vi."
@@ -215,9 +208,9 @@
      "place": "pnl",
      "title": "Lãi lỗ tháng 3 và tháng 9",
      "info": [
-      "Doanh thu sau phiếu giảm giá: 2.400 lên 2.790 triệu, tăng 16,25%.",
-      "Lợi nhuận: 300 xuống 150 triệu, giảm một nửa.",
-      "Chi phí cố định không đổi: 1.020 triệu mỗi tháng."
+      "Doanh thu: 2.400 lên 2.790 triệu, tăng 16,25%.",
+      "Lợi nhuận: 300 xuống 150 triệu.",
+      "Chi phí cố định không đổi, 1.020 triệu mỗi tháng."
      ],
      "points": 4,
      "reason": "Cho biết quy mô vấn đề và loại trừ chi phí cố định."
@@ -227,9 +220,8 @@
      "place": "capacity",
      "title": "Công suất giặt",
      "info": [
-      "Công suất cả chuỗi: 45.000 đơn mỗi tháng.",
-      "Tháng 9 xử lý 36.000 đơn, tức 80%.",
-      "Số này tính gộp cả chuỗi, chưa tách theo cửa hàng hay giờ cao điểm."
+      "Làm được 45.000 đơn mỗi tháng, đang xử lý 36.000, tức 80%.",
+      "Số gộp cả chuỗi, chưa tách theo giờ cao điểm."
      ],
      "points": 2,
      "reason": "Kiểm được giả thuyết của Quân: tính cả chuỗi thì chưa thiếu máy. Cũng cho biết trần đơn mà chuỗi nhận nổi."
@@ -239,9 +231,9 @@
      "place": "delivery",
      "title": "Chi phí một đơn giao nhận",
      "info": [
-      "Giá trước phiếu 79, phiếu giảm 9, thực thu 70 nghìn đồng.",
-      "Giặt 30, giao hai lượt 28, đóng gói 4, ứng dụng và tổng đài 10.",
-      "Tiền giao: trong 3 km là 20, xa hơn là 44 nghìn đồng."
+      "Mỗi đơn: giá 79, phiếu giảm 9, thực thu 70 nghìn.",
+      "Giặt 30, giao hai lượt 28, đóng gói 4, ứng dụng 10.",
+      "Tiền giao: trong 3 km là 20, xa hơn là 44 nghìn."
      ],
      "points": 5,
      "reason": "Không có nguồn này thì không biết mỗi đơn mới đang lãi hay lỗ."
@@ -263,8 +255,8 @@
      "title": "Nhật ký đơn hàng",
      "info": [
       "Đơn tại cửa hàng: 30.000 xuống 27.000 mỗi tháng.",
-      "Đơn giao nhận mới: 9.000, trong đó 6.000 đơn trong 3 km và 3.000 đơn xa hơn.",
-      "Đối chiếu số điện thoại: 3.000 đơn giao nhận là của khách trước đây tự mang đồ tới."
+      "Đơn giao nhận mới: 9.000, gồm 6.000 đơn trong 3 km và 3.000 đơn xa.",
+      "Đối chiếu số điện thoại: 3.000 đơn giao là của khách trước đây tự mang tới."
      ],
      "points": 5,
      "reason": "Nguồn này cho thấy khách không biến mất mà đổi kênh. Đây là mấu chốt của case."
@@ -274,9 +266,9 @@
      "place": "competitor",
      "title": "Giặt Vèo ở đâu?",
      "info": [
-      "Giặt Vèo giảm giá 10%, có mặt cạnh 2 trong 12 cửa hàng.",
-      "2 cửa hàng đó: đơn tại quầy giảm từ 5.000 xuống 4.500.",
-      "10 cửa hàng còn lại: giảm từ 25.000 xuống 22.500."
+      "Giặt Vèo giảm giá 10%, ở cạnh 2 trong 12 cửa hàng.",
+      "2 cửa hàng đó: 5.000 xuống 4.500 đơn.",
+      "10 cửa hàng còn lại: 25.000 xuống 22.500."
      ],
      "points": 2,
      "reason": "Kiểm được giả thuyết của chị Diệp: nơi có và không có đối thủ đều giảm đúng 10%."
@@ -285,7 +277,8 @@
    "missed": {
     "orders": "Bạn không mở nhật ký đơn, nên không thấy 3.000 đơn chuyển từ cửa hàng sang giao nhận.",
     "delivery": "Bạn không mở chi phí giao, nên Nam phải đưa số cho bạn ở bước tính."
-   }
+   },
+   "title": "Phòng dữ liệu"
   },
   {
    "id": "facts",
@@ -293,7 +286,7 @@
    "place": "board",
    "criterion": "fact",
    "max": 17,
-   "prompt": "Dán từng câu vào đúng cột. Câu nào bạn chưa xem nguồn thì cứ để là giả thuyết, đừng đoán.",
+   "prompt": "Xếp từng câu vào đúng cột. Chưa xem nguồn thì để là giả thuyết.",
    "bins": [
     {
      "id": "fact",
@@ -340,7 +333,7 @@
     },
     {
      "id": "s3",
-     "text": "3.000 đơn giao nhận đến từ khách trước đây tự mang đồ tới.",
+     "text": "3.000 đơn giao là của khách trước đây tự mang đồ tới.",
      "source": "orders",
      "answer": "fact",
      "reason": "Nhật ký đơn đã đối chiếu số điện thoại, nên đây là dữ kiện chứ không phải cảm giác."
@@ -354,19 +347,20 @@
     },
     {
      "id": "s5",
-     "text": "Chuỗi phải mua thêm máy vì đã hết công suất.",
+     "text": "Phải mua thêm máy vì đã hết công suất.",
      "source": "capacity",
      "answer": "contradicted",
      "reason": "Cả chuỗi mới dùng 80% công suất nên chưa có cơ sở mua máy ngay. Riêng từng cửa hàng vào giờ cao điểm thì cần xem thêm."
     },
     {
      "id": "s6",
-     "text": "Nếu dừng giao nhận, 3.000 đơn kia sẽ quay lại cửa hàng.",
+     "text": "Dừng giao nhận thì 3.000 đơn kia sẽ quay lại cửa hàng.",
      "source": null,
      "answer": "hypothesis",
      "reason": "Nghe hợp lý nhưng chưa ai thử. Khách đã quen được giao tận nhà có thể đi chỗ khác."
     }
-   ]
+   ],
+   "title": "Thật hay còn đoán?"
   },
   {
    "id": "calc_contribution",
@@ -377,7 +371,7 @@
    "lines": [
     {
      "who": "nam",
-     "text": "Đây là số trung bình của một đơn giao nhận. Còn đơn tại cửa hàng thì thu 80, giặt hết 36, dư 44."
+     "text": "Đây là một đơn giao nhận trung bình. Đơn tại cửa hàng thì dư 44."
     }
    ],
    "table": [
@@ -406,7 +400,7 @@
      "10"
     ]
    ],
-   "prompt": "Sau khi trừ các chi phí của chính nó, mỗi đơn giao nhận dư ra bao nhiêu nghìn đồng? Phần dư này gọi là đóng góp mỗi đơn, chưa trừ chi phí cố định. Lỗ thì nhập số âm.",
+   "prompt": "Trừ hết chi phí của chính nó, mỗi đơn giao dư bao nhiêu nghìn đồng? Lỗ thì nhập số âm.",
    "unit": "nghìn đồng",
    "allowNegative": true,
    "answer": -2,
@@ -442,7 +436,8 @@
    "otherwise": {
     "points": 0,
     "reason": "Lấy 79 trừ 9 được 70 thực thu. Chi 30 + 28 + 4 + 10 là 72. Mỗi đơn lỗ 2 nghìn đồng."
-   }
+   },
+   "title": "Một đơn giao lãi hay lỗ?"
   },
   {
    "id": "calc_share",
@@ -453,10 +448,10 @@
    "lines": [
     {
      "who": "linh",
-     "text": "Lợi nhuận giảm 150 triệu. 3.000 đơn đã chuyển từ cửa hàng sang giao nhận, mỗi đơn cũ từng góp 44 nghìn đồng."
+     "text": "Lợi nhuận giảm 150 triệu. 3.000 đơn đã rời quầy, mỗi đơn ở quầy từng góp 44 nghìn."
     }
    ],
-   "prompt": "Chỉ tính phần đóng góp mất tại quầy do 3.000 đơn này chuyển kênh: bằng khoảng bao nhiêu phần trăm mức giảm lợi nhuận?",
+   "prompt": "Riêng khoản mất tại quầy này bằng bao nhiêu phần trăm mức giảm lợi nhuận?",
    "unit": "%",
    "answer": 88,
    "accept": [
@@ -493,7 +488,8 @@
    "otherwise": {
     "points": 0,
     "reason": "3.000 đơn nhân 44 nghìn đồng là 132 triệu. Chia cho 150 triệu là 88%."
-   }
+   },
+   "title": "Tiền mất ở đâu?"
   },
   {
    "id": "twist_investor",
@@ -505,14 +501,10 @@
    "lines": [
     {
      "who": "diep",
-     "text": "Chị xin chen ngang. Chị vừa nói với nhà đầu tư là cuối năm sẽ đạt 20.000 đơn giao nhận mỗi tháng."
-    },
-    {
-     "who": "diep",
-     "text": "Đơn nhiều lên thì tự khắc có lãi, đúng không em?"
+     "text": "Chị vừa hứa với nhà đầu tư: cuối năm đạt 20.000 đơn giao mỗi tháng. Đơn nhiều thì tự khắc có lãi, đúng không em?"
     }
    ],
-   "prompt": "Bạn trả lời chị Diệp thế nào?",
+   "prompt": "Bạn trả lời thế nào?",
    "options": [
     {
      "id": "reframe",
@@ -526,7 +518,7 @@
     },
     {
      "id": "density",
-     "text": "Có thể, nếu đơn dày hơn kéo tiền giao từ 28 xuống 26 mới hoà vốn. Để em tính kỹ rồi chị hẵng chốt.",
+     "text": "Có thể, nếu đơn dày kéo tiền giao từ 28 xuống dưới 26. Để em kiểm rồi chị hẵng chốt.",
      "points": 10,
      "reply": {
       "who": "diep",
@@ -546,7 +538,7 @@
     },
     {
      "id": "dodge",
-     "text": "Chuyện hứa với nhà đầu tư nằm ngoài phạm vi dự án. Em xin tập trung kéo lợi nhuận trước ạ.",
+     "text": "Chuyện nhà đầu tư nằm ngoài phạm vi dự án. Em xin tập trung kéo lợi nhuận lên trước ạ.",
      "points": 0,
      "reply": {
       "who": "diep",
@@ -554,7 +546,8 @@
      },
      "reason": "Mục tiêu 20.000 đơn tác động thẳng vào lợi nhuận bạn đang phân tích. Im lặng ở đây là để khách bước hụt."
     }
-   ]
+   ],
+   "title": "Lời hứa 20.000 đơn"
   },
   {
    "id": "recommendation",
@@ -565,114 +558,145 @@
    "lines": [
     {
      "who": "diep",
-     "text": "Nhắc lại giúp em: chị cần lợi nhuận quay lại, nhưng không muốn làm khách quen giận."
-    },
-    {
-     "who": "nam",
-     "text": "Em ước tính nhanh từng hướng. Cột giả định là chỗ em chưa chắc."
+     "text": "Chị cần lợi nhuận quay lại, nhưng không muốn khách quen giận."
     }
    ],
    "scenarioTable": {
     "columns": [
      "Hướng",
-     "Giả định",
+     "Nếu",
      "Lợi nhuận mỗi tháng"
     ],
     "baseline": "Hiện tại: 150 triệu",
     "rows": [
      [
-      "Phí giao 10 nghìn mọi đơn",
-      "Mất đều 20% đơn giao, gần cũng như xa",
-      "khoảng 226 triệu"
+      "Phí 10 nghìn mọi đơn",
+      "mất 20% đơn giao",
+      "226 triệu"
      ],
      [
-      "Phí 20 nghìn cho đơn trên 3 km",
-      "Mất 40% đơn xa",
-      "khoảng 208 triệu"
+      "Phí 20 nghìn đơn xa",
+      "mất 40% đơn xa",
+      "208 triệu"
      ],
      [
       "Chỉ giao trong 3 km",
-      "Mất hết đơn xa, giữ nguyên đơn gần",
-      "khoảng 204 triệu"
+      "mất hết đơn xa",
+      "204 triệu"
      ],
      [
-      "Gom chuyến theo khung giờ",
-      "Tiền giao giảm 25%, không mất đơn",
-      "khoảng 213 triệu"
+      "Gom chuyến",
+      "tiền giao giảm 25%",
+      "213 triệu"
      ],
      [
-      "Thử song song hai cách ở vài cửa hàng",
-      "Chưa có kết quả thử",
-      "gần 150 triệu trong lúc thử"
+      "Thử hai cách",
+      "chưa có kết quả",
+      "gần 150 triệu"
      ],
      [
       "Dừng giao nhận",
-      "Một nửa khách cũ quay lại. Không ai quay lại thì khoảng 168",
-      "khoảng 234 triệu"
+      "nửa khách cũ quay lại",
+      "234 triệu"
      ],
      [
-      "Giảm giá 10% tại cửa hàng",
-      "Không thêm đơn",
-      "lỗ khoảng 66 triệu"
-     ],
-     [
-      "Mua thêm máy, 400 triệu",
-      "Chưa biết giờ cao điểm có nghẽn không",
-      "chưa tính được từ dữ liệu này"
+      "Giảm giá 10%",
+      "không thêm đơn",
+      "lỗ 66 triệu"
      ]
     ]
    },
-   "prompt": "Chốt hướng nên làm trước: kéo lợi nhuận lên mà vẫn dễ đổi lại nếu sai, không nhất thiết là con số cao nhất. Kèm ba bằng chứng, giả định rủi ro nhất và bước tiếp theo.",
+   "prompt": "Chọn hướng làm trước: kéo lợi nhuận lên và dễ đổi lại nếu sai.",
    "conclusions": {
     "max": 10,
     "options": [
      {
       "id": "flat_fee",
-      "text": "Thu phí giao 10 nghìn đồng mọi đơn, tự mang tới thì không mất phí.",
+      "text": "Thu phí giao 10 nghìn mọi đơn, tự mang tới thì miễn phí",
       "points": 10,
-      "reason": "Hướng này sửa đơn đang lỗ và cho khách quen lý do quay lại cửa hàng, đúng nguyên nhân lớn nhất. Con số 226 giả định mất đơn đều nhau. Cũng mất 20% nhưng dồn vào đơn gần thì khoảng 211, dồn vào đơn xa thì khoảng 254 triệu."
+      "reason": "Hướng này sửa đơn đang lỗ và cho khách quen lý do quay lại cửa hàng, đúng nguyên nhân lớn nhất. Con số 226 giả định mất đơn đều nhau. Cũng mất 20% nhưng dồn vào đơn gần thì khoảng 211, dồn vào đơn xa thì khoảng 254 triệu.",
+      "short": "Phí 10 nghìn",
+      "reply": {
+       "who": "diep",
+       "text": "Mười nghìn thì nghe được. Nhưng khách ở gần cũng phải trả nhỉ?"
+      }
      },
      {
       "id": "distance_fee",
-      "text": "Giữ miễn phí giao trong 3 km, thu 20 nghìn đồng cho đơn ở xa hơn.",
+      "text": "Miễn phí giao trong 3 km, thu 20 nghìn cho đơn xa hơn",
       "points": 10,
-      "reason": "Bạn nhắm đúng nhóm lỗ nặng, 18 nghìn mỗi đơn, và ít làm khách gần khó chịu. Khách quen ở gần thì vẫn chưa có lý do quay lại cửa hàng."
+      "reason": "Bạn nhắm đúng nhóm lỗ nặng, 18 nghìn mỗi đơn, và ít làm khách gần khó chịu. Khách quen ở gần thì vẫn chưa có lý do quay lại cửa hàng.",
+      "short": "Phí đơn xa",
+      "reply": {
+       "who": "diep",
+       "text": "Khách gần vẫn miễn phí, chị đỡ lo. Khách xa thì chờ xem."
+      }
      },
      {
       "id": "near_only",
-      "text": "Chỉ giao trong 3 km, ngừng nhận đơn giao ở xa hơn để cắt chỗ lỗ nặng.",
+      "text": "Chỉ giao trong 3 km, ngừng nhận đơn giao ở xa hơn",
       "points": 10,
-      "reason": "Bạn giữ phần đang lãi 6 nghìn mỗi đơn và cắt phần lỗ 18 nghìn. Gọn, dễ làm. Đổi lại, khách ở xa mất hẳn dịch vụ thay vì được chọn trả phí."
+      "reason": "Bạn giữ phần đang lãi 6 nghìn mỗi đơn và cắt phần lỗ 18 nghìn. Gọn, dễ làm. Đổi lại, khách ở xa mất hẳn dịch vụ thay vì được chọn trả phí.",
+      "short": "Chỉ giao gần",
+      "reply": {
+       "who": "diep",
+       "text": "Gọn đấy. Nhưng khách ở xa sẽ gọi chị than cho xem."
+      }
      },
      {
       "id": "batch",
-      "text": "Gom chuyến giao theo khung giờ để giảm tiền giao, chưa thu phí của khách.",
+      "text": "Gom chuyến theo khung giờ, chưa thu phí của khách",
       "points": 10,
-      "reason": "Tôn trọng mong muốn không làm khách giận và cắt đúng khoản chi lớn. Cần theo dõi: đơn xa vẫn lỗ 7 nghìn, và mức giảm 25% còn phải chứng minh."
+      "reason": "Tôn trọng mong muốn không làm khách giận và cắt đúng khoản chi lớn. Cần theo dõi: đơn xa vẫn lỗ 7 nghìn, và mức giảm 25% còn phải chứng minh.",
+      "short": "Gom chuyến",
+      "reply": {
+       "who": "diep",
+       "text": "Chưa thu phí thì chị nhẹ người. Gom được tới 25% thật không em?"
+      }
      },
      {
       "id": "test_both",
-      "text": "Chưa đổi cả chuỗi, thử song song phí giao và gom chuyến rồi chọn.",
+      "text": "Thử song song phí giao và gom chuyến rồi mới chọn",
       "points": 10,
-      "reason": "Thận trọng có cơ sở: cả hai hướng đều dựa vào giả định chưa kiểm, và thử song song cho câu trả lời thật. Đổi lại, phần lớn chuỗi vẫn chạy cách cũ và mất tiền thêm một thời gian."
+      "reason": "Thận trọng có cơ sở: cả hai hướng đều dựa vào giả định chưa kiểm, và thử song song cho câu trả lời thật. Đổi lại, phần lớn chuỗi vẫn chạy cách cũ và mất tiền thêm một thời gian.",
+      "short": "Thử hai cách",
+      "reply": {
+       "who": "diep",
+       "text": "Được, nhưng đừng để chị chờ lâu quá nhé."
+      }
      },
      {
       "id": "stop",
-      "text": "Dừng giao nhận ở cả 12 cửa hàng, đưa khách quay lại mô hình có lãi cũ.",
+      "text": "Dừng giao nhận ở cả 12 cửa hàng, quay lại mô hình cũ",
       "points": 8,
-      "reason": "Ước tính cao nhất bảng, và kể cả không khách nào quay lại thì vẫn hơn hiện tại, khoảng 168 triệu. Mất điểm vì đề cần một bước dễ đổi lại: dừng cả chuỗi thì khó làm lại, cắt luôn 6.000 đơn gần đang có lãi và dễ làm khách quen giận."
+      "reason": "Ước tính cao nhất bảng, và kể cả không khách nào quay lại thì vẫn hơn hiện tại, khoảng 168 triệu. Mất điểm vì đề cần một bước dễ đổi lại: dừng cả chuỗi thì khó làm lại, cắt luôn 6.000 đơn gần đang có lãi và dễ làm khách quen giận.",
+      "short": "Dừng giao nhận",
+      "reply": {
+       "who": "diep",
+       "text": "Dừng hẳn à? Khách quen sẽ hỏi chị đầu tiên đấy."
+      }
      },
      {
       "id": "price_war",
-      "text": "Giảm giá 10% tại cửa hàng để giành lại lượng khách đã sang Giặt Vèo.",
+      "text": "Giảm giá 10% tại cửa hàng để giành khách từ Giặt Vèo",
       "points": 1,
-      "reason": "Dữ liệu không ủng hộ thủ phạm này: nơi không có Giặt Vèo cũng giảm y như vậy. Giảm 8 nghìn trên 27.000 đơn là mất 216 triệu, phải thêm 6.000 đơn mới bù lại."
+      "reason": "Dữ liệu không ủng hộ thủ phạm này: nơi không có Giặt Vèo cũng giảm y như vậy. Giảm 8 nghìn trên 27.000 đơn là mất 216 triệu, phải thêm 6.000 đơn mới bù lại.",
+      "short": "Giảm giá 10%",
+      "reply": {
+       "who": "nam",
+       "text": "Em tính thì hướng này lỗ 66 triệu mỗi tháng ạ."
+      }
      },
      {
       "id": "machines",
-      "text": "Đầu tư 400 triệu mua thêm máy để phục vụ kịp lượng đơn đang tăng nhanh.",
+      "text": "Mua thêm máy, 400 triệu, để kịp lượng đơn đang tăng",
       "points": 0,
-      "reason": "Cả chuỗi mới dùng 80% công suất, và nhận thêm đơn đang lỗ thì không khôi phục được lợi nhuận. Muốn mua máy thì cần xem số giờ cao điểm của từng cửa hàng trước."
+      "reason": "Cả chuỗi mới dùng 80% công suất, và nhận thêm đơn đang lỗ thì không khôi phục được lợi nhuận. Muốn mua máy thì cần xem số giờ cao điểm của từng cửa hàng trước.",
+      "short": "Mua thêm máy",
+      "reply": {
+       "who": "diep",
+       "text": "400 triệu, đúng lúc lợi nhuận đang tụt hả em?"
+      }
      }
     ]
    },
@@ -682,35 +706,35 @@
     "cards": [
      {
       "id": "e_contrib",
-      "text": "Mỗi đơn giao nhận đang lỗ 2 nghìn đồng",
+      "text": "Mỗi đơn giao đang lỗ 2 nghìn",
       "points": 3,
       "requires": null,
       "reason": "Bằng chứng trực tiếp rằng tăng đơn không cứu được lợi nhuận."
      },
      {
       "id": "e_shift",
-      "text": "Khách cũ đổi kênh giải thích 88% mức giảm",
+      "text": "Khách đổi kênh giải thích 88% mức giảm",
       "points": 3,
       "requires": null,
       "reason": "Chỉ ra nguyên nhân lớn nhất và loại các thủ phạm khác."
      },
      {
       "id": "e_distance",
-      "text": "Đơn trong 3 km lãi 6, đơn xa lỗ 18 nghìn đồng",
+      "text": "Đơn gần lãi 6, đơn xa lỗ 18 nghìn",
       "points": 3,
       "requires": "delivery",
       "reason": "Cho thấy lỗ nằm ở đâu, nên biết sửa chỗ nào."
      },
      {
       "id": "e_uniform",
-      "text": "Đơn tại quầy giảm đều 10%, có hay không có Giặt Vèo",
+      "text": "Có hay không có Giặt Vèo, đơn đều giảm 10%",
       "points": 2,
       "requires": "competitor",
       "reason": "Trả lời thẳng niềm tin ban đầu của khách và loại một thủ phạm sai. Nhưng nó chưa chứng minh hướng bạn chọn sẽ hiệu quả."
      },
      {
       "id": "e_survey",
-      "text": "62% khách nói sẵn sàng trả phí giao",
+      "text": "62% khách nói chịu trả phí giao",
       "points": 1,
       "requires": "survey",
       "reason": "Dùng để gợi ý thì được, nhưng mẫu tự chọn và chỉ là lời nói."
@@ -724,7 +748,7 @@
      },
      {
       "id": "e_quote",
-      "text": "Nhân viên kể khách quen giờ toàn gọi giao",
+      "text": "Nhân viên kể khách quen toàn gọi giao",
       "points": 1,
       "requires": "staff",
       "reason": "Minh hoạ sinh động, nhưng chỉ nên đi kèm số liệu."
@@ -743,19 +767,19 @@
     "options": [
      {
       "id": "pilot",
-      "text": "Thử 4 tuần ở 3 cửa hàng, đo đóng góp mỗi đơn, định trước mốc dừng.",
+      "text": "Thử 4 tuần ở 3 cửa hàng, đo lãi mỗi đơn, định sẵn mốc dừng.",
       "points": 3,
       "reason": "Giả định yếu nhất được kiểm bằng hành vi thật, có mốc để dừng, và sai thì chỉ sai ở 3 cửa hàng."
      },
      {
       "id": "survey_more",
-      "text": "Khảo sát thêm 500 khách, gồm cả khách không dùng ứng dụng, rồi mới quyết định.",
+      "text": "Khảo sát thêm 500 khách, cả người không dùng app, rồi quyết.",
       "points": 2,
       "reason": "Mẫu lớn hơn vẫn là lời nói. Trong lúc chờ, chuỗi tiếp tục mất tiền mỗi tháng."
      },
      {
       "id": "rollout",
-      "text": "Áp dụng ngay cả 12 cửa hàng để kịp cứu lợi nhuận, một quý sau xem lại kết quả.",
+      "text": "Áp dụng ngay cả 12 cửa hàng, một quý sau xem lại kết quả.",
       "points": 1,
       "reason": "Quyết đoán, nhưng nếu giả định sai thì cả chuỗi chịu trong ba tháng."
      }
@@ -763,12 +787,12 @@
    },
    "assumption": {
     "max": 3,
-    "prompt": "Giả định nào sai thì phương án của bạn hỏng trước tiên?",
+    "prompt": "Điều nào sai thì hướng của bạn hỏng trước tiên?",
     "note": "Điểm phụ thuộc hướng đã chọn: tra pointsBy theo id của kết luận, không có thì 0.",
     "options": [
      {
       "id": "a_loss",
-      "text": "Số đơn giao mất đi không vượt mức ước tính trong bảng.",
+      "text": "Số đơn giao mất đi không vượt mức trong bảng.",
       "pointsBy": {
        "flat_fee": 3,
        "distance_fee": 3,
@@ -781,7 +805,7 @@
      },
      {
       "id": "a_cost",
-      "text": "Gom chuyến thật sự kéo được tiền giao xuống khoảng 25%.",
+      "text": "Gom chuyến thật sự giảm được 25% tiền giao.",
       "pointsBy": {
        "batch": 3,
        "test_both": 1
@@ -792,7 +816,7 @@
      },
      {
       "id": "a_return",
-      "text": "Khách cũ chịu quay lại cửa hàng khi giao nhận không còn miễn phí.",
+      "text": "Khách cũ chịu quay lại cửa hàng.",
       "pointsBy": {
        "stop": 3,
        "flat_fee": 2,
@@ -805,25 +829,17 @@
      },
      {
       "id": "a_compare",
-      "text": "Các nhóm cửa hàng thử đủ giống nhau để so phí giao với gom chuyến.",
+      "text": "Các nhóm cửa hàng thử đủ giống nhau để so.",
       "pointsBy": {
        "test_both": 3
       },
       "reasonHigh": "Đúng chỗ yếu nhất: nếu nhóm thử khác nhau sẵn, bạn không biết kết quả đến từ phí, từ gom chuyến hay từ chính cửa hàng.",
       "reasonLow": "Điều này quan trọng khi so nhiều cách với nhau. Hướng bạn chọn chỉ có một cách, nên chỗ dễ đổ nằm ở con số ước tính của chính nó."
-     },
-     {
-      "id": "a_rival",
-      "text": "Giặt Vèo không giảm giá sâu hơn mức 10% như hiện nay.",
-      "pointsBy": {
-       "price_war": 2
-      },
-      "reasonHigh": "Giả định này đúng là quan trọng với cuộc đua giá, dù dữ liệu cho thấy đua giá nhắm sai nguyên nhân.",
-      "reasonLow": "Dữ liệu cho thấy đơn giảm đều ở cả nơi không có Giặt Vèo, nên đây không phải chỗ khuyến nghị dễ đổ."
      }
     ],
     "threshold": "Dùng reasonHigh khi đạt điểm cao nhất của option đó, reasonMid khi có điểm nhưng thấp hơn, reasonLow khi 0 điểm."
-   }
+   },
+   "title": "Khuyến nghị"
   },
   {
    "id": "defend",
@@ -835,14 +851,14 @@
    "lines": [
     {
      "who": "quan",
-     "text": "Tôi không đồng ý. Đụng vào giao nhận là khách bỏ mình hết. Đội tôi mất sáu tháng mới có 9.000 đơn."
+     "text": "Tôi không đồng ý. Đội tôi mất sáu tháng mới có 9.000 đơn giao."
     }
    ],
    "prompt": "Bạn đáp lại Quân ra sao?",
    "options": [
     {
      "id": "test_together",
-     "text": "Em chưa có số để bác điều đó. Mình thử nhỏ, anh cùng chọn cửa hàng và mức mất đơn thì dừng.",
+     "text": "Em chưa có số để bác điều đó. Mình thử nhỏ, anh cùng chọn cửa hàng và mốc dừng nhé.",
      "points": 10,
      "reply": {
       "who": "quan",
@@ -852,7 +868,7 @@
     },
     {
      "id": "breakdown",
-     "text": "Trong 9.000 đơn, 3.000 đơn là của khách sẵn có. Phần phải giữ là 6.000 đơn mới, em sẽ đo riêng.",
+     "text": "Trong 9.000 đơn, 3.000 là của khách sẵn có. Phần phải giữ là 6.000 đơn mới, em sẽ đo riêng.",
      "points": 6,
      "reply": {
       "who": "quan",
@@ -862,7 +878,7 @@
     },
     {
      "id": "survey_claim",
-     "text": "Anh yên tâm, khảo sát cho thấy 62% khách sẵn sàng trả phí giao, nên mình sẽ không mất nhiều đơn.",
+     "text": "Anh yên tâm, khảo sát cho thấy 62% khách sẵn sàng trả phí, nên mình sẽ không mất nhiều đơn.",
      "points": 1,
      "reply": {
       "who": "quan",
@@ -872,13 +888,46 @@
     },
     {
      "id": "fold",
-     "text": "Anh hiểu khách hơn em. Vậy mình giữ nguyên giao nhận để an toàn, em sẽ tìm hướng khác.",
+     "text": "Anh hiểu khách hơn em. Vậy mình giữ nguyên giao nhận cho an toàn, em tìm hướng khác.",
      "points": 0,
      "reply": {
       "who": "diep",
       "text": "Khoan, thế còn những con số lúc nãy?"
      },
      "reason": "Quân đưa ra nỗi lo, không phải dữ liệu mới. Rút lui lúc này là bỏ luôn phần phân tích đúng."
+    }
+   ],
+   "title": "Quân phản đối",
+   "conditional": [
+    {
+     "if": {
+      "step": "recommendation",
+      "notIn": [
+       "price_war",
+       "machines"
+      ]
+     },
+     "lines": [
+      {
+       "who": "quan",
+       "text": "Đụng vào giao nhận là khách bỏ mình hết."
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "recommendation",
+      "in": [
+       "price_war",
+       "machines"
+      ]
+     },
+     "lines": [
+      {
+       "who": "quan",
+       "text": "Em đưa con số lỗ ra, kiểu gì cũng có người đòi dẹp giao nhận."
+      }
+     ]
     }
    ]
   }
@@ -905,5 +954,15 @@
    "title": "Nên mở lại hồ sơ",
    "text": "Thử lại, bắt đầu từ câu hỏi: dữ liệu nào có thể chứng minh khách hàng sai?"
   }
- ]
+ ],
+ "site": "consulting",
+ "placeStatus": {
+  "survey": "62% nói chịu trả phí",
+  "pnl": "Lợi nhuận giảm nửa",
+  "capacity": "Dùng 80% công suất",
+  "delivery": "28 nghìn mỗi đơn giao",
+  "staff": "Khách quen gọi giao",
+  "orders": "3.000 đơn đổi kênh",
+  "competitor": "Cạnh 2 trong 12 nơi"
+ }
 }

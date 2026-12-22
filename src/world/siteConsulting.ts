@@ -1,11 +1,12 @@
 import * as THREE from 'three';
-import { Batch, Pop, person, sign, type Draw } from './build';
+import { Actor, Batch, Pop, person, sign, type Draw } from './build';
 import type { Site } from './siteMt';
 import type { BoardCard, WorldMood } from './view';
 
 const WALL = '#40528f';
 const TRIM = '#f7f8fb';
-const COLS = ['#5cc38a', '#ffc23c', '#e8705f'];
+// Ba màu ngang hàng, không gợi đúng sai.
+const COLS = ['#aed7ce', '#f3d599', '#dab9ce'];
 
 /** Trụ sở chuỗi giặt là Mây Trắng: phòng họp mở sang phòng dữ liệu. */
 export function buildConsulting(mat: THREE.Material): Site {
@@ -151,6 +152,19 @@ export function buildConsulting(mat: THREE.Material): Site {
   g.add(bars);
   const barsPop = new Pop(bars);
 
+  // Một đơn: túi giặt trên khay và sáu thẻ chi phí bằng nhau
+  const ob = new Batch();
+  ob.box(0.95, 0.03, 0.6, 0, 0, 0, '#c9d6e6').box(0.5, 0.24, 0.36, -0.14, 0.03, 0, '#a8d7e9').box(0.46, 0.06, 0.32, -0.14, 0.27, 0, '#c6e6f2').box(0.05, 0.31, 0.37, -0.14, 0.03, 0, '#ffffff').box(0.14, 0.02, 0.18, 0.02, 0.33, 0.05, '#ffc23c');
+  for (let i = 0; i < 6; i++) ob.box(0.12, 0.02, 0.09, 0.24 + (i % 2) * 0.14, 0.03, -0.18 + Math.floor(i / 2) * 0.15, '#ffffff');
+  const bag = ob.mesh(mat);
+  // Cả chuỗi hoặc cả thị trường: mười hai căn nhà nhỏ giống nhau
+  const sb = new Batch();
+  sb.box(1.05, 0.03, 0.8, 0, 0, 0, '#c9d6e6');
+  for (let i = 0; i < 12; i++) { const x = -0.38 + (i % 4) * 0.25, z = -0.25 + Math.floor(i / 4) * 0.25; sb.box(0.16, 0.14, 0.14, x, 0.03, z, '#ddebef').box(0.19, 0.04, 0.17, x, 0.17, z, '#7299bd'); }
+  const shops = sb.mesh(mat);
+  for (const o of [bag, shops]) { o.position.set(-6.45, 0.9, 4.02); g.add(o); }
+  const bagPop = new Pop(bag), shopsPop = new Pop(shops);
+
   // Đèn báo nguồn đã mở
   const lamps: Record<string, THREE.Mesh<THREE.CylinderGeometry, THREE.MeshBasicMaterial>> = {};
   for (const [id, x, z] of [['pnl', 2.2, -4.6], ['orders', 4.7, -4], ['competitor', 7.1, -4.6], ['delivery', 2.2, 0.35], ['survey', 4.7, 0.35], ['capacity', 7, 0.35], ['staff', 4.7, 4.1]] as const) {
@@ -159,6 +173,9 @@ export function buildConsulting(mat: THREE.Material): Site {
     lamps[id] = ring;
     g.add(ring);
   }
+
+  const act = (p: THREE.Group, seed: number, seated: boolean) => ({ actor: new Actor(p, seed, seated), home: { x: p.position.x, z: p.position.z, ry: p.rotation.y } });
+  const actors = { diep: [act(people[0], 0, true)], quan: [act(people[1], 1, true), act(quanUp, 2, false)], nam: [act(people[2], 3, true), act(namAtDesk, 4, false)], linh: [act(people[3], 5, false)] };
 
   let boardKey = '', slideKey = 'null';
   return {
@@ -169,16 +186,18 @@ export function buildConsulting(mat: THREE.Material): Site {
       if (key !== boardKey) { boardKey = key; board.redraw(drawBoard(m.board)); }
       const sk = JSON.stringify(m.slide);
       if (sk !== slideKey) { slideKey = sk; screen.redraw(drawSlide(m.slide)); }
-      barsPop.set(m.costBars);
+      barsPop.set(m.costBars && m.prop !== 'chain');
+      bagPop.set(m.prop === 'bag' && !m.costBars);
+      shopsPop.set(m.prop === 'chain');
+      for (const [id, list] of Object.entries(actors)) for (const { actor, home } of list) actor.set(m.faces[id] ?? 'normal', home);
       namAtDesk.visible = m.onStage === 'nam';
       people[2].visible = m.onStage !== 'nam';
       quanUp.visible = m.onStage === 'quan';
       people[1].visible = m.onStage !== 'quan';
     },
     tick(t, dt) {
-      barsPop.tick(dt);
-      quanUp.rotation.z = Math.sin(t * 5) * 0.03;
-      people.forEach((p, i) => (p.scale.y = 1 + Math.sin(t * 1.8 + i * 1.9) * 0.012));
+      for (const p of [barsPop, bagPop, shopsPop]) p.tick(dt);
+      for (const list of Object.values(actors)) for (const { actor } of list) actor.tick(t, dt);
       return true;
     },
   };

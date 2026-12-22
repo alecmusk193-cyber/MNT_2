@@ -1,4 +1,4 @@
-import { PLACES, placeOf, type SceneId, type SiteId } from './layout';
+import { HUB_PINS, PLACES, placeOf, type SceneId, type SiteId } from './layout';
 import { PinLayer } from './pins';
 import { CALM, type Pin, type WorldMood, type WorldView } from './view';
 
@@ -41,7 +41,7 @@ function planConsulting(m: WorldMood): SVGElement {
   const g = s('g', {}, box(0, 0, 16.4, 11.4, '#40528f', 0.3), box(-3.9, 0, 8.1, 10.9, '#d9b88e', 0), box(4.05, 0, 7.8, 10.9, '#dbe5ef', 0), box(0.2, -3, 0.12, 4.9, '#7fa3cf', 0));
   g.append(box(-4.2, 0.4, 3.8, 1.7, '#fff', 0.5), who(-5.3, -0.95, '#2c4aa0'), who(-4.2, -0.95, '#f7f8fb'), who(-3.1, -0.95, '#7f90ad'), who(-1.5, 1, '#e8705f'));
   g.append(box(-5.9, -5.2, 3, 0.3, '#fff'), box(-2, -5.2, 2.9, 0.3, '#1b2440'), box(-6, 4, 2.2, 1, '#8d6336'), box(-5.5, 4, 0.5, 0.6, '#2b3a55'));
-  m.board.forEach((k, i) => g.append(box(-6.9 + k.column + (i % 3) * 0.22, -4.75, 0.18, 0.3, ['#2f8f5b', '#ffc23c', '#d8432e'][k.column], 0.03)));
+  m.board.forEach((k, i) => g.append(box(-6.9 + k.column + (i % 3) * 0.22, -4.75, 0.18, 0.3, ['#5fa99a', '#e0ae45', '#b57ba0'][k.column], 0.03)));
   for (const [id, x, z, w, d] of [['pnl', 2.2, -5.1, 2.2, 0.4], ['orders', 4.7, -4.9, 2.1, 0.8], ['competitor', 7, -5.1, 1.5, 0.4], ['delivery', 2.2, -0.6, 1.3, 1], ['survey', 4.7, -0.6, 1.3, 1], ['capacity', 7, -0.6, 1.3, 1], ['staff', 4.7, 3.2, 1.7, 0.9]] as const) {
     g.append(box(x, z, w, d, m.openSources.includes(id) ? '#ffc23c' : '#7f90ad'));
   }
@@ -74,6 +74,7 @@ export class World2D implements WorldView {
     this.draw();
   }
   setMood(mood: WorldMood) { this.mood = mood; this.draw(); }
+  setCalm() { /* Sơ đồ chỉ có đèn nhấp nháy, CSS đã lo. */ }
   setPins(pins: Pin[]) { this.pins.set(pins); this.placePins(); }
 
   private draw() {
@@ -108,7 +109,7 @@ export class World2D implements WorldView {
     const ox = (W - w * k) / 2, oy = (H - h * k) / 2;
     this.pins.place((pin) => {
       const [px, pz] = this.sceneId === 'hub'
-        ? [pin.place === 'mt' ? -9.6 : 9.6, -1]
+        ? HUB_PINS[pin.place].plan
         : (() => { const a = PLACES[this.sceneId as SiteId][pin.place].at; return [a[0], a[2] - 0.4]; })();
       return { x: (ox + (px - x) * k) / W, y: (oy + (pz - y) * k) / H };
     });

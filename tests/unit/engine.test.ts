@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { MISSIONS } from '../../src/content';
-import { STEP_TITLE } from '../../src/content/titles';
-import { gradeCalc, isComplete, linesOf, scoreMission, shuffled, usableCards } from '../../src/engine/engine';
+import { gradeCalc, isComplete, linesOf, resolve, scoreMission, shuffled, usableCards } from '../../src/engine/engine';
 import { moodAt } from '../../src/engine/mood';
 import type { Answers, StepOf } from '../../src/engine/types';
 import { parseNumber } from '../../src/ui/number';
 import { placeOf } from '../../src/world/layout';
-import { CONSULTING_BEST, MT_BEST } from '../paths';
+import { compareRoutes, strongRoute } from '../../src/engine/route';
+import { CONSULTING2_BEST, CONSULTING2_PLAUSIBLE, CONSULTING_BEST, CONSULTING_PLAUSIBLE, MT2_BEST, MT2_PLAUSIBLE, MT_BEST, MT_PLAUSIBLE } from '../paths';
 
-const [mt, consulting] = MISSIONS;
+const [mt, mt2, consulting, consulting2] = MISSIONS;
+const PLAYED = [[mt, MT_BEST, MT_PLAUSIBLE], [mt2, MT2_BEST, MT2_PLAUSIBLE], [consulting, CONSULTING_BEST, CONSULTING_PLAUSIBLE], [consulting2, CONSULTING2_BEST, CONSULTING2_PLAUSIBLE]] as const;
 const total = (m: typeof mt, a: Answers) => scoreMission(m, a).total;
 
 describe('nội dung', () => {
@@ -16,7 +17,8 @@ describe('nội dung', () => {
     it(`${m.title}: đủ 100 điểm, mọi vị trí và tên bước tồn tại`, () => {
       expect(m.criteria.reduce((t, c) => t + c.max, 0)).toBe(100);
       for (const s of m.steps) {
-        expect(STEP_TITLE[s.id], s.id).toBeTruthy();
+        expect(s.title, s.id).toBeTruthy();
+        if (s.kind === 'rank') s.items.forEach((i) => placeOf(m.site, i.place!));
         placeOf(m.site, s.place);
         if (s.kind === 'inspect') s.items.forEach((i) => placeOf(m.site, i.place));
         for (const l of [...(s.lines ?? []), ...(s.conditional ?? []).flatMap((c) => c.lines)]) expect(m.characters.some((c) => c.id === l.who)).toBe(true);
@@ -26,9 +28,22 @@ describe('nội dung', () => {
 });
 
 describe('chấm điểm', () => {
-  it('đường tốt nhất đạt 100 ở cả hai màn', () => {
-    expect(total(mt, MT_BEST)).toBe(100);
-    expect(total(consulting, CONSULTING_BEST)).toBe(100);
+  for (const [m, best, plausible] of PLAYED) {
+    it(`${m.title}: đường tốt nhất đạt 100, đường sai có lý dưới 75`, () => {
+      expect(total(m, best)).toBe(100);
+      expect(total(m, plausible)).toBeLessThan(75);
+    });
+    it(`${m.title}: cách chơi mạnh dựng từ bất kỳ lượt nào đều đạt 100 và chỉ khác ở bước mất điểm`, () => {
+      expect(compareRoutes(m, best).differences).toEqual([]);
+      for (const a of [plausible, {}]) expect(total(m, strongRoute(m, a))).toBe(100);
+      const { differences } = compareRoutes(m, plausible);
+      expect(differences.length).toBeGreaterThan(0);
+      for (const d of differences) { expect(d.theirPoints).toBeGreaterThan(d.minePoints); expect(d.theirs.length + d.mine.length, d.step.id).toBeGreaterThan(0); }
+    });
+  }
+
+  it('đưa tên Vy thì tổng bị chặn ở 70', () => {
+    expect(scoreMission(mt2, { ...MT2_BEST, answer_hanh: { kind: 'decide', option: 'name_vy' } }).total).toBe(70);
   });
 
   it('cách chơi thứ hai của MT cũng đạt mức cao', () => {
@@ -83,7 +98,7 @@ describe('chấm điểm', () => {
   });
 
   it('mọi dòng điểm đều có lý do', () => {
-    for (const [m, a] of [[mt, MT_BEST], [consulting, CONSULTING_BEST]] as const) {
+    for (const [m, a] of PLAYED) {
       for (const s of scoreMission(m, a).steps) for (const i of [...s.items, ...s.alternatives.flatMap((x) => x.options)]) expect(i.reason.length, s.step.id).toBeGreaterThan(20);
     }
   });
@@ -120,7 +135,7 @@ describe('diễn biến', () => {
   it('cảnh phản ứng với kế hoạch chia người', () => {
     const at = (plan: string) => moodAt(mt, mt.steps.findIndex((s) => s.id === 'plan') + 1, { plan: { kind: 'decide', option: plan } });
     expect(at('self_chiller')).toMatchObject({ chillerClosed: true, chillerAlarm: false, truck: false });
-    expect(at('queue_first')).toMatchObject({ chillerClosed: false, chillerAlarm: true, queue: 3 });
+    expect(at('queue_first')).toMatchObject({ chillerClosed: false, chillerAlarm: true, queue: 4 });
   });
   it('luôn có đủ bằng chứng để chọn dù mở nguồn nào', () => {
     const s = consulting.steps.find((x) => x.kind === 'recommend') as StepOf<'recommend'>;
@@ -143,5 +158,22 @@ describe('hiển thị', () => {
   });
   it('đọc số kiểu Việt Nam', () => {
     expect(['4,3', '4.3', '-2', '−2', ' 88 % ', '', '-', 'abc', '1,2,3'].map(parseNumber)).toEqual([4.3, 4.3, -2, -2, 88, null, null, null, null]);
+  });
+});
+
+describe('mọi nhánh của mọi nhiệm vụ', () => {
+  it('phương án nào cũng có chữ, lý do và phản hồi, sau bất kỳ quyết định nào trước đó', () => {
+    for (const m of MISSIONS) for (const [i, s] of m.steps.entries()) {
+      const before = m.steps.slice(0, i).flatMap((p) => (p.kind === 'decide' ? p.options.map((o): Answers => ({ [p.id]: { kind: 'decide', option: o.id } })) : []));
+      for (const a of [{}, ...before]) {
+        const r = resolve(s, a);
+        const list = r.kind === 'decide' ? r.options : r.kind === 'talk' ? r.choice?.options ?? [] : r.kind === 'recommend' ? r.conclusions.options : [];
+        for (const o of list) {
+          expect(o.text && o.reason, `${m.id} ${s.id} ${o.id}`).toBeTruthy();
+          expect(o.reply || o.outcome, `${m.id} ${s.id} ${o.id} thiếu phản hồi`).toBeTruthy();
+        }
+        moodAt(m, i, a, true);
+      }
+    }
   });
 });

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { Batch } from './build';
 import { buildConsulting } from './siteConsulting';
 import { buildMt } from './siteMt';
-import { PLACES, SITE_X, placeOf, type SceneId, type SiteId } from './layout';
+import { HUB_PINS, PLACES, SITE_X, placeOf, type SceneId, type SiteId } from './layout';
 import { CALM, type Pin, type WorldMood, type WorldView } from './view';
 import { PinLayer } from './pins';
 
@@ -17,7 +17,7 @@ function surroundings(mat: THREE.Material): THREE.Mesh {
   const trees: [number, number, number][] = [[-22, -8, 1.3], [-16, -9.5, 1], [-4, -9, 1.2], [2.5, -10, 1.4], [9, -9, 1], [17, -9.5, 1.3], [23, -6, 1], [24, 3, 1.2], [-24, 4, 1.1], [0, -4.6, 0.8], [-10, 14, 1], [9, 14.5, 1.2], [-2, 15.5, 0.9]];
   for (const [x, z, s] of trees) b.cyl(0.16 * s, 0.22 * s, 1.5 * s, x, -0.35, z, '#7a5a3a', 7).ball(1.15 * s, x, 1.9 * s, z, '#2f8f5b').ball(0.8 * s, x + 0.5 * s, 2.7 * s, z + 0.2, '#3aa56b');
   // Xe máy dựng bên đường
-  for (const x of [-15, -13.9, 6.5]) b.box(0.3, 0.35, 1, x, 0, 6.6, '#d8432e').box(0.26, 0.12, 0.5, x, 0.4, 6.4, '#22302f').roll(0.24, 0.12, x, -0.02, 7.15, '#22302f', 'x').roll(0.24, 0.12, x, -0.02, 6.1, '#22302f', 'x').box(0.5, 0.05, 0.05, x, 0.6, 7, '#22302f');
+  for (const x of [-15, -13.9, 6.5]) b.box(0.3, 0.35, 1, x, 0, 6.6, '#d8432e').box(0.26, 0.12, 0.5, x, 0.4, 6.4, '#22302f').roll(0.24, 0.12, x, -0.02, 7.15, '#22302f', 'x').roll(0.24, 0.12, x, -0.02, 6.1, '#22302f', 'x').box(0.5, 0.05, 0.05, x, 0.6, 7, '#22302f').box(0.46, 0.4, 0.46, x, 0.52, 6.2, '#f7f8f4').box(0.5, 0.06, 0.5, x, 0.92, 6.2, '#dfe6e2').ball(0.15, x + 0.24, 0.68, 6.95, '#3f7fc1', 0.8);
   // Đèn đường, mây và nhà xa để đường chân trời bớt trống
   for (const x of [-20, -3.2, 3.2, 20]) b.cyl(0.06, 0.09, 3.4, x, -0.3, 7.1, '#22302f', 7).box(0.8, 0.08, 0.18, x + 0.3, 3.05, 7.1, '#22302f').box(0.4, 0.08, 0.2, x + 0.5, 2.97, 7.1, '#ffe9a8');
   for (const [x, z, w, ht, col] of [[-23, -14, 5, 5, '#f3c9b5'], [-15.5, -15.5, 4, 7, '#f7e3b0'], [-8.5, -16, 5, 4.6, '#c9dfe8'], [1, -17, 4.2, 6.4, '#f3c9b5'], [9, -16, 5, 5, '#f7e3b0'], [16.5, -15, 4.4, 7.4, '#c9dfe8'], [23, -12.5, 4, 4.4, '#f3c9b5']] as const) {
@@ -49,7 +49,7 @@ export class World3D implements WorldView {
   private frames = 0;
   private pins: PinLayer;
   private ro: ResizeObserver;
-  private calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private calm = false;
   private moved = 0;
   private settled = false;
   private skip = false;
@@ -57,19 +57,22 @@ export class World3D implements WorldView {
   /** Bóng đổ chỉ tính lại trong lúc cảnh đang đổi. */
   private shadowFor = 0;
   private sun: THREE.DirectionalLight;
+  private sky = new THREE.HemisphereLight('#ffffff', '#9db59a', 1.9);
+  private sunHeight = 22;
+  private sunX = 0;
 
   constructor(private host: HTMLElement, private onLost: (why: 'lost' | 'slow') => void) {
     const canvas = document.createElement('canvas');
     canvas.className = 'world-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 820 ? 1.5 : 1.75));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
     this.scene.background = new THREE.Color('#bfe3e6');
     this.scene.fog = new THREE.Fog('#bfe3e6', 60, 130);
-    this.scene.add(new THREE.HemisphereLight('#ffffff', '#9db59a', 1.9));
+    this.scene.add(this.sky);
     this.sun = new THREE.DirectionalLight('#fff0d0', 2.3);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
@@ -103,7 +106,7 @@ export class World3D implements WorldView {
     if (!focus) return { target: new THREE.Vector3(SITE_X[scene], 1, -0.4), dist: 21, yaw: 0, pitch: 0.72 };
     const p = placeOf(scene, focus);
     const [x, y, z] = p.at;
-    if (p.look) return { target: new THREE.Vector3(SITE_X[scene] + p.look[0], p.look[1], p.look[2]), dist: p.zoom, yaw: 0, pitch: 0.62 };
+    if (p.look) return { target: new THREE.Vector3(SITE_X[scene] + p.look[0], p.look[1], p.look[2]), dist: p.zoom, yaw: p.yaw ?? 0, pitch: p.pitch ?? 0.62 };
     // Vật treo tường: nhìn thẳng hơn để khỏi lẫn biển hiệu và sàn.
     if (z < -5) return { target: new THREE.Vector3(SITE_X[scene] + x, 1.8, z), dist: p.zoom, yaw: 0, pitch: 0.24 };
     return { target: new THREE.Vector3(SITE_X[scene] + x, Math.max(0.9, y * 0.62), z), dist: p.zoom, yaw: -x * 0.022, pitch: 0.5 };
@@ -116,7 +119,8 @@ export class World3D implements WorldView {
     this.drag = { yaw: 0, pitch: 0 };
     const cx = scene === 'hub' ? 0 : SITE_X[scene];
     const r = scene === 'hub' ? 27 : 13;
-    this.sun.position.set(cx - 9, 22, 13);
+    this.sun.position.set(cx - 9, this.sunHeight, 13);
+    this.sunX = cx;
     this.sun.target.position.set(cx, 0, 0);
     Object.assign(this.sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 60 });
     this.sun.shadow.camera.updateProjectionMatrix();
@@ -142,14 +146,30 @@ export class World3D implements WorldView {
   }
 
   setPins(pins: Pin[]) { this.pins.set(pins); }
+  setCalm(calm: boolean) { this.calm = calm; }
 
   setMood(mood: WorldMood) {
     this.sites.mt.apply(mood);
     this.sites.consulting.apply(mood);
+    this.daylight(mood.clock);
     this.shadowFor = 1.6;
     // Khi người chơi tắt chuyển động, vẫn cần một nhịp để trạng thái mới hiện ra.
     if (this.calm) for (const site of Object.values(this.sites)) site.tick(0, 1);
     this.renderer.shadowMap.needsUpdate = true;
+  }
+
+  /** Nắng ngả dần từ 16:30 tới 17:20, để thấy ca trực đang trôi. */
+  private daylight(clock: string) {
+    const [hour, min] = clock.split(':').map(Number);
+    const k = clock ? THREE.MathUtils.clamp((hour * 60 + min - 990) / 50, 0, 1) : 0;
+    const mix = (a: string, b: string) => new THREE.Color(a).lerp(new THREE.Color(b), k);
+    const air = mix('#bfe3e6', '#f6cfa0');
+    (this.scene.background as THREE.Color).copy(air);
+    this.scene.fog!.color.copy(air);
+    this.sun.color.copy(mix('#fff0d0', '#ffc58f'));
+    this.sky.color.copy(mix('#ffffff', '#ece6ec'));
+    this.sunHeight = 22 - 8 * k;
+    this.sun.position.set(this.sunX - 9, this.sunHeight, 13);
   }
 
   private pickAt(e: PointerEvent): Pin | undefined {
@@ -229,7 +249,7 @@ export class World3D implements WorldView {
     this.renderer.render(this.scene, this.camera);
     this.pins.place((pin) => {
       const v = this.sceneId === 'hub'
-        ? new THREE.Vector3(SITE_X[pin.place as SiteId] + 1.5, 7.4, -5)
+        ? new THREE.Vector3(...HUB_PINS[pin.place].at)
         : new THREE.Vector3(...placeOf(this.sceneId, pin.place).at).add(new THREE.Vector3(SITE_X[this.sceneId], 0, 0));
       v.project(this.camera);
       return v.z > 1 ? null : { x: (v.x + 1) / 2, y: (1 - v.y) / 2 };

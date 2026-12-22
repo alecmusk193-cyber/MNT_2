@@ -4,12 +4,14 @@ export type PinState = 'open' | 'current' | 'done' | 'muted';
 
 export interface Pin {
   id: string;
-  /** Ở cảnh hub: 'mt' | 'consulting'. Trong nhiệm vụ: mã vị trí trong layout. */
+  /** Ở cảnh hub: mã trong HUB_PINS. Trong nhiệm vụ: mã vị trí trong layout. */
   place: string;
   label: string;
   state: PinState;
   /** Chữ ngắn trên ghim, ví dụ thứ tự ưu tiên. */
   badge?: string;
+  /** Biểu tượng thay cho chữ trên màn hình hẹp. */
+  icon?: string;
   onPick?: () => void;
 }
 
@@ -36,11 +38,24 @@ export interface WorldMood {
   costBars: boolean;
   /** Người đang tham gia ở bước này, để cảnh đặt họ đúng chỗ. */
   onStage: string | null;
+  /** Nhân vật được giao tới vị trí khác trong cửa hàng. */
+  cast: Record<string, string>;
+  /** Nét mặt, chỉ đổi khi kết quả đã rõ. */
+  faces: Record<string, Face>;
+  /** Đồ vật trên bàn tính: một túi giặt cho phép tính theo đơn, dãy cửa hàng cho phép tính cả chuỗi. */
+  prop: DeskProp | null;
+  /** Giờ trong truyện, dạng 16:30; ánh nắng đi theo giờ này. */
+  clock: string;
+  /** Dòng tình trạng trên bảng chỉ tiêu, có sau khi người chơi đã xem bảng. */
+  kpiNote: string;
 }
+
+export type DeskProp = 'bag' | 'chain';
+export type Face = 'normal' | 'worried' | 'angry' | 'relieved';
 
 export const CALM: WorldMood = {
   chillerAlarm: false, chillerClosed: false, queue: 2, truck: false, customerUpset: false,
-  onlineBacklog: false, openSources: [], board: [], slide: null, costBars: false, onStage: null,
+  onlineBacklog: false, openSources: [], board: [], slide: null, costBars: false, onStage: null, cast: {}, faces: {}, prop: null, clock: '', kpiNote: '',
 };
 
 /** Cảnh 3D và sơ đồ 2D cùng làm theo hợp đồng này, nên phần nhiệm vụ không cần biết đang dùng bản nào. */
@@ -49,5 +64,7 @@ export interface WorldView {
   show(scene: SceneId, focus?: string): void;
   setPins(pins: Pin[]): void;
   setMood(mood: WorldMood): void;
+  /** Tắt chuyển động: trạng thái mới hiện ngay ở tư thế cuối. */
+  setCalm(calm: boolean): void;
   dispose(): void;
 }

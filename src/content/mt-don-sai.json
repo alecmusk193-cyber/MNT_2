@@ -1,0 +1,1013 @@
+{
+ "id": "mt-don-sai",
+ "track": "MT",
+ "site": "mt",
+ "version": 1,
+ "reviewed": false,
+ "level": 2,
+ "title": "Ai làm sai đơn?",
+ "tagline": "14:00. Vy đổ cho Lộc, Lộc đổ cho Vy. 15:00 quản lý muốn một cái tên.",
+ "disclaimer": "Cửa hàng, nhân vật, số liệu và quy định trong nhiệm vụ này đều là hư cấu.",
+ "durationMin": [
+  5,
+  8
+ ],
+ "units": "đơn, %",
+ "characters": [
+  {
+   "id": "hanh",
+   "name": "Hạnh",
+   "role": "Quản lý cửa hàng, gọi qua điện thoại"
+  },
+  {
+   "id": "tu",
+   "name": "Tú",
+   "role": "Thu ngân"
+  },
+  {
+   "id": "loc",
+   "name": "Lộc",
+   "role": "Nhân viên kho"
+  },
+  {
+   "id": "vy",
+   "name": "Vy",
+   "role": "Nhân viên đơn online"
+  },
+  {
+   "id": "mai",
+   "name": "Cô Mai",
+   "role": "Khách quen"
+  },
+  {
+   "id": "khoa",
+   "name": "Khoa",
+   "role": "Tài xế giao hàng"
+  }
+ ],
+ "places": [
+  {
+   "id": "desk",
+   "label": "Bàn trưởng ca"
+  },
+  {
+   "id": "kpi",
+   "label": "Bảng chỉ tiêu"
+  },
+  {
+   "id": "chiller",
+   "label": "Tủ mát sữa"
+  },
+  {
+   "id": "checkout",
+   "label": "Quầy thu ngân"
+  },
+  {
+   "id": "service",
+   "label": "Quầy dịch vụ"
+  },
+  {
+   "id": "dock",
+   "label": "Sổ ca ở cửa kho"
+  },
+  {
+   "id": "online",
+   "label": "Kệ đơn online"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "situation",
+   "label": "Nắm tình hình",
+   "max": 10,
+   "about": "Tìm điều gì đã đổi trước khi hỏi ai có lỗi."
+  },
+  {
+   "id": "priority",
+   "label": "Xếp ưu tiên",
+   "max": 20,
+   "about": "Chặn hậu quả cho khách trước, việc quy lỗi để sau."
+  },
+  {
+   "id": "delegate",
+   "label": "Giao việc và nguồn lực",
+   "max": 15,
+   "about": "Giao việc sao cho lỗi khó lặp lại, không dồn vào một người."
+  },
+  {
+   "id": "kpi_customer",
+   "label": "Cân chỉ tiêu và con người",
+   "max": 25,
+   "about": "Đọc đúng con số và nói thẳng với cấp trên về chỉ tiêu."
+  },
+  {
+   "id": "customer",
+   "label": "Đối thoại khi căng thẳng",
+   "max": 20,
+   "about": "Nghe công bằng, nói rõ trách nhiệm mà không làm mất mặt."
+  },
+  {
+   "id": "report",
+   "label": "Báo cáo và bàn giao",
+   "max": 10,
+   "about": "Kết luận đúng mức bằng chứng, có mốc đo lại."
+  }
+ ],
+ "placeStatus": {
+  "online": "40 đơn sai",
+  "chiller": "Hai loại sữa sát nhau",
+  "kpi": "10 lên 14 đơn một giờ",
+  "dock": "Sáng 22, chiều 18 đơn sai",
+  "checkout": "Hai bạn đang giận nhau",
+  "service": "Nhầm sữa lần hai"
+ },
+ "steps": [
+  {
+   "id": "brief",
+   "kind": "talk",
+   "title": "Một cái tên",
+   "place": "desk",
+   "clock": "14:00",
+   "lines": [
+    {
+     "who": "hanh",
+     "text": "Đơn online sai tới 5%, mức cho phép là 2%. Vy nói tại Lộc, Lộc nói tại Vy. 15:00 em cho chị một cái tên nhé."
+    }
+   ],
+   "choice": {
+    "criterion": "priority",
+    "max": 5,
+    "prompt": "Hỏi Hạnh một câu trước khi bắt đầu.",
+    "options": [
+     {
+      "id": "goal",
+      "text": "Chị cần tên một người, hay cần đơn hết sai ạ?",
+      "points": 5,
+      "reason": "Bạn kéo cuộc nói chuyện từ tìm người có lỗi sang sửa lỗi, và biết Hạnh đang chịu sức ép nào.",
+      "reply": {
+       "who": "hanh",
+       "text": "Hết sai chứ. Nhưng vùng hỏi thì chị phải có câu trả lời."
+      }
+     },
+     {
+      "id": "since",
+      "text": "Đơn bắt đầu sai nhiều từ khi nào vậy chị?",
+      "points": 5,
+      "reason": "Biết mốc bắt đầu là biết phải tìm điều gì vừa thay đổi.",
+      "reply": {
+       "who": "hanh",
+       "text": "Khoảng hai tuần nay. Trước đó chừng 2% thôi."
+      }
+     },
+     {
+      "id": "suspect",
+      "text": "Chị nghi ai hơn để em hỏi người đó trước ạ?",
+      "points": 1,
+      "reason": "Bạn mượn phỏng đoán của cấp trên làm điểm xuất phát. Từ đây dễ chỉ thấy bằng chứng chống lại một người.",
+      "reply": {
+       "who": "hanh",
+       "text": "Chị nghĩ là Vy. Nhưng em cứ tự xem."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "scan",
+   "kind": "inspect",
+   "title": "Xem chỗ nào?",
+   "place": "desk",
+   "clock": "14:05",
+   "criterion": "situation",
+   "max": 10,
+   "minOpen": 4,
+   "maxOpen": 4,
+   "prompt": "Bạn kịp xem 4 trong 6 chỗ.",
+   "items": [
+    {
+     "id": "online",
+     "place": "online",
+     "title": "Sổ đơn sai",
+     "info": [
+      "Hai tuần: 800 đơn, sai 40.",
+      "24 đơn nhầm món trông giống nhau, 10 đơn thiếu món, 6 đơn dập vỡ."
+     ],
+     "points": 3,
+     "reason": "Loại lỗi cho biết phải sửa ở đâu. Hơn nửa là nhầm món giống nhau."
+    },
+    {
+     "id": "chiller",
+     "place": "chiller",
+     "title": "Tủ mát sữa",
+     "info": [
+      "Sữa không đường và ít đường nằm sát nhau, vỏ gần y hệt.",
+      "Tủ đổi sơ đồ đúng hai tuần trước."
+     ],
+     "points": 3,
+     "reason": "Đây là thay đổi trùng với lúc đơn bắt đầu sai."
+    },
+    {
+     "id": "kpi",
+     "place": "kpi",
+     "title": "Chỉ tiêu soạn đơn",
+     "info": [
+      "Hai tuần trước, chỉ tiêu của Vy tăng từ 10 lên 14 đơn mỗi giờ.",
+      "Bảng không có dòng nào về đơn sai."
+     ],
+     "points": 3,
+     "reason": "Chỉ đo tốc độ thì người làm sẽ bỏ bớt bước kiểm."
+    },
+    {
+     "id": "dock",
+     "place": "dock",
+     "title": "Sổ ca",
+     "info": [
+      "Ca sáng: 500 đơn, sai 22.",
+      "Ca chiều: 300 đơn, sai 18."
+     ],
+     "points": 1,
+     "reason": "Có ích để so hai ca, nhưng phải đổi ra tỷ lệ mới so được."
+    },
+    {
+     "id": "checkout",
+     "place": "checkout",
+     "title": "Tú kể",
+     "info": [
+      "\"Hai bạn đó không nói chuyện từ hôm qua.\"",
+      "\"Ngày nào cũng có chừng ba khách tới đổi đơn.\""
+     ],
+     "points": 1,
+     "reason": "Biết không khí trong đội, nhưng chưa biết vì sao đơn sai."
+    },
+    {
+     "id": "service",
+     "place": "service",
+     "title": "Cô Mai tới đổi sữa",
+     "info": [
+      "Cô kiêng đường, đặt sữa không đường mà nhận loại ít đường.",
+      "Đây là lần thứ hai."
+     ],
+     "points": 1,
+     "reason": "Bạn thấy hậu quả thật với khách, không chỉ là con số."
+    }
+   ],
+   "missed": {
+    "chiller": "Bạn chưa xem tủ mát, nên chưa thấy hai loại sữa giống nhau vừa được xếp cạnh nhau.",
+    "kpi": "Bạn chưa xem chỉ tiêu, nên chưa thấy áp lực tốc độ mới của Vy."
+   }
+  },
+  {
+   "id": "calc_shift",
+   "kind": "calc",
+   "title": "Ca nào sai nhiều hơn?",
+   "place": "dock",
+   "clock": "14:12",
+   "criterion": "kpi_customer",
+   "max": 5,
+   "lines": [
+    {
+     "who": "tu",
+     "text": "Ca sáng sai 22 trên 500 đơn, ca chiều 18 trên 300. Vậy là ca sáng ẩu hơn hả?"
+    }
+   ],
+   "prompt": "Tỷ lệ sai của ca chiều cao hơn ca sáng bao nhiêu điểm phần trăm?",
+   "unit": "điểm phần trăm",
+   "allowNegative": true,
+   "answer": 1.6,
+   "accept": [
+    1.5,
+    1.7
+   ],
+   "correct": "Ca sáng 4,4%, ca chiều 6%. Ca chiều cao hơn, nhưng cả hai đều vượt xa 2%, nên khó đổ cho riêng ca nào.",
+   "wrong": [
+    {
+     "value": -1.6,
+     "tolerance": 0.1,
+     "points": 3,
+     "reason": "Đúng khoảng cách nhưng ngược chiều. Ca chiều 6%, ca sáng 4,4%."
+    },
+    {
+     "value": -4,
+     "tolerance": 0.1,
+     "points": 1,
+     "reason": "Bạn so số đơn sai. Ca sáng làm nhiều đơn hơn, nên phải chia cho số đơn: 4,4% và 6%."
+    },
+    {
+     "value": 4,
+     "tolerance": 0.1,
+     "points": 1,
+     "reason": "4 là chênh lệch số đơn sai. Chia cho số đơn mỗi ca trước: 4,4% và 6%."
+    },
+    {
+     "value": 36.4,
+     "tolerance": 0.6,
+     "points": 3,
+     "reason": "Đó là mức cao hơn tính theo phần trăm của ca sáng. Điểm phần trăm thì lấy 6 trừ 4,4."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "22 chia 500 là 4,4%. 18 chia 300 là 6%. Chênh nhau 1,6 điểm phần trăm."
+   }
+  },
+  {
+   "id": "dispute",
+   "kind": "decide",
+   "title": "Vy và Lộc to tiếng",
+   "place": "online",
+   "clock": "14:16",
+   "criterion": "customer",
+   "max": 10,
+   "lines": [
+    {
+     "who": "vy",
+     "text": "Lộc xếp kệ rối tung mà ai cũng nhìn mình!"
+    },
+    {
+     "who": "loc",
+     "text": "Mình xếp đúng sơ đồ. Bạn soạn mà không nhìn thì có."
+    }
+   ],
+   "prompt": "Bạn mở lời thế nào?",
+   "options": [
+    {
+     "id": "separate",
+     "text": "Hai bạn dừng chút nhé. Mình nghe riêng từng người, rồi cả ba cùng ngồi lại.",
+     "points": 10,
+     "reason": "Khi đang nóng, nghe riêng giúp mỗi người nói thật mà không phải giữ thể diện. Mất thêm vài phút, đổi lại bạn có hai phiên bản để so.",
+     "reply": {
+      "who": "vy",
+      "text": "Ừ, vậy cho mình nói trước."
+     }
+    },
+    {
+     "id": "joint",
+     "text": "Khoan nói lỗi ai. Ba đứa mình ra xem thử những đơn sai là nhầm món nào.",
+     "points": 10,
+     "reason": "Bạn chuyển từ người sang việc và cho cả hai cùng nhìn một bằng chứng. Phải để ý nếu hai người vẫn còn nóng.",
+     "reply": {
+      "who": "loc",
+      "text": "Được. Ra tủ sữa trước đi."
+     }
+    },
+    {
+     "id": "firm",
+     "text": "Hai bạn dừng ngay, khách đang nhìn. Quay lại làm việc, cuối ca mình nói chuyện.",
+     "points": 4,
+     "reason": "Giữ được khu vực bán hàng yên ổn, nhưng nguyên nhân vẫn còn đó và đơn chiều nay vẫn có thể sai.",
+     "reply": {
+      "who": "vy",
+      "text": "Lại để cuối ca..."
+     }
+    },
+    {
+     "id": "side",
+     "text": "Vy là người soạn đơn thì Vy chịu trước đã. Lộc cứ làm tiếp, có gì mình hỏi sau.",
+     "points": 0,
+     "reason": "Bạn kết luận trước khi nghe. Người bị quy lỗi sẽ thủ thế, người còn lại sẽ giấu điều mình biết.",
+     "reply": {
+      "who": "vy",
+      "text": "Biết ngay mà."
+     }
+    }
+   ]
+  },
+  {
+   "id": "twist_cause",
+   "kind": "talk",
+   "title": "Tin nhắn hai tuần trước",
+   "place": "chiller",
+   "clock": "14:24",
+   "twist": true,
+   "lines": [
+    {
+     "who": "loc",
+     "text": "Kệ này mình xếp theo sơ đồ chị Hạnh gửi. Tin nhắn còn đây."
+    },
+    {
+     "who": "vy",
+     "text": "Còn mình bỏ bước quét mã. Quét đủ thì không kịp 14 đơn một giờ, mức chị Hạnh mới đặt."
+    }
+   ],
+   "conditional": [
+    {
+     "if": {
+      "step": "dispute",
+      "in": [
+       "firm",
+       "side"
+      ]
+     },
+     "lines": [
+      {
+       "who": "loc",
+       "text": "Mình định nói từ nãy mà chưa ai hỏi."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rank",
+   "kind": "rank",
+   "title": "35 phút trước giờ gọi",
+   "place": "desk",
+   "clock": "14:25",
+   "criterion": "priority",
+   "max": 15,
+   "prompt": "Xếp sáu việc theo thứ tự xử lý.",
+   "shuffle": true,
+   "items": [
+    {
+     "id": "check",
+     "text": "Quét lại các đơn sắp giao",
+     "place": "online"
+    },
+    {
+     "id": "mai",
+     "text": "Đổi đúng sữa cho cô Mai",
+     "place": "service"
+    },
+    {
+     "id": "split",
+     "text": "Tách hai loại sữa ra hai kệ",
+     "place": "chiller"
+    },
+    {
+     "id": "ideas",
+     "text": "Hỏi Vy và Lộc cách sửa",
+     "place": "checkout"
+    },
+    {
+     "id": "numbers",
+     "text": "Gom số để gọi Hạnh",
+     "place": "kpi"
+    },
+    {
+     "id": "warn",
+     "text": "Viết biên bản một người",
+     "place": "desk"
+    }
+   ],
+   "rules": [
+    {
+     "item": "check",
+     "byPosition": [
+      5,
+      4,
+      2,
+      0,
+      0,
+      0
+     ],
+     "reasonHigh": "Bạn chặn lỗi trước khi nó tới tay khách.",
+     "reasonLow": "Trong lúc bạn làm việc khác, đơn sai vẫn tiếp tục đi giao."
+    },
+    {
+     "item": "mai",
+     "byPosition": [
+      3,
+      3,
+      3,
+      1,
+      0,
+      0
+     ],
+     "reasonHigh": "Cô Mai kiêng đường và đang đứng chờ, nên việc này đáng làm sớm.",
+     "reasonLow": "Cô Mai phải kiêng đường và đã nhận nhầm hai lần, mà vẫn bị để chờ."
+    },
+    {
+     "item": "split",
+     "byPosition": [
+      3,
+      3,
+      3,
+      2,
+      0,
+      0
+     ],
+     "reasonHigh": "Tách kệ là cách sửa nhanh cho loại lỗi nhiều nhất.",
+     "reasonLow": "Hai loại sữa còn nằm cạnh nhau thì người cẩn thận vẫn có thể lấy nhầm."
+    },
+    {
+     "item": "ideas",
+     "byPosition": [
+      2,
+      2,
+      2,
+      2,
+      1,
+      0
+     ],
+     "reasonHigh": "Người làm hằng ngày biết cách nào dùng được, và dễ giữ cách do chính mình góp.",
+     "reasonLow": "Hỏi quá muộn thì cách sửa thành lệnh từ trên xuống, dễ bị bỏ khi đông việc."
+    },
+    {
+     "item": "numbers",
+     "byPosition": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+     ],
+     "reasonHigh": "Gom số sau khi đã chặn lỗi, vẫn kịp trước 15:00.",
+     "reasonLow": "Chuẩn bị báo cáo trước khi chặn đơn sai là lo cho cuộc gọi hơn lo cho khách."
+    },
+    {
+     "item": "warn",
+     "byPosition": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "reasonHigh": "Bạn không vội quy lỗi khi nguyên nhân còn đang rõ dần.",
+     "reasonLow": "Biên bản lúc này trừng phạt một người vì hai thay đổi không phải do người đó đặt ra."
+    }
+   ]
+  },
+  {
+   "id": "assign",
+   "kind": "decide",
+   "title": "Chia lại việc",
+   "place": "online",
+   "clock": "14:32",
+   "criterion": "delegate",
+   "max": 15,
+   "prompt": "Từ giờ tới tối, ai làm gì?",
+   "options": [
+    {
+     "id": "scan_back",
+     "text": "Vy quét mã đủ từng món, tạm về 10 đơn một giờ. Lộc tách kệ sữa, Tú phụ khi dồn đơn.",
+     "points": 15,
+     "reason": "Bước kiểm quay lại và có người đỡ phần chậm đi. Bạn phải báo Hạnh vì chỉ tiêu tạm không đạt.",
+     "outcome": "Đơn ra chậm hơn nhưng chưa có đơn nào nhầm sữa."
+    },
+    {
+     "id": "pair",
+     "text": "Lộc tách kệ sữa trước, rồi soạn chung với Vy. Một người lấy món, một người quét kiểm.",
+     "points": 15,
+     "reason": "Hai người kiểm lẫn nhau và phải nói chuyện lại với nhau. Đổi lại, việc kho dồn sang tối.",
+     "outcome": "Hai bạn bắt được hai lần lấy nhầm trước khi giao."
+    },
+    {
+     "id": "all_check",
+     "text": "Mình kiểm lại từng đơn trước khi giao. Vy và Lộc làm như cũ cho khỏi xáo trộn.",
+     "points": 4,
+     "reason": "Khách được bảo vệ ngay, nhưng nguyên nhân còn nguyên và bạn thành nút cổ chai.",
+     "outcome": "Đơn đúng hơn, nhưng mọi đơn đều phải chờ bạn."
+    },
+    {
+     "id": "swap",
+     "text": "Đổi chỗ hai bạn: Lộc soạn đơn, Vy xếp kệ. Tuần sau so xem ai làm ít sai hơn.",
+     "points": 2,
+     "reason": "Bạn vẫn đang thử người chứ chưa sửa kệ hay chỉ tiêu. Ai đứng vào chỗ đó cũng dễ nhầm như nhau.",
+     "outcome": "Lộc chưa quen việc, đơn đầu tiên đã lấy nhầm sữa."
+    }
+   ]
+  },
+  {
+   "id": "calc_fix",
+   "kind": "calc",
+   "title": "Tách kệ có đủ không?",
+   "place": "kpi",
+   "clock": "14:45",
+   "criterion": "kpi_customer",
+   "max": 5,
+   "lines": [
+    {
+     "who": "loc",
+     "text": "Tách kệ xong là hết sai mà, đúng không?"
+    }
+   ],
+   "prompt": "Trong 800 đơn có 40 đơn sai, 24 đơn là nhầm món. Nếu tách kệ bớt được 75% lỗi nhầm món, tỷ lệ sai còn bao nhiêu phần trăm?",
+   "unit": "%",
+   "answer": 2.75,
+   "accept": [
+    2.7,
+    2.8
+   ],
+   "correct": "Bớt 18 đơn, còn 22 trên 800, tức 2,75%. Vẫn trên mức 2%, nên cần cả bước quét mã.",
+   "wrong": [
+    {
+     "value": 2.25,
+     "tolerance": 0.05,
+     "points": 3,
+     "reason": "Đó là phần giảm được, 18 trên 800. Phần còn lại là 22 trên 800, tức 2,75%."
+    },
+    {
+     "value": 0.75,
+     "tolerance": 0.04,
+     "points": 2,
+     "reason": "Bạn chỉ đếm 6 đơn nhầm món còn lại. Còn 16 đơn thiếu món và dập vỡ nữa."
+    },
+    {
+     "value": 1.25,
+     "tolerance": 0.05,
+     "points": 2,
+     "reason": "Bạn bớt 75% của cả 40 đơn. Tách kệ chỉ giảm 24 đơn nhầm món."
+    },
+    {
+     "value": 22,
+     "tolerance": 0,
+     "points": 3,
+     "reason": "22 là số đơn còn sai. Chia cho 800 đơn được 2,75%."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "75% của 24 là 18. Còn 40 trừ 18 bằng 22 đơn sai, chia 800 được 2,75%."
+   }
+  },
+  {
+   "id": "answer_hanh",
+   "kind": "decide",
+   "title": "Hạnh gọi lại",
+   "place": "desk",
+   "clock": "15:00",
+   "criterion": "kpi_customer",
+   "max": 15,
+   "lines": [
+    {
+     "who": "hanh",
+     "text": "Sao rồi em, tên ai?"
+    }
+   ],
+   "prompt": "Bạn trả lời thế nào?",
+   "options": [
+    {
+     "id": "system",
+     "text": "Ca nào cũng sai trên 2% ạ. Kệ và chỉ tiêu cùng mới đổi, em xin sửa hai chỗ đó.",
+     "points": 15,
+     "reason": "Bạn đổi câu hỏi bằng dữ kiện, nêu nguyên nhân có khả năng nhất mà không nói thẳng ai đặt ra, và đưa Hạnh việc quyết được ngay.",
+     "reply": {
+      "who": "hanh",
+      "text": "...Hai cái đó là chị đổi. Được, em nói tiếp đi."
+     }
+    },
+    {
+     "id": "own",
+     "text": "Em chưa đưa tên ai ạ. Cho em một tuần sửa kệ và quét mã đủ, nếu vẫn sai thì em chịu.",
+     "points": 12,
+     "reason": "Bạn đứng ra bảo vệ đội và có hạn rõ ràng. Mất ít điểm vì Hạnh chưa biết chỉ tiêu 14 đơn đang góp phần gây lỗi.",
+     "reply": {
+      "who": "hanh",
+      "text": "Một tuần nhé. Vùng hỏi thì chị nói vậy."
+     }
+    },
+    {
+     "id": "confront",
+     "text": "Do chị đổi sơ đồ với chỉ tiêu cùng lúc đấy ạ. Vy và Lộc chỉ làm theo thôi.",
+     "points": 5,
+     "reason": "Nội dung gần đúng, nhưng bạn vừa đổi một cái tên này lấy cái tên khác. Hạnh sẽ lo tự vệ thay vì sửa.",
+     "reply": {
+      "who": "hanh",
+      "text": "Ý em là lỗi của chị hả?"
+     }
+    },
+    {
+     "id": "name_vy",
+     "text": "Là Vy ạ, bạn ấy tự bỏ bước quét mã. Em nhắc rồi, chị báo vùng vậy được rồi.",
+     "points": 0,
+     "reason": "Vy có bỏ bước thật, nhưng bạn đã biết vì sao. Đưa một cái tên thì xong cuộc gọi, còn kệ và chỉ tiêu vẫn tiếp tục gây lỗi.",
+     "reply": {
+      "who": "hanh",
+      "text": "Ok, chị cho nhắc nhở Vy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "vy_talk",
+   "kind": "decide",
+   "title": "Nói chuyện với Vy",
+   "place": "online",
+   "clock": "15:06",
+   "criterion": "customer",
+   "max": 10,
+   "lines": [
+    {
+     "who": "vy",
+     "text": "Mình bỏ quét mã thật. Mình sợ không đủ chỉ tiêu nên không dám nói."
+    }
+   ],
+   "conditional": [
+    {
+     "if": {
+      "step": "answer_hanh",
+      "in": [
+       "name_vy"
+      ]
+     },
+     "lines": [
+      {
+       "who": "vy",
+       "text": "Mà chị Hạnh vừa nhắn, chỉ nhắc nhở mỗi mình."
+      }
+     ]
+    }
+   ],
+   "prompt": "Bạn nói gì với Vy?",
+   "options": [
+    {
+     "id": "both",
+     "text": "Mức đó ép bạn thật. Nhưng bỏ quét mã thì phải báo mình, để mình còn đỡ cho bạn.",
+     "points": 10,
+     "reason": "Bạn nhận phần của hệ thống và vẫn nói rõ phần của Vy. Người nghe biết lần sau phải làm gì.",
+     "reply": {
+      "who": "vy",
+      "text": "Ừ. Lần sau không kịp mình nhắn ngay."
+     }
+    },
+    {
+     "id": "coach",
+     "text": "Bạn kể mình nghe lúc đó đi. Rồi hai đứa chốt với nhau, khi nào thì phải báo.",
+     "points": 10,
+     "reason": "Để Vy tự nói ra điểm nghẽn thì thoả thuận dễ được giữ. Nhớ chốt thành câu cụ thể trước khi đứng dậy.",
+     "reply": {
+      "who": "vy",
+      "text": "Chắc là khi dồn quá năm đơn. Lúc đó mình báo."
+     }
+    },
+    {
+     "id": "clear",
+     "text": "Không sao đâu, tại kệ với chỉ tiêu thôi. Bạn cứ yên tâm, đừng nghĩ ngợi nhiều nhé.",
+     "points": 4,
+     "reason": "Vy nhẹ lòng, nhưng không biết mình cần làm khác điều gì. Lần tới bước kiểm vẫn có thể bị bỏ trong im lặng.",
+     "reply": {
+      "who": "vy",
+      "text": "Vậy... mình cứ làm như cũ hả?"
+     }
+    },
+    {
+     "id": "record",
+     "text": "Bỏ quy trình là sai, lý do gì cũng vậy. Mình ghi lại, lần sau sẽ nặng hơn đấy.",
+     "points": 2,
+     "reason": "Ranh giới rõ, nhưng Vy vừa nói thật mà bị phạt. Lần sau sẽ không ai nói nữa.",
+     "reply": {
+      "who": "vy",
+      "text": "Dạ. Biết vậy mình đã không kể."
+     }
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "kind": "recommend",
+   "title": "Báo cáo cho Hạnh",
+   "place": "desk",
+   "clock": "15:15",
+   "criterion": "report",
+   "max": 10,
+   "prompt": "Một kết luận, ba bằng chứng, một việc tiếp theo.",
+   "conclusions": {
+    "max": 4,
+    "options": [
+     {
+      "id": "cause",
+      "text": "Khả năng cao là do kệ và chỉ tiêu mới. Em cần chị chốt lại chỉ tiêu.",
+      "points": 4,
+      "reason": "Kết luận đúng mức bằng chứng, và nói rõ Hạnh cần quyết gì.",
+      "reply": {
+       "who": "hanh",
+       "text": "Được. Tuần này tạm để 10 đơn, chị báo vùng."
+      },
+      "short": "Do kệ và chỉ tiêu",
+      "variants": [
+       {
+        "if": {
+         "step": "answer_hanh",
+         "in": [
+          "name_vy"
+         ]
+        },
+        "text": "Em xin nói lại: không phải lỗi riêng Vy. Kệ và chỉ tiêu mới mới là chỗ cần sửa.",
+        "reply": {
+         "who": "hanh",
+         "text": "Sao lúc nãy em nói khác? Để chị rút lời nhắc với Vy."
+        }
+       }
+      ]
+     },
+     {
+      "id": "peace",
+      "text": "Vy và Lộc đã nói chuyện lại với nhau, từ mai đơn chắc sẽ hết sai chị ạ.",
+      "points": 1,
+      "reason": "Hai người hoà nhau là tốt, nhưng hai loại sữa và chỉ tiêu không tự đổi vì vậy.",
+      "reply": {
+       "who": "hanh",
+       "text": "Hoà nhau thì mừng. Nhưng sao em chắc là hết sai?"
+      },
+      "short": "Đội đã hoà"
+     },
+     {
+      "id": "vy_fault",
+      "text": "Đơn sai là do Vy bỏ bước quét mã để chạy cho kịp, em đã nhắc bạn ấy rồi.",
+      "points": 1,
+      "reason": "Có một phần đúng, nhưng dừng ở đó thì người tiếp theo cũng sẽ bỏ bước.",
+      "reply": {
+       "who": "hanh",
+       "text": "Vậy đổi người khác vào là hết à em?"
+      },
+      "short": "Vy bỏ quét mã"
+     }
+    ]
+   },
+   "evidence": {
+    "pick": 3,
+    "max": 3,
+    "cards": [
+     {
+      "id": "types",
+      "text": "24 trên 40 đơn sai là nhầm món giống nhau",
+      "points": 1,
+      "reason": "Chỉ ra loại lỗi cần sửa trước."
+     },
+     {
+      "id": "timing",
+      "text": "Kệ và chỉ tiêu đổi đúng lúc đơn bắt đầu sai",
+      "points": 1,
+      "reason": "Trùng thời điểm chưa phải chứng minh, nhưng cộng với loại lỗi và lời Vy thì đủ để hành động."
+     },
+     {
+      "id": "shifts",
+      "text": "Ca sáng sai 4,4%, ca chiều 6%",
+      "points": 1,
+      "reason": "Cho thấy lỗi có ở cả hai ca, không nằm ở riêng một người."
+     },
+     {
+      "id": "quarrel",
+      "text": "Vy và Lộc giận nhau từ hôm qua",
+      "points": 0,
+      "reason": "Đơn đã sai từ hai tuần trước, nên đây là hậu quả hơn là nguyên nhân."
+     },
+     {
+      "id": "careless",
+      "text": "Ca chiều chắc làm ẩu hơn",
+      "points": 0,
+      "reason": "Đây là phỏng đoán. Ca chiều sai nhiều hơn, nhưng chưa ai kiểm vì sao."
+     }
+    ]
+   },
+   "next": {
+    "max": 3,
+    "options": [
+     {
+      "id": "measure",
+      "text": "Đếm đơn sai mỗi ngày trong hai tuần, xem cùng Vy và Lộc, mốc là 2%.",
+      "points": 3,
+      "reason": "Có số đo, có mốc và có người trong cuộc, nên biết cách sửa có tác dụng không."
+     },
+     {
+      "id": "keep",
+      "text": "Tách kệ và giữ bước quét mã, cuối tháng em xem lại với chị một lượt.",
+      "points": 2,
+      "reason": "Đúng hướng, nhưng chờ tới cuối tháng mới biết nếu cách này chưa đủ."
+     },
+     {
+      "id": "remind",
+      "text": "Họp cả đội đầu ca mai, nhắc mọi người làm kỹ hơn và giữ hoà khí với nhau.",
+      "points": 1,
+      "reason": "Lời nhắc không đổi được kệ hay chỉ tiêu."
+     }
+    ]
+   }
+  }
+ ],
+ "world": [
+  {
+   "set": {
+    "chillerAlarm": false,
+    "chillerClosed": false,
+    "truck": false,
+    "customerUpset": true,
+    "onlineBacklog": true,
+    "queue": 2,
+    "cast": {
+     "loc": "chiller",
+     "vy": "online",
+     "you": "desk"
+    }
+   }
+  },
+  {
+   "after": "calc_shift",
+   "set": {
+    "cast": {
+     "loc": "online",
+     "you": "online"
+    }
+   }
+  },
+  {
+   "after": "dispute",
+   "set": {
+    "cast": {
+     "loc": "chiller",
+     "vy": "chiller",
+     "you": "chiller"
+    }
+   }
+  },
+  {
+   "after": "rank",
+   "set": {
+    "customerUpset": false,
+    "cast": {
+     "vy": "online",
+     "you": "online"
+    }
+   }
+  },
+  {
+   "after": "assign",
+   "if": {
+    "step": "assign",
+    "in": [
+     "pair",
+     "swap"
+    ]
+   },
+   "set": {
+    "cast": {
+     "loc": "online"
+    }
+   }
+  },
+  {
+   "after": "assign",
+   "if": {
+    "step": "assign",
+    "in": [
+     "scan_back",
+     "pair"
+    ]
+   },
+   "set": {
+    "onlineBacklog": false
+   }
+  },
+  {
+   "after": "calc_fix",
+   "set": {
+    "cast": {
+     "you": "desk"
+    }
+   }
+  },
+  {
+   "after": "answer_hanh",
+   "set": {
+    "cast": {
+     "you": "online"
+    }
+   }
+  },
+  {
+   "after": "vy_talk",
+   "set": {
+    "cast": {
+     "you": "desk"
+    }
+   }
+  }
+ ],
+ "gates": [
+  {
+   "if": {
+    "step": "answer_hanh",
+    "in": [
+     "name_vy"
+    ]
+   },
+   "capTotal": 70,
+   "reason": "Tổng điểm bị giới hạn ở 70 vì bạn đưa tên Vy khi đã biết kệ và chỉ tiêu vừa đổi. Cả đội sẽ nhớ điều này lâu hơn mọi việc bạn làm tốt chiều nay."
+  }
+ ],
+ "bands": [
+  {
+   "min": 88,
+   "title": "Người gỡ rối",
+   "text": "Bạn sửa được việc mà vẫn giữ được người, và nói thẳng với cấp trên bằng dữ kiện."
+  },
+  {
+   "min": 75,
+   "title": "Công bằng và rõ ràng",
+   "text": "Hướng xử lý đúng. Xem lại chỗ mất điểm để lỗi khó quay lại hơn."
+  },
+  {
+   "min": 60,
+   "title": "Dập được lửa",
+   "text": "Chiều nay tạm yên, nhưng nguyên nhân có thể vẫn còn đó."
+  },
+  {
+   "min": 0,
+   "title": "Mới tìm được người, chưa tìm được lỗi",
+   "text": "Thử lại với câu hỏi: hai tuần trước có gì thay đổi?"
+  }
+ ]
+}

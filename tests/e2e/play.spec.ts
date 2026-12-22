@@ -1,27 +1,25 @@
 import { expect, test } from '@playwright/test';
 import { scoreMission } from '../../src/engine/engine';
-import { CONSULTING_BEST, CONSULTING_PLAUSIBLE, MT_BEST, MT_PLAUSIBLE } from '../paths';
+import { CONSULTING2_BEST, CONSULTING2_PLAUSIBLE, CONSULTING_BEST, CONSULTING_PLAUSIBLE, MT2_BEST, MT2_PLAUSIBLE, MT_BEST, MT_PLAUSIBLE } from '../paths';
 import { answer, finishStep, missionOf, openHome, playAll, score, start } from './player';
 
 const errors: string[] = [];
 test.beforeEach(({ page }) => { errors.length = 0; page.on('pageerror', (e) => errors.push(e.message)); });
 test.afterEach(() => expect(errors).toEqual([]));
 
-test('MT trọn màn trong 3D, thao tác bằng ghim trong cảnh', async ({ page }) => {
-  await openHome(page, '3d');
-  await page.click('[data-pin=mt]');
-  await playAll(page, 'mt', MT_BEST, { viaPins: true });
-  expect(await score(page)).toBe(100);
-});
+for (const [site, best] of [['mt', MT_BEST], ['mt-don-sai', MT2_BEST], ['consulting', CONSULTING_BEST], ['consulting-khach-san', CONSULTING2_BEST]] as const) {
+  test(`${site}: trọn màn trong 3D, thao tác bằng ghim trong cảnh`, async ({ page }) => {
+    await openHome(page, '3d');
+    // Bấm toà nhà ngoài phố thì khung bên phải đưa tới đúng hướng.
+    await page.click(`[data-pin=${missionOf(site).site}]`);
+    await expect(page.locator(`#track-${missionOf(site).site} .primary`).first()).toBeFocused();
+    await start(page, site);
+    await playAll(page, site, best, { viaPins: true });
+    expect(await score(page)).toBe(100);
+  });
+}
 
-test('Consulting trọn màn trong 3D, thao tác bằng ghim trong cảnh', async ({ page }) => {
-  await openHome(page, '3d');
-  await page.click('[data-pin=consulting]');
-  await playAll(page, 'consulting', CONSULTING_BEST, { viaPins: true });
-  expect(await score(page)).toBe(100);
-});
-
-for (const [site, answers, why] of [['mt', MT_PLAUSIBLE, 'biển tạm'], ['consulting', CONSULTING_PLAUSIBLE, 'thêm đơn chỉ thêm lỗ']] as const) {
+for (const [site, answers, why] of [['mt', MT_PLAUSIBLE, 'biển tạm'], ['mt-don-sai', MT2_PLAUSIBLE, 'Đưa một cái tên'], ['consulting', CONSULTING_PLAUSIBLE, 'thêm đơn chỉ thêm lỗ'], ['consulting-khach-san', CONSULTING2_PLAUSIBLE, '1.000 kg một ngày']] as const) {
   test(`${site}: lựa chọn sai nhưng có lý bị trừ điểm và có giải thích, 2D và 3D cho cùng kết quả`, async ({ browser }) => {
     const texts: string[] = [];
     for (const view of ['2d', '3d'] as const) {
@@ -68,7 +66,7 @@ test('tải lại trang giữa bước, sau khi chốt và ở màn kết quả 
   await page.reload();
   expect(await score(page)).toBe(s);
   await page.click('.brand');
-  await expect(page.locator('.ticket-mt')).toContainText(`${s}/100`);
+  await expect(page.locator('[data-mission=mt-hat-nang]')).toContainText(`${s}/100`);
 });
 
 test('mất WebGL giữa màn thì sang 2D và giữ bài', async ({ page }) => {
@@ -105,7 +103,7 @@ test('chơi hết màn MT chỉ bằng bàn phím', async ({ page }) => {
     }
     throw new Error(`Không chọn được ${group}-${id}`);
   };
-  await tabTo('open-mt');
+  await tabTo('open-mt-hat-nang');
   await page.keyboard.press('Enter');
   const { steps } = missionOf('mt');
   for (let i = 0; i < steps.length; i++) {
@@ -118,7 +116,9 @@ test('chơi hết màn MT chỉ bằng bàn phím', async ({ page }) => {
     if (a.kind === 'calc') { await tabTo('calc'); await page.keyboard.type(String(a.value)); }
     if (a.kind === 'recommend') {
       await choose(`${s.id}-con`, a.conclusion);
+      await tabTo('part-1'); await page.keyboard.press('Enter');
       for (const k of a.evidence) { await tabTo(`ev-${k}`); await page.keyboard.press('Space'); }
+      await tabTo('part-2'); await page.keyboard.press('Enter');
       await choose(`${s.id}-next`, a.next);
     }
     await tabTo('go');

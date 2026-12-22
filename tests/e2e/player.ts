@@ -2,15 +2,19 @@ import { expect, type Page } from '@playwright/test';
 import { MISSIONS } from '../../src/content';
 import type { Answers, Step } from '../../src/engine/types';
 
-export type Site = 'mt' | 'consulting';
-export const missionOf = (site: Site) => MISSIONS.find((m) => m.site === site)!;
+/** Mã nhiệm vụ; hai mã ngắn dành cho nhiệm vụ đầu của mỗi hướng. */
+export type MissionKey = string;
+const SHORT: Record<string, string> = { mt: 'mt-hat-nang', consulting: 'consulting-may-trang' };
+export const missionOf = (key: MissionKey) => MISSIONS.find((m) => m.id === (SHORT[key] ?? key))!;
 
-export async function openHome(page: Page, view: '2d' | '3d', kind = view) {
+/** Mẹo lần đầu có bài test riêng, còn lại tắt để không che ghim. */
+export async function openHome(page: Page, view: '2d' | '3d', kind = view, tips = false) {
+  if (!tips) await page.addInitScript(() => localStorage.getItem('mnt2.save.v2') ?? localStorage.setItem('mnt2.save.v2', JSON.stringify({ version: 2, settings: { tipsOff: true } })));
   await page.goto(`/?view=${view}`);
   await expect(page.locator(`.stage[data-view="${kind}"]`)).toBeVisible();
-  await expect(page.locator('.pin')).toHaveCount(2);
+  await expect(page.locator('.pin')).toHaveCount(3);
 }
-export const start = (page: Page, site: Site) => page.click(`[data-key=open-${site}]`);
+export const start = (page: Page, key: MissionKey) => page.click(`[data-key=open-${missionOf(key).id}]`);
 
 /** Trả lời một bước bằng thao tác thật trên giao diện, chưa bấm Chốt. */
 export async function answer(page: Page, step: Step, answers: Answers, viaPins = false) {
@@ -30,6 +34,7 @@ export async function answer(page: Page, step: Step, answers: Answers, viaPins =
     case 'rank': for (const id of a.order) await page.click(viaPins ? `[data-pin="${id}"]` : `[data-key="rank-${id}"]`); break;
     case 'classify': for (const [id, bin] of Object.entries(a.put)) await pick(id, bin); break;
     case 'recommend':
+      // Mỗi phần xong thì phần kế tự mở.
       await pick(`${step.id}-con`, a.conclusion);
       for (const id of a.evidence) await pick('ev', id);
       if (a.assumption) await pick(`${step.id}-asm`, a.assumption);
@@ -44,7 +49,7 @@ export async function finishStep(page: Page, index: number, count: number) {
   if (index + 1 < count) await expect(page.locator('.progress')).toContainText(`Bước ${index + 2}/${count}`);
 }
 
-export async function playAll(page: Page, site: Site, answers: Answers, opts: { from?: number; viaPins?: boolean; each?: (step: Step) => Promise<void> } = {}) {
+export async function playAll(page: Page, site: MissionKey, answers: Answers, opts: { from?: number; viaPins?: boolean; each?: (step: Step) => Promise<void> } = {}) {
   const { steps } = missionOf(site);
   for (let i = opts.from ?? 0; i < steps.length; i++) {
     await expect(page.locator('.progress')).toContainText(`Bước ${i + 1}/${steps.length}`);

@@ -1,4 +1,4 @@
-import type { Answer, Answers, Assumption, Card, Cond, Line, Mission, Option, Source, Step, StepOf } from './types';
+import type { Answer, Answers, Assumption, Card, Cond, Line, Mission, Option, Source, Step, StepOf, Variant } from './types';
 
 export function picksOf(a: Answer | undefined): string[] {
   switch (a?.kind) {
@@ -13,7 +13,31 @@ export function picksOf(a: Answer | undefined): string[] {
 
 export function holds(c: Cond, answers: Answers): boolean {
   const picks = picksOf(answers[c.step]);
+  if (c.notIn && (!answers[c.step] || c.notIn.some((x) => picks.includes(x)))) return false;
   return (!c.in || c.in.some((x) => picks.includes(x))) && (!c.opened || c.opened.every((x) => picks.includes(x)));
+}
+
+function vary<T extends { variants?: Variant[]; when?: Cond }>(list: T[], answers: Answers): T[] {
+  return list.filter((o) => !o.when || holds(o.when, answers)).map((o) => {
+    const v = o.variants?.find((x) => holds(x.if, answers));
+    if (!v) return o;
+    const { if: _if, ...change } = v;
+    return { ...o, ...change };
+  });
+}
+
+/** Bước sau khi áp dụng mọi biến thể phụ thuộc lựa chọn trước đó. Cả giao diện lẫn phần chấm đều dùng bản này. */
+export function resolve<S extends Step>(step: S, answers: Answers): S {
+  const s = { ...step } as Step;
+  if (s.kind === 'talk' && s.choice) s.choice = { ...s.choice, options: vary(s.choice.options, answers) };
+  if (s.kind === 'decide') s.options = vary(s.options, answers);
+  if (s.kind === 'recommend') {
+    s.conclusions = { ...s.conclusions, options: vary(s.conclusions.options, answers) };
+    s.evidence = { ...s.evidence, cards: vary(s.evidence.cards, answers) };
+    s.next = { ...s.next, options: vary(s.next.options, answers) };
+    if (s.assumption) s.assumption = { ...s.assumption, options: vary(s.assumption.options, answers) };
+  }
+  return s as S;
 }
 
 /** Lời thoại của bước, gồm cả các câu phụ thuộc lựa chọn trước đó. */
@@ -92,7 +116,8 @@ export function gradeCalc(step: StepOf<'calc'>, value: number): { points: number
 
 const vi = (n: number) => n.toLocaleString('vi-VN');
 
-export function scoreStep(m: Mission, step: Step, answers: Answers): StepResult | null {
+export function scoreStep(m: Mission, raw: Step, answers: Answers): StepResult | null {
+  const step = resolve(raw, answers);
   const a = answers[step.id];
   const done = (criterion: string, heading: string, max: number, items: Item[], alternatives: StepResult['alternatives'] = []): StepResult => ({
     step, criterion, heading, max, items, alternatives,

@@ -2,7 +2,7 @@
  "id": "consulting-khach-san",
  "track": "Consulting",
  "site": "consulting",
- "version": 1,
+ "version": 3,
  "reviewed": false,
  "level": 2,
  "title": "Có nên giặt cho khách sạn?",
@@ -158,14 +158,14 @@
       "reason": "Bạn có mốc thời gian để loại bớt phương án, cùng một ràng buộc về khách lẻ.",
       "reply": {
        "who": "diep",
-       "text": "Sáu tháng. Và đừng để khách lẻ phải chờ lâu hơn."
+       "text": "Tháng thứ sáu phải có lãi. Và đừng để khách lẻ chờ lâu hơn."
       }
      },
      {
       "id": "budget",
       "text": "Chị chịu chi tối đa bao nhiêu để thử ạ?",
       "points": 5,
-      "reason": "Bạn biết mức chịu lỗ, nên phân biệt được bước thử vừa sức với canh bạc.",
+      "reason": "Bạn biết mức được chi, nên phân biệt được bước thử vừa sức với canh bạc.",
       "reply": {
        "who": "diep",
        "text": "300 triệu cho năm đầu. Và đừng để khách lẻ phải chờ lâu hơn."
@@ -229,7 +229,8 @@
      "place": "capacity",
      "title": "Chỗ trống của xưởng",
      "info": [
-      "Ngày thường trống 1.000 kg, cuối tuần chỉ 500 kg.",
+      "Mỗi ngày thường trống 1.000 kg, mỗi ngày cuối tuần chỉ 500 kg.",
+      "Tháng có 22 ngày thường, 8 ngày cuối tuần.",
       "Đồ khách sạn cuối tuần gấp 1,3 lần mức trung bình."
      ],
      "points": 4,
@@ -313,7 +314,7 @@
     ],
     [
      "Thuê giặt ngoài",
-     "70%"
+     "khoảng 70% (theo 20 nơi được hỏi)"
     ]
    ],
    "prompt": "Các khách sạn này thuê giặt ngoài bao nhiêu kg mỗi ngày?",
@@ -373,7 +374,7 @@
    "unit": "kg một ngày",
    "answer": 400,
    "tolerance": 0,
-   "correct": "Mỗi kg góp 5 nghìn, cần 12.000 kg một tháng, tức 400 kg mỗi ngày. Bằng khoảng 8% thị trường thuê ngoài, chừng 7 khách sạn.",
+   "correct": "Mỗi kg góp 5 nghìn, cần 12.000 kg một tháng, tức 400 kg mỗi ngày. Bằng khoảng 8% thị trường thuê ngoài, khoảng 7 khách sạn nếu mỗi nơi 60 kg mỗi ngày.",
    "wrong": [
     {
      "value": 12000,
@@ -445,10 +446,10 @@
    "items": [
     {
      "id": "s1",
-     "text": "Ở giá 14 nghìn, mỗi kg góp được 5 nghìn.",
+     "text": "Trong chi phí mỗi kg, khâu giặt tốn nhất.",
      "source": "pnl",
      "answer": "fact",
-     "reason": "14 trừ giặt 6, giao 2, hao đồ 1 là 5 nghìn."
+     "reason": "Giặt 6 nghìn, giao 2, hao đồ vải 1."
     },
     {
      "id": "s2",
@@ -505,19 +506,19 @@
    "options": [
     {
      "id": "counter",
-     "text": "Giá đó góp 18 triệu một tháng, đội xe tốn 60. Mình thử đề nghị 13 nghìn, trả sau 15 ngày.",
+     "text": "Giá này mới góp 18 triệu, chưa đủ bù 60 triệu đội xe. Mình đề nghị lại 13 nghìn ạ.",
      "points": 10,
-     "reason": "Bạn chỉ ra khoảng hụt và đưa lời đề nghị lại thay vì chỉ nói không. Ở 13 nghìn, riêng Sao Biển góp 36 triệu, vẫn cần thêm khách khác.",
+     "reason": "Bạn chỉ ra khoảng hụt và đưa lời đề nghị lại thay vì chỉ nói không. Ở 13 nghìn, hợp đồng góp 36 triệu, một mình vẫn lỗ 24 triệu mỗi tháng, nên vẫn cần thêm khách khác.",
      "reply": {
       "who": "diep",
-      "text": "Để chị gọi lại. Trả giá thì chị quen rồi."
+      "text": "Để chị gọi lại, xin họ trả tiền sau 15 ngày luôn."
      }
     },
     {
      "id": "anchor",
-     "text": "Nhận được nếu có thêm khách trả 14 nghìn. Cần chừng 280 kg mỗi ngày nữa mới hoà vốn.",
+     "text": "Chưa ký ạ. Cần thêm chừng 280 kg mỗi ngày giá 14 nghìn, và cuối tuần phải đủ chỗ.",
      "points": 10,
-     "reason": "Bạn cho thấy hợp đồng này chỉ hợp lý khi nằm trong một nhóm khách. Nhớ rằng tổng 580 kg thì cuối tuần sẽ vượt chỗ trống.",
+     "reason": "Bạn cho thấy hợp đồng này chỉ hợp lý khi nằm trong một nhóm khách. Tổng 580 kg thì cuối tuần cần chừng 754 kg, vượt mức trống 500, nên phải giải chỗ đó trước.",
      "reply": {
       "who": "diep",
       "text": "Vậy là chưa đủ, phải tìm thêm khách đã."
@@ -529,8 +530,8 @@
      "points": 1,
      "reason": "Mốc 400 kg tính theo giá 14 nghìn. Ở giá 11, mỗi kg chỉ góp 2 nghìn, nên phải có 1.000 kg một ngày mới hoà vốn.",
      "reply": {
-      "who": "diep",
-      "text": "Tuyệt, chị gọi họ liền!"
+      "who": "nam",
+      "text": "Khoan chị, giá 11 thì phải 1.000 kg một ngày mới hoà vốn."
      }
     },
     {
@@ -555,7 +556,7 @@
    "lines": [
     {
      "who": "diep",
-     "text": "Chị có 300 triệu cho năm đầu, muốn có lãi trong sáu tháng, và đừng để khách lẻ chờ lâu."
+     "text": "Chị có 300 triệu cho năm đầu. Tháng thứ sáu phải có lãi, và đừng để khách lẻ chờ lâu."
     }
    ],
    "scenarioTable": {
@@ -578,7 +579,7 @@
      ],
      [
       "Thuê xưởng bạn cuối tuần",
-      "giành 15%, xưởng bạn tính thêm 7 nghìn mỗi kg",
+      "giành 15%, phụ phí 7 nghìn mỗi kg, cộng vào chi phí 9 nghìn",
       "26 triệu"
      ],
      [
@@ -601,7 +602,7 @@
       "id": "pilot",
       "text": "Thử ba tháng với 6 khách sạn gần xưởng, rồi mới mở rộng",
       "points": 10,
-      "reason": "Cuối tuần khoảng 468 kg, vẫn vừa chỗ trống. Lỗ nhẹ chừng 18 triệu cho cả đợt thử, đổi lại biết khách có thật sự chuyển sang không.",
+      "reason": "Cuối tuần khoảng 468 kg, vẫn vừa chỗ trống. Lỗ nhẹ chừng 18 triệu cho cả đợt thử để biết khách có thật sự chuyển sang không. Muốn có lãi, sau đó phải dời đồ sang ngày thường hoặc thuê ngoài cuối tuần, vì cuối tuần chỉ đủ chỗ cho mức trung bình 385 kg một ngày, dưới mốc hoà vốn 400.",
       "reply": {
        "who": "diep",
        "text": "Lỗ chút để biết chắc, chị chịu được."
@@ -612,7 +613,7 @@
       "id": "weekday",
       "text": "Chỉ nhận đồ từ thứ Hai tới thứ Sáu, chừa cuối tuần cho khách lẻ",
       "points": 10,
-      "reason": "Dùng đúng lúc máy trống và không đụng khách lẻ. Đổi lại, nhiều khách sạn có thể không chịu tách hai nơi giặt.",
+      "reason": "Dùng đúng lúc máy trống và không đụng khách lẻ. Chỉ chạy 22 ngày thì cần khoảng 546 kg mỗi ngày mới hoà vốn, còn mức 700 kg là chừng 12 khách sạn. Đổi lại, nhiều khách sạn có thể không chịu tách hai nơi giặt.",
       "reply": {
        "who": "quan",
        "text": "Vậy thì đội tôi thở được."
@@ -644,7 +645,7 @@
      {
       "id": "full",
       "text": "Tự làm hết, nhắm ngay 15% thị trường cho đủ lớn",
-      "points": 4,
+      "points": 1,
       "reason": "Con số đẹp nhất bảng, nhưng cuối tuần cần khoảng 983 kg trong khi chỉ trống 500. Khách lẻ sẽ phải chờ, đúng điều chị Diệp không muốn.",
       "reply": {
        "who": "quan",
@@ -682,16 +683,16 @@
     "cards": [
      {
       "id": "e_breakeven",
-      "text": "Hoà vốn ở 400 kg, khoảng 8% thị trường",
+      "text": "Chạy đủ tháng thì hoà vốn ở 400 kg mỗi ngày",
       "points": 3,
-      "reason": "Biến câu hỏi \"có nên làm\" thành một mốc kiểm được.",
+      "reason": "Biến câu hỏi \"có nên làm\" thành một mốc kiểm được. Chỉ chạy ngày thường thì mốc là 546 kg.",
       "requires": null
      },
      {
       "id": "e_market",
       "text": "Thị trường thuê ngoài khoảng 5.040 kg mỗi ngày",
-      "points": 3,
-      "reason": "Cho thấy mốc hoà vốn không quá xa so với thị trường.",
+      "points": 1,
+      "reason": "Thị trường đủ lớn, nhưng điều đó chưa cho thấy Mây Trắng giành được khách.",
       "requires": null
      },
      {
@@ -710,9 +711,9 @@
      },
      {
       "id": "e_ontime",
-      "text": "Khách sạn cần giao đúng giờ hơn giá rẻ",
-      "points": 2,
-      "reason": "Cho biết nên cạnh tranh bằng gì. Mẫu chỉ có 20 nơi.",
+      "text": "Khách sạn được hỏi cần đúng giờ hơn giá rẻ",
+      "points": 3,
+      "reason": "Cho biết phải giữ điều gì để có khách, dù mẫu chỉ có 20 nơi.",
       "requires": "survey"
      },
      {
@@ -849,7 +850,7 @@
      "lines": [
       {
        "who": "quan",
-       "text": "Đội tôi đỡ mệt thật. Nhưng ngày thường máy nằm không, tiếc lắm em ạ."
+       "text": "Đội tôi đỡ mệt thật. Nhưng ngày thường máy nằm không, tiếc lắm."
       }
      ]
     }
@@ -896,7 +897,8 @@
         ]
        },
        "text": "Ngày thường trống thật, nhưng cuối tuần khách sạn đông nhất thì mình lại kín chỗ anh ạ.",
-       "reason": "Bạn giải thích đúng nút thắt. Nhưng Quân chưa biết khi nào mình sẽ xem lại quyết định này.",
+       "points": 5,
+       "reason": "Nút thắt có thật, nhưng cuối tuần kín chưa loại trừ việc chỉ nhận ngày thường. Quân cũng chưa biết khi nào mình xem lại.",
        "reply": {
         "who": "quan",
         "text": "Ừ, cũng phải. Mà chừng nào tính lại?"

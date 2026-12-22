@@ -117,7 +117,7 @@ export class StepPanel {
     const limited = step.maxOpen < step.items.length;
     const left = step.maxOpen - opened.length;
     return [
-      h('p', { class: 'hint' }, limited ? `Còn ${left} lượt mở trong ${step.maxOpen}. Bấm ghim trong cảnh, hoặc chọn ở đây.` : `Đã xem ${opened.length}/${step.items.length} chỗ. Bấm ghim trong cảnh, hoặc chọn ở đây.`),
+      h('p', { class: 'hint' }, limited ? (left > 0 ? `Còn ${left} lượt mở trong ${step.maxOpen}. Bấm ghim trong cảnh, hoặc chọn ở đây.` : `Đã mở đủ ${step.maxOpen} nguồn. Đọc lại rồi đi tiếp.`) : `Đã xem ${opened.length}/${step.items.length} chỗ. Bấm ghim trong cảnh, hoặc chọn ở đây.`),
       h('div', { class: 'sources' }, shuffled(step.items, this.r.seed).map((s) => opened.includes(s.id)
         ? this.source(s, this.looking === s.place)
         : h('button', { type: 'button', class: 'source-closed', 'data-key': `src-${s.id}`, disabled: left <= 0, onclick: () => this.host.openSource(s.id) },

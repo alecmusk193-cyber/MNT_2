@@ -24,7 +24,7 @@ export const SITE_X: Record<SiteId, number> = { mt: -12, consulting: 12 };
 export const HUB_PINS: Record<string, { at: [x: number, y: number, z: number]; plan: [x: number, z: number] }> = {
   mt: { at: [-10.5, 7.4, -5], plan: [-9.6, -1] },
   consulting: { at: [13.5, 7.4, -5], plan: [9.6, -1] },
-  square: { at: [0, 1.6, -1.6], plan: [0, 5] },
+  square: { at: [0, 1.6, -1.6], plan: [0, 7.6] },
 };
 export const ROOM = { halfW: 8, halfD: 5.5 };
 
@@ -58,4 +58,23 @@ export function placeOf(site: SiteId, id: string): Place {
   const p = PLACES[site][id];
   if (!p) throw new Error(`Không có vị trí "${id}" trong cảnh ${site}`);
   return p;
+}
+
+interface Spot { x: number; z: number; ry: number }
+/** Chỗ đứng ở từng nơi trong siêu thị, đủ cho ba người mà không chồng lên nhau. */
+const SPOTS: Record<string, [x: number, z: number, ry: number][]> = {
+  chiller: [[-4.2, -3.3, 0.5], [-2.2, -3.3, -0.5], [-3.2, -3.35, 0]], online: [[5.7, -3.5, 0.5], [6.3, -2.2, 0], [5.3, -2.5, 0.8]],
+  service: [[-3.5, 3.9, -1.2], [-6.9, 3.6, 1.2], [-6.7, 2.2, 0.6]], checkout: [[5.7, 0.7, 0.2], [3.5, 1, 0.6], [7.3, 1.4, -0.4]],
+  dock: [[-6.6, -1.5, -1], [-6.6, -2.8, -0.6], [-5.9, -0.7, -0.8]], kpi: [[2.2, -4.2, 0.3], [4.3, -4.2, -0.3], [3.2, -4, 0]], desk: [[-1.35, 3.8, 0.5], [1.75, 3.9, -0.7], [0.2, 2.9, 0]],
+};
+
+/** Vị trí của những người được giao đi nơi khác; ai không có trong danh sách thì đứng ở chỗ quen. */
+export function castSpots(cast: Record<string, string>): Record<string, Spot> {
+  const used: Record<string, number> = {};
+  const out: Record<string, Spot> = {};
+  for (const [id, place] of Object.entries(cast)) {
+    const spot = SPOTS[place]?.[(used[place] = (used[place] ?? -1) + 1)];
+    if (spot) out[id] = { x: spot[0], z: spot[1], ry: spot[2] };
+  }
+  return out;
 }

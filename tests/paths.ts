@@ -70,6 +70,7 @@ export const MT2_PLAUSIBLE: Answers = {
   assign: { kind: 'decide', option: 'swap' },
   answer_hanh: { kind: 'decide', option: 'name_vy' },
   vy_talk: { kind: 'decide', option: 'record' },
+  handover: { kind: 'recommend', conclusion: 'vy_fault', evidence: ['types', 'timing', 'shifts'], next: 'remind' },
 };
 
 export const CONSULTING2_BEST: Answers = {
@@ -79,7 +80,7 @@ export const CONSULTING2_BEST: Answers = {
   calc_breakeven: { kind: 'calc', value: 400 },
   facts: { kind: 'classify', put: { s1: 'fact', s2: 'contradicted', s3: 'fact', s4: 'contradicted', s5: 'hypothesis', s6: 'hypothesis' } },
   twist_deal: { kind: 'decide', option: 'anchor' },
-  recommendation: { kind: 'recommend', conclusion: 'pilot', evidence: ['e_breakeven', 'e_market', 'e_weekend'], assumption: 'a_switch', next: 'trial' },
+  recommendation: { kind: 'recommend', conclusion: 'pilot', evidence: ['e_breakeven', 'e_weekend', 'e_ontime'], assumption: 'a_switch', next: 'trial' },
   defend: { kind: 'decide', option: 'cap' },
 };
 

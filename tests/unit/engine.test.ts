@@ -42,8 +42,11 @@ describe('chấm điểm', () => {
     });
   }
 
-  it('đưa tên Vy thì tổng bị chặn ở 70', () => {
-    expect(scoreMission(mt2, { ...MT2_BEST, answer_hanh: { kind: 'decide', option: 'name_vy' } }).total).toBe(70);
+  it('đổ cho Vy thì tổng bị chặn ở 70, trừ khi nói lại với Hạnh lúc bàn giao', () => {
+    const named: Answers = { ...MT2_BEST, answer_hanh: { kind: 'decide', option: 'name_vy' } };
+    const last = MT2_BEST.handover as Extract<Answers[string], { kind: 'recommend' }>;
+    expect(scoreMission(mt2, named)).toMatchObject({ total: 85, gate: null });
+    expect(scoreMission(mt2, { ...named, handover: { ...last, conclusion: 'vy_fault' } })).toMatchObject({ rawTotal: 82, total: 70 });
   });
 
   it('cách chơi thứ hai của MT cũng đạt mức cao', () => {

@@ -2,7 +2,7 @@
  "id": "mt-don-sai",
  "track": "MT",
  "site": "mt",
- "version": 1,
+ "version": 3,
  "reviewed": false,
  "level": 2,
  "title": "Ai làm sai đơn?",
@@ -189,8 +189,8 @@
      "place": "online",
      "title": "Sổ đơn sai",
      "info": [
-      "Hai tuần: 800 đơn, sai 40.",
-      "24 đơn nhầm món trông giống nhau, 10 đơn thiếu món, 6 đơn dập vỡ."
+      "Hai tuần: 800 đơn, sai 40. Trước đó chừng 2%.",
+      "24 nhầm món giống nhau, 10 thiếu món, 6 dập vỡ."
      ],
      "points": 3,
      "reason": "Loại lỗi cho biết phải sửa ở đâu. Hơn nửa là nhầm món giống nhau."
@@ -201,7 +201,7 @@
      "title": "Tủ mát sữa",
      "info": [
       "Sữa không đường và ít đường nằm sát nhau, vỏ gần y hệt.",
-      "Tủ đổi sơ đồ đúng hai tuần trước."
+      "Đổi sơ đồ hai tuần trước."
      ],
      "points": 3,
      "reason": "Đây là thay đổi trùng với lúc đơn bắt đầu sai."
@@ -211,8 +211,8 @@
      "place": "kpi",
      "title": "Chỉ tiêu soạn đơn",
      "info": [
-      "Hai tuần trước, chỉ tiêu của Vy tăng từ 10 lên 14 đơn mỗi giờ.",
-      "Bảng không có dòng nào về đơn sai."
+      "Chỉ tiêu của Vy: 10 lên 14 đơn mỗi giờ, từ hai tuần trước.",
+      "Không có dòng nào về đơn sai."
      ],
      "points": 3,
      "reason": "Chỉ đo tốc độ thì người làm sẽ bỏ bớt bước kiểm."
@@ -325,7 +325,7 @@
     },
     {
      "who": "loc",
-     "text": "Mình xếp đúng sơ đồ. Bạn soạn mà không nhìn thì có."
+     "text": "Mình xếp đúng sơ đồ. Vy soạn không nhìn kỹ thì có."
     }
    ],
    "prompt": "Bạn mở lời thế nào?",
@@ -342,7 +342,7 @@
     },
     {
      "id": "joint",
-     "text": "Khoan nói lỗi ai. Ba đứa mình ra xem thử những đơn sai là nhầm món nào.",
+     "text": "Khoan nói lỗi ai. Nhờ Tú trông quầy, mình cùng ra xem đơn sai là nhầm món nào.",
      "points": 10,
      "reason": "Bạn chuyển từ người sang việc và cho cả hai cùng nhìn một bằng chứng. Phải để ý nếu hai người vẫn còn nóng.",
      "reply": {
@@ -377,16 +377,16 @@
    "kind": "talk",
    "title": "Tin nhắn hai tuần trước",
    "place": "chiller",
-   "clock": "14:24",
+   "clock": "14:20",
    "twist": true,
    "lines": [
     {
      "who": "loc",
-     "text": "Kệ này mình xếp theo sơ đồ chị Hạnh gửi. Tin nhắn còn đây."
+     "text": "Kệ này mình xếp theo sơ đồ chị Hạnh gửi hai tuần trước, đúng lúc đơn bắt đầu sai."
     },
     {
      "who": "vy",
-     "text": "Còn mình bỏ bước quét mã. Quét đủ thì không kịp 14 đơn một giờ, mức chị Hạnh mới đặt."
+     "text": "Còn mình bỏ bước quét mã. Quét đủ thì không kịp 14 đơn một giờ, mức chị Hạnh đặt cùng lúc đó."
     }
    ],
    "conditional": [
@@ -454,7 +454,7 @@
      "item": "check",
      "byPosition": [
       5,
-      4,
+      5,
       2,
       0,
       0,
@@ -508,8 +508,8 @@
       0,
       0,
       0,
-      1,
-      1,
+      2,
+      2,
       1
      ],
      "reasonHigh": "Gom số sau khi đã chặn lỗi, vẫn kịp trước 15:00.",
@@ -523,10 +523,10 @@
       0,
       0,
       0,
-      1
+      0
      ],
-     "reasonHigh": "Bạn không vội quy lỗi khi nguyên nhân còn đang rõ dần.",
-     "reasonLow": "Biên bản lúc này trừng phạt một người vì hai thay đổi không phải do người đó đặt ra."
+     "reasonHigh": "Việc này nên hoãn. Biên bản lúc này phạt một người vì hai thay đổi không phải do người đó đặt ra. Chặn lỗi xong thì ghi lại sự việc là đủ.",
+     "reasonLow": "Việc này nên hoãn. Biên bản lúc này phạt một người vì hai thay đổi không phải do người đó đặt ra. Chặn lỗi xong thì ghi lại sự việc là đủ."
     }
    ]
   },
@@ -542,21 +542,21 @@
    "options": [
     {
      "id": "scan_back",
-     "text": "Vy quét mã đủ từng món, tạm về 10 đơn một giờ. Lộc tách kệ sữa, Tú phụ khi dồn đơn.",
+     "text": "Vy quét đủ từng món, tạm về 10 đơn một giờ. Lộc tách kệ sữa, Tú phụ khi dồn đơn.",
      "points": 15,
      "reason": "Bước kiểm quay lại và có người đỡ phần chậm đi. Bạn phải báo Hạnh vì chỉ tiêu tạm không đạt.",
      "outcome": "Đơn ra chậm hơn nhưng chưa có đơn nào nhầm sữa."
     },
     {
      "id": "pair",
-     "text": "Lộc tách kệ sữa trước, rồi soạn chung với Vy. Một người lấy món, một người quét kiểm.",
+     "text": "Lộc tách kệ sữa rồi soạn chung với Vy. Một người lấy món, một người quét kiểm.",
      "points": 15,
      "reason": "Hai người kiểm lẫn nhau và phải nói chuyện lại với nhau. Đổi lại, việc kho dồn sang tối.",
      "outcome": "Hai bạn bắt được hai lần lấy nhầm trước khi giao."
     },
     {
      "id": "all_check",
-     "text": "Mình kiểm lại từng đơn trước khi giao. Vy và Lộc làm như cũ cho khỏi xáo trộn.",
+     "text": "Mình kiểm lại từng đơn trước khi giao. Vy và Lộc cứ làm như cũ cho khỏi xáo trộn thêm.",
      "points": 4,
      "reason": "Khách được bảo vệ ngay, nhưng nguyên nhân còn nguyên và bạn thành nút cổ chai.",
      "outcome": "Đơn đúng hơn, nhưng mọi đơn đều phải chờ bạn."
@@ -591,7 +591,7 @@
     2.7,
     2.8
    ],
-   "correct": "Bớt 18 đơn, còn 22 trên 800, tức 2,75%. Vẫn trên mức 2%, nên cần cả bước quét mã.",
+   "correct": "Bớt 18 đơn, còn 22 trên 800, tức 2,75%. Vẫn trên mức 2%, nên cần thêm biện pháp khác.",
    "wrong": [
     {
      "value": 2.25,
@@ -650,13 +650,13 @@
      }
     },
     {
-     "id": "own",
-     "text": "Em chưa đưa tên ai ạ. Cho em một tuần sửa kệ và quét mã đủ, nếu vẫn sai thì em chịu.",
-     "points": 12,
-     "reason": "Bạn đứng ra bảo vệ đội và có hạn rõ ràng. Mất ít điểm vì Hạnh chưa biết chỉ tiêu 14 đơn đang góp phần gây lỗi.",
+     "id": "context",
+     "text": "Vy bỏ quét mã để kịp 14 đơn một giờ, nhưng lỗi không của riêng Vy. Em xin tạm hạ mức đó.",
+     "points": 15,
+     "reason": "Bạn nói thật việc Vy đã làm, kèm lý do và giới hạn của nó, rồi xin sửa đúng áp lực gây ra. Nên báo Vy trước là bạn sẽ kể chuyện này.",
      "reply": {
       "who": "hanh",
-      "text": "Một tuần nhé. Vùng hỏi thì chị nói vậy."
+      "text": "Ra vậy. Mức đó chị đặt, để chị xem lại."
      }
     },
     {
@@ -671,7 +671,7 @@
     },
     {
      "id": "name_vy",
-     "text": "Là Vy ạ, bạn ấy tự bỏ bước quét mã. Em nhắc rồi, chị báo vùng vậy được rồi.",
+     "text": "Là Vy bỏ bước quét mã ạ. Em đã nhắc bạn ấy rồi, từ nay em sẽ theo sát hơn để không lặp lại.",
      "points": 0,
      "reason": "Vy có bỏ bước thật, nhưng bạn đã biết vì sao. Đưa một cái tên thì xong cuộc gọi, còn kệ và chỉ tiêu vẫn tiếp tục gây lỗi.",
      "reply": {
@@ -725,12 +725,12 @@
     },
     {
      "id": "coach",
-     "text": "Bạn kể mình nghe lúc đó đi. Rồi hai đứa chốt với nhau, khi nào thì phải báo.",
+     "text": "Bạn kể mình nghe lúc đó đi. Từ giờ cứ quét đủ, không kịp thì báo mình ngay nhé.",
      "points": 10,
-     "reason": "Để Vy tự nói ra điểm nghẽn thì thoả thuận dễ được giữ. Nhớ chốt thành câu cụ thể trước khi đứng dậy.",
+     "reason": "Để Vy tự nói ra điểm nghẽn, rồi chốt một câu rõ ràng: quét đủ, không kịp thì báo.",
      "reply": {
       "who": "vy",
-      "text": "Chắc là khi dồn quá năm đơn. Lúc đó mình báo."
+      "text": "Ừ. Dồn quá năm đơn là mình báo liền."
      }
     },
     {
@@ -795,14 +795,14 @@
      },
      {
       "id": "peace",
-      "text": "Vy và Lộc đã nói chuyện lại với nhau, từ mai đơn chắc sẽ hết sai chị ạ.",
+      "text": "Lỗi do cả đội chủ quan. Em đã nhắc chung, từ mai đơn sai chắc sẽ giảm ạ.",
       "points": 1,
-      "reason": "Hai người hoà nhau là tốt, nhưng hai loại sữa và chỉ tiêu không tự đổi vì vậy.",
+      "reason": "Chia đều lỗi thì nghe êm, nhưng chưa nói được đơn sai vì đâu, nên không ai biết phải sửa gì.",
       "reply": {
        "who": "hanh",
-       "text": "Hoà nhau thì mừng. Nhưng sao em chắc là hết sai?"
+       "text": "Nhắc chung rồi tuần sau có đỡ thật không em?"
       },
-      "short": "Đội đã hoà"
+      "short": "Cả đội chủ quan"
      },
      {
       "id": "vy_fault",
@@ -829,7 +829,7 @@
      },
      {
       "id": "timing",
-      "text": "Kệ và chỉ tiêu đổi đúng lúc đơn bắt đầu sai",
+      "text": "Lộc và Vy xác nhận kệ, chỉ tiêu cùng đổi hai tuần trước",
       "points": 1,
       "reason": "Trùng thời điểm chưa phải chứng minh, nhưng cộng với loại lỗi và lời Vy thì đủ để hành động."
      },
@@ -837,13 +837,13 @@
       "id": "shifts",
       "text": "Ca sáng sai 4,4%, ca chiều 6%",
       "points": 1,
-      "reason": "Cho thấy lỗi có ở cả hai ca, không nằm ở riêng một người."
+      "reason": "Cả hai ca đều vượt 2%, nên chỉ sửa một ca là chưa đủ."
      },
      {
       "id": "quarrel",
       "text": "Vy và Lộc giận nhau từ hôm qua",
       "points": 0,
-      "reason": "Đơn đã sai từ hai tuần trước, nên đây là hậu quả hơn là nguyên nhân."
+      "reason": "Chuyện hôm qua không giải thích được lỗi đã có từ hai tuần trước."
      },
      {
       "id": "careless",
@@ -985,7 +985,13 @@
     ]
    },
    "capTotal": 70,
-   "reason": "Tổng điểm bị giới hạn ở 70 vì bạn đưa tên Vy khi đã biết kệ và chỉ tiêu vừa đổi. Cả đội sẽ nhớ điều này lâu hơn mọi việc bạn làm tốt chiều nay."
+   "unless": {
+    "step": "handover",
+    "in": [
+     "cause"
+    ]
+   },
+   "reason": "Tổng điểm bị giới hạn ở 70 vì bạn đổ hết cho Vy khi đã biết kệ và chỉ tiêu vừa đổi, và chưa nói lại với Hạnh. Cả đội sẽ nhớ điều này lâu hơn mọi việc bạn làm tốt chiều nay."
   }
  ],
  "bands": [
@@ -1000,7 +1006,7 @@
    "text": "Hướng xử lý đúng. Xem lại chỗ mất điểm để lỗi khó quay lại hơn."
   },
   {
-   "min": 60,
+   "min": 65,
    "title": "Dập được lửa",
    "text": "Chiều nay tạm yên, nhưng nguyên nhân có thể vẫn còn đó."
   },

@@ -18,6 +18,7 @@ export function openSettings(save: Save, o: SettingsActions) {
     check('Âm thanh', 'Tiếng báo ngắn khi chốt và khi có tin mới.', s.sound, (v) => (s.sound = v), 'set-sound'),
     check('Giảm chuyển động', 'Máy quay và nhân vật đứng yên, chỉ đổi trạng thái.', s.calm ?? still, (v) => (s.calm = v), 'set-calm'),
     check('Hiện mẹo', 'Mỗi kiểu bước có một mẹo ngắn ở lần đầu.', !s.tipsOff, (v) => { s.tipsOff = !v; if (v) s.tips = []; }, 'set-tips'),
+    h('p', { class: 'fine keys' }, 'Phím tắt trên máy tính: 1 đến 9 để chọn, Enter để chốt.'),
     o.toggleView && h('button', { type: 'button', class: 'ghost', onclick: () => { box.close(); o.toggleView!(); } }, o.viewLabel),
     erase,
     h('button', { type: 'button', class: 'primary', id: 'settings-close', onclick: () => box.close() }, 'Xong'));

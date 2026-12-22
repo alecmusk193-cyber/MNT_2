@@ -1,4 +1,4 @@
-import { HUB_PINS, PLACES, placeOf, type SceneId, type SiteId } from './layout';
+import { castSpots, HUB_PINS, PLACES, placeOf, type SceneId, type SiteId } from './layout';
 import { PinLayer } from './pins';
 import { CALM, type Pin, type WorldMood, type WorldView } from './view';
 
@@ -20,6 +20,7 @@ function planMt(m: WorldMood): SVGElement {
   g.append(box(-3.2, -4.9, 4.2, 0.9, m.chillerAlarm ? '#f2a79b' : '#b9d9de'));
   for (let i = 0; i < 10; i++) g.append(s('circle', { cx: -5 + i * 0.4, cy: -4.9, r: 0.13, fill: '#fff' }));
   if (m.chillerAlarm) g.append(s('circle', { class: 'blink', cx: -0.8, cy: -4.9, r: 0.25, fill: '#d8432e' }));
+  if (m.chillerClosed && !m.chillerAlarm) g.append(s('circle', { cx: -0.8, cy: -4.9, r: 0.25, fill: '#ffb020' }));
   if (m.chillerClosed) for (let i = 0; i < 11; i++) g.append(box(-5.2 + i * 0.4, -4.15, 0.4, 0.18, i % 2 ? '#fff' : '#d8432e', 0));
   for (const z of [-2.3, -0.2]) {
     g.append(box(-1.4, z, 6, 0.9, '#7b8f8d'));
@@ -28,11 +29,12 @@ function planMt(m: WorldMood): SVGElement {
   for (const x of [4.2, 6.4]) g.append(box(x, 2, 0.8, 2.4, '#fff'), box(x, 2.3, 0.5, 1.5, '#2b3a3a'));
   g.append(box(-5.2, 3.1, 2.6, 0.8, '#d8432e'), box(0.2, 3.9, 2, 1, '#b98a55'), box(0.2, 3.9, 0.6, 0.4, '#12292b'), box(3.2, -5.2, 2.6, 0.3, '#12292b'), box(7.4, -3, 0.7, 2.6, '#7b8f8d'));
   for (let i = 0; i < (m.onlineBacklog ? 8 : 4); i++) g.append(box((i < 4 ? 7.35 : 6.7), -3.95 + (i % 4) * 0.62, 0.42, 0.42, '#c99a62', 0.04));
-  g.append(who(5.1, 1.4, '#e98a3a'), who(-6.6, -1.5, '#e98a3a', '#1d6f73'), who(6, -2.2, '#e98a3a'), who(-5.4, 2.2, '#e98a3a'), who(-4.7, 4.35, '#8b5fa8', '#6c6662'));
-  g.append(who(-1.35, 3.8, '#ffc23c'));
+  const spots = castSpots(m.cast);
+  const staff: [id: string, x: number, z: number, top: string, hair?: string][] = [['tu', 5.1, 1.4, '#e98a3a'], ['loc', -6.6, -1.5, '#e98a3a', '#1d6f73'], ['vy', 6, -2.2, '#2f8f5b'], ['staff', -5.4, 2.2, '#e98a3a'], ['mai', -4.7, 4.35, '#8b5fa8', '#6c6662'], ['you', -1.35, 3.8, '#ffc23c']];
+  for (const [id, x, z, top, hair] of staff) g.append(who(spots[id]?.x ?? x, spots[id]?.z ?? z, top, hair));
   if (m.customerUpset) g.append(s('circle', { class: 'blink', cx: -4.1, cy: 4, r: 0.28, fill: '#d8432e' }), word(-4.1, 4.16, '!', 0.45, '#fff'));
-  const spots = [[3.35, 2.1], [3.35, 3.05], [3.45, 4], [4.35, 4.5], [5.25, 4.6], [6.15, 4.5], [7.05, 4.6]];
-  spots.slice(0, m.queue).forEach(([x, z], i) => g.append(who(x, z, ['#3f7fc1', '#5cc38a', '#d06a9a'][i % 3])));
+  const line = [[3.35, 2.1], [3.35, 3.05], [3.45, 4], [4.35, 4.5], [5.25, 4.6], [6.15, 4.5], [7.05, 4.6]];
+  line.slice(0, m.queue).forEach(([x, z], i) => g.append(who(x, z, ['#3f7fc1', '#5cc38a', '#d06a9a'][i % 3])));
   if (m.truck) g.append(box(-10.4, -2.1, 3.2, 2, '#fff'), box(-12.4, -2.1, 0.9, 1.9, '#3f7fc1'), who(-8.9, -0.4, '#3f7fc1'));
   return g;
 }

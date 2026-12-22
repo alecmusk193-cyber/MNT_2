@@ -120,7 +120,7 @@ export interface Mission {
   criteria: Criterion[];
   steps: Step[];
   /** Lằn ranh: chạm vào thì tổng điểm bị chặn trên. */
-  gates: { if: Cond; capTotal: number; reason: string }[];
+  gates: { if: Cond; /** Làm được việc này về sau thì gỡ mức chặn. */ unless?: Cond; capTotal: number; reason: string }[];
   /** Tình trạng ngắn hiện trên ghim sau khi đã xem chỗ đó. */
   placeStatus: Record<string, string>;
   world: WorldRule[];

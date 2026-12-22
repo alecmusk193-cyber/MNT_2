@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { Actor, Batch, Pop, person, sign, type Draw } from './build';
+import { castSpots } from './layout';
 import type { WorldMood } from './view';
 
 export interface Site {
@@ -208,12 +209,6 @@ export function buildMt(mat: THREE.Material): Site {
   const alarmMat = alarm.material;
   const actors: Record<string, Actor> = Object.fromEntries(Object.entries({ you, tu, loc, vy, mai, khoa, staff }).map(([id, p], i) => [id, new Actor(p, i)]));
   const homes = Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, { x: a.obj.position.x, z: a.obj.position.z, ry: a.obj.rotation.y }]));
-  // Chỗ đứng ở từng nơi, đủ cho ba người mà không chồng lên nhau.
-  const SPOTS: Record<string, [x: number, z: number, ry: number][]> = {
-    chiller: [[-4.2, -3.3, 0.5], [-2.2, -3.3, -0.5], [-3.2, -3.35, 0]], online: [[5.7, -3.5, 0.5], [6.3, -2.2, 0], [5.3, -2.5, 0.8]],
-    service: [[-3.5, 3.9, -1.2], [-6.9, 3.6, 1.2], [-6.7, 2.2, 0.6]], checkout: [[5.7, 0.7, 0.2], [3.5, 1, 0.6], [7.3, 1.4, -0.4]],
-    dock: [[-6.6, -1.5, -1], [-6.6, -2.8, -0.6], [-5.9, -0.7, -0.8]], kpi: [[2.2, -4.2, 0.3], [4.3, -4.2, -0.3], [3.2, -4, 0]], desk: [[-1.35, 3.8, 0.5], [1.75, 3.9, -0.7], [0.2, 2.9, 0]],
-  };
   let kpiNote = '';
   return {
     group: g,
@@ -226,11 +221,8 @@ export function buildMt(mat: THREE.Material): Site {
       truckX = m.truck ? -11.2 : -34;
       khoa.visible = m.truck;
       if (m.kpiNote !== kpiNote) { kpiNote = m.kpiNote; kpi.redraw(drawKpi(kpiNote)); }
-      const used: Record<string, number> = {};
-      for (const [id, a] of Object.entries(actors)) {
-        const spot = SPOTS[m.cast[id]]?.[(used[m.cast[id]] = (used[m.cast[id]] ?? -1) + 1)];
-        a.set(m.faces[id] ?? 'normal', spot ? { x: spot[0], z: spot[1], ry: spot[2] } : homes[id]);
-      }
+      const spots = castSpots(m.cast);
+      for (const [id, a] of Object.entries(actors)) a.set(m.faces[id] ?? 'normal', spots[id] ?? homes[id]);
     },
     tick(t, dt) {
       if (!mood) return false;

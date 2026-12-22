@@ -223,7 +223,7 @@ export function scoreMission(m: Mission, answers: Answers): Result {
   const steps = m.steps.map((s) => scoreStep(m, s, answers)).filter((r) => r !== null);
   const criteria = m.criteria.map((c) => ({ ...c, points: Math.min(c.max, steps.filter((s) => s.criterion === c.id).reduce((t, s) => t + s.points, 0)) }));
   const rawTotal = criteria.reduce((t, c) => t + c.points, 0);
-  const hit = m.gates.filter((g) => holds(g.if, answers)).sort((a, b) => a.capTotal - b.capTotal)[0];
+  const hit = m.gates.filter((g) => holds(g.if, answers) && !(g.unless && holds(g.unless, answers))).sort((a, b) => a.capTotal - b.capTotal)[0];
   const total = hit ? Math.min(rawTotal, hit.capTotal) : rawTotal;
   const band = [...m.bands].sort((a, b) => b.min - a.min).find((b) => total >= b.min)!;
   return { total, rawTotal, max: criteria.reduce((t, c) => t + c.max, 0), gate: hit ? hit.reason : null, band, criteria, steps };

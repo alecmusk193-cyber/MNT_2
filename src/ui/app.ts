@@ -59,6 +59,13 @@ export class App {
     void this.openWorld(this.save.view ?? '3d');
     setInterval(() => this.tickClock(), 1000);
     addEventListener('pagehide', () => this.persist());
+    addEventListener('keydown', (e) => this.shortcut(e));
+    // Bàn phím ảo che mất nút Chốt trên iPhone nếu khung không co theo phần còn nhìn thấy.
+    visualViewport?.addEventListener('resize', () => {
+      const v = visualViewport!;
+      this.root.style.height = v.scale === 1 && v.height < innerHeight - 80 ? `${v.height}px` : '';
+      if (this.root.style.height) scrollTo(0, 0);
+    });
   }
 
   // ---- Thế giới 3D hoặc 2D ----
@@ -134,6 +141,14 @@ export class App {
     if (!kind || s.tipsOff || s.tips.includes(kind) || this.run!.committed) { this.tip.replaceChildren(); return; }
     const done = (off: boolean) => { if (off) s.tipsOff = true; else s.tips = [...new Set([...s.tips, kind])]; this.persist(); this.tip.replaceChildren(); };
     this.tip.replaceChildren(h('p', {}, TIPS[kind]), h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'tip-ok', onclick: () => done(false) }, 'Đã hiểu'), h('button', { type: 'button', class: 'ghost', onclick: () => done(true) }, 'Tắt mẹo')));
+  }
+
+  /** Phím 1 đến 9 chọn phương án, Enter để chốt. */
+  private shortcut(e: KeyboardEvent) {
+    const at = e.target as HTMLElement;
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || (at instanceof HTMLInputElement && at.type === 'text')) return;
+    if (/^[1-9]$/.test(e.key)) this.panel.querySelectorAll<HTMLInputElement>('.option input')[Number(e.key) - 1]?.click();
+    else if (e.key === 'Enter' && !at.closest('button, summary, a')) { e.preventDefault(); this.panel.querySelector<HTMLButtonElement>('#go')?.click(); }
   }
 
   // ---- Trạng thái ----
@@ -253,6 +268,7 @@ export class App {
     if (!m || !r) {
       w.setMood({ ...CALM, queue: 4, truck: true });
       w.show('hub');
+      if (this.side !== 'home') { w.setPins([]); return; }
       const enter = (site: SiteId) => {
         const list = MISSIONS.filter((x) => x.site === site);
         if (list.length === 1) this.actions.open(list[0].id, !!this.save.runs[list[0].id]?.done);
@@ -335,7 +351,10 @@ export class App {
   }
 
   private done(m: Mission, r: Run): Node[] {
+    // Cùng hướng trước, rồi mới tới hướng kia.
+    const fresh = MISSIONS.filter((x) => !this.save.runs[x.id]?.done).sort((a, b) => Number(b.site === m.site) - Number(a.site === m.site))[0];
     return resultView(m, scoreMission(m, r.answers), r.seconds, this.save, compareRoutes(m, r.answers), this.save.practising ? this.save.practice! : null, {
+      upNext: fresh ? { title: fresh.title, open: () => this.actions.open(fresh.id, false) } : null,
       again: () => this.actions.open(m.id, true), home: () => this.goHome(), retry: (i) => this.retry(i), leavePractice: () => this.leavePractice(),
     });
   }

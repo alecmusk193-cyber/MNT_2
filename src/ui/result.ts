@@ -7,7 +7,7 @@ import { historyView } from './home';
 
 const pts = (n: number, max: number) => `${n}/${max}`;
 
-export interface ResultActions { again(): void; home(): void; retry(from: number): void; leavePractice(): void }
+export interface ResultActions { again(): void; /** Nhiệm vụ chưa chơi nên thử kế tiếp. */ upNext: { title: string; open(): void } | null; home(): void; retry(from: number): void; leavePractice(): void }
 
 export function resultView(m: Mission, r: Result, seconds: number, save: Save, strong: ReturnType<typeof compareRoutes>, practice: Practice | null, o: ResultActions): Node[] {
   const label = new Map(m.criteria.map((c) => [c.id, c.label]));
@@ -29,7 +29,8 @@ export function resultView(m: Mission, r: Result, seconds: number, save: Save, s
       h('dl', {}, r.total > 0 && [h('dt', {}, 'Điểm mạnh'), h('dd', {}, `${strongest.label} (${pts(strongest.points, strongest.max)}).`)],
         weakest && [h('dt', {}, 'Cần luyện'), h('dd', {}, `${weakest.label} (${pts(weakest.points, weakest.max)}). ${weakest.about}`)],
         h('dt', {}, 'Làm tiếp'), h('dd', {}, losses[0] ? `Thử lại bước “${losses[0].step.step.title}”, chỗ mất nhiều điểm nhất.` : 'Chơi lại với một cách khác, xem điểm còn giữ được không.')),
-      losses[0] && !practice && retry(at(losses[0].step), 'Thử cách khác ở bước này')),
+      !practice && h('div', { class: 'row' }, losses[0] && retry(at(losses[0].step), 'Thử cách khác ở bước này'),
+        o.upNext && h('button', { type: 'button', class: 'ghost', id: 'up-next', onclick: () => o.upNext!.open() }, `Sang “${o.upNext.title}”`))),
     h('h2', {}, 'Điểm theo kỹ năng'),
     h('ul', { class: 'criteria' }, r.criteria.map((c) => h('li', {}, h('div', { class: 'crit-top' }, h('b', {}, c.label), h('span', {}, pts(c.points, c.max))), h('div', { class: 'meter' }, h('i', { style: `width:${(c.points / c.max) * 100}%` })), h('p', {}, c.about)))),
     ...(wins.length ? [h('h2', {}, 'Bạn làm tốt nhất ở'), ...wins.map((i) => reason(i))] : []),

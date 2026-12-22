@@ -42,7 +42,7 @@ export interface WorldMood {
   cast: Record<string, string>;
   /** Nét mặt, chỉ đổi khi kết quả đã rõ. */
   faces: Record<string, Face>;
-  /** Đồ vật trên bàn tính: một túi giặt cho phép tính theo đơn, dãy cửa hàng cho phép tính cả chuỗi. */
+  /** Đồ vật trên bàn tính: một túi giặt cho phép tính theo đơn, dãy cửa hàng cho phép tính cả chuỗi. 'pitch': khách hàng ngồi trước màn hình. */
   prop: DeskProp | null;
   /** Giờ trong truyện, dạng 16:30; ánh nắng đi theo giờ này. */
   clock: string;
@@ -50,7 +50,7 @@ export interface WorldMood {
   kpiNote: string;
 }
 
-export type DeskProp = 'bag' | 'chain';
+export type DeskProp = 'bag' | 'chain' | 'pitch';
 export type Face = 'normal' | 'worried' | 'angry' | 'relieved';
 
 export const CALM: WorldMood = {

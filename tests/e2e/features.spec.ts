@@ -109,3 +109,19 @@ for (const set of DRILLS.sets) {
     await expect(page.locator('.progress')).toContainText('Câu 1/5');
   });
 }
+
+test('phím số chọn phương án và Enter chốt, nhưng không cướp phím khi đang nhập số', async ({ page }) => {
+  await openHome(page, '2d');
+  await start(page, 'mt');
+  await page.keyboard.press('2');
+  await expect(page.locator('.option input').nth(1)).toBeChecked();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.after')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.progress')).toContainText('Bước 2/11');
+  await answer(page, missionOf('mt').steps[1], MT_BEST);
+  await finishStep(page, 1, 11);
+  await page.click('#calc-input');
+  await page.keyboard.type('10');
+  await expect(page.locator('#calc-input')).toHaveValue('10');
+});

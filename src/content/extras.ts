@@ -33,7 +33,7 @@ export const EXTRAS: Record<string, MissionExtras> = {
   },
   'consulting-may-trang': {
     onStage: { calc_contribution: 'nam', calc_share: 'nam', defend: 'quan' },
-    props: { calc_contribution: 'bag', calc_share: 'chain' },
+    props: { calc_contribution: 'bag', calc_share: 'chain', recommendation: 'pitch', defend: 'pitch' },
     world: [
       { set: { faces: { diep: 'worried' } } },
       { after: 'calc_contribution', set: { costBars: true } },
@@ -46,7 +46,7 @@ export const EXTRAS: Record<string, MissionExtras> = {
   },
   'consulting-khach-san': {
     onStage: { calc_market: 'nam' },
-    props: { calc_market: 'chain', calc_breakeven: 'bag' },
+    props: { calc_market: 'chain', calc_breakeven: 'bag', recommendation: 'pitch', defend: 'pitch' },
     world: [
       { after: 'twist_deal', if: { step: 'twist_deal', in: ['refuse'] }, set: { faces: { diep: 'worried' } } },
       { after: 'twist_deal', if: { step: 'twist_deal', in: ['sign'] }, set: { faces: { diep: 'relieved' } } },

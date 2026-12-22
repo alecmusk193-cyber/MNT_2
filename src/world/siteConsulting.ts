@@ -177,6 +177,14 @@ export function buildConsulting(mat: THREE.Material): Site {
   const act = (p: THREE.Group, seed: number, seated: boolean) => ({ actor: new Actor(p, seed, seated), home: { x: p.position.x, z: p.position.z, ry: p.rotation.y } });
   const actors = { diep: [act(people[0], 0, true)], quan: [act(people[1], 1, true), act(quanUp, 2, false)], nam: [act(people[2], 3, true), act(namAtDesk, 4, false)], linh: [act(people[3], 5, false)] };
 
+  // Buổi trình bày: Diệp và Nam ngồi quay lưng về máy quay, nhìn lên màn hình
+  const AUDIENCE: Record<string, { x: number; z: number; ry: number }> = { diep: { x: -3.25, z: -2.35, ry: 2.8 }, nam: { x: -2.35, z: -2.15, ry: 3 } };
+  const st = new Batch();
+  for (const { x, z } of Object.values(AUDIENCE)) st.box(0.5, 0.07, 0.46, x, 0.36, z, '#e8705f').cyl(0.05, 0.2, 0.36, x, 0, z, '#5d6a80', 8);
+  const stools = st.mesh(mat);
+  g.add(stools);
+  const stoolsPop = new Pop(stools);
+
   let boardKey = '', slideKey = 'null';
   return {
     group: g,
@@ -189,14 +197,15 @@ export function buildConsulting(mat: THREE.Material): Site {
       barsPop.set(m.costBars && m.prop !== 'chain');
       bagPop.set(m.prop === 'bag' && !m.costBars);
       shopsPop.set(m.prop === 'chain');
-      for (const [id, list] of Object.entries(actors)) for (const { actor, home } of list) actor.set(m.faces[id] ?? 'normal', home);
+      for (const [id, list] of Object.entries(actors)) for (const { actor, home } of list) actor.set(m.faces[id] ?? 'normal', (m.prop === 'pitch' && AUDIENCE[id]) || home);
+      stoolsPop.set(m.prop === 'pitch');
       namAtDesk.visible = m.onStage === 'nam';
       people[2].visible = m.onStage !== 'nam';
       quanUp.visible = m.onStage === 'quan';
       people[1].visible = m.onStage !== 'quan';
     },
     tick(t, dt) {
-      for (const p of [barsPop, bagPop, shopsPop]) p.tick(dt);
+      for (const p of [barsPop, bagPop, shopsPop, stoolsPop]) p.tick(dt);
       for (const list of Object.values(actors)) for (const { actor } of list) actor.tick(t, dt);
       return true;
     },

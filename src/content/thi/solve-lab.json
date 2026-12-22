@@ -52,27 +52,27 @@
      "id": "g2",
      "kind": "single",
      "type": "Sắp thứ tự ưu tiên",
-     "text": "Week 1. The sponsor, Helen Duarte, wants the budget to stay the same. Your team now has to decide how to divide up the question of why ridership fell. How do you organise the first analysis?",
+     "text": "Week 1. The sponsor, Helen Duarte, wants the budget to stay the same. How do you organise the first analysis?",
      "options": [
       {
        "id": "a",
-       "text": "You recommend asking everyone on the team to list the causes they think are likely, and then voting. The team starts work on the three causes that receive the most votes, so that everyone supports the plan.",
+       "text": "Ask everyone on the team to list the causes they think are likely, and then voting. The team starts work on the three causes that receive the most votes, so that everyone supports the plan.",
        "reason": "Cả nhóm đồng lòng, nhưng phiếu bầu dựa trên phỏng đoán, chưa có số liệu nào.",
        "cause": "infer"
       },
       {
        "id": "b",
-       "text": "You recommend separating the change in active riders from the change in trips per active rider. The team then tests whether reduced service explains either of them, starting with the larger change."
+       "text": "Separate the change in active riders from the change in trips per active rider. The team then tests whether reduced service explains either of them, starting with the larger change."
       },
       {
        "id": "c",
-       "text": "You recommend starting with late buses, because the sponsor has mentioned them twice. The team collects punctuality data for all 60 routes, and turns to other causes only if this one proves to be wrong.",
+       "text": "Start with late buses, because the sponsor has mentioned them twice. The team collects punctuality data for all 60 routes, and turns to other causes only if this one proves to be wrong.",
        "reason": "Có thể đúng, nhưng đi vào một nguyên nhân trước khi biết sụt giảm nằm ở đâu.",
        "cause": "infer"
       },
       {
        "id": "d",
-       "text": "You recommend comparing Lakeside with bus companies in five other cities. The team studies what those cities did when their ridership fell, and lists the measures that Lakeside has not tried so far.",
+       "text": "Compare Lakeside with bus companies in five other cities. The team studies what those cities did when their ridership fell, and lists the measures that Lakeside has not tried so far.",
        "reason": "Cho ý tưởng giải pháp, nhưng chưa trả lời vì sao Lakeside mất khách.",
        "cause": "offpoint"
       }
@@ -85,27 +85,27 @@
      "id": "g3",
      "kind": "single",
      "type": "Xử lý dữ liệu",
-     "text": "Week 2. For evening trips, the ticket system shows a fall of 30%, while the drivers' own counts show a fall of 10%. Evening trips matter for your advice. What do you do?",
+     "text": "Week 2. For evening trips, the ticket system shows a fall of 30%, while the drivers' own counts show a fall of 10%. What do you do?",
      "options": [
       {
        "id": "a",
-       "text": "You decide to compare the two sources on a few routes on the same evenings, and then to find out which riders each one misses. Neither of the figures goes into the advice until the team can explain the gap."
+       "text": "Compare the two sources on a few routes on the same evenings, and then to find out which riders each one misses. Neither of the figures goes into the advice until the team can explain the gap."
       },
       {
        "id": "b",
-       "text": "You decide to show both figures to the sponsor and ask which one the company normally trusts. The team then uses that figure for all its work, so that the advice matches the company's own reports.",
+       "text": "Show both figures to the sponsor and ask which one the company normally trusts. The team then uses that figure for all its work, so that the advice matches the company's own reports.",
        "reason": "Chuyển một câu hỏi về dữ liệu cho khách, trong khi nhóm tự kiểm được.",
        "cause": "role"
       },
       {
        "id": "c",
-       "text": "You decide to work with a fall of about 20%, halfway between the two sources. This keeps the analysis moving, and it limits the size of the error whichever of the two sources turns out to be right.",
+       "text": "Work with a fall of about 20%, halfway between the two sources. This keeps the analysis moving, and it limits the size of the error whichever of the two sources turns out to be right.",
        "reason": "Số trung bình của hai cách đếm khác nhau không có ý nghĩa rõ ràng.",
        "cause": "step"
       },
       {
        "id": "d",
-       "text": "You decide to use the ticket system, because it covers every route and records each ticket automatically. You mention in a note that the drivers' counts were lower, in case somebody asks about it later on.",
+       "text": "Use the ticket system, because it covers every route and records each ticket automatically. You mention in a note that the drivers' counts were lower, in case somebody asks about it later on.",
        "reason": "Tự động chưa có nghĩa là đủ: vé tháng hoặc máy hỏng có thể không được ghi.",
        "cause": "infer"
       }
@@ -151,7 +151,7 @@
      "id": "g5",
      "kind": "single",
      "type": "Xử lý dữ liệu",
-     "text": "Week 3. A report is due to Helen tonight. It says that one measure saves 4.0 million a year, against a target of 3.5 million. Priya has just found that some fuel costs may be missing, so the saving could be 3.1 million. The rest of the report is verified and does not depend on this figure. What do you do?",
+     "text": "Week 3. A report to Helen says that one measure saves 4.0 million a year, against a target of 3.5 million. Priya has just found that some fuel costs may be missing, so the saving could be 3.1 million. The rest of the report is verified and does not depend on this figure. Helen needs the verified sections for a briefing tonight. What do you do?",
      "options": [
       {
        "id": "a",
@@ -217,7 +217,7 @@
      "id": "g7",
      "kind": "single",
      "type": "Làm việc với khách hàng",
-     "text": "Week 3. Helen says: \"For me, success is 5% more riders by June.\" The budget must stay the same. Priya points out that free weekend tickets would reach 5%, but at a loss, and only for as long as the offer lasts. What do you do?",
+     "text": "Week 3. Helen says: \"For me, success is 5% more riders by June.\" The increase must last beyond June, without extra funding. Priya points out that free weekend tickets would reach 5%, but at a loss, and only for as long as the offer lasts. What do you do?",
      "options": [
       {
        "id": "a",
@@ -254,7 +254,7 @@
      "options": [
       {
        "id": "a",
-       "text": "You say that you cannot discuss the project, and that all questions should go to Helen's office. This is the correct channel, and it avoids any risk that your words will be repeated in a different form.",
+       "text": "You say that you cannot discuss the project, and that all questions should go to Helen's office.",
        "reason": "Helen đã cho phép bạn nói về phạm vi rà soát và hỏi ý kiến, nên từ chối nói chỉ làm người ta lo thêm.",
        "cause": "missed"
       },
@@ -316,27 +316,27 @@
      "id": "g10",
      "kind": "single",
      "type": "Sắp thứ tự ưu tiên",
-     "text": "Week 4. In interviews on the five weakest routes, 60% of former riders name late buses as their reason for leaving, 15% name fares and 5% name the app. The budget covers one pilot on these five routes. Which do you recommend?",
+     "text": "Week 4. In interviews on the five weakest routes, 60% of former riders name late buses as their reason for leaving, 15% name fares and 5% name the app. The budget covers one intervention on these five routes, tested on its own. Success is judged by ridership. Which do you recommend?",
      "options": [
       {
        "id": "a",
-       "text": "You recommend one pilot with better punctuality and lower fares together, judged by the change in riders. It covers the reasons given by three in four former riders, so it has the best chance of a gain.",
+       "text": "One pilot with better punctuality and lower fares together, judged by the change in riders. It covers the reasons given by three in four former riders, so it has the best chance of a gain.",
        "reason": "Dễ có kết quả hơn, nhưng không biết điều nào có tác dụng, và ngân sách chỉ đủ cho một biện pháp.",
        "cause": "missed"
       },
       {
        "id": "b",
-       "text": "You recommend a punctuality pilot, judged by the change in riders on each route. It will take some weeks to show anything, but it tests whether the reason named most often is the real one."
+       "text": "A punctuality pilot, judged by the change in riders on each route. It will take some weeks to show anything, but it tests whether the reason named most often is the real one."
       },
       {
        "id": "c",
-       "text": "You recommend a fare pilot, judged by the change in riders on each route. Lower fares can start next week and are easy to reverse, so Helen would see a first result well before the end of the project.",
+       "text": "A fare pilot, judged by the change in riders on each route. Lower fares can start next week and are easy to reverse, so Helen would see a first result well before the end of the project.",
        "reason": "Nhanh và dễ đảo ngược, nhưng chỉ 15% nêu lý do giá vé.",
        "cause": "offpoint"
       },
       {
        "id": "d",
-       "text": "You recommend a punctuality pilot, judged by the share of buses that arrive on time. This can be measured from the first day, and it shows clearly whether the company has done what it promised.",
+       "text": "A punctuality pilot, judged by the share of buses that arrive on time. This can be measured from the first day, and it shows clearly whether the company has done what it promised.",
        "reason": "Đúng biện pháp, nhưng xe đúng giờ chưa cho biết khách có quay lại không.",
        "cause": "offpoint"
       }
@@ -349,27 +349,27 @@
      "id": "g11",
      "kind": "single",
      "type": "Xử lý dữ liệu",
-     "text": "Week 5. Buses are now more punctual on all five routes. Riders are up on three routes, where a bus comes every 10 minutes. They are unchanged on the other two, where one comes every 40 minutes. Helen wants to tell staff about the pilot today. What do you advise?",
+     "text": "Week 5. Buses are now more punctual on all five routes. Riders are up on three routes, where a bus comes every 10 minutes. They are unchanged on the other two, where one comes every 40 minutes. Helen wants to tell staff today. They need to know whether the pilot worked consistently across routes. What do you advise?",
      "options": [
       {
        "id": "a",
-       "text": "You advise saying that punctuality is better on all five routes and riders are up on three. The message is less simple, but it can add that the team is looking into the two others."
+       "text": "Say that punctuality is better on all five routes and riders are up on three. The message is less simple, but it can add that the team is looking into the two others."
       },
       {
        "id": "b",
-       "text": "You advise waiting for one more month of data. Staff would then hear one firm message, and the team would have time to find out why riders have not come back on the two routes with long waits.",
+       "text": "Wait for one more month of data. Staff would then hear one firm message, and the team would have time to find out why riders have not come back on the two routes with long waits.",
        "reason": "Chắc hơn, nhưng giữ lại kết quả đã có, trong khi Helen có thể nói đúng mức ngay hôm nay.",
        "cause": "timing"
       },
       {
        "id": "c",
-       "text": "You advise saying that riders are up on average across the five routes. The message is true, short and good for morale, and staff can read the result for each route in next month's full report.",
+       "text": "Say that riders are up on average across the five routes. The message is true, short and good for morale, and staff can read the result for each route in next month's full report.",
        "reason": "Đúng về con số, nhưng che mất hai tuyến không đổi cho tới tháng sau.",
        "cause": "missed"
       },
       {
        "id": "d",
-       "text": "You advise saying that punctuality wins riders back only where buses are frequent. All five routes fit this pattern, and it gives staff a clear lesson, which the team can go on to test on more routes.",
+       "text": "Say that punctuality wins riders back only where buses are frequent. All five routes fit this pattern, and it gives staff a clear lesson, which the team can go on to test on more routes.",
        "reason": "Năm tuyến khớp với ý này, nhưng chúng còn có thể khác nhau ở điểm khác. Đây mới là giả thuyết.",
        "cause": "infer"
       }
@@ -415,7 +415,7 @@
      "id": "g13",
      "kind": "single",
      "type": "Làm việc với khách hàng",
-     "text": "Week 6. Without the affected route, two routes still support your advice. Both have a bus every 10 minutes. The two routes with a bus every 40 minutes gained no riders. You have one minute to open the final meeting. Which opening do you choose?",
+     "text": "Week 6. Excluding the affected route, ridership rose on two 10-minute routes but not on either 40-minute route. Helen wants to extend the best-supported measure first, not to prioritise exploratory work. You have one minute to open the final meeting. Which opening do you choose?",
      "options": [
       {
        "id": "a",

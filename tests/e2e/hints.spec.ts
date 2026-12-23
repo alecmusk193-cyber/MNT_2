@@ -34,3 +34,13 @@ test('câu nhiều đáp án và câu xếp hạng ghi cách làm ngay dưới c
   await page.click('#go');
   await expect(page.locator('.how')).toHaveText(/^Chọn \d đáp án\.$/);
 });
+
+for (const id of ['mt-tinh-toan-kho', 'bain-testgorilla']) test(`${id}: bấm đúp nút vào thi và nút bắt đầu chỉ tính một lần`, async ({ page }) => {
+  await openHome(page, '2d');
+  await pickExam(page, id);
+  await page.dblclick(`[data-key=exam-${id}]`);
+  await expect(page.locator('#go')).toHaveText('Bắt đầu tính giờ');
+  await page.waitForTimeout(500);
+  await page.dblclick('#go');
+  await expect(page.locator('#prompt')).toHaveText(EXAMS.find((x) => x.id === id)!.sections[0].questions[0].text);
+});

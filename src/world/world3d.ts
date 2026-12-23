@@ -51,6 +51,7 @@ export class World3D implements WorldView {
   private bubble = h('p', { class: 'say', role: 'status', 'aria-live': 'polite', hidden: true });
   private talker: { who: Actor; until: number } | null = null;
   private dirty = true;
+  private gone = false;
   private keyTarget: Actor | undefined;
   private ring = h('span', { class: 'person-ring', 'aria-hidden': 'true', hidden: true });
   private keyHelp = h('span', { class: 'person-help', hidden: true }, '← → Chọn người · Enter Chào');
@@ -96,6 +97,8 @@ export class World3D implements WorldView {
     canvas.setAttribute('aria-label', 'Quang cảnh 3D. Dùng mũi tên trái, phải chọn người rồi Enter để chào.');
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 820 ? 1.5 : 1.75));
+    // Bản phát hành không chờ kiểm tra từng chương trình đồ hoạ.
+    this.renderer.debug.checkShaderErrors = import.meta.env.DEV;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
@@ -328,6 +331,8 @@ export class World3D implements WorldView {
     canvas.addEventListener('blur', () => this.clearTarget());
     canvas.addEventListener('keydown', (e) => {
       if (!['ArrowRight', 'ArrowLeft', 'Enter', ' ', 'Escape'].includes(e.key)) return;
+      // Chưa chọn ai thì Enter và phím cách vẫn là phím của câu hỏi.
+      if ((e.key === 'Enter' || e.key === ' ') && !this.keyTarget) return;
       e.preventDefault(); e.stopPropagation();
       if (e.key === 'Escape') { this.clearTarget(); this.hush(); }
       else if (e.key === 'Enter' || e.key === ' ') {
@@ -359,7 +364,7 @@ export class World3D implements WorldView {
       down = null;
     });
     canvas.addEventListener('pointercancel', () => (down = null));
-    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.onLost('lost'); });
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (!this.gone) this.onLost('lost'); });
   }
 
   private resize() {
@@ -460,6 +465,9 @@ export class World3D implements WorldView {
       }
     });
     this.renderer.dispose();
+    // Trả bộ nhớ đồ hoạ ngay, không đợi trình duyệt dọn.
+    this.gone = true;
+    this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
   }
 }

@@ -35,3 +35,19 @@ test('máy đang giảm chuyển động: có nút cho mọi người cử độ
   await expect(page.locator('.stage')).toHaveAttribute('data-view', '3d');
   await expect(stir).toBeHidden();
 });
+
+test('bấm vào cảnh rồi thì Enter vẫn chốt câu trả lời; đổi 2D, 3D qua lại không báo lỗi', async ({ page }) => {
+  await openHome(page, '3d');
+  await page.click('[data-key=open-mt-khuyen-mai]');
+  await page.locator('.stage canvas').click({ position: { x: 5, y: 5 } });
+  await page.keyboard.press('1');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.option').first()).toBeHidden();
+  await expect(page.locator('.say')).toBeHidden();
+  for (const view of ['2d', '3d', '2d', '3d']) {
+    await page.getByRole('button', { name: view === '2d' ? /2D/ : /3D/ }).click();
+    await expect(page.locator('.stage')).toHaveAttribute('data-view', view);
+  }
+  await page.waitForTimeout(300);
+  await expect(page.locator('.stage')).toHaveAttribute('data-view', '3d');
+});

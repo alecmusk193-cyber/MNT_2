@@ -81,6 +81,7 @@ export class App {
     addEventListener('storage', (e) => { if (e.key === SAVE_KEY && this.idle && this.absorb()) { this.applySettings(); this.render(); } });
     addEventListener('online', () => void this.sync?.run());
     addEventListener('keydown', (e) => this.shortcut(e));
+    this.root.addEventListener('click', (e) => this.dropDouble(e), true);
     // Bàn phím ảo che mất nút Chốt trên iPhone nếu khung không co theo phần còn nhìn thấy.
     visualViewport?.addEventListener('resize', () => {
       const v = visualViewport!;
@@ -88,6 +89,18 @@ export class App {
       if (this.root.style.height) scrollTo(0, 0);
     });
   }
+
+  /** Bấm đúp: cú đầu đã đổi màn thì cú sau không được rơi vào nút vừa hiện ra ở cùng chỗ. */
+  private dropDouble(e: MouseEvent) {
+    const last = this.lastClick, touch = (e as PointerEvent).pointerType === 'touch';
+    if (last && !last.on.isConnected && e.timeStamp - last.at < 400 && (e.detail > 1 || (touch && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 24))) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    this.lastClick = e.detail ? { on: (e.target as Element).closest('button, a, label') ?? (e.target as Element), at: e.timeStamp, x: e.clientX, y: e.clientY } : null;
+  }
+  private lastClick: { on: Element; at: number; x: number; y: number } | null = null;
 
   // ---- Thế giới 3D hoặc 2D ----
 

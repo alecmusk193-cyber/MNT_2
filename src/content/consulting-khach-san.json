@@ -2,7 +2,7 @@
  "id": "consulting-khach-san",
  "track": "Consulting",
  "site": "consulting",
- "version": 6,
+ "version": 7,
  "reviewed": false,
  "level": 2,
  "title": "Có nên giặt cho khách sạn?",
@@ -66,7 +66,7 @@
   },
   {
    "id": "staff",
-   "label": "Ghi chép phỏng vấn"
+   "label": "Nhân viên xưởng"
   },
   {
    "id": "board",

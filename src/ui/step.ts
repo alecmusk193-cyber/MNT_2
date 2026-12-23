@@ -221,7 +221,7 @@ export class StepPanel {
       }), btn);
     }
     const ready = isComplete(this.m, step, a, this.r.answers);
-    const label = step.kind === 'talk' && !step.choice ? 'Tiếp tục' : step.kind === 'inspect' ? 'Xem đủ rồi, đi tiếp' : step.kind === 'rank' ? 'Chốt thứ tự' : step.kind === 'recommend' ? (this.m.site === 'mt' ? 'Gửi bàn giao' : 'Gửi khuyến nghị') : last && !hasAftermath(step, a) && !mayReply(step) ? 'Gửi và xem phản hồi' : 'Chốt';
+    const label = step.kind === 'talk' && !step.choice ? 'Tiếp tục' : step.kind === 'inspect' ? 'Xem đủ rồi, đi tiếp' : step.kind === 'rank' ? 'Chốt thứ tự' : step.kind === 'recommend' ? (this.m.site !== 'mt' ? 'Gửi khuyến nghị' : step.title.startsWith('Bàn giao') ? 'Gửi bàn giao' : 'Gửi báo cáo') : last && !hasAftermath(step, a) && !mayReply(step) ? 'Gửi và xem phản hồi' : 'Chốt';
     return h('div', { class: 'cta' }, go(label, ready, () => this.host.commit()), !ready && h('span', { class: 'cta-need' }, missing(step, a, step.kind === 'recommend' ? usableCards(this.m, step, this.r.answers).length : 0)));
   }
 }

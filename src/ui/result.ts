@@ -20,7 +20,7 @@ export function resultView(m: Mission, r: Result, seconds: number, save: Save, s
   const at = (s: StepResult) => m.steps.findIndex((x) => x.id === s.step.id);
   const retry = (from: number, text = 'Thử cách khác') => h('button', { type: 'button', class: 'ghost retry', 'data-retry': m.steps[from].id, onclick: () => o.retry(from) }, text);
 
-  const strongest = r.criteria.filter((c) => c.points / c.max >= STRONG).sort((a, b) => b.points / b.max - a.points / a.max)[0];
+  const strongest = r.criteria.filter((c) => c.points / c.max >= STRONG).sort((a, b) => b.points / b.max - a.points / a.max || b.max - a.max)[0];
   const weakest = losses.length ? r.criteria.filter((c) => c.points < c.max).sort((a, b) => a.points / a.max - b.points / b.max)[0] : undefined;
   return [
     h('div', { class: 'score' }, h('p', { class: 'score-num' }, h('b', {}, r.total), h('span', {}, `/${r.max}`)),

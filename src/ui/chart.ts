@@ -19,7 +19,7 @@ function ticks(max: number, min: number): number[] {
   for (let v = Math.floor(min / step) * step; ; v += step) { out.push(+v.toFixed(10)); if (v >= max - 1e-9) return out; }
 }
 
-export function chart(c: ChartData, title: string, fmt: (n: number) => string): HTMLElement {
+export function chart(c: ChartData, title: string, fmt: (n: number) => string, unitWord = 'Đơn vị'): HTMLElement {
   const W = 560, H = 300, B = 34, T = 22, n = c.x.length;
   const totals = c.x.map((_, i) => c.series.reduce((a, r) => a + r.values[i], 0));
   const all = c.kind === 'stacked' ? totals : c.series.flatMap((r) => r.values);
@@ -27,7 +27,7 @@ export function chart(c: ChartData, title: string, fmt: (n: number) => string): 
   const L = 14 + Math.max(...ys.map((t) => fmt(t).length)) * 9.5;
   const y = (v: number) => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
   const slot = (W - L - 8) / n, cx = (i: number) => L + slot * (i + 0.5);
-  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': `${title}. ${c.series.map((r) => `${r.name}: ${r.values.map((v, i) => `${c.x[i]} ${fmt(v)}`).join('; ')}`).join('. ')}. Đơn vị ${c.unit}.` });
+  const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart', role: 'img', 'aria-label': `${title}. ${c.series.map((r) => `${r.name}: ${r.values.map((v, i) => `${c.x[i]} ${fmt(v)}`).join('; ')}`).join('. ')}. ${unitWord} ${c.unit}.` });
   for (const t of ys) svg.append(s('line', { x1: L, x2: W - 8, y1: y(t), y2: y(t), class: t === 0 ? 'axis' : 'grid' }), s('text', { x: L - 8, y: y(t) + 4, 'text-anchor': 'end', class: 'tick' }, fmt(t)));
   c.x.forEach((t, i) => svg.append(s('text', { x: cx(i), y: H - 10, 'text-anchor': 'middle', class: 'cat' }, t)));
 
@@ -66,7 +66,7 @@ export function chart(c: ChartData, title: string, fmt: (n: number) => string): 
   }
   return h('figure', { class: 'chart-box' },
     c.series.length > 1 && h('ul', { class: 'legend' }, c.series.map((r, k) => h('li', {}, h('i', { style: `background:${COLORS[k % 4]}` }), r.name))),
-    h('figcaption', { class: 'fine' }, `${c.series.length === 1 ? `${c.series[0].name}, đơn vị` : 'Đơn vị'}: ${c.unit}`),
+    h('figcaption', { class: 'fine' }, c.series.length === 1 ? `${c.series[0].name}, ${unitWord.toLowerCase()}: ${c.unit}` : `${unitWord}: ${c.unit}`),
     tight && h('dl', { class: 'chart-values' }, c.series[0].values.map((v, i) => h('div', {}, h('dt', {}, c.x[i]), h('dd', {}, fmt(v))))),
     svg as unknown as Node);
 }

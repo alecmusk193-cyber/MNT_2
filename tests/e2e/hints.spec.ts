@@ -44,3 +44,26 @@ for (const id of ['mt-tinh-toan-kho', 'bain-testgorilla']) test(`${id}: bấm đ
   await page.dblclick('#go');
   await expect(page.locator('#prompt')).toHaveText(EXAMS.find((x) => x.id === id)!.sections[0].questions[0].text);
 });
+
+test('còn phương án khuất dưới thanh nút thì báo còn mấy cái, bấm thì cuộn tới', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await at(page, 'mt-hat-nang', 9);
+  await page.locator('.peek').click();
+  await expect(page.locator('.peek')).toBeHidden();
+  await expect(page.locator('.option').last()).toBeInViewport({ ratio: 1 });
+});
+
+test('bản 2D: thông báo không chạy được 3D nằm trên sơ đồ phòng thi và đóng được', async ({ page }) => {
+  await page.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) { return kind.startsWith('webgl') ? null : (get as (...a: unknown[]) => unknown).call(this, kind, ...rest); } as typeof get; });
+  await page.goto('/?view=3d');
+  const ok = page.locator('.overlay').getByRole('button', { name: 'Đã hiểu' });
+  await expect(ok).toBeVisible();
+  await page.click('[data-key=hall]');
+  await ok.click();
+  await expect(ok).toBeHidden();
+});
+
+test('nút bước cuối gọi đúng tên việc gửi', async ({ page }) => {
+  await at(page, 'mt-khuyen-mai', MISSIONS.find((x) => x.id === 'mt-khuyen-mai')!.steps.findIndex((x) => x.kind === 'recommend'));
+  await expect(page.locator('#go')).toHaveText('Gửi báo cáo');
+});

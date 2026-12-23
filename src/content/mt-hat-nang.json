@@ -1,7 +1,7 @@
 {
  "id": "mt-hat-nang",
  "track": "MT",
- "version": 7,
+ "version": 8,
  "title": "Ca chiều ở Hạt Nắng",
  "tagline": "16:30 thứ Sáu. Bạn là trưởng ca. Sáu việc cùng đến một lúc.",
  "disclaimer": "Cửa hàng, nhân vật, số liệu và quy định trong nhiệm vụ này đều là hư cấu.",
@@ -564,7 +564,7 @@
      "text": "Vùng giục chị rồi. 84 hộp sữa chua trong tủ, chạy mua 2 tặng 1 bán hết đi em."
     }
    ],
-   "prompt": "Tạm bỏ qua chuyện an toàn: bán sạch 84 hộp giá 32.000đ, mua 2 tặng 1, thì bù được bao nhiêu phần trăm của 42 triệu còn thiếu?",
+   "prompt": "Tạm bỏ qua chuyện an toàn: bán sạch 84 hộp giá 32.000đ, mua 2 tặng 1, thì bù được bao nhiêu phần trăm của 42 triệu còn thiếu? Làm tròn tới một chữ số thập phân.",
    "unit": "%",
    "answer": 4.3,
    "accept": [

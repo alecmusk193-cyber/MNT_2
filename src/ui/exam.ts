@@ -517,7 +517,7 @@ export class ExamPanel {
       ].filter(Boolean).map((t) => h('li', {}, t as string))), worst && this.drillButton(worst.type, 'primary')),
       ...e.sections.filter(isStudy).map((x) => studyReview(e, s, x)),
       h('h2', {}, 'Nhịp làm bài'),
-      h('p', { class: 'fine' }, r.rows.some((x) => x.seconds) ? 'Cột là thời gian đã dùng, vạch ngang là thời gian nên dùng. Bấm một câu để xem lời giải.' : 'Bấm một câu để xem lời giải.'),
+      h('p', { class: 'fine' }, r.rows.some((x) => x.seconds) ? 'Cột là thời gian đã dùng, vạch ngang là thời gian nên dùng. Ba câu lâu nhất có ghi giờ. Bấm một câu để xem lời giải.' : 'Bấm một câu để xem lời giải.'),
       rhythm(r.rows.map((x) => ({ id: x.q.id, mark: x.mark, seconds: x.seconds, target: x.seconds ? x.q.seconds : undefined, label: `${MARKS[x.mark]}${x.seconds ? `, ${spell(x.seconds)}${x.q.seconds ? `, nên dùng ${spell(x.q.seconds)}` : ''}` : ''}`, time: x.seconds ? short(x.seconds) : undefined })), this.beat, (id) => {
         this.filter = 'all';
         this.beat = id;

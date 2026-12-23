@@ -11,7 +11,7 @@ async function machine(browser: Browser, at: number, viewport = { width: 390, he
   const s = emptySave();
   s.settings.tipsOff = true;
   s.wipedBy = before;
-  addAttempt(s, attemptOf(MISSIONS[0], { ...newRun(1), answers: MT_BEST, seconds: 300 }, at));
+  addAttempt(s, attemptOf(MISSIONS[0], { ...newRun(at), answers: MT_BEST, seconds: 300 }, at));
   const context = await browser.newContext({ viewport }), page = await context.newPage();
   await page.addInitScript((x) => localStorage.getItem('mnt2.save.v2') ?? localStorage.setItem('mnt2.save.v2', x), JSON.stringify(s));
   await openHome(page, '2d');

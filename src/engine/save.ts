@@ -59,7 +59,7 @@ export interface Save {
   sitting?: string;
   /** Lúc sửa gần nhất của từng bài, để gộp với máy khác thì biết bản nào mới hơn. */
   stamps: Record<string, number>;
-  /** Mã của những lượt đã làm xong hoặc đã chủ động bỏ, để bản dở cũ của chúng ở máy khác không quay lại. */
+  /** Mã của những lượt đã chủ động bỏ, và dưới khoá có "xong:" là những lượt đã làm xong, để bản dở cũ của chúng ở máy khác không quay lại. */
   dropped: Record<string, number[]>;
   /** Những lượt dở khác của cùng một bài, đến từ máy khác, chờ người chơi chọn. Khoá là khoá của bài kèm mã lượt. */
   shelf: Record<string, Run | Sitting>;
@@ -207,6 +207,7 @@ export const shelfKey = (key: string, x: { seed: number }) => `${key}#${x.seed}`
 const work = (x: Run | Sitting) => JSON.stringify({ ...x, seconds: 0, used: 0, spent: 0 });
 interface Seen { seed: number; going: boolean; work: string; answered: string[] }
 const known = new WeakMap<Save, Record<string, Seen>>();
+export const doneKey = (key: string) => `xong:${key}`;
 export function drop(s: Save, key: string, seed: number) { s.dropped[key] = joinSeeds(s.dropped[key], [seed]); }
 /** Luôn cùng một thứ tự, để hai máy gộp xong thì giống hệt nhau. Mã không cho biết lượt nào cũ hơn, nên giới hạn để rất xa. */
 export const joinSeeds = (a: number[] = [], b: number[] = []) => [...new Set([...a, ...b])].sort((x, y) => x - y).slice(-5000);
@@ -221,10 +222,11 @@ export function stampChanges(s: Save, now: number | null) {
       const gone = [...new Set([...(v.gone ?? []), ...was.answered])].filter((id) => !(id in v.answers)).sort();
       if (gone.length) v.gone = gone; else delete v.gone;
     }
-    if (now === null || was?.work === work(v)) continue;
+    if (was?.work === work(v)) continue;
+    if (isDone(v)) drop(s, doneKey(k), v.seed);
+    if (now === null) continue;
     s.stamps[k] = now;
     if (was?.going && was.seed !== v.seed) drop(s, k, was.seed);
-    if (isDone(v)) drop(s, k, v.seed);
   }
   settle(s);
 }

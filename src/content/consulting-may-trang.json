@@ -1,7 +1,7 @@
 {
  "id": "consulting-may-trang",
  "track": "Consulting",
- "version": 8,
+ "version": 9,
  "title": "Mây Trắng giặt gì mà lỗ?",
  "tagline": "Doanh thu tăng, lợi nhuận mất một nửa. Khách hàng đã có sẵn thủ phạm. Bạn có tin không?",
  "disclaimer": "Doanh nghiệp, nhân vật và số liệu trong nhiệm vụ này đều là hư cấu.",
@@ -371,7 +371,7 @@
    "lines": [
     {
      "who": "nam",
-     "text": "Đây là một đơn giao nhận trung bình. Đơn tại cửa hàng thì dư 44."
+     "text": "Đây là một đơn giao nhận trung bình. Đơn tại cửa hàng thu 80, chi phí riêng hết 36, nên dư 44."
     }
    ],
    "table": [

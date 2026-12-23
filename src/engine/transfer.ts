@@ -1,8 +1,8 @@
 // Mang tiến trình sang máy khác: đóng gói bản lưu thành chữ, đọc lại, và gộp vào bản lưu đang có.
 
 import { mergeDrill } from './drill';
-import type { Exam, Sitting } from './exam';
-import { emptySave, HISTORY_MAX, isDone, isGoing, itemsOf, joinSeeds, parseSave, settle, shelfKey, type Run, type Save } from './save';
+import type { Exam, ExamAttempt, Sitting } from './exam';
+import { doneKey, emptySave, HISTORY_MAX, isDone, isGoing, itemsOf, joinSeeds, parseSave, settle, shelfKey, type Run, type Save } from './save';
 import type { Mission } from './types';
 
 const APP = 'mnt2-tien-trinh';
@@ -84,6 +84,8 @@ const union = <T extends { at: number; seed?: number }>(a: T[], b: T[], name: (x
   return { list: same ? a : list.sort((x, y) => x.at - y.at).slice(-HISTORY_MAX), fresh: [...kept.keys()].filter((k) => !had.has(k)).length };
 };
 
+const answered = (x?: ExamAttempt) => (x ? x.n ?? Object.values(x.types).reduce((n, t) => n + t.max, 0) : Infinity);
+
 /** Bỏ mọi thứ có trước lúc xoá hết bài làm. */
 export function afterWipe(s: Save, at: number): Save {
   const keep = <T>(kind: string, list: Record<string, T>) => Object.fromEntries(Object.entries(list).filter(([id]) => (s.stamps[kind + id] ?? 0) > at));
@@ -100,8 +102,31 @@ const size = (x: Item) => Object.keys(x.answers).length;
 const place = (x: Item) => ('phase' in x ? x.section : x.index);
 /** So lần lượt từng cặp; dương nghĩa là bên thứ hai hơn. */
 const compare = (...pairs: [number, number][]) => { for (const [a, b] of pairs) if (a !== b) return b - a; return 0; };
-/** Bản "x" có gì mà bài đã xong "done" không có. */
-const beyond = (x: Sitting, done: Sitting) => Object.entries(x.answers).some(([id, v]) => JSON.stringify(v) !== JSON.stringify(done.answers[id])) || JSON.stringify(x.study ?? {}) !== JSON.stringify(done.study ?? {});
+/** Hai bản của cùng một lượt thi, kèm giờ sửa. "better" dương nghĩa là lấy bản "b"; bản được lấy đã có thêm câu trả lời của bản kia. */
+function joinSame(a: Sitting, b: Sitting, at: [number, number]): { better: number; at: number } {
+  const known = !!(at[0] && at[1]), far: [number, number][] = [[+isDone(a), +isDone(b)], [place(a), place(b)], [size(a), size(b)]];
+  /** Bản "x" có câu trả lời hay sổ ghi mà bản đã xong "done" thiếu. Câu chỉ khác nội dung thì tính khi "x" sửa sau. */
+  const more = (x: Sitting, done: Sitting, later: boolean) => Object.keys(x.answers).some((id) => !(id in done.answers) && !done.gone?.includes(id))
+    || (later && (Object.entries(x.answers).some(([id, v]) => JSON.stringify(v) !== JSON.stringify(done.answers[id])) || JSON.stringify(x.study ?? {}) !== JSON.stringify(done.study ?? {})));
+  const inA = isDone(a) && !more(b, a, !known || at[1] > at[0]), inB = isDone(b) && !more(a, b, !known || at[0] > at[1]);
+  let better: number;
+  // Bài đã xong thì vẫn xong, trừ khi bản còn dở có thứ mà bản đã xong thiếu: không để mất câu trả lời.
+  if (isDone(a) !== isDone(b)) better = isDone(a) ? (inA ? -1 : 1) : inB ? 1 : -1;
+  // Hai bên đều xong thì bên gồm đủ câu của bên kia thắng.
+  else if (inA !== inB) better = inB ? 1 : -1;
+  // Đề thi hết giờ thì tự sang phần, nên bên người chơi sửa sau cùng thắng.
+  else better = known ? compare(at, ...far) : compare(...far, at);
+  const win = better > 0 ? b : a;
+  if (!isDone(win)) {
+    const [fresh, old] = (known && at[0] !== at[1] ? at[1] > at[0] : better > 0) ? [b, a] : [a, b];
+    // Trừ những câu mà người chơi đã xoá, bỏ qua hoặc để hết giờ khi chưa gửi.
+    const all = { ...Object.fromEntries(Object.entries(old.answers).filter(([id]) => !fresh.gone?.includes(id))), ...fresh.answers }, gone = [...new Set([...(a.gone ?? []), ...(b.gone ?? [])])].filter((id) => !(id in all)).sort();
+    if (sorted(all) !== sorted(win.answers)) win.answers = all;
+    if (gone.length) win.gone = gone; else delete win.gone;
+  }
+  return { better, at: Math.max(...at) };
+}
+const sorted = (x: object) => JSON.stringify(Object.entries(x).sort(([p], [q]) => (p < q ? -1 : 1)));
 const last = (list: { at: number }[]) => (list.length ? Math.max(...list.map((x) => x.at)) : 0);
 
 /** Gộp "from" vào "mine" và trả về bản mới; hai bản gốc giữ nguyên. Gộp lại lần nữa thì không thêm gì. "held" là bài đang mở, không bị đổi sang lượt khác. */
@@ -109,38 +134,27 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
   const wiped = Math.max(mine.wiped, from.wiped);
   if (mine.wiped < wiped) return { ...mergeSaves({ ...afterWipe(mine, wiped), wiped }, from, held), changed: true, nothing: false };
   const save = structuredClone(mine), other = from.wiped < wiped ? afterWipe(from, wiped) : structuredClone(from);
-  const attempts = union(save.history, other.history, (x) => x.mission, (x) => `${x.mission}|${x.at}|${x.total}|${x.seconds}`, () => 0), exams = union(save.examHistory, other.examHistory, (x) => x.exam, (x) => `${x.exam}|${x.at}`, (x) => Object.values(x.types).reduce((n, t) => n + t.max, 0));
+  const attempts = union(save.history, other.history, (x) => x.mission, (x) => `${x.mission}|${x.at}|${x.total}|${x.seconds}`, () => 0), exams = union(save.examHistory, other.examHistory, (x) => x.exam, (x) => `${x.exam}|${x.at}`, answered);
   const added = { attempts: attempts.fresh, exams: exams.fresh, best: 0, going: 0, drills: 0, reviews: 0, settings: false };
   let clashes = 0;
   for (const [id, v] of Object.entries(other.best)) if (v > (save.best[id] ?? -1)) { save.best[id] = v; added.best++; }
 
   for (const [key, seeds] of Object.entries(other.dropped)) save.dropped[key] = joinSeeds(save.dropped[key], seeds);
-  const out = (key: string, x: Item) => !isDone(x) && (save.dropped[key]?.includes(x.seed) ?? false);
+  /** Bản dở cũ của một lượt đã bỏ, hoặc đã xong ở nơi khác mà bản này không có thêm câu nào. */
+  const out = (key: string, x: Item) => !isDone(x) && (!!save.dropped[key]?.includes(x.seed) || (!!save.dropped[doneKey(key)]?.includes(x.seed) && !('phase' in x && size(x) > answered(exams.list.find((h) => h.exam === key.slice(4) && h.seed === x.seed)))));
   /** Lúc xong của một bài, lấy theo lịch sử khi bản lưu cũ chưa có giờ sửa. */
   const time = (s: Save, key: string) => s.stamps[key] ?? last(key.startsWith('run:') ? s.history.filter((x) => x.mission === key.slice(4)) : s.examHistory.filter((x) => x.exam === key.slice(4)));
-  const shelve = (key: string, x: Item) => { const k = shelfKey(key, x), old = save.shelf[k]; if (!old || size(x) > size(old)) save.shelf[k] = x; };
+  const shelve = (key: string, x: Item) => { const k = shelfKey(key, x), old = save.shelf[k]; if (!old || ('phase' in old && 'phase' in x ? joinSame(old, x, [0, 0]).better > 0 : size(x) > size(old))) save.shelf[k] = x; };
   const own = itemsOf(save);
   for (const [key, b] of Object.entries(itemsOf(other))) {
     const a = own[key], blank = (x: Item) => !isGoing(x) && !isDone(x);
     let better: number, newest = 0;
     if (!a) better = 1;
     else if (a.seed === b.seed) {
-      const at: [number, number] = [mine.stamps[key] ?? 0, from.stamps[key] ?? 0], far: [number, number][] = [[+isDone(a), +isDone(b)], [place(a), place(b)], [size(a), size(b)]];
-      // Nhiệm vụ không tự chạy tiếp, nên bên đi xa hơn thắng. Đề thi hết giờ thì tự sang phần, nên bên người chơi sửa sau cùng thắng.
-      // Bài đã xong thì vẫn xong, trừ khi bên kia có câu trả lời hay sổ ghi mà bản đã xong không có. Hai bên đều xong thì bên gồm đủ câu của bên kia thắng.
-      const both = 'phase' in a && 'phase' in b && (isDone(a) || isDone(b)) ? [isDone(a) && !beyond(b, a), isDone(b) && !beyond(a, b)] : [false, false];
-      if (both[0] !== both[1]) { better = both[1] ? 1 : -1; if (Math.min(...at)) newest = Math.max(...at); }
-      else better = 'phase' in a && at[0] && at[1] ? compare(at, ...far) : compare(...far, at);
-      // Hai máy cùng làm tiếp một lượt khi chưa kịp đồng bộ: giữ câu trả lời của cả hai.
-      if ('phase' in a && 'phase' in b) { const [win, lose] = better > 0 ? [b, a] : [a, b]; 
-        if (!isDone(win)) {
-          // Trừ những câu mà người chơi đã xoá, bỏ qua hoặc để hết giờ khi chưa gửi.
-          const extra = Object.entries(lose.answers).filter(([id]) => !win.gone?.includes(id) && !(id in win.answers));
-          if (extra.length) win.answers = { ...Object.fromEntries(extra), ...win.answers };
-          const gone = [...new Set([...(win.gone ?? []), ...(lose.gone ?? [])])].filter((id) => !(id in win.answers)).sort();
-          if (gone.length) win.gone = gone; else delete win.gone;
-        }
-      }
+      const at: [number, number] = [mine.stamps[key] ?? 0, from.stamps[key] ?? 0];
+      // Nhiệm vụ không tự chạy tiếp, nên bên đi xa hơn thắng.
+      if ('phase' in a && 'phase' in b) { const one = joinSame(a, b, at); better = one.better; if (at[0] && at[1]) newest = one.at; }
+      else better = compare([+isDone(a), +isDone(b)], [place(a), place(b)], [size(a), size(b)], at);
     }
     else if (out(key, a) !== out(key, b)) better = out(key, a) ? 1 : -1;
     // Bài mới mở ra mà chưa trả lời gì thì coi như chưa có.
@@ -151,7 +165,7 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
       // Hai lượt dở khác nhau: giữ cả hai để người chơi chọn.
       if (!out(key, a)) shelve(key, better > 0 ? a : b);
     } else better = compare([+isGoing(a), +isGoing(b)], [time(mine, key), time(from, key)], [a.seed, b.seed]);
-    // Bản thắng nhờ gồm đủ câu thì mang giờ mới nhất của hai bên, để ba máy gộp theo thứ tự nào cũng ra một kết quả.
+    // Hai bản của một lượt gộp lại thì mang giờ mới nhất của hai bên, để ba máy gộp theo thứ tự nào cũng ra một kết quả.
     if (newest) save.stamps[key] = newest;
     if (better <= 0) continue;
     if (key.startsWith('run:')) save.runs[key.slice(4)] = b as Run; else save.sittings[key.slice(4)] = b as Sitting;
@@ -160,7 +174,12 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
   }
   for (const [k, x] of Object.entries(other.shelf)) shelve(k.split('#')[0], x);
   const now = itemsOf(save);
-  for (const [k, x] of Object.entries(save.shelf)) { const key = k.split('#')[0]; if (out(key, x) || now[key]?.seed === x.seed) delete save.shelf[k]; else if (!mine.shelf[k]) clashes++; }
+  for (const [k, x] of Object.entries(save.shelf)) {
+    const key = k.split('#')[0], open = now[key];
+    // Lượt đang mở cũng nằm trong ngăn của máy kia: lấy thêm câu trả lời rồi bỏ khỏi ngăn.
+    if (open?.seed === x.seed && 'phase' in open && 'phase' in x && !out(key, x) && joinSame(open, x, [2, 1]).better > 0) save.sittings[key.slice(4)] = x;
+    if (out(key, x) || open?.seed === x.seed) delete save.shelf[k]; else if (!mine.shelf[k]) clashes++;
+  }
   save.shelf = Object.fromEntries(Object.entries(save.shelf).sort(([a], [b]) => (a < b ? -1 : 1)));
 
   for (const [id, d] of Object.entries(other.drills)) {

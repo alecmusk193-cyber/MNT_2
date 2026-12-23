@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EXAMS, MISSIONS, SITTABLE } from '../../src/content';
+import { scoreStep } from '../../src/engine/engine';
 import { examAttempt, newSitting } from '../../src/engine/exam';
 import { parseLocal, parseNumber } from '../../src/engine/number';
 import { addAttempt, attemptOf, emptySave, joinSeeds, newRun, parseSave, settle, stampChanges, type Save } from '../../src/engine/save';
@@ -46,6 +47,37 @@ describe('gộp hai máy, các trường hợp dễ mất bài', () => {
     for (const s of [a, b]) s.examHistory = s.examHistory.map((x) => { const y = { ...x } as Partial<typeof x> & { seed?: number }; delete y.seed; return y as typeof x; });
     const back = parseSave(JSON.stringify(mergeSaves(a, b).save), MISSIONS, SITTABLE);
     expect(back.examHistory.map((x) => x.at)).toEqual([10, 20]);
+  });
+  it('nộp sớm ở máy này không làm mất câu làm thêm ở máy kia, trừ câu đã xoá', () => {
+    const more = sit(say(0, 1, 2, 3), 'questions', 20), done = sit(say(0, 1), 'done', 30);
+    done.sittings[E.id].answers[ids[0]] = { kind: 'single', pick: 'b' };
+    done.sittings[E.id].gone = [ids[3]];
+    for (const m of [mergeSaves(more, done), mergeSaves(done, more)]) {
+      expect(m.save.sittings[E.id].phase).toBe('questions');
+      expect(m.save.sittings[E.id].answers).toEqual({ ...say(1, 2), [ids[0]]: { kind: 'single', pick: 'b' } });
+    }
+  });
+  it('lượt mở lại gặp một lượt dở khác thì cả hai được giữ', () => {
+    const done = sit(say(0), 'questions', 5);
+    done.sittings[E.id].phase = 'done';
+    done.examHistory = [examAttempt(E, done.sittings[E.id], 10)];
+    stampChanges(done, 10);
+    const open = mergeSaves(done, sit(say(0, 1, 2), 'questions', 20)).save, other = sit(say(0), 'questions', 30);
+    other.sittings[E.id].seed = 7;
+    const both = mergeSaves(open, other).save;
+    expect([both.sittings[E.id], ...Object.values(both.shelf)].map((x) => x.seed).sort()).toEqual([7, open.sittings[E.id].seed].sort());
+    // Bản dở cũ không có gì thêm thì không quay lại.
+    const old = sit(say(0), 'questions', 5);
+    expect(mergeSaves(other, { ...old, examHistory: done.examHistory, dropped: done.dropped }).save.shelf).toEqual({});
+  });
+  it('hai bản của một lượt trong ngăn được gộp câu trả lời', () => {
+    const shelf = (...list: number[]) => { const s = emptySave(), x = sit(say(...list), 'questions', 1).sittings[E.id]; s.shelf[`${key}#${x.seed}`] = x; return s; };
+    expect(Object.keys(Object.values(mergeSaves(shelf(0, 1), shelf(0, 2, 3)).save.shelf)[0].answers).sort()).toEqual(ids.slice(0, 4).sort());
+  });
+  it('bỏ sót một nguồn không ghi mất nhiều hơn số điểm bước đó thiếu', () => {
+    const m = MISSIONS.find((x) => x.id === 'mt-don-sai')!, step = m.steps.find((x) => x.kind === 'inspect')!;
+    const r = scoreStep(m, step, { [step.id]: { kind: 'inspect', opened: ['online', 'chiller', 'dock', 'checkout'] } })!;
+    expect([r.max - r.points, ...r.items.filter((i) => !i.points).map((i) => i.max)]).toEqual([2, 2]);
   });
   it('ba máy cùng một lượt, đồng bộ theo thứ tự nào thì sau cùng cũng giống nhau', () => {
     for (let t = 1; t <= 1500; t++) {

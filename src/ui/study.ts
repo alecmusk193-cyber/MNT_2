@@ -27,6 +27,7 @@ export function documents(e: Exam, sec: StudySection, noted: (id: string) => boo
 /** Sổ ghi và máy tính, dùng chung cho ba bước đầu. */
 function journal(e: Exam, s: Sitting, sec: StudySection, o: StudyHost): { el: HTMLElement; toggle(f: Fact): void } {
   const st = stateOf(s, sec), list = h('ol', { class: 'notes' }), summary = h('summary', {}), said = h('p', { class: 'sr', role: 'status' });
+  const empty = st.stage === 'investigate' ? 'Chưa có gì. Bấm vào con số trong tài liệu, hoặc kéo nó vào đây.' : st.stage === 'analysis' ? 'Chưa có gì. Muốn ghi con số từ tài liệu thì bấm lại bước Tìm dữ kiện ở trên.' : 'Chưa có gì. Tài liệu đã khoá nên không ghi thêm con số từ đó được.';
   const calc = calculatorBox(e, sec.calculator ? (v, text) => { noteResult(st, text.trim().slice(0, 40), v); changed('Đã ghi kết quả vào sổ.'); } : undefined);
   const changed = (text = '') => { o.save(); draw(); said.textContent = text; document.querySelectorAll<HTMLElement>('[data-fact]').forEach((b) => b.setAttribute('aria-pressed', String(st.journal.some((x) => x.id === b.dataset.fact)))); };
   const act = (key: string, label: string, text: string, x: JournalEntry, on: () => void, off = false) => h('button', { type: 'button', class: 'nudge', 'data-key': `${key}-${x.id}`, 'aria-label': `${label}: ${x.label}`, disabled: off, onclick: () => { on(); const id = `${key}-${x.id}`; changed(); document.querySelector<HTMLElement>(`[data-key="${CSS.escape(id)}"]`)?.focus(); } }, text);
@@ -37,7 +38,7 @@ function journal(e: Exam, s: Sitting, sec: StudySection, o: StudyHost): { el: HT
       return h('li', { 'data-note': x.id }, name, h('div', { class: 'note-row' },
         h('button', { type: 'button', class: 'fact', 'aria-label': `Đưa ${valueOf(e, x)} vào máy tính`, disabled: typeof x.value !== 'number' || !sec.calculator, onclick: () => calc.insert(valueOf(e, x)) }, withUnit(valueOf(e, x), x.unit)),
         act('len', 'Đưa lên', '↑', x, () => moveNote(st, x.id, i - 1), i === 0), act('xuong', 'Đưa xuống', '↓', x, () => moveNote(st, x.id, i + 1), i === st.journal.length - 1), act('xoa', 'Xoá', '✕', x, () => dropNote(st, x.id))));
-    }), ...(st.journal.length ? [] : [h('li', { class: 'fine' }, 'Chưa có gì. Bấm vào con số trong tài liệu, hoặc kéo nó vào đây.')]));
+    }), ...(st.journal.length ? [] : [h('li', { class: 'fine' }, empty)]));
   };
   const toggle = (f: Fact) => { const has = st.journal.some((x) => x.id === f.id); if (has) dropNote(st, f.id); else noteFact(st, f); changed(has ? `Đã bỏ ${f.label} khỏi sổ.` : `Đã ghi ${f.label} vào sổ.`); };
   draw();

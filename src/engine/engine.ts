@@ -148,7 +148,9 @@ export function scoreStep(m: Mission, raw: Step, answers: Answers): StepResult |
           items.push({ choice: `Chưa mở: ${s.title}`, points: 0, max: s.points, reason: step.missed[s.id] });
         }
       }
-      return done(step.criterion, step.prompt, step.max, items);
+      // Chỉ được mở một số nguồn, nên bỏ sót một nguồn không thể mất nhiều hơn số điểm bước này còn thiếu.
+      const lost = Math.max(0, step.max - items.reduce((n, i) => n + i.points, 0));
+      return done(step.criterion, step.prompt, step.max, items.map((i) => (i.points === 0 && i.max > lost ? { ...i, max: lost } : i)));
     }
     case 'calc': {
       if (a.kind !== 'calc') return null;

@@ -82,6 +82,8 @@ export class App {
     addEventListener('online', () => void this.sync?.run());
     addEventListener('keydown', (e) => this.shortcut(e));
     this.root.addEventListener('click', (e) => this.dropDouble(e), true);
+    this.panel.addEventListener('scroll', () => this.peek(), { passive: true });
+    new ResizeObserver(() => this.peek()).observe(this.panel);
     // Bàn phím ảo che mất nút Chốt trên iPhone nếu khung không co theo phần còn nhìn thấy.
     visualViewport?.addEventListener('resize', () => {
       const v = visualViewport!;
@@ -463,6 +465,7 @@ export class App {
     this.warnStorage();
     this.showTip();
     this.syncWorld();
+    this.peek();
     if (toTop) {
       this.panel.scrollTop = 0;
       this.panel.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
@@ -471,6 +474,16 @@ export class App {
       el?.focus({ preventScroll: true });
       if (el instanceof HTMLInputElement && caret !== null) el.setSelectionRange(caret, caret);
     }
+  }
+
+  /** Còn phương án nằm khuất dưới thanh nút thì nói rõ là còn mấy cái; bấm vào thì cuộn tới. */
+  private peek() {
+    const cta = this.panel.querySelector<HTMLElement>('.cta');
+    this.panel.querySelector('.peek')?.remove();
+    if (!cta || this.root.dataset.screen !== 'step') return;
+    const edge = cta.getBoundingClientRect().top, below = [...this.panel.querySelectorAll('.option, .rank-item')].map((x) => x.getBoundingClientRect()).filter((r) => r.height && r.top + r.height / 2 > edge);
+    if (!below.length) return;
+    cta.append(h('button', { type: 'button', class: 'peek', tabindex: '-1', 'aria-hidden': 'true', onclick: () => this.panel.scrollBy({ top: below.at(-1)!.bottom - edge + 36, behavior: document.documentElement.dataset.calm === 'true' ? 'auto' : 'smooth' }) }, h('span', {}, `Còn ${below.length} lựa chọn bên dưới ↓`)));
   }
 
   private paused(m: Mission, r: Run): Node[] {

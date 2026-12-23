@@ -1,0 +1,843 @@
+{
+ "id": "mt-tim-loi-kho",
+ "level": "hard",
+ "title": "Tìm lỗi khi đối chiếu",
+ "family": "MT aptitude test",
+ "track": "MT",
+ "about": "20 câu trong 400 giây, khoảng 20 giây mỗi câu: tìm bản chép đúng, đếm lỗi, tìm đoạn mã. Đề bằng tiếng Anh, giải thích bằng tiếng Việt.",
+ "basis": "Bài tự viết theo dạng đối chiếu thường gặp trong bài đánh giá năng lực; không phải đề thật hay đề chính thức của công ty nào. Mọi mã, tên và địa chỉ đều hư cấu. Số câu và thời gian là giả định theo các bài luyện cùng dạng.",
+ "rules": [
+  "Mỗi câu chỉ khoảng 20 giây. Chia dòng thành từng cụm ba hay bốn ký tự rồi so từng cụm.",
+  "Để ý các cặp dễ lẫn: O và 0, I và 1, S và 5, B và 8, Z và 2, U và V, M và N, và hai ký tự bị đảo chỗ.",
+  "Chữ hoa và chữ thường được tính là khác nhau."
+ ],
+ "lang": "en",
+ "exhibits": [],
+ "sections": [
+  {
+   "id": "err",
+   "title": "Đối chiếu",
+   "intro": "Compare each line carefully. Capital and small letters count as different.",
+   "minutes": 6.6667,
+   "navigation": "free",
+   "calculator": false,
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "single",
+     "type": "Tìm bản chép đúng",
+     "group": "Tìm bản chép đúng",
+     "text": "Which option is an exact copy of this line?\n\nhttps://files.orsa-labs.example/v2/Rep0rt_61B8.pdf",
+     "options": [
+      {
+       "id": "a",
+       "text": "https://files.orsa-labs.example/v2/Rep0rt_61b8.pdf",
+       "reason": "Khác bản gốc: \"B\" bị viết thành \"b\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "https://files.orsa-labs.exapmle/v2/Rep0rt_61B8.pdf",
+       "reason": "Khác bản gốc: \"mp\" bị đảo thành \"pm\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "https://fIles.orsa-labs.example/v2/Rep0rt_61B8.pdf",
+       "reason": "Khác bản gốc: \"i\" bị viết thành \"I\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "https://files.orsa-labs.example/v2/Rep0rt_61B8.pdf"
+      },
+      {
+       "id": "e",
+       "text": "None of these",
+       "reason": "Có một bản giống hệt bản gốc.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "d",
+     "seconds": 20,
+     "explain": "Ba bản còn lại đều sai một chỗ. Khác bản gốc: \"B\" bị viết thành \"b\". Khác bản gốc: \"mp\" bị đảo thành \"pm\". Khác bản gốc: \"i\" bị viết thành \"I\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q2",
+     "kind": "single",
+     "type": "Đếm lỗi",
+     "group": "Đếm lỗi",
+     "text": "How many characters in the copy are different from the original?\n\nOriginal: 70U33-US04-2V4D7\nCopy: 70U83-US04-2U4D7",
+     "options": [
+      {
+       "id": "a",
+       "text": "0",
+       "reason": "Có 2 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "1",
+       "reason": "Có 2 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "2"
+      },
+      {
+       "id": "d",
+       "text": "3",
+       "reason": "Có 2 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "4",
+       "reason": "Có 2 chỗ khác.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 20,
+     "explain": "2 chỗ khác, từ trái sang phải: \"3\" thành \"8\", \"V\" thành \"U\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q3",
+     "kind": "single",
+     "type": "Tìm đoạn mã",
+     "group": "Tìm đoạn mã",
+     "text": "Which piece does NOT appear in this line?\n\nH73H6KU17G1T61AM7T",
+     "options": [
+      {
+       "id": "a",
+       "text": "73H6",
+       "reason": "Đoạn này có trong dòng.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "1761"
+      },
+      {
+       "id": "c",
+       "text": "6KU1",
+       "reason": "Đoạn này có trong dòng.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "1AM7",
+       "reason": "Đoạn này có trong dòng.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "H73H",
+       "reason": "Đoạn này có trong dòng.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 20,
+     "explain": "Trong dòng là \"17G1\", không phải \"1761\"."
+    },
+    {
+     "id": "q4",
+     "kind": "single",
+     "type": "Tìm bản chép đúng",
+     "group": "Tìm bản chép đúng",
+     "text": "Which option is an exact copy of this line?\n\nDS0Z-19E5-G6EA7",
+     "options": [
+      {
+       "id": "a",
+       "text": "DS0Z-19E5-g6EA7",
+       "reason": "Khác bản gốc: \"G\" bị viết thành \"g\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "DS0Z-19E5-G6AE7",
+       "reason": "Khác bản gốc: \"EA\" bị đảo thành \"AE\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "DS0Z-19E5-G6EA7"
+      },
+      {
+       "id": "d",
+       "text": "DSSZ-19E5-G6EA7",
+       "reason": "Khác bản gốc: \"S0\" bị viết thành \"SS\".",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "None of these",
+       "reason": "Có một bản giống hệt bản gốc.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 20,
+     "explain": "Ba bản còn lại đều sai một chỗ. Khác bản gốc: \"G\" bị viết thành \"g\". Khác bản gốc: \"EA\" bị đảo thành \"AE\". Khác bản gốc: \"S0\" bị viết thành \"SS\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q5",
+     "kind": "single",
+     "type": "Tìm đoạn mã",
+     "group": "Tìm đoạn mã",
+     "text": "Which piece does NOT appear in this line?\n\nA27S3DE15R0E66DS5H",
+     "options": [
+      {
+       "id": "a",
+       "text": "7S3D",
+       "reason": "Đoạn này có trong dòng.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "15R0",
+       "reason": "Đoạn này có trong dòng.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "66DS",
+       "reason": "Đoạn này có trong dòng.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "5ROE"
+      },
+      {
+       "id": "e",
+       "text": "R0E6",
+       "reason": "Đoạn này có trong dòng.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "d",
+     "seconds": 20,
+     "explain": "Trong dòng là \"5R0E\", không phải \"5ROE\"."
+    },
+    {
+     "id": "q6",
+     "kind": "single",
+     "type": "Đếm lỗi",
+     "group": "Đếm lỗi",
+     "text": "How many characters in the copy are different from the original?\n\nOriginal: orders-south@bluemill.example\nCopy: orders-souoh@blueiill.example",
+     "options": [
+      {
+       "id": "a",
+       "text": "0",
+       "reason": "Có 2 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "1",
+       "reason": "Có 2 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "2"
+      },
+      {
+       "id": "d",
+       "text": "3",
+       "reason": "Có 2 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "4",
+       "reason": "Có 2 chỗ khác.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 20,
+     "explain": "2 chỗ khác, từ trái sang phải: \"t\" thành \"o\", \"m\" thành \"i\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q7",
+     "kind": "single",
+     "type": "Đếm lỗi",
+     "group": "Đếm lỗi",
+     "text": "How many characters in the copy are different from the original?\n\nOriginal: Warehouse 11, Gate B8, Bay 0550\nCopy: Warehouse I1, Gate B8, Bay 0550",
+     "options": [
+      {
+       "id": "a",
+       "text": "0",
+       "reason": "Có 1 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "1"
+      },
+      {
+       "id": "c",
+       "text": "2",
+       "reason": "Có 1 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "3",
+       "reason": "Có 1 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "4",
+       "reason": "Có 1 chỗ khác.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 20,
+     "explain": "1 chỗ khác, từ trái sang phải: \"1\" thành \"I\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q8",
+     "kind": "single",
+     "type": "Tìm đoạn mã",
+     "group": "Tìm đoạn mã",
+     "text": "Which piece appears in this line?\n\nD55A1ES19S7O80UG3S",
+     "options": [
+      {
+       "id": "a",
+       "text": "7O80"
+      },
+      {
+       "id": "b",
+       "text": "1SE1",
+       "reason": "Trong dòng là \"1ES1\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "80GU",
+       "reason": "Trong dòng là \"80UG\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "ESI9",
+       "reason": "Trong dòng là \"ES19\".",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "S91S",
+       "reason": "Trong dòng là \"S19S\".",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 20,
+     "explain": "\"7O80\" có trong dòng, bắt đầu từ ký tự thứ 11. Bốn đoạn kia đều có một chỗ sai."
+    },
+    {
+     "id": "q9",
+     "kind": "single",
+     "type": "Tìm bản chép đúng",
+     "group": "Tìm bản chép đúng",
+     "text": "Which option is an exact copy of this line?\n\n14B Old Harbour Row, Unit 306, DN5 8SB",
+     "options": [
+      {
+       "id": "a",
+       "text": "14B Old HHrbour Row, Unit 306, DN5 8SB",
+       "reason": "Khác bản gốc: \"Ha\" bị viết thành \"HH\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "14B Old HArbour Row, Unit 306, DN5 8SB",
+       "reason": "Khác bản gốc: \"a\" bị viết thành \"A\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "14B Old Harobur Row, Unit 306, DN5 8SB",
+       "reason": "Khác bản gốc: \"bo\" bị đảo thành \"ob\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "14B Old Harbour Row, Unit 306, DN5 8SB"
+      },
+      {
+       "id": "e",
+       "text": "None of these",
+       "reason": "Có một bản giống hệt bản gốc.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "d",
+     "seconds": 20,
+     "explain": "Ba bản còn lại đều sai một chỗ. Khác bản gốc: \"Ha\" bị viết thành \"HH\". Khác bản gốc: \"a\" bị viết thành \"A\". Khác bản gốc: \"bo\" bị đảo thành \"ob\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q10",
+     "kind": "single",
+     "type": "Đếm lỗi",
+     "group": "Đếm lỗi",
+     "text": "How many characters in the copy are different from the original?\n\nOriginal: RRT768-R60T27\nCopy: RRT768-R60T27",
+     "options": [
+      {
+       "id": "a",
+       "text": "0"
+      },
+      {
+       "id": "b",
+       "text": "1",
+       "reason": "Có 0 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "2",
+       "reason": "Có 0 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "3",
+       "reason": "Có 0 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "4",
+       "reason": "Có 0 chỗ khác.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 20,
+     "explain": "Hai dòng giống hệt nhau.",
+     "keepOrder": true
+    },
+    {
+     "id": "q11",
+     "kind": "single",
+     "type": "Tìm bản chép đúng",
+     "group": "Tìm bản chép đúng",
+     "text": "Which option is an exact copy of this line?\n\nk.moreau_1987@northvalle-parts.example",
+     "options": [
+      {
+       "id": "a",
+       "text": "k.moreau_1987@norttvalle-parts.example",
+       "reason": "Khác bản gốc: \"th\" bị viết thành \"tt\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "k.moreau_1987@northvalle-patrs.example",
+       "reason": "Khác bản gốc: \"rt\" bị đảo thành \"tr\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "k.moreau_1987@northvalle-parts.example"
+      },
+      {
+       "id": "d",
+       "text": "k.moreau_1987@northvalle-parst.example",
+       "reason": "Khác bản gốc: \"ts\" bị đảo thành \"st\".",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "None of these",
+       "reason": "Có một bản giống hệt bản gốc.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 20,
+     "explain": "Ba bản còn lại đều sai một chỗ. Khác bản gốc: \"th\" bị viết thành \"tt\". Khác bản gốc: \"rt\" bị đảo thành \"tr\". Khác bản gốc: \"ts\" bị đảo thành \"st\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q12",
+     "kind": "single",
+     "type": "Đếm lỗi",
+     "group": "Đếm lỗi",
+     "text": "How many characters in the copy are different from the original?\n\nOriginal: 2957 5269 7272 9941\nCopy: 2957 S264 7272 9441",
+     "options": [
+      {
+       "id": "a",
+       "text": "0",
+       "reason": "Có 3 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "1",
+       "reason": "Có 3 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "2",
+       "reason": "Có 3 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "3"
+      },
+      {
+       "id": "e",
+       "text": "4",
+       "reason": "Có 3 chỗ khác.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "d",
+     "seconds": 20,
+     "explain": "3 chỗ khác, từ trái sang phải: \"5\" thành \"S\", \"9\" thành \"4\", \"9\" thành \"4\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q13",
+     "kind": "single",
+     "type": "Tìm bản chép đúng",
+     "group": "Tìm bản chép đúng",
+     "text": "Which option is an exact copy of this line?\n\nN8B4P8-93DBN1-T7",
+     "options": [
+      {
+       "id": "a",
+       "text": "N8B4P8-98DBN1-T7",
+       "reason": "Khác bản gốc: \"3\" bị thay bằng \"8\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "N8B4P8-93DBNI-T7",
+       "reason": "Khác bản gốc: \"1\" bị thay bằng \"I\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "N8B4P8-93DBn1-T7",
+       "reason": "Khác bản gốc: \"N\" bị viết thành \"n\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "N8B4P8-93DBN1-T7"
+      },
+      {
+       "id": "e",
+       "text": "None of these",
+       "reason": "Có một bản giống hệt bản gốc.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "d",
+     "seconds": 20,
+     "explain": "Ba bản còn lại đều sai một chỗ. Khác bản gốc: \"3\" bị thay bằng \"8\". Khác bản gốc: \"1\" bị thay bằng \"I\". Khác bản gốc: \"N\" bị viết thành \"n\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q14",
+     "kind": "single",
+     "type": "Đếm lỗi",
+     "group": "Đếm lỗi",
+     "text": "How many characters in the copy are different from the original?\n\nOriginal: V91-M68-N02-V34\nCopy: V9I-MG8-NO2-U34",
+     "options": [
+      {
+       "id": "a",
+       "text": "0",
+       "reason": "Có 4 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "1",
+       "reason": "Có 4 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "2",
+       "reason": "Có 4 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "3",
+       "reason": "Có 4 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "4"
+      }
+     ],
+     "answer": "e",
+     "seconds": 20,
+     "explain": "4 chỗ khác, từ trái sang phải: \"1\" thành \"I\", \"6\" thành \"G\", \"0\" thành \"O\", \"V\" thành \"U\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q15",
+     "kind": "single",
+     "type": "Tìm đoạn mã",
+     "group": "Tìm đoạn mã",
+     "text": "Which piece appears in this line?\n\nK81P7TH59O6T84DG8O",
+     "options": [
+      {
+       "id": "a",
+       "text": "P1TH",
+       "reason": "Trong dòng là \"P7TH\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "6T84"
+      },
+      {
+       "id": "c",
+       "text": "5906",
+       "reason": "Trong dòng là \"59O6\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "84GD",
+       "reason": "Trong dòng là \"84DG\".",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "THS9",
+       "reason": "Trong dòng là \"TH59\".",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 20,
+     "explain": "\"6T84\" có trong dòng, bắt đầu từ ký tự thứ 11. Bốn đoạn kia đều có một chỗ sai."
+    },
+    {
+     "id": "q16",
+     "kind": "single",
+     "type": "Tìm bản chép đúng",
+     "group": "Tìm bản chép đúng",
+     "text": "Which option is an exact copy of this line?\n\n18AH9-H32Z-2OT",
+     "options": [
+      {
+       "id": "a",
+       "text": "18AH9-H32Z-20T",
+       "reason": "Khác bản gốc: \"O\" bị thay bằng \"0\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "18AA9-H32Z-2OT",
+       "reason": "Khác bản gốc: \"AH\" bị viết thành \"AA\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "18AH9-H3Z2-2OT",
+       "reason": "Khác bản gốc: \"2Z\" bị đảo thành \"Z2\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "18AH9-H32Z-ZOT",
+       "reason": "Khác bản gốc: \"2\" bị thay bằng \"Z\".",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "None of these"
+      }
+     ],
+     "answer": "e",
+     "seconds": 20,
+     "explain": "Cả bốn bản chép đều có một lỗi. Khác bản gốc: \"O\" bị thay bằng \"0\". Khác bản gốc: \"AH\" bị viết thành \"AA\". Khác bản gốc: \"2Z\" bị đảo thành \"Z2\". Khác bản gốc: \"2\" bị thay bằng \"Z\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q17",
+     "kind": "single",
+     "type": "Đếm lỗi",
+     "group": "Đếm lỗi",
+     "text": "How many characters in the copy are different from the original?\n\nOriginal: Marguerite O'Donnell-Vasseur\nCopy: Marguarite O'Donnell-Vasseur",
+     "options": [
+      {
+       "id": "a",
+       "text": "0",
+       "reason": "Có 1 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "1"
+      },
+      {
+       "id": "c",
+       "text": "2",
+       "reason": "Có 1 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "3",
+       "reason": "Có 1 chỗ khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "4",
+       "reason": "Có 1 chỗ khác.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 20,
+     "explain": "1 chỗ khác, từ trái sang phải: \"e\" thành \"a\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q18",
+     "kind": "single",
+     "type": "Tìm đoạn mã",
+     "group": "Tìm đoạn mã",
+     "text": "Which piece appears in this line?\n\nP72D4UP22V4U42DZ9G",
+     "options": [
+      {
+       "id": "a",
+       "text": "4U24",
+       "reason": "Trong dòng là \"4U42\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "2V4U"
+      },
+      {
+       "id": "c",
+       "text": "724D",
+       "reason": "Trong dòng là \"72D4\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "2DU4",
+       "reason": "Trong dòng là \"2D4U\".",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "V44U",
+       "reason": "Trong dòng là \"V4U4\".",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 20,
+     "explain": "\"2V4U\" có trong dòng, bắt đầu từ ký tự thứ 9. Bốn đoạn kia đều có một chỗ sai."
+    },
+    {
+     "id": "q19",
+     "kind": "single",
+     "type": "Tìm bản chép đúng",
+     "group": "Tìm bản chép đúng",
+     "text": "Which option is an exact copy of this line?\n\nRef. 2208-MNVV-7714/B, 30.06.2027",
+     "options": [
+      {
+       "id": "a",
+       "text": "Ref. 2208-MNVV-7714/B, 30.00.2027",
+       "reason": "Khác bản gốc: \"06\" bị viết thành \"00\".",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "Ref. Z208-MNVV-7714/B, 30.06.2027",
+       "reason": "Khác bản gốc: \"2\" bị thay bằng \"Z\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Ref. 2208-MNVV-1714/B, 30.06.2027",
+       "reason": "Khác bản gốc: \"7\" bị thay bằng \"1\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "Ref. 2208-MNVV-7714/B, 80.06.2027",
+       "reason": "Khác bản gốc: \"3\" bị thay bằng \"8\".",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "None of these"
+      }
+     ],
+     "answer": "e",
+     "seconds": 20,
+     "explain": "Cả bốn bản chép đều có một lỗi. Khác bản gốc: \"06\" bị viết thành \"00\". Khác bản gốc: \"2\" bị thay bằng \"Z\". Khác bản gốc: \"7\" bị thay bằng \"1\". Khác bản gốc: \"3\" bị thay bằng \"8\".",
+     "keepOrder": true
+    },
+    {
+     "id": "q20",
+     "kind": "single",
+     "type": "Tìm bản chép đúng",
+     "group": "Tìm bản chép đúng",
+     "text": "Which option is an exact copy of this line?\n\nIBAN XX46 0881 5058 1190 6633 02",
+     "options": [
+      {
+       "id": "a",
+       "text": "IBAN XX46 0881 5058 1190 6633 02"
+      },
+      {
+       "id": "b",
+       "text": "IBAM XX46 0881 5058 1190 6633 02",
+       "reason": "Khác bản gốc: \"N\" bị thay bằng \"M\".",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "IABN XX46 0881 5058 1190 6633 02",
+       "reason": "Khác bản gốc: \"BA\" bị đảo thành \"AB\".",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "IBAN XX46 0881 5058 1190 6G33 02",
+       "reason": "Khác bản gốc: \"6\" bị thay bằng \"G\".",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "None of these",
+       "reason": "Có một bản giống hệt bản gốc.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 20,
+     "explain": "Ba bản còn lại đều sai một chỗ. Khác bản gốc: \"N\" bị thay bằng \"M\". Khác bản gốc: \"BA\" bị đảo thành \"AB\". Khác bản gốc: \"6\" bị thay bằng \"G\".",
+     "keepOrder": true
+    }
+   ]
+  }
+ ]
+}

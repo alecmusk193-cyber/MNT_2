@@ -932,34 +932,34 @@
      "id": "i10",
      "kind": "single",
      "type": "Tư duy phản biện",
-     "text": "\"All approved drinks carry a label. This drink carries a label, so it is approved.\" Which argument has the same flaw?",
+     "text": "Most clients of a firm are banks. Most clients of the firm are based abroad. Which statement must follow?",
      "options": [
       {
        "id": "a",
-       "text": "\"Every nurse here has a degree. Sam has a degree, so Sam is a nurse here.\""
+       "text": "At least one client is a bank that is based abroad"
       },
       {
        "id": "b",
-       "text": "\"Most nurses here have a degree. Sam is a nurse here, so Sam has a degree.\"",
-       "reason": "Lỗi khác: coi \"hầu hết\" như \"tất cả\".",
-       "cause": "offpoint"
+       "text": "At least one client is neither a bank nor based abroad",
+       "reason": "Có thể mọi khách đều thuộc ít nhất một nhóm.",
+       "cause": "infer"
       },
       {
        "id": "c",
-       "text": "\"Every nurse here has a degree. Sam has no degree, so Sam is not a nurse here.\"",
-       "reason": "Lập luận này đúng.",
+       "text": "Most of the clients that are banks are based abroad",
+       "reason": "Phần trùng có thể chỉ là một khách, dù cả hai nhóm đều quá nửa.",
        "cause": "infer"
       },
       {
        "id": "d",
-       "text": "\"No nurse here has a degree. Sam has a degree, so Sam is not a nurse here.\"",
-       "reason": "Lập luận này đúng.",
+       "text": "Some of the clients that are banks are not based abroad",
+       "reason": "Có thể mọi ngân hàng đều ở nước ngoài.",
        "cause": "infer"
       }
      ],
      "answer": "a",
      "seconds": 40,
-     "explain": "Cả hai đều đảo chiều: từ \"mọi A đều là B\" và \"đây là B\" mà kết luận \"đây là A\"."
+     "explain": "Hai nhóm đều chiếm hơn một nửa, nên cộng lại vượt 100% và phải có ít nhất một khách thuộc cả hai."
     },
     {
      "id": "i11",
@@ -998,34 +998,35 @@
      "id": "i12",
      "kind": "single",
      "type": "Tư duy phản biện",
-     "text": "Statement 1: Sales of electric fans in the town doubled in July. Statement 2: The town's swimming lake had a record number of visitors in July. July was unusually hot. Which relation between the two statements is best supported?",
+     "text": "Is team A larger than team B? Fact 1: If two people moved from A to B, the teams would be equal. Fact 2: The two teams have 24 people in total. Which facts do you need to answer the question?",
      "options": [
       {
        "id": "a",
-       "text": "They happened together by chance",
-       "reason": "Có một lời giải thích chung hợp lý hơn nhiều: trời nóng.",
-       "cause": "missed"
+       "text": "Fact 1 alone is enough"
       },
       {
        "id": "b",
-       "text": "Both are results of the same cause"
+       "text": "Fact 2 alone is enough",
+       "reason": "Tổng số người không cho biết đội nào đông hơn.",
+       "cause": "infer"
       },
       {
        "id": "c",
-       "text": "The first is a cause of the second",
-       "reason": "Mua quạt không khiến người ta đi bơi.",
-       "cause": "infer"
+       "text": "Both facts are needed together",
+       "reason": "Dữ kiện 2 chỉ cần khi hỏi mỗi đội có bao nhiêu người.",
+       "cause": "missed"
       },
       {
        "id": "d",
-       "text": "The second is a cause of the first",
-       "reason": "Đi bơi không khiến người ta mua quạt.",
-       "cause": "infer"
+       "text": "Both together are not enough",
+       "reason": "Từ dữ kiện 1 suy ra A hơn B đúng bốn người.",
+       "cause": "missed"
       }
      ],
-     "answer": "b",
+     "answer": "a",
+     "keepOrder": true,
      "seconds": 30,
-     "explain": "Trời nóng làm tăng cả hai. Hai việc cùng xảy ra không có nghĩa là việc này gây ra việc kia."
+     "explain": "A bớt hai, B thêm hai thì bằng nhau, nên A hơn B bốn người. Câu hỏi chỉ cần biết đội nào đông hơn."
     },
     {
      "id": "i13",
@@ -1068,28 +1069,28 @@
      "options": [
       {
        "id": "a",
+       "text": "Some stores that have a café did not get a bonus",
+       "reason": "Không câu nào nói các cửa hàng có quán cà phê không được thưởng.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "Some stores that got a bonus have no café"
+      },
+      {
+       "id": "c",
        "text": "Some stores that reached their target have no café",
        "reason": "Cửa hàng mở năm nay có thể được thưởng vì lý do khác.",
        "cause": "infer"
       },
       {
-       "id": "b",
+       "id": "d",
        "text": "Some stores that opened this year reached their target",
        "reason": "Được thưởng chưa chắc đã đạt mục tiêu.",
        "cause": "infer"
-      },
-      {
-       "id": "c",
-       "text": "Some stores that got a bonus have no café"
-      },
-      {
-       "id": "d",
-       "text": "Some stores that have a café did not get a bonus",
-       "reason": "Không câu nào nói các cửa hàng có quán cà phê không được thưởng.",
-       "cause": "infer"
       }
      ],
-     "answer": "c",
+     "answer": "b",
      "seconds": 50,
      "explain": "Các cửa hàng được thưởng và mở năm nay chắc chắn không có quán cà phê. Câu đầu tiên không dùng tới."
     },
@@ -1097,68 +1098,67 @@
      "id": "i15",
      "kind": "single",
      "type": "Tư duy phản biện",
-     "text": "The store had positive revenue last year. Did it make a profit? Fact 1: Its revenue rose by 20% last year. Fact 2: Its total costs last year were 90% of its revenue. Which facts do you need to answer the question?",
+     "text": "In every quarter, a chain sold more than in the same quarter of the year before. In every quarter, the online share of its sales was lower than in the same quarter of the year before. Which statement must be true for the whole year?",
      "options": [
       {
        "id": "a",
-       "text": "Fact 2 alone is enough"
+       "text": "Sales in the online shop fell",
+       "reason": "Tỷ trọng giảm, nhưng tổng tăng, nên doanh số trực tuyến vẫn có thể tăng.",
+       "cause": "infer"
       },
       {
        "id": "b",
-       "text": "Fact 1 alone is enough",
-       "reason": "Doanh thu tăng chưa cho biết chi phí.",
+       "text": "Sales in the online shop rose",
+       "reason": "Nếu tỷ trọng giảm mạnh, doanh số trực tuyến có thể giảm.",
        "cause": "infer"
       },
       {
        "id": "c",
-       "text": "Both facts are needed together",
-       "reason": "Dữ kiện 2 đã đủ, không cần dữ kiện 1.",
-       "cause": "missed"
+       "text": "Sales outside the online shop rose"
       },
       {
        "id": "d",
-       "text": "Both together are not enough",
-       "reason": "Chi phí bằng 90% doanh thu nghĩa là có lãi 10%.",
-       "cause": "missed"
+       "text": "Total sales rose in every shop",
+       "reason": "Chỉ biết tổng của cả chuỗi, không biết từng cửa hàng.",
+       "cause": "infer"
       }
      ],
-     "answer": "a",
-     "keepOrder": true,
+     "answer": "c",
      "seconds": 35,
-     "explain": "Chi phí thấp hơn doanh thu là đủ để biết có lãi, dù chưa biết con số."
+     "explain": "Mỗi quý, tổng tăng và phần ngoài trực tuyến chiếm tỷ trọng lớn hơn. Hai yếu tố cùng tăng nên phần này chắc chắn tăng."
     },
     {
      "id": "i16",
      "kind": "single",
      "type": "Tư duy phản biện",
-     "text": "\"We cannot close the night shift now. We have already spent two million on lighting and training for it.\" What is the best response to this argument?",
+     "text": "\"We studied ten firms that are over fifty years old. All of them had avoided debt, so avoiding debt helps firms to survive.\" Which fact weakens this the most?",
      "options": [
       {
        "id": "a",
-       "text": "The shift should stay open until it has earned back the two million",
-       "reason": "Mắc đúng lỗi của lập luận: lấy tiền đã chi làm lý do.",
-       "cause": "missed"
+       "text": "Most young firms borrow money in their first years",
+       "reason": "Chưa biết các công ty đó có tồn tại lâu hay không.",
+       "cause": "offpoint"
       },
       {
        "id": "b",
-       "text": "What matters is what the shift will earn and cost from now on"
+       "text": "Most firms that closed early had also avoided debt"
       },
       {
        "id": "c",
-       "text": "The money for the lighting should have been spent more carefully",
-       "reason": "Đánh giá chuyện đã qua, không giúp quyết định.",
+       "text": "Two of the ten firms plan to borrow money next year",
+       "reason": "Nói về tương lai, không nói về lý do họ đã tồn tại.",
        "cause": "offpoint"
       },
       {
        "id": "d",
-       "text": "Two million is a small sum compared with the company's revenue",
-       "reason": "Vẫn xét số tiền đã chi, chỉ nói nó nhỏ.",
+       "text": "Some of the ten firms are much smaller than others",
+       "reason": "Quy mô khác nhau không giải thích vì sao họ tồn tại.",
        "cause": "offpoint"
       }
      ],
      "answer": "b",
      "seconds": 30,
-     "explain": "Tiền đã chi thì đóng hay mở cũng không lấy lại được. Chỉ phần thu và chi từ nay về sau mới đổi theo quyết định."
+     "explain": "Chỉ nhìn công ty còn tồn tại thì không thấy những công ty đã đóng cửa. Nếu họ cũng tránh nợ, việc tránh nợ không tạo ra khác biệt."
     }
    ]
   },

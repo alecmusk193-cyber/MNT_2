@@ -8,7 +8,7 @@ import { parseLocal } from '../engine/number';
 import type { Save } from '../engine/save';
 import { newSite, siteReady, siteStage, siteSteps } from '../engine/site';
 import { blankIn, isStudy, stateOf, STAGES, toStage, type Stage, type StudySection } from '../engine/study';
-import { answerInputs, answerText, calculatorBox, exhibit, figureSets, keyText, nameOf, numbers, spell } from './answer';
+import { answerInputs, answerText, calculatorBox, exhibit, figureSets, keyText, nameOf, numbers, spell, strings } from './answer';
 import { figure, plot } from './chart';
 import { h } from './dom';
 import { fact, MARK_ICON, rhythm, ring, strip, trend } from './gauge';
@@ -28,7 +28,7 @@ const hasSites = (s: ExamSection) => s.questions.some((q) => q.kind === 'site');
 /** Số câu của một phần, gọi đúng tên thứ người chơi sẽ gặp. */
 const amount = (s: ExamSection) => `${countOf(s)} ${hasSites(s) ? 'địa điểm' : 'câu'}`;
 /** Tên câu trong danh sách xem lại. */
-const titleOf = (q: ExamQuestion) => (q.kind === 'site' ? q.name : q.text.replace(/\{\{.+?\}\}/g, '…'));
+const titleOf = (q: ExamQuestion) => (q.kind === 'site' ? q.name : q.text.split('\n\n')[0].replace(/\{\{.+?\}\}/g, '…'));
 
 /** Thời gian viết gọn cho ô bảng. */
 const short = (sec: number) => (sec < 120 ? `${Math.round(sec)}s` : clock(sec * 1000));
@@ -395,7 +395,7 @@ export class ExamPanel {
         h('section', { class: 'ask', 'aria-label': 'Câu hỏi' },
           (q.say ?? []).map((t) => h('p', { class: 'bubble' }, t)),
           q.kind === 'site' ? siteStep(e, q, s.answers[q.id], (a) => this.set(q, a)) : [
-            h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, q.kind === 'fill' ? 'Điền vào chỗ trống' : q.text),
+            h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, q.kind === 'fill' ? 'Điền vào chỗ trống' : e.mono ? strings(q.text) : q.text),
             h('fieldset', { class: 'plain', disabled: opened }, answerInputs({ e, s, texts: this.texts, solo: true }, q, given, (a) => this.set(q, a))),
             opened && this.explained(e, s, q, given)],
           sec.calculator && calculatorBox(e).el)),
@@ -422,6 +422,7 @@ export class ExamPanel {
     const box = document.querySelector<HTMLElement>('.explained');
     box?.focus({ preventScroll: true });
     box?.scrollIntoView({ block: 'nearest' });
+    document.querySelector('.dot[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
   private toOpen(e: Exam, s: Sitting, q: ExamQuestion) { return explainsNow(e, q) && isAnswered(q, s.answers[q.id]) && !s.opened?.includes(q.id); }
 
@@ -500,6 +501,7 @@ export class ExamPanel {
     return h('details', { class: `review mark-${x.mark}`, 'data-row': q.id }, h('summary', {}, h('span', {}, `${n}. ${titleOf(q)}`), h('b', {}, x.mark === 'blank' ? `Bỏ qua${q.seconds ? ` (chuẩn ${spell(q.seconds)})` : ''}` : `${MARKS[x.mark]}${x.seconds ? `, ${spell(x.seconds)}` : ''}${x.slow ? ' (chậm)' : ''}`)),
       h('div', { class: `solution${e.mono ? ' mono' : ''}` },
         q.sets && figureSets(q.sets),
+        e.mono && h('p', {}, strings(q.text).slice(1)),
         e.exhibits.filter((d) => q.exhibits?.includes(d.id)).map((d) => exhibit(e, d)),
         q.kind !== 'site' && !selfRated(q) && h('dl', {}, h('dt', {}, 'Bạn trả lời'), h('dd', {}, answerText(e, s, q, a)), h('dt', {}, 'Đáp án'), h('dd', {}, keyText(e, s, q), q.kind === 'single' && q.options.filter((o) => o.id === q.answer && o.figure).map((o) => figure(o.figure!, nameOf(s, q, o))))),
         goals.length > 0 && a && h('ul', {}, goals.map((g) => h('li', {}, `${g.label}${g.value === undefined ? '' : `: trung bình ${nf(Math.round(g.value * 100) / 100)}`}, ${g.met ? 'đạt' : 'chưa đạt'}`))),

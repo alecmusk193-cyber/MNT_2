@@ -180,6 +180,14 @@ export function keyText(e: Exam, s: Sitting, q: ExamQuestion | PartQ): string {
   }
 }
 
+/** Câu hỏi có chuỗi cần soát đứng sau một dòng trống: giữ từng dòng, chữ đều nét. */
+export function strings(text: string): (Node | string)[] {
+  const at = text.indexOf('\n\n');
+  if (at < 0) return [text];
+  const line = (t: string) => { const m = /^(Original|Copy): (.*)$/.exec(t); return h('span', { class: 'string', translate: 'no' }, m ? [h('small', {}, `${m[1]}: `), m[2]] : t); };
+  return [text.slice(0, at), '\n', h('span', { class: 'strings' }, text.slice(at + 2).split('\n').flatMap((t) => [line(t), '\n']))];
+}
+
 /** Hai nhóm hình và hình mới, luôn hiện cùng lúc để so được. */
 export function figureSets(x: NonNullable<ExamQuestion['sets']>): HTMLElement {
   const row = (name: string, cls: string, list: Figure[]) => h('div', { class: `set ${cls}`, role: 'group', 'aria-label': name }, h('h3', {}, name), h('div', { class: 'set-row' }, list.map((f, i) => figure(f, list.length > 1 ? `${name}, hình ${i + 1}` : name))));

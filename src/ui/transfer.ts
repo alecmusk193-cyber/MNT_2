@@ -36,15 +36,16 @@ export function openTransfer(save: Save, cloud: CloudLink | undefined, done: () 
     const mine = ++turn, r = await unpack(text, MISSIONS, SITTABLE);
     if (mine !== turn) return;
     if (!r.ok) { say(`${r.why} Tiến trình trên máy này vẫn giữ nguyên.`, 'import-bad'); return; }
-    const { added: a, clashes, nothing } = merge(r.save), from = r.at ? `Tiến trình xuất lúc ${when(r.at)}. ` : '';
+    const { added: a, clashes, nothing, changed } = merge(r.save), from = r.at ? `Tiến trình xuất lúc ${when(r.at)}. ` : '';
     const skipped = r.skipped > 0 && h('p', { class: 'fine' }, `${r.skipped} mục không đọc được vì đã hỏng hoặc đến từ bản game khác, nên sẽ bỏ qua.`);
-    if (nothing) { preview.replaceChildren(...[h('p', {}, `${from}Máy này đã có đủ, không có gì mới để thêm.`), skipped].filter((x) => x instanceof Node)); return; }
+    if (!changed) { preview.replaceChildren(...[h('p', {}, `${from}Máy này đã có đủ, không có gì mới để thêm.`), skipped].filter((x) => x instanceof Node)); return; }
     const list = [
       a.attempts && `${a.attempts} lượt chơi nhiệm vụ`, a.exams && `${a.exams} lượt làm đề trong Phòng thi`, a.best && `Điểm cao nhất mới ở ${a.best} nhiệm vụ`, a.going && `${a.going} bài đang làm dở, để làm tiếp ở máy này`,
       a.reviews && `Lời giải của ${a.reviews} bài đã xong`, a.drills && `Kết quả của ${a.drills} bộ luyện nhanh`, a.settings && 'Cài đặt cỡ chữ, âm thanh và mẹo',
     ].filter((x): x is string => !!x);
     preview.replaceChildren(...[
-      h('p', {}, h('b', {}, `${from}Sẽ thêm vào máy này:`)), h('ul', {}, list.map((t) => h('li', {}, t))), skipped,
+      ...(nothing ? [h('p', {}, `${from}Máy này đã có các bài đó. Gộp vào sẽ bổ sung phần còn thiếu, như câu trả lời của bài làm dở.`)]
+        : [h('p', {}, h('b', {}, `${from}Sẽ thêm vào máy này:`)), h('ul', {}, list.map((t) => h('li', {}, t)))]), skipped,
       clashes > 0 && h('p', { class: 'fine' }, `${clashes} bài có hai lượt dở khác nhau: game giữ cả hai, bạn chọn ở trang chủ.`),
       h('p', { class: 'fine' }, 'Kết quả đang có trên máy này không bị xoá.'),
       h('button', { type: 'button', class: 'primary', id: 'import-apply', onclick: () => {

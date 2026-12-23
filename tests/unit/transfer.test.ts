@@ -10,14 +10,14 @@ const MT = MISSIONS[0], E = EXAMS[0], read = (t: string) => unpack(t, MISSIONS, 
 /** Một bản lưu có đủ loại tiến trình. */
 function played(at: number): Save {
   const s = emptySave();
-  addAttempt(s, attemptOf(MT, { ...newRun(1), answers: MT_BEST, seconds: 300 }, at));
+  addAttempt(s, attemptOf(MT, { ...newRun(at), answers: MT_BEST, seconds: 300 }, at));
   s.runs[MT.id] = { ...newRun(1), index: MT.steps.length - 1, answers: MT_BEST, done: true };
   const done = newSitting(E, () => 0.3), q = E.sections[0].questions[0];
   done.phase = 'questions';
   done.answers[q.id] = perfect(q);
   for (const _ of E.sections) { done.phase = 'questions'; submitSection(E, done); }
   s.sittings[E.id] = done;
-  s.examHistory.push(examAttempt(E, done, at + 5));
+  s.examHistory.push({ ...examAttempt(E, done, at + 5), seed: at });
   s.drills.math = { right: 3, seen: 5, missed: [] };
   s.settings = { text: 2, calm: true, sound: true, tips: ['talk'], tipsOff: false };
   return s;

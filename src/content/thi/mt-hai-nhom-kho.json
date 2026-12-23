@@ -17,7 +17,7 @@
   {
    "id": "sets",
    "title": "Hai nhóm hình",
-   "intro": "Each set has its own rule, and all five of its boxes follow it. Decide where the new box belongs.",
+   "intro": "Each set has its own rule, and all five of its boxes follow it. A rule may have more than one part, and a box must meet every part. Decide where the new box belongs.",
    "minutes": 25,
    "navigation": "free",
    "calculator": false,

@@ -72,9 +72,16 @@ export interface Merged {
   changed: boolean;
 }
 
-const union = <T extends { at: number }>(a: T[], b: T[], key: (x: T) => string) => {
-  const seen = new Set(a.map(key)), fresh = b.filter((x) => !seen.has(key(x)) && seen.add(key(x)));
-  return { list: fresh.length ? [...a, ...fresh].sort((x, y) => x.at - y.at).slice(-HISTORY_MAX) : a, fresh: fresh.length };
+/** Gộp hai lịch sử. Một lượt xong ở cả hai máy chỉ giữ một lần: lần làm được nhiều câu hơn, bằng nhau thì lần sau. */
+const union = <T extends { at: number; seed?: number }>(a: T[], b: T[], name: (x: T) => string, key: (x: T) => string, size: (x: T) => number) => {
+  const seen = new Set(a.map(key)), kept = new Map<string, T>();
+  const turn = (x: T) => (x.seed === undefined ? key(x) : `${name(x)}#${x.seed}`), had = new Set(a.map(turn));
+  for (const x of [...a, ...b.filter((y) => !seen.has(key(y)) && seen.add(key(y)))]) {
+    const old = kept.get(turn(x));
+    if (!old || compare([size(old), size(x)], [old.at, x.at]) > 0) kept.set(turn(x), x);
+  }
+  const list = [...kept.values()], same = list.length === a.length && list.every((x, i) => x === a[i]);
+  return { list: same ? a : list.sort((x, y) => x.at - y.at).slice(-HISTORY_MAX), fresh: [...kept.keys()].filter((k) => !had.has(k)).length };
 };
 
 /** Bỏ mọi thứ có trước lúc xoá hết bài làm. */
@@ -93,6 +100,8 @@ const size = (x: Item) => Object.keys(x.answers).length;
 const place = (x: Item) => ('phase' in x ? x.section : x.index);
 /** So lần lượt từng cặp; dương nghĩa là bên thứ hai hơn. */
 const compare = (...pairs: [number, number][]) => { for (const [a, b] of pairs) if (a !== b) return b - a; return 0; };
+/** Bản "x" có gì mà bài đã xong "done" không có. */
+const beyond = (x: Sitting, done: Sitting) => Object.entries(x.answers).some(([id, v]) => JSON.stringify(v) !== JSON.stringify(done.answers[id])) || JSON.stringify(x.study ?? {}) !== JSON.stringify(done.study ?? {});
 const last = (list: { at: number }[]) => (list.length ? Math.max(...list.map((x) => x.at)) : 0);
 
 /** Gộp "from" vào "mine" và trả về bản mới; hai bản gốc giữ nguyên. Gộp lại lần nữa thì không thêm gì. "held" là bài đang mở, không bị đổi sang lượt khác. */
@@ -100,7 +109,7 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
   const wiped = Math.max(mine.wiped, from.wiped);
   if (mine.wiped < wiped) return { ...mergeSaves({ ...afterWipe(mine, wiped), wiped }, from, held), changed: true, nothing: false };
   const save = structuredClone(mine), other = from.wiped < wiped ? afterWipe(from, wiped) : structuredClone(from);
-  const attempts = union(save.history, other.history, (x) => `${x.mission}|${x.at}|${x.total}|${x.seconds}`), exams = union(save.examHistory, other.examHistory, (x) => `${x.exam}|${x.at}`);
+  const attempts = union(save.history, other.history, (x) => x.mission, (x) => `${x.mission}|${x.at}|${x.total}|${x.seconds}`, () => 0), exams = union(save.examHistory, other.examHistory, (x) => x.exam, (x) => `${x.exam}|${x.at}`, (x) => Object.values(x.types).reduce((n, t) => n + t.max, 0));
   const added = { attempts: attempts.fresh, exams: exams.fresh, best: 0, going: 0, drills: 0, reviews: 0, settings: false };
   let clashes = 0;
   for (const [id, v] of Object.entries(other.best)) if (v > (save.best[id] ?? -1)) { save.best[id] = v; added.best++; }
@@ -113,17 +122,21 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
   const own = itemsOf(save);
   for (const [key, b] of Object.entries(itemsOf(other))) {
     const a = own[key], blank = (x: Item) => !isGoing(x) && !isDone(x);
-    let better: number;
+    let better: number, newest = 0;
     if (!a) better = 1;
     else if (a.seed === b.seed) {
       const at: [number, number] = [mine.stamps[key] ?? 0, from.stamps[key] ?? 0], far: [number, number][] = [[+isDone(a), +isDone(b)], [place(a), place(b)], [size(a), size(b)]];
       // Nhiệm vụ không tự chạy tiếp, nên bên đi xa hơn thắng. Đề thi hết giờ thì tự sang phần, nên bên người chơi sửa sau cùng thắng.
-      better = 'phase' in a && at[0] && at[1] ? compare(at, ...far) : compare(...far, at);
+      // Bài đã xong thì vẫn xong, trừ khi bên kia có câu trả lời hay sổ ghi mà bản đã xong không có. Hai bên đều xong thì bên gồm đủ câu của bên kia thắng.
+      const both = 'phase' in a && 'phase' in b && (isDone(a) || isDone(b)) ? [isDone(a) && !beyond(b, a), isDone(b) && !beyond(a, b)] : [false, false];
+      if (both[0] !== both[1]) { better = both[1] ? 1 : -1; if (Math.min(...at)) newest = Math.max(...at); }
+      else better = 'phase' in a && at[0] && at[1] ? compare(at, ...far) : compare(...far, at);
       // Hai máy cùng làm tiếp một lượt khi chưa kịp đồng bộ: giữ câu trả lời của cả hai.
       if ('phase' in a && 'phase' in b) { const [win, lose] = better > 0 ? [b, a] : [a, b]; 
         if (!isDone(win)) {
           // Trừ những câu mà người chơi đã xoá, bỏ qua hoặc để hết giờ khi chưa gửi.
-          win.answers = { ...Object.fromEntries(Object.entries(lose.answers).filter(([id]) => !win.gone?.includes(id))), ...win.answers };
+          const extra = Object.entries(lose.answers).filter(([id]) => !win.gone?.includes(id) && !(id in win.answers));
+          if (extra.length) win.answers = { ...Object.fromEntries(extra), ...win.answers };
           const gone = [...new Set([...(win.gone ?? []), ...(lose.gone ?? [])])].filter((id) => !(id in win.answers)).sort();
           if (gone.length) win.gone = gone; else delete win.gone;
         }
@@ -138,9 +151,11 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
       // Hai lượt dở khác nhau: giữ cả hai để người chơi chọn.
       if (!out(key, a)) shelve(key, better > 0 ? a : b);
     } else better = compare([+isGoing(a), +isGoing(b)], [time(mine, key), time(from, key)], [a.seed, b.seed]);
+    // Bản thắng nhờ gồm đủ câu thì mang giờ mới nhất của hai bên, để ba máy gộp theo thứ tự nào cũng ra một kết quả.
+    if (newest) save.stamps[key] = newest;
     if (better <= 0) continue;
     if (key.startsWith('run:')) save.runs[key.slice(4)] = b as Run; else save.sittings[key.slice(4)] = b as Sitting;
-    if (from.stamps[key]) save.stamps[key] = from.stamps[key]; else delete save.stamps[key];
+    if (newest) save.stamps[key] = newest; else if (from.stamps[key]) save.stamps[key] = from.stamps[key]; else delete save.stamps[key];
     if (isGoing(b)) added.going++; else if (isDone(b)) added.reviews++;
   }
   for (const [k, x] of Object.entries(other.shelf)) shelve(k.split('#')[0], x);

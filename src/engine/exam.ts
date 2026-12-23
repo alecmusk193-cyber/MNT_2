@@ -133,7 +133,7 @@ export interface Sitting {
 }
 
 /** types chỉ tính câu có trả lời, để không coi việc hết giờ là yếu một dạng. */
-export interface ExamAttempt { exam: string; at: number; got: number; max: number; seconds: number; types: Record<string, { got: number; max: number }> }
+export interface ExamAttempt { exam: string; at: number; got: number; max: number; seconds: number; types: Record<string, { got: number; max: number }>; /** Mã lượt, để một lượt xong ở hai máy chỉ tính một lần. Lịch sử cũ không có. */ seed?: number }
 
 export const forwardOnly = (s: ExamSection) => s.navigation === 'forward' || s.layout === 'chat' || isStudy(s) || s.questions.some((q) => q.kind === 'site') || !!s.secondsPerQuestion;
 export const questionOf = (e: Exam, id: string): ExamQuestion => e.sections.flatMap((s) => s.questions).find((q) => q.id === id)!;
@@ -390,7 +390,7 @@ export function solvedIds(exams: Exam[], sittings: Record<string, Sitting>): Set
 
 export function examAttempt(e: Exam, s: Sitting, at: number): ExamAttempt {
   const r = reportOf(e, s);
-  return { exam: e.id, at, got: r.got, max: r.max, seconds: r.seconds, types: Object.fromEntries(r.types.filter((t) => t.answered).map((t) => [t.type, { got: t.got, max: t.answered }])) };
+  return { exam: e.id, at, got: r.got, max: r.max, seconds: r.seconds, types: Object.fromEntries(r.types.filter((t) => t.answered).map((t) => [t.type, { got: t.got, max: t.answered }])), seed: s.seed };
 }
 
 /** Dạng câu còn yếu, gom từ lượt gần nhất của mỗi đề. Cần ít nhất hai câu mới kết luận. */

@@ -18,9 +18,7 @@ export function hallList(app) {
       item = ex.pickLevel(base, variant),
       card = ex.card(base),
       last = ex.save.examHistory.filter((h) => h.exam === item.id).at(-1);
-    const resume = ex.going(item.id),
-      pr = ex.save.sittings['tap:' + item.id];
-    return { base, variant, item, card, last, resume, prac: !!pr && !['intro', 'done'].includes(pr.phase) };
+    return { base, variant, item, card, last, resume: ex.going(item.id), prac: ex.going('tap:' + item.id) };
   });
   const current = items.find((a) => a.resume || a.prac);
   if (!c.selected) {

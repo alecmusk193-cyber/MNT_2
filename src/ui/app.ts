@@ -104,15 +104,22 @@ export class App {
 
   // ---- Thế giới 3D hoặc 2D ----
 
+  private wanted: '3d' | '2d' = '3d';
+  private opening = 0;
   private async openWorld(kind: '3d' | '2d') {
+    // Đổi cảnh lần nữa trong lúc còn chờ thì chỉ dựng cảnh sau cùng, không dựng chồng hai cảnh.
+    const turn = ++this.opening;
+    this.wanted = kind;
     // Chữ trên biển hiệu vẽ bằng canvas nên phải có font trước.
     const fonts = Promise.all(['700', '800'].map((w) => document.fonts.load(`${w} 24px Phudu`, 'Hạt Nắng Mây Trắng').catch(() => [])));
     await Promise.race([fonts, new Promise((done) => setTimeout(done, 3000))]);
+    const made = kind === '3d' ? await import('../world/world3d').catch(() => null) : null;
+    if (turn !== this.opening) return;
     this.world?.dispose();
     this.world = null;
     if (kind === '3d') {
       try {
-        const { World3D } = await import('../world/world3d');
+        const { World3D } = made!;
         this.world = new World3D(this.stage, (why) => this.fallTo2d(why));
       } catch (e) {
         console.warn('Không dựng được 3D, chuyển sang bản 2D.', e);
@@ -133,7 +140,7 @@ export class App {
   }
 
   private toggleView() {
-    const next = this.world?.kind === '3d' ? '2d' : '3d';
+    const next = this.wanted === '3d' && !this.no3d ? '2d' : '3d';
     this.save.view = next;
     this.persist();
     this.say('');

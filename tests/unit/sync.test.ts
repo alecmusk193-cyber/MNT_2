@@ -20,7 +20,7 @@ function machine(store: Store, save: Save, user: string | null = 'a') {
   if (user) on(user);
   return m;
 }
-const played = (at: number) => { const s = emptySave(); addAttempt(s, attemptOf(MT, { ...newRun(1), answers: MT_BEST, seconds: 300 }, at)); return s; };
+const played = (at: number) => { const s = emptySave(); addAttempt(s, attemptOf(MT, { ...newRun(at), answers: MT_BEST, seconds: 300 }, at)); return s; };
 const going = (seed: number, n: number, at: number) => { const s = emptySave(); settle(s); s.runs[MT.id] = { ...newRun(seed), index: n, answers: Object.fromEntries(MT.steps.slice(0, n).map((x) => [x.id, MT_BEST[x.id]])) }; stampChanges(s, at); return s; };
 const times = (s: Save) => s.history.map((x) => x.at);
 
@@ -64,7 +64,7 @@ describe('đồng bộ', () => {
     (b.sync as unknown as { cloud: Cloud }).cloud.update = async (f) => { await update(f); await new Promise<void>((r) => { go = r; }); };
     await b.sync.signIn();
     while (store.writes < 2) await new Promise((r) => setTimeout(r));
-    addAttempt(b.save, attemptOf(MT, { ...newRun(1), answers: MT_BEST, seconds: 300 }, 3));
+    addAttempt(b.save, attemptOf(MT, { ...newRun(3), answers: MT_BEST, seconds: 300 }, 3));
     go();
     while (b.sync.state.phase === 'busy') await new Promise((r) => setTimeout(r));
     expect([times(b.save), b.sync.waiting]).toEqual([[1, 2, 3], true]);

@@ -9,7 +9,7 @@ const stored = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getIt
 function save(at: number) {
   const s = emptySave();
   s.settings.tipsOff = true;
-  addAttempt(s, attemptOf(MISSIONS[0], { ...newRun(1), answers: MT_BEST, seconds: 300 }, at));
+  addAttempt(s, attemptOf(MISSIONS[0], { ...newRun(at), answers: MT_BEST, seconds: 300 }, at));
   return JSON.stringify(s);
 }
 const seed = (page: Page, raw: string) => page.addInitScript((x) => localStorage.getItem('mnt2.save.v2') ?? localStorage.setItem('mnt2.save.v2', x), raw);

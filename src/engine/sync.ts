@@ -102,7 +102,10 @@ export class Sync {
     // Chưa đồng ý gộp thì không được đụng vào bản của tài khoản mới; máy đã trống nên giờ chỉ còn nhận về.
     if (this.state.phase === 'ask') { await this.join(); return true; }
     if (!this.state.user) return true;
+    const { id } = this;
     await this.running;
+    // Đổi tài khoản trong lúc chờ thì lệnh xoá không được rơi vào tài khoản mới.
+    if (this.id !== id || !this.linked) return false;
     this.owed = false;
     try { await this.cloud.update(() => packCode(shared(this.o.save()), this.o.now(), this.o.build)); this.sent = content(this.o.save()); return true; } catch (e) { this.set({ ...this.state, phase: 'error', why: reason(e) }); return false; }
   }

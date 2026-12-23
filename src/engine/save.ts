@@ -20,7 +20,7 @@ export interface Practice {
   pause?: boolean;
 }
 
-export interface Attempt { mission: string; at: number; total: number; seconds: number; criteria: Record<string, number> }
+export interface Attempt { mission: string; at: number; total: number; seconds: number; criteria: Record<string, number>; /** Mã lượt, để một lượt xong ở hai máy chỉ tính một lần. Lịch sử cũ không có. */ seed?: number }
 
 export interface Tally { right: number; seen: number }
 export interface DrillStat extends Tally {
@@ -112,11 +112,11 @@ function readRun(m: Mission, r: unknown): Run | null {
 
 export function attemptOf(m: Mission, run: Run, at: number): Attempt {
   const r = scoreMission(m, run.answers);
-  return { mission: m.id, at, total: r.total, seconds: run.seconds, criteria: Object.fromEntries(r.criteria.map((c) => [c.id, c.points])) };
+  return { mission: m.id, at, total: r.total, seconds: run.seconds, criteria: Object.fromEntries(r.criteria.map((c) => [c.id, c.points])), seed: run.seed };
 }
 
 export function addAttempt(s: Save, a: Attempt) {
-  s.history = [...s.history, a].slice(-HISTORY_MAX);
+  s.history = [...s.history.filter((x) => x.mission !== a.mission || a.seed === undefined || x.seed !== a.seed), a].slice(-HISTORY_MAX);
   s.best[a.mission] = Math.max(a.total, s.best[a.mission] ?? 0);
 }
 
@@ -208,8 +208,8 @@ const work = (x: Run | Sitting) => JSON.stringify({ ...x, seconds: 0, used: 0, s
 interface Seen { seed: number; going: boolean; work: string; answered: string[] }
 const known = new WeakMap<Save, Record<string, Seen>>();
 export function drop(s: Save, key: string, seed: number) { s.dropped[key] = joinSeeds(s.dropped[key], [seed]); }
-/** Luôn cùng một thứ tự, để hai máy gộp xong thì giống hệt nhau. */
-export const joinSeeds = (a: number[] = [], b: number[] = []) => [...new Set([...a, ...b])].sort((x, y) => x - y).slice(-200);
+/** Luôn cùng một thứ tự, để hai máy gộp xong thì giống hệt nhau. Mã không cho biết lượt nào cũ hơn, nên giới hạn để rất xa. */
+export const joinSeeds = (a: number[] = [], b: number[] = []) => [...new Set([...a, ...b])].sort((x, y) => x - y).slice(-5000);
 /** Ghi nhớ trạng thái hiện tại là đã lưu, không tính là vừa sửa. */
 export const settle = (s: Save) => { known.set(s, Object.fromEntries(Object.entries(itemsOf(s)).map(([k, v]) => [k, { seed: v.seed, going: isGoing(v), work: work(v), answered: Object.keys(v.answers) }]))); };
 /** Đóng dấu giờ cho những bài đã đổi từ lần lưu trước. "now" là null khi bài đổi vì hết giờ chứ không phải do người chơi. */

@@ -5,7 +5,7 @@ import {
   type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type ExamSection, type Exhibit, type Mark, type Sitting, type WriteQ,
 } from '../engine/exam';
 import { parseLocal } from '../engine/number';
-import { HISTORY_MAX, stampChanges, type Save } from '../engine/save';
+import { HISTORY_MAX, isGoing, stampChanges, type Save } from '../engine/save';
 import { newSite, siteReady, siteStage, siteSteps } from '../engine/site';
 import { blankIn, isStudy, stateOf, STAGES, toStage, type Stage, type StudySection } from '../engine/study';
 import { answerInputs, answerText, calculatorBox, exhibit, figureSets, keyText, nameOf, numbers, spell, strings } from './answer';
@@ -135,7 +135,8 @@ export class ExamPanel {
 
   private finishIfDone() {
     if (this.now.phase !== 'done') return;
-    this.save.examHistory = [...this.save.examHistory, examAttempt(this.exam!, this.now, Date.now())].slice(-HISTORY_MAX);
+    const one = examAttempt(this.exam!, this.now, Date.now());
+    this.save.examHistory = [...this.save.examHistory.filter((x) => x.exam !== one.exam || x.seed !== one.seed), one].slice(-HISTORY_MAX);
     this.o.cue('finish');
   }
 
@@ -170,10 +171,12 @@ export class ExamPanel {
 
   private drillButton(type: string, cls: string): HTMLElement | null {
     const d = drillFor(type);
-    return d ? h('button', { type: 'button', class: cls, 'data-key': 'next-drill', onclick: () => this.open(d.id, true) }, `Luyện 5 câu ${type} trong ${d.sections[0].minutes} phút`) : null;
+    if (!d) return null;
+    const going = this.going(d.id);
+    return h('button', { type: 'button', class: cls, 'data-key': 'next-drill', onclick: () => this.open(d.id, !going) }, going ? `Làm tiếp 5 câu ${type} đang dở` : `Luyện 5 câu ${type} trong ${d.sections[0].minutes} phút`);
   }
 
-  private going(id: string) { const s = this.save.sittings[id]; return !!s && s.phase !== 'done' && (s.section > 0 || s.phase !== 'intro'); }
+  private going(id: string) { return isGoing(this.save.sittings[id]); }
 
   /** Mức đang chọn: theo người chơi, nếu chưa chọn thì theo bài đang dở hoặc lượt gần nhất. */
   private pickLevel(base: Exam, hard: Exam | undefined): Exam {
@@ -203,7 +206,7 @@ export class ExamPanel {
 
   /** Bản không tính giờ, để làm chậm và quay lại câu trước. */
   private practiceButton(e: Exam): HTMLElement {
-    const id = `tap:${e.id}`, s = this.save.sittings[id], going = s && s.phase !== 'done' && s.phase !== 'intro';
+    const id = `tap:${e.id}`, going = this.going(id);
     return h('button', { type: 'button', class: 'ghost', 'data-key': `practice-${e.id}`, onclick: () => this.open(id, !going) }, going ? 'Tiếp tục bản luyện' : 'Luyện không tính giờ');
   }
 
@@ -267,12 +270,17 @@ export class ExamPanel {
       h('div', { class: 'exam-top' }, h('span', {}, alone ? sec.title : e.sections.length > 1 ? `${sec.title}. ${where}` : where), h('span', { class: 'exam-clock' }, sec.questions[0].kind === 'write' && h('small', {}, 'Thời gian phần này'), this.timer)),
       free ? h('nav', { class: 'exam-nav', 'aria-label': 'Danh sách câu' }, ids.map((id, i) => {
         const done = isAnswered(questionOf(e, id), s.answers[id]), flag = s.flags.includes(id), here = s.phase === 'questions' && i === s.at;
-        return h('button', { type: 'button', class: `dot${done ? ' is-done' : s.spent[id] && !here ? ' is-seen' : ''}${flag ? ' is-flag' : ''}`, 'data-nav': i, 'aria-current': here && 'step', 'aria-label': `Câu ${i + 1}, ${done ? 'đã trả lời' : s.spent[id] ? 'đã xem, chưa trả lời' : 'chưa xem'}${flag ? ', đã đánh dấu' : ''}`, onclick: () => this.act((_, x) => goTo(e, x, i)) }, i + 1);
+        return h('button', { type: 'button', class: `dot${done ? ' is-done' : s.spent[id] && !here ? ' is-seen' : ''}${flag ? ' is-flag' : ''}`, 'data-nav': i, 'aria-current': here && 'step', 'aria-label': this.dotName(e, s, i), onclick: () => this.act((_, x) => goTo(e, x, i)) }, i + 1);
       })) : isStudy(sec) ? this.stages(s, sec) : hasSites(sec) ? this.siteTrack(e, s) : h('div', { class: 'one-way' }, h('progress', { ...this.progress(e, s), 'aria-label': 'Tiến độ' }), h('span', {}, 'Không quay lại câu trước')),
       this.alert);
     // Khung dữ liệu dính ngay dưới dòng này, mà chiều cao của nó đổi theo đề và cỡ chữ.
     new ResizeObserver(() => { head.parentElement?.style.setProperty('--head', `${head.offsetHeight}px`); this.fit(); }).observe(head);
     return head;
+  }
+
+  private dotName(e: Exam, s: Sitting, i: number): string {
+    const id = s.order[s.section][i];
+    return `Câu ${i + 1}, ${isAnswered(questionOf(e, id), s.answers[id]) ? 'đã trả lời' : s.spent[id] ? 'đã xem, chưa trả lời' : 'chưa xem'}${s.flags.includes(id) ? ', đã đánh dấu' : ''}`;
   }
 
   /** Case dạng chat: câu dài chiếm phần dài hơn trên thanh tiến độ. */
@@ -342,6 +350,7 @@ export class ExamPanel {
     const dot = document.querySelector(`[data-nav="${s.at}"]`);
     dot?.classList.toggle('is-done', done);
     dot?.classList.toggle('is-flag', s.flags.includes(q.id));
+    dot?.setAttribute('aria-label', this.dotName(e, s, s.at));
     const need = document.querySelector('#need');
     if (need) need.textContent = this.need(q, a);
     const go = document.querySelector<HTMLButtonElement>('#go');

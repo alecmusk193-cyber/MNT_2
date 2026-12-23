@@ -1,0 +1,1164 @@
+{
+ "id": "solve-dao-kho",
+ "level": "hard",
+ "base": "solve-dao",
+ "title": "Thung lũng thiếu ong",
+ "family": "McKinsey Solve",
+ "track": "Consulting",
+ "about": "Mức cực khó: một nghiên cứu mới trong 35 phút. Nhu cầu đổi theo tuần, hai nguồn số liệu trái nhau, và ba biện pháp có điều kiện riêng. Sau đó là báo cáo, biểu đồ và sáu câu nhỏ. Đề bằng tiếng Anh, giải thích bằng tiếng Việt.",
+ "basis": "Bài tự viết, cố ý khó hơn mức mà các trang luyện thi mô tả cho dạng bài họ gọi là Redrock; không phải đề thật hay đề chính thức của McKinsey. Kiểm tra ngày 22/12/2026. McKinsey chỉ xác nhận Solve là bài đánh giá dạng game, không công bố nội dung hay cách chấm. Các bước và thời gian theo hackingthecaseinterview.com, solvegamesguide.com và solveprep.com.",
+ "rules": [
+  "Một đồng hồ 35 phút cho tất cả các bước. Khi mở báo cáo, bạn không quay lại phần đọc và phần tính được nữa. Các trang luyện thi kể khác nhau về hai điểm này, nên đây là lựa chọn của phòng luyện.",
+  "Mỗi câu tính một điểm, câu nhiều ý tính theo phần đúng. Sổ ghi được nhận xét riêng, không tính vào điểm."
+ ],
+ "lang": "en",
+ "exhibits": [
+  {
+   "id": "orchards",
+   "short": "Orchards",
+   "title": "Orchards in the four districts",
+   "table": {
+    "columns": [
+     "District",
+     "Orchard area, ha",
+     "Share of early trees",
+     "Average age of trees, years"
+    ],
+    "rows": [
+     [
+      "Arden",
+      "1,200",
+      "50%",
+      "14"
+     ],
+     [
+      "Birch",
+      "800",
+      "25%",
+      "22"
+     ],
+     [
+      "Colne",
+      "1,500",
+      "40%",
+      "9"
+     ],
+     [
+      "Dale",
+      "500",
+      "80%",
+      "17"
+     ]
+    ]
+   },
+   "note": "All other trees are late trees."
+  },
+  {
+   "id": "temp",
+   "short": "Temperature",
+   "title": "Average afternoon temperature last spring",
+   "chart": {
+    "kind": "line",
+    "x": [
+     "Week 1",
+     "Week 2",
+     "Week 3",
+     "Week 4",
+     "Week 5"
+    ],
+    "series": [
+     {
+      "name": "Temperature",
+      "values": [
+       14,
+       15,
+       17,
+       16,
+       19
+      ]
+     }
+    ],
+    "unit": "°C"
+   }
+  },
+  {
+   "id": "print",
+   "short": "Printers",
+   "title": "Offers from two printers",
+   "table": {
+    "columns": [
+     "Printer",
+     "Fixed fee",
+     "Price per brochure",
+     "Discount"
+    ],
+    "rows": [
+     [
+      "Printer A",
+      "$400",
+      "$3.00",
+      "none"
+     ],
+     [
+      "Printer B",
+      "$100",
+      "$3.60",
+      "10% off the whole bill from 1,000 brochures"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "taxi",
+   "short": "Taxi",
+   "title": "Taxi prices",
+   "table": {
+    "columns": [
+     "Part of the trip",
+     "Price"
+    ],
+    "rows": [
+     [
+      "First 2 km",
+      "b dollars in total"
+     ],
+     [
+      "From 2 km to 10 km",
+      "c dollars per km"
+     ],
+     [
+      "Beyond 10 km",
+      "30% less than c per km"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "farms",
+   "short": "Farms",
+   "title": "Farms in the region",
+   "text": [
+    "Every farm in the north of the region now uses a new kind of seed, and all farms that use it need less water than before. The mill has given contracts to several farms in the north and to some in the south."
+   ]
+  },
+  {
+   "id": "cars",
+   "short": "Cars",
+   "title": "Cars per household in one street",
+   "chart": {
+    "kind": "bar",
+    "x": [
+     "0 cars",
+     "1 car",
+     "2 cars",
+     "3 cars",
+     "4 cars"
+    ],
+    "series": [
+     {
+      "name": "Households",
+      "values": [
+       8,
+       14,
+       12,
+       4,
+       2
+      ]
+     }
+    ],
+    "unit": "households"
+   }
+  },
+  {
+   "id": "parts",
+   "short": "Suppliers",
+   "title": "Parts from two suppliers",
+   "table": {
+    "columns": [
+     "Supplier",
+     "Share of all parts",
+     "Share of its parts that are faulty"
+    ],
+    "rows": [
+     [
+      "Supplier A",
+      "60%",
+      "5%"
+     ],
+     [
+      "Supplier B",
+      "40%",
+      "10%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "stores",
+   "short": "Stores",
+   "title": "Three of the 60 stores",
+   "table": {
+    "columns": [
+     "Store",
+     "Floor area, m²",
+     "Yearly sales, USD thousand"
+    ],
+    "rows": [
+     [
+      "Store 1",
+      "400",
+      "2,000"
+     ],
+     [
+      "Store 2",
+      "900",
+      "3,600"
+     ],
+     [
+      "Store 3",
+      "1,500",
+      "8,250"
+     ]
+    ]
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "study",
+   "title": "Thung lũng Tarrow",
+   "layout": "study",
+   "intro": "Read the material and save the facts you need in your journal. Then answer the questions, complete the report, and solve six separate questions. One clock covers everything.",
+   "minutes": 35,
+   "navigation": "forward",
+   "calculator": true,
+   "study": {
+    "objective": "The orchards of Tarrow Valley need bees while the trees are in flower. Find out how many strong hives are missing in the busiest week, and how to close the gap at the lowest yearly cost.",
+    "blocks": [
+     {
+      "id": "b1",
+      "title": "The orchards",
+      "exhibit": "orchards",
+      "text": [
+       "Every orchard grows early trees, late trees or both. Early trees flower for {{e1}}, starting in week 1. Late trees flower for {{e2}}, starting in week 3. While they flower, each hectare of early trees needs {{e3}}, and each hectare of late trees needs {{e4}}. A hive can serve only one hectare at a time."
+      ],
+      "facts": [
+       {
+        "id": "v0a",
+        "label": "Arden: orchard area",
+        "value": 1200,
+        "unit": "ha",
+        "needed": true,
+        "cell": [
+         0,
+         1
+        ]
+       },
+       {
+        "id": "v0b",
+        "label": "Arden: share of early trees",
+        "value": 50,
+        "unit": "%",
+        "needed": true,
+        "cell": [
+         0,
+         2
+        ]
+       },
+       {
+        "id": "v0c",
+        "label": "Arden: average age of trees",
+        "value": 14,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         0,
+         3
+        ]
+       },
+       {
+        "id": "v1a",
+        "label": "Birch: orchard area",
+        "value": 800,
+        "unit": "ha",
+        "needed": true,
+        "cell": [
+         1,
+         1
+        ]
+       },
+       {
+        "id": "v1b",
+        "label": "Birch: share of early trees",
+        "value": 25,
+        "unit": "%",
+        "needed": true,
+        "cell": [
+         1,
+         2
+        ]
+       },
+       {
+        "id": "v1c",
+        "label": "Birch: average age of trees",
+        "value": 22,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         1,
+         3
+        ]
+       },
+       {
+        "id": "v2a",
+        "label": "Colne: orchard area",
+        "value": 1500,
+        "unit": "ha",
+        "needed": true,
+        "cell": [
+         2,
+         1
+        ]
+       },
+       {
+        "id": "v2b",
+        "label": "Colne: share of early trees",
+        "value": 40,
+        "unit": "%",
+        "needed": true,
+        "cell": [
+         2,
+         2
+        ]
+       },
+       {
+        "id": "v2c",
+        "label": "Colne: average age of trees",
+        "value": 9,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         2,
+         3
+        ]
+       },
+       {
+        "id": "v3a",
+        "label": "Dale: orchard area",
+        "value": 500,
+        "unit": "ha",
+        "needed": true,
+        "cell": [
+         3,
+         1
+        ]
+       },
+       {
+        "id": "v3b",
+        "label": "Dale: share of early trees",
+        "value": 80,
+        "unit": "%",
+        "needed": true,
+        "cell": [
+         3,
+         2
+        ]
+       },
+       {
+        "id": "v3c",
+        "label": "Dale: average age of trees",
+        "value": 17,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         3,
+         3
+        ]
+       },
+       {
+        "id": "e1",
+        "label": "Early trees flower from week 1 for",
+        "value": 3,
+        "unit": "weeks",
+        "needed": true
+       },
+       {
+        "id": "e2",
+        "label": "Late trees flower from week 3 for",
+        "value": 3,
+        "unit": "weeks",
+        "needed": true
+       },
+       {
+        "id": "e3",
+        "label": "Need of early trees, per hectare",
+        "value": 6,
+        "unit": "strong hives",
+        "needed": true
+       },
+       {
+        "id": "e4",
+        "label": "Need of late trees, per hectare",
+        "value": 4,
+        "unit": "strong hives",
+        "needed": true
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "title": "The hives",
+      "text": [
+       "Beekeepers in the valley registered {{s1}} last autumn. About {{s2}} of registered hives are lost every winter. An inspection in spring found that {{s3}} of the surviving hives were strong. Weak hives do not help the trees.",
+       "The beekeepers themselves expect {{s4}} of the surviving hives to be strong, but they did not open the hives to check. The valley sold {{s5}} of honey last year."
+      ],
+      "facts": [
+       {
+        "id": "s1",
+        "label": "Hives registered in autumn",
+        "value": 24000,
+        "unit": "hives",
+        "needed": true
+       },
+       {
+        "id": "s2",
+        "label": "Hives lost in winter",
+        "value": 20,
+        "unit": "%",
+        "needed": true
+       },
+       {
+        "id": "s3",
+        "label": "Strong share of surviving hives, inspection",
+        "value": 75,
+        "unit": "%",
+        "needed": true
+       },
+       {
+        "id": "s4",
+        "label": "Strong share of surviving hives, beekeepers",
+        "value": 90,
+        "unit": "%",
+        "needed": false
+       },
+       {
+        "id": "s5",
+        "label": "Honey sold last year",
+        "value": 310,
+        "unit": "tonnes",
+        "needed": false
+       }
+      ]
+     },
+     {
+      "id": "b3",
+      "title": "Temperature",
+      "exhibit": "temp",
+      "text": [
+       "Bees fly only when it is warmer than about {{t1}}. This was the case in all five weeks of flowering last year."
+      ],
+      "facts": [
+       {
+        "id": "t1",
+        "label": "Lowest temperature for flying",
+        "value": 12,
+        "unit": "°C",
+        "needed": false
+       }
+      ]
+     },
+     {
+      "id": "b4",
+      "title": "Three possible measures",
+      "text": [
+       "Feeding: extra food in winter raises the strong share of the surviving hives by {{m1}}. It costs {{m2}} a year for the whole valley.",
+       "Later flowering: cooling the late trees in Colne delays them by one week, so that they flower in weeks 4 to 6. It works only for all of Colne, and it costs {{m3}} a year.",
+       "Renting: hives from outside the valley cost {{m4}} each a year. No more than {{m5}} can be rented, and {{m6}} of them are strong. Within this limit, any number can be rented.",
+       "The effects can be added together. Feeding and later flowering are each done in full or not at all."
+      ],
+      "facts": [
+       {
+        "id": "m1",
+        "label": "Feeding: rise in the strong share",
+        "value": 10,
+        "unit": "percentage points",
+        "needed": true
+       },
+       {
+        "id": "m2",
+        "label": "Feeding: yearly cost",
+        "value": 76800,
+        "unit": "dollars",
+        "needed": true
+       },
+       {
+        "id": "m3",
+        "label": "Later flowering in Colne: yearly cost",
+        "value": 198000,
+        "unit": "dollars",
+        "needed": true
+       },
+       {
+        "id": "m4",
+        "label": "Rented hive: yearly cost",
+        "value": 90,
+        "unit": "dollars",
+        "needed": true
+       },
+       {
+        "id": "m5",
+        "label": "Rented hives: upper limit",
+        "value": 3000,
+        "unit": "hives",
+        "needed": true
+       },
+       {
+        "id": "m6",
+        "label": "Rented hives: strong share",
+        "value": 80,
+        "unit": "%",
+        "needed": true
+       }
+      ]
+     },
+     {
+      "id": "b5",
+      "title": "Notes from the growers",
+      "text": [
+       "In a poll, {{g1}} of growers said that they prefer renting. A missing hive costs a grower about {{g2}} in lost fruit, but this differs a lot from year to year."
+      ],
+      "facts": [
+       {
+        "id": "g1",
+        "label": "Growers who prefer renting",
+        "value": 58,
+        "unit": "%",
+        "needed": false
+       },
+       {
+        "id": "g2",
+        "label": "Lost fruit per missing hive",
+        "value": 140,
+        "unit": "dollars",
+        "needed": false
+       }
+      ]
+     }
+    ]
+   },
+   "phases": {
+    "analysis": [
+     "r1",
+     "r2",
+     "r3"
+    ],
+    "report": [
+     "r4",
+     "r5"
+    ],
+    "cases": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5",
+     "h6"
+    ]
+   },
+   "pace": [
+    8,
+    12,
+    5,
+    10
+   ],
+   "questions": [
+    {
+     "id": "r1",
+     "kind": "parts",
+     "type": "Phân tích nhiều bước",
+     "text": "Work out how many strong hives the orchards need.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "How many strong hives do all four districts need in week 1?",
+       "unit": "hives",
+       "answer": 10800,
+       "accept": [
+        10746.0,
+        10854.0
+       ],
+       "explain": "Tuần 1 chỉ có cây ra hoa sớm: 600 + 200 + 600 + 400 = 1.800 ha × 6 = 10.800.",
+       "wrong": [
+        {
+         "value": 11700,
+         "cause": "base",
+         "reason": "Đã lấy trung bình cộng của bốn tỷ lệ (48,75%) nhân với tổng diện tích."
+        },
+        {
+         "value": 19600,
+         "cause": "missed",
+         "reason": "Đây là tuần 3, khi cả hai loại cây cùng ra hoa."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "How many do they need in the busiest week?",
+       "unit": "hives",
+       "answer": 19600,
+       "accept": [
+        19502.0,
+        19698.0
+       ],
+       "explain": "Tuần 3 cả hai loại cùng ra hoa: 10.800 + 2.200 ha × 4 = 19.600.",
+       "wrong": [
+        {
+         "value": 10800,
+         "cause": "missed",
+         "reason": "Đây là các tuần 1 và 2. Tuần 3 còn có thêm cây ra hoa muộn."
+        }
+       ]
+      },
+      {
+       "id": "p3",
+       "kind": "single",
+       "text": "Which district needs the most hives per hectare in the busiest week?",
+       "options": [
+        {
+         "id": "a",
+         "text": "Dale"
+        },
+        {
+         "id": "b",
+         "text": "Colne",
+         "reason": "Cần nhiều tổ nhất, nhưng tính trên mỗi ha chỉ 4,8.",
+         "cause": "base"
+        },
+        {
+         "id": "c",
+         "text": "Arden",
+         "reason": "5,0 tổ mỗi ha.",
+         "cause": "missed"
+        },
+        {
+         "id": "d",
+         "text": "Birch",
+         "reason": "4,5 tổ mỗi ha.",
+         "cause": "missed"
+        }
+       ],
+       "answer": "a",
+       "explain": "Dale có 80% cây ra hoa sớm: 0,8 × 6 + 0,2 × 4 = 5,6 tổ mỗi ha."
+      }
+     ],
+     "seconds": 230,
+     "explain": "Đỉnh nhu cầu nằm ở tuần 3, khi hai đợt hoa chồng lên nhau."
+    },
+    {
+     "id": "r2",
+     "kind": "parts",
+     "type": "Phân tích nhiều bước",
+     "text": "Compare the need with the strong hives in the valley.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "How many strong hives does the valley have in spring?",
+       "unit": "hives",
+       "answer": 14400,
+       "accept": [
+        14328.0,
+        14472.0
+       ],
+       "explain": "24.000 × 0,8 = 19.200 tổ còn sống. 75% trong đó khỏe: 14.400.",
+       "wrong": [
+        {
+         "value": 18000,
+         "cause": "missed",
+         "reason": "Chưa trừ số tổ mất trong mùa đông."
+        },
+        {
+         "value": 17280,
+         "cause": "missed",
+         "reason": "Đã dùng 90% theo lời người nuôi ong thay vì kết quả kiểm tra."
+        },
+        {
+         "value": 13200,
+         "cause": "base",
+         "reason": "Đã cộng 20% và 25% rồi trừ một lần."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "How many strong hives are missing in the busiest week?",
+       "unit": "hives",
+       "answer": 5200,
+       "accept": [
+        5174.0,
+        5226.0
+       ],
+       "explain": "19.600 − 14.400 = 5.200."
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "text": "How many would be missing if only 10% of the hives were lost in winter?",
+       "unit": "hives",
+       "answer": 3400,
+       "accept": [
+        3383.0,
+        3417.0
+       ],
+       "explain": "24.000 × 0,9 × 0,75 = 16.200. Thiếu 19.600 − 16.200 = 3.400.",
+       "wrong": [
+        {
+         "value": 2600,
+         "cause": "infer",
+         "reason": "Giảm một nửa mức mất không làm phần thiếu giảm một nửa."
+        },
+        {
+         "value": 2800,
+         "cause": "step",
+         "reason": "Đã cộng cả 2.400 tổ được cứu, nhưng chỉ 75% trong đó khỏe."
+        }
+       ]
+      }
+     ],
+     "seconds": 200,
+     "explain": "Tuần 1 và 2 còn dư tổ. Vấn đề chỉ nằm ở tuần 3."
+    },
+    {
+     "id": "r3",
+     "kind": "parts",
+     "type": "Phân tích nhiều bước",
+     "text": "Compare the three measures. All numbers are for the busiest week.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "How many strong hives would feeding add?",
+       "unit": "hives",
+       "answer": 1920,
+       "accept": [
+        1910.4,
+        1929.6
+       ],
+       "explain": "19.200 tổ còn sống × 10 điểm phần trăm = 1.920.",
+       "wrong": [
+        {
+         "value": 1440,
+         "cause": "base",
+         "reason": "Đã tăng 10% của 14.400. Đề nói tăng 10 điểm phần trăm."
+        },
+        {
+         "value": 2400,
+         "cause": "base",
+         "reason": "Đã tính trên 24.000 tổ đăng ký, chưa trừ số tổ mất."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "By how many hives would later flowering in Colne reduce the need?",
+       "unit": "hives",
+       "answer": 3600,
+       "accept": [
+        3582.0,
+        3618.0
+       ],
+       "explain": "900 ha cây ra hoa muộn ở Colne × 4 = 3.600 tổ không còn cần trong tuần 3.",
+       "wrong": [
+        {
+         "value": 7200,
+         "cause": "missed",
+         "reason": "Đây là toàn bộ nhu cầu của Colne. Cây ra hoa sớm vẫn cần ong trong tuần 3."
+        }
+       ]
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "text": "What is the yearly cost of one strong rented hive?",
+       "unit": "dollars",
+       "answer": 112.5,
+       "accept": [
+        111.938,
+        113.062
+       ],
+       "explain": "Chỉ 80% tổ thuê là khỏe: 90 ÷ 0,8 = 112,50.",
+       "wrong": [
+        {
+         "value": 90,
+         "cause": "missed",
+         "reason": "Đây là giá của một tổ bất kỳ, tính cả tổ yếu."
+        },
+        {
+         "value": 108,
+         "cause": "step",
+         "reason": "Đã cộng 20% thay vì chia cho 0,8."
+        }
+       ]
+      },
+      {
+       "id": "p4",
+       "kind": "number",
+       "text": "What is the lowest yearly cost at which the whole gap can be closed?",
+       "unit": "dollars",
+       "answer": 274800,
+       "accept": [
+        273426.0,
+        276174.0
+       ],
+       "explain": "Cho ăn thêm cùng ra hoa muộn: 1.920 + 3.600 = 5.520 tổ, đủ 5.200, tốn 76.800 + 198.000 = 274.800. Cho ăn thêm cùng thuê tổ chỉ được 1.920 + 2.400 = 4.320.",
+       "wrong": [
+        {
+         "value": 342000,
+         "cause": "missed",
+         "reason": "Đã tính tổ thuê nào cũng khỏe. Cách này thật ra tốn 378.000, và vẫn còn cách rẻ hơn."
+        },
+        {
+         "value": 378000,
+         "cause": "missed",
+         "reason": "Đủ, nhưng thay việc thuê bằng cho ăn thêm thì rẻ hơn."
+        },
+        {
+         "value": 346800,
+         "cause": "missed",
+         "reason": "Cho ăn thêm cùng thuê đủ 3.000 tổ vẫn thiếu 880 tổ khỏe."
+        }
+       ]
+      }
+     ],
+     "seconds": 290,
+     "explain": "Phải kiểm cả ba điều: đủ số tổ, trong giới hạn thuê, rồi mới so chi phí."
+    },
+    {
+     "id": "r4",
+     "kind": "fill",
+     "type": "Viết báo cáo từ số liệu",
+     "text": "Complete the summary for the growers. Round percentages to one decimal place.\n\nIn week 3, the orchards need {{b1}} strong hives, and the valley is short of {{b2}}% of them. In weeks 1 and 2, the valley has {{b3}} strong hives {{b4}} than it needs. {{b5}} would close the gap with {{b6}} strong hives to spare. This costs {{b7}} dollars a year less than later flowering together with rented hives.",
+     "blanks": {
+      "b1": {
+       "kind": "number",
+       "answer": 19600,
+       "accept": [
+        19600,
+        19600
+       ],
+       "unit": "strong hives"
+      },
+      "b2": {
+       "kind": "number",
+       "answer": 26.5,
+       "accept": [
+        26.4,
+        26.6
+       ],
+       "unit": "%"
+      },
+      "b3": {
+       "kind": "number",
+       "answer": 3600,
+       "accept": [
+        3600,
+        3600
+       ],
+       "unit": "strong hives"
+      },
+      "b4": {
+       "kind": "choice",
+       "options": [
+        "fewer",
+        "more"
+       ],
+       "answer": 1
+      },
+      "b5": {
+       "kind": "choice",
+       "options": [
+        "Feeding and rented hives",
+        "Later flowering alone",
+        "Feeding and later flowering"
+       ],
+       "answer": 2
+      },
+      "b6": {
+       "kind": "number",
+       "answer": 320,
+       "accept": [
+        320,
+        320
+       ],
+       "unit": "strong hives"
+      },
+      "b7": {
+       "kind": "number",
+       "answer": 103200,
+       "accept": [
+        103200,
+        103200
+       ],
+       "unit": "dollars"
+      }
+     },
+     "seconds": 200,
+     "explain": "Thiếu 5.200 ÷ 19.600 = 26,5%. Tuần 1 và 2: 14.400 − 10.800 = dư 3.600. Dư sau hai biện pháp: 5.520 − 5.200 = 320. Ra hoa muộn cùng thuê tổ: cần thêm 1.600 tổ khỏe × 112,5 = 180.000, tổng 378.000; đắt hơn 103.200."
+    },
+    {
+     "id": "r5",
+     "kind": "chart",
+     "type": "Chọn và dựng biểu đồ",
+     "text": "Add a chart that shows the need of week 3 as one whole, and what part of it comes from each district. Choose the type of chart that fits this best, and enter the four values in percent, rounded to one decimal place.",
+     "types": [
+      "bar",
+      "line",
+      "pie"
+     ],
+     "answer": "pie",
+     "unit": "%",
+     "points": [
+      {
+       "label": "Arden",
+       "answer": 30.6,
+       "accept": [
+        30.5,
+        30.7
+       ]
+      },
+      {
+       "label": "Birch",
+       "answer": 18.4,
+       "accept": [
+        18.3,
+        18.5
+       ]
+      },
+      {
+       "label": "Colne",
+       "answer": 36.7,
+       "accept": [
+        36.6,
+        36.8
+       ]
+      },
+      {
+       "label": "Dale",
+       "answer": 14.3,
+       "accept": [
+        14.2,
+        14.4
+       ]
+      }
+     ],
+     "seconds": 130,
+     "explain": "Bốn phần của một tổng thì hình tròn hợp nhất. Cột hợp hơn khi muốn so số lượng giữa các vùng. Giá trị: 6.000, 3.600, 7.200 và 2.800 chia cho 19.600."
+    },
+    {
+     "id": "h1",
+     "kind": "number",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "print"
+     ],
+     "text": "You need 1,200 brochures. How many dollars do you save with the cheaper printer?",
+     "unit": "dollars",
+     "answer": 22,
+     "accept": [
+      21.89,
+      22.11
+     ],
+     "seconds": 85,
+     "explain": "Printer A: 400 + 1.200 × 3 = 4.000. Printer B: (100 + 1.200 × 3,60) × 0,9 = 3.978. Printer B rẻ hơn 22 đô la.",
+     "wrong": [
+      {
+       "value": 420,
+       "cause": "missed",
+       "reason": "Chưa áp dụng mức giảm 10% của Printer B."
+      },
+      {
+       "value": 12,
+       "cause": "step",
+       "reason": "Đã giảm giá phần in mà không giảm phí cố định."
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "kind": "single",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "taxi"
+     ],
+     "text": "Which formula gives the price of a trip of d km, when d is more than 10?",
+     "options": [
+      {
+       "id": "a",
+       "text": "b + 10c + 0.7c(d − 10)",
+       "reason": "Hai km đầu đã nằm trong giá mở cửa.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "b + 8c + 0.7c(d − 10)"
+      },
+      {
+       "id": "c",
+       "text": "b + 0.7c(d − 2)",
+       "reason": "Đã giảm giá cho cả đoạn từ km 3 tới km 10.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "b + 8c + 0.3c(d − 10)",
+       "reason": "Khách trả 70% giá, không phải 30%.",
+       "cause": "step"
+      }
+     ],
+     "answer": "b",
+     "seconds": 75,
+     "explain": "Hai km đầu: b. Tám km tiếp theo: 8c. Phần còn lại, d − 10 km, mỗi km 0,7c."
+    },
+    {
+     "id": "h3",
+     "kind": "single",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "farms"
+     ],
+     "text": "Which conclusion does the text support best?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Some farms that use the new seed have a contract with the mill"
+      },
+      {
+       "id": "b",
+       "text": "The new seed is the reason why the farms were given a contract",
+       "reason": "Hai việc cùng xảy ra, nhưng đoạn văn không nêu lý do.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Every farm with a contract uses less water than it used to",
+       "reason": "Chỉ các trại dùng giống mới được nói là tốn ít nước hơn.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "Some farms that sell to the mill do not use the new seed",
+       "reason": "Đoạn văn không nói gì về các trại khác bán cho nhà máy.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "a",
+     "seconds": 85,
+     "explain": "Mọi trại ở phía bắc đều dùng giống mới, và vài trại ở đó có hợp đồng. Các trại đó vừa dùng giống mới vừa có hợp đồng."
+    },
+    {
+     "id": "h4",
+     "kind": "number",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "cars"
+     ],
+     "text": "By how much is the mean number of cars per household higher than the median?",
+     "unit": "cars",
+     "answer": 0.45,
+     "accept": [
+      0.448,
+      0.452
+     ],
+     "seconds": 95,
+     "explain": "Trung bình (14 + 24 + 12 + 8) ÷ 40 = 1,45. Hộ thứ 20 và 21 đều có 1 xe, nên trung vị là 1. Chênh 0,45.",
+     "wrong": [
+      {
+       "value": 1.45,
+       "cause": "missed",
+       "reason": "Đây là trung bình, chưa trừ trung vị."
+      },
+      {
+       "value": 0.55,
+       "cause": "step",
+       "reason": "Đã lấy trung vị là 2, tức số nằm giữa thang 0–4."
+      }
+     ]
+    },
+    {
+     "id": "h5",
+     "kind": "number",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "parts"
+     ],
+     "text": "A part is found to be faulty. What is the probability that it came from Supplier B? Round to one decimal place.",
+     "unit": "%",
+     "answer": 57.1,
+     "accept": [
+      56.815,
+      57.386
+     ],
+     "seconds": 85,
+     "explain": "Trên 100 linh kiện: A có 60 × 5% = 3 lỗi, B có 40 × 10% = 4 lỗi. 4 ÷ 7 = 57,1%.",
+     "wrong": [
+      {
+       "value": 40,
+       "cause": "base",
+       "reason": "Đây là tỷ trọng của B trong mọi linh kiện, chưa xét tỷ lệ lỗi."
+      },
+      {
+       "value": 66.7,
+       "cause": "base",
+       "reason": "Đã so 10% với 5% mà không xét số lượng mỗi bên."
+      },
+      {
+       "value": 10,
+       "cause": "base",
+       "reason": "Đây là tỷ lệ lỗi của B."
+      }
+     ]
+    },
+    {
+     "id": "h6",
+     "kind": "single",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "stores"
+     ],
+     "text": "You have these figures for 60 stores. You want to see whether larger stores use their space better. Which chart is best?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A bar chart of sales per square metre, from the best store to the worst",
+       "reason": "Thấy cửa hàng nào tốt, nhưng không thấy mối liên hệ với diện tích.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "A pie chart of the share that each store has in the total floor area",
+       "reason": "Không có doanh số, và 60 phần thì không đọc nổi.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "A scatter chart of floor area against sales per square metre"
+      },
+      {
+       "id": "d",
+       "text": "A scatter chart of floor area against the total sales of each store",
+       "reason": "Cửa hàng lớn thường bán nhiều hơn. Điều đó chưa cho biết dùng chỗ có tốt hơn không.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "c",
+     "seconds": 70,
+     "explain": "Câu hỏi là mối liên hệ giữa hai đại lượng: diện tích và doanh số trên mỗi mét vuông. Biểu đồ phân tán cho thấy điều đó."
+    }
+   ]
+  }
+ ]
+}

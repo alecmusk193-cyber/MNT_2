@@ -15,6 +15,7 @@ import { icon } from './icons';
 import { parseNumber } from '../engine/number';
 import { pauseView, resultView } from './result';
 import { openSettings } from './settings';
+import { openTransfer } from './transfer';
 import { play, type Cue } from './sound';
 import { hasAftermath, StepPanel } from './step';
 import { tipFor } from './tips';
@@ -135,9 +136,12 @@ export class App {
       change: () => { this.persist(); this.applySettings(); this.showTip(); },
       toggleView: this.no3d ? null : () => this.toggleView(),
       viewLabel: this.world?.kind === '3d' ? 'Chuyển sang bản 2D' : 'Chuyển sang bản 3D',
+      transfer: () => this.transfer(),
       erase: () => { Object.assign(this.save, emptySave(), { practice: undefined, active: undefined, practising: undefined, sitting: undefined, settings: this.save.settings }); this.goHome(); },
     });
   }
+
+  private transfer() { openTransfer(this.save, () => { this.applySettings(); this.goHome(); this.persist(); return this.storageOk; }); }
 
   private cue(c: Cue) { if (this.save.settings.sound) play(c); }
 
@@ -193,6 +197,7 @@ export class App {
     drill: (set) => { this.leaveMission(); this.side = 'drill'; this.drill.start(set); this.enter(); },
     profile: () => { this.side = 'profile'; this.enter(); },
     hall: () => this.openHall(),
+    transfer: () => this.transfer(),
     home: () => this.goHome(),
   };
 

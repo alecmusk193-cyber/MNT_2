@@ -219,6 +219,13 @@ details[open]>summary::before{transform:rotate(45deg)}
 .dialog::backdrop{background:rgba(18,41,43,.55)}
 .dialog[open]{display:grid;gap:14px}
 .dialog h2{margin:0}
+.dialog-wide{width:min(560px,calc(100vw - 24px))}
+.dialog textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1.5px solid var(--rule);border-radius:10px;resize:vertical;overflow-wrap:anywhere}
+.file-pick{display:grid;gap:6px;font-weight:600}
+.file-pick input{font-weight:400;max-width:100%}
+#import-preview{display:grid;gap:8px}
+#import-preview:empty,#export-note:empty{display:none}
+.import-bad{color:var(--bad);font-weight:600}.import-ok{color:var(--good);font-weight:600}
 .dialog .sizes{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .dialog legend{font-weight:600;padding:0 0 6px}
 .dialog .bin:has(:checked){background:var(--ink);color:#fff}

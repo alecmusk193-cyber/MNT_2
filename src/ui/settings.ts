@@ -1,7 +1,7 @@
 import type { Save } from '../engine/save';
 import { h } from './dom';
 
-export interface SettingsActions { change(): void; toggleView: (() => void) | null; viewLabel: string; erase(): void }
+export interface SettingsActions { change(): void; toggleView: (() => void) | null; viewLabel: string; transfer(): void; erase(): void }
 
 /** Hộp cài đặt. Mọi thay đổi có tác dụng ngay, không cần nút lưu. */
 export function openSettings(save: Save, o: SettingsActions) {
@@ -20,6 +20,7 @@ export function openSettings(save: Save, o: SettingsActions) {
     check('Hiện mẹo', 'Mỗi kiểu bước có một mẹo ngắn ở lần đầu.', !s.tipsOff, (v) => { s.tipsOff = !v; if (v) s.tips = []; }, 'set-tips'),
     h('p', { class: 'fine keys' }, 'Phím tắt trên máy tính: 1 đến 9 để chọn, Enter để chốt.'),
     o.toggleView && h('button', { type: 'button', class: 'ghost', onclick: () => { box.close(); o.toggleView!(); } }, o.viewLabel),
+    h('button', { type: 'button', class: 'ghost', id: 'transfer', onclick: () => { box.close(); o.transfer(); } }, 'Chuyển tiến trình sang máy khác'),
     erase,
     h('button', { type: 'button', class: 'primary', id: 'settings-close', onclick: () => box.close() }, 'Xong'));
   box.addEventListener('close', () => box.remove());

@@ -13,6 +13,7 @@ export interface HomeActions {
   drill(set: string): void;
   profile(): void;
   hall(): void;
+  transfer(): void;
   home(): void;
 }
 
@@ -44,7 +45,9 @@ export function homeView(save: Save, asking: string | null, o: HomeActions): Nod
     h('section', { class: 'band' }, h('h2', {}, 'Hồ sơ kỹ năng'),
       h('p', {}, known ? summary(known) : 'Chơi xong một nhiệm vụ để biết mình mạnh và yếu ở đâu.'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': 'profile', onclick: () => o.profile() }, 'Xem hồ sơ'))),
-    h('p', { class: 'fine' }, 'Cửa hàng, nhân vật và số liệu đều là hư cấu. Bài làm chỉ lưu trong trình duyệt này.'),
+    h('section', { class: 'band', id: 'carry' }, h('h2', {}, 'Học trên nhiều máy'), h('p', {}, 'Tiến trình chỉ lưu trong trình duyệt này. Muốn học tiếp ở máy khác thì chuyển sang bằng tệp hoặc mã.'),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': 'transfer', onclick: () => o.transfer() }, 'Chuyển tiến trình sang máy khác'))),
+    h('p', { class: 'fine' }, 'Cửa hàng, nhân vật và số liệu đều là hư cấu.'),
   ];
 }
 

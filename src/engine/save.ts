@@ -55,7 +55,7 @@ export interface Save {
 
 const KEY = 'mnt2.save.v2';
 const OLD_KEY = 'mnt2.save.v1';
-const HISTORY_MAX = 40;
+export const HISTORY_MAX = 300;
 
 export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false }, sittings: {}, examHistory: [] });
 export const newRun = (seed = Math.floor(Math.random() * 2 ** 31)): Run => ({ seed, index: 0, answers: {}, committed: false, done: false, seconds: 0 });

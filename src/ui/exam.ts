@@ -5,7 +5,7 @@ import {
   type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type ExamSection, type Exhibit, type Mark, type Sitting, type WriteQ,
 } from '../engine/exam';
 import { parseLocal } from '../engine/number';
-import type { Save } from '../engine/save';
+import { HISTORY_MAX, type Save } from '../engine/save';
 import { newSite, siteReady, siteStage, siteSteps } from '../engine/site';
 import { blankIn, isStudy, stateOf, STAGES, toStage, type Stage, type StudySection } from '../engine/study';
 import { answerInputs, answerText, calculatorBox, exhibit, figureSets, keyText, nameOf, numbers, spell, strings } from './answer';
@@ -17,7 +17,6 @@ import { siteNeed, siteSolution, siteStep } from './site';
 import type { Cue } from './sound';
 import { studyPage, studyReview } from './study';
 
-const HISTORY_MAX = 60;
 const clock = (ms: number) => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 const points = (n: number) => (Math.round(n * 100) / 100).toLocaleString('vi-VN');
 const MARKS: Record<Mark, string> = { right: 'Đúng', part: 'Đúng một phần', wrong: 'Sai', blank: 'Bỏ qua', self: 'Tự chấm' };

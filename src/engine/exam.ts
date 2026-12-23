@@ -8,7 +8,7 @@ export type Shape = 'circle' | 'square' | 'triangle' | 'diamond' | 'arrow';
 export interface FigureCell { shape: Shape; fill: 'solid' | 'empty' | 'half'; turn?: number; size?: 1 | 2 }
 export interface Figure { cells: (FigureCell | null)[][] }
 export interface ChartData { kind: 'bar' | 'stacked' | 'line'; x: string[]; series: { name: string; values: number[] }[]; unit: string }
-export interface Exhibit { id: string; title: string; /** Tên ngắn trên nút chuyển dữ liệu. */ short?: string; text?: string[]; table?: { columns: string[]; rows: (string | number)[][] }; chart?: ChartData; /** null là ô cần tìm. */ figures?: (Figure | null)[]; note?: string }
+export interface Exhibit { id: string; title: string; /** Tên ngắn trên nút chuyển dữ liệu. */ short?: string; text?: string[]; table?: { columns: string[]; rows: (string | number)[][] }; chart?: ChartData; /** null là ô cần tìm. */ figures?: (Figure | null)[]; /** Số hình mỗi hàng; bỏ trống thì xếp một hàng. */ perRow?: number; note?: string }
 
 interface Base {
   id: string; text: string; explain: string;

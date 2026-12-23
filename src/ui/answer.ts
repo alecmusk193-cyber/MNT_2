@@ -187,7 +187,7 @@ export function exhibit(e: Exam, x: Exhibit, swap?: (row: number, column: number
     x.table && h('div', { class: 'table-wrap', tabindex: '0', role: 'group', 'aria-label': x.title }, h('table', { class: 'data' }, h('thead', {}, h('tr', {}, x.table.columns.map((c) => h('th', { scope: 'col' }, c)))),
       h('tbody', {}, x.table.rows.map((r, n) => h('tr', {}, r.map((c, i) => h(i ? 'td' : 'th', i ? {} : { scope: 'row' }, swap?.(n, i, cell(c)) ?? cell(c)))))))),
     x.chart && chart(x.chart, x.title, nf),
-    x.figures && h('div', { class: `figs${x.figures.length === 1 ? ' figs-one' : ''}`, style: `--n:${x.figures.length}` }, x.figures.map((f, i) => figure(f, `Hình ${i + 1}`))),
+    x.figures && h('div', { class: `figs${x.figures.length === 1 ? ' figs-one' : ''}${x.perRow ? ' figs-rows' : ''}`, style: `--n:${x.perRow ?? x.figures.length}` }, x.figures.map((f, i) => figure(f, `Hình ${i + 1}`))),
     x.note && h('p', { class: 'fine' }, x.note));
 }
 

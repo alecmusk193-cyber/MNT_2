@@ -556,6 +556,7 @@ small .is-focus{background:#ffeebd;color:var(--ink);font-weight:600}
   .stages li,.stages button{padding:0 8px}
   .stages ol{gap:2px}
   .figs-one{grid-template-columns:150px}
+  .figs-rows{grid-template-columns:repeat(var(--n,1),58px)}
   .exam-nav{scrollbar-width:none}
   [data-screen=exam] .cta{gap:8px}
   [data-screen=exam] .cta-need{flex:1 0 100%;order:-1}

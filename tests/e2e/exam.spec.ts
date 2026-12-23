@@ -257,7 +257,7 @@ test.describe('390x844', () => {
           });
           // Câu mở đầu case có lời giới thiệu dài và không có bảng, nên phải cuộn để đọc.
           if (q.exhibits || !q.say) expect.soft(gap, q.id).toBeGreaterThanOrEqual(0);
-          if (await page.locator('.figs:not(.figs-one)').count()) expect.soft(await page.locator('.figs .fig').evaluateAll((l) => new Set(l.map((x) => Math.round(x.getBoundingClientRect().top))).size), q.id).toBe(1);
+          if (await page.locator('.figs:not(.figs-one)').count()) expect.soft(await page.locator('.figs .fig').evaluateAll((l) => new Set(l.map((x) => Math.round(x.getBoundingClientRect().top))).size), q.id).toBe(await page.locator('.figs-rows').count() ? 2 : 1);
           if (await page.locator('.data-tabs').count()) expect.soft(await page.locator('.data-tabs').evaluate((el) => el.scrollWidth <= el.clientWidth && [...el.children].every((b) => b.scrollWidth <= b.clientWidth)), q.id).toBe(true);
           await fill(page, e, q);
           await page.click('#go');

@@ -70,6 +70,9 @@ export const EXAM_ICON: Record<string, string> = {
   'lam-quen': 'start', 'mt-tong-hop': 'survey', 'solve-dam-lay': 'plant', 'solve-dao': 'drop', 'solve-lab': 'staff', 'casey-kho-lanh': 'service', 'bain-testgorilla': 'kpi',
 };
 
+/** Câu ghép hình: hai hình đầu cho ra hình thứ ba, nên mỗi phép ghép nằm trên một hàng. */
+export const FIGURES_PER_ROW: Record<string, number> = { 'mt-tong-hop-kho.f3': 3 };
+
 /** Tên ngắn trên nút chuyển, cho những câu dùng nhiều bảng cùng lúc. */
 export const EXHIBIT_SHORT: Record<string, string> = {
   'lam-quen.doanh-so': 'Doanh số', 'lam-quen.chi-phi': 'Chi phí',

@@ -225,7 +225,13 @@ export class App {
     this.absorb();
     this.write();
   }
-  private write() { this.storageOk = writeSave(this.save); this.written = readRaw(); }
+  private write() { this.storageOk = writeSave(this.save); this.written = readRaw(); this.warnStorage(); }
+  /** Hiện hoặc gỡ cảnh báo ngay khi trình duyệt từ chối lưu, không đợi màn hình vẽ lại. */
+  private warnStorage() {
+    const shown = this.panel.querySelector('#no-storage');
+    if (this.storageOk) shown?.remove();
+    else if (!shown) this.panel.prepend(h('p', { class: 'warn', id: 'no-storage', role: 'alert' }, 'Trình duyệt đang chặn lưu dữ liệu. Bạn vẫn chơi được, nhưng tải lại trang sẽ mất bài.'));
+  }
   /** Bản mà thẻ này đọc hoặc ghi lần cuối. Khác với bản trong trình duyệt nghĩa là một thẻ khác vừa ghi. */
   private written: string | null = null;
   /** Gộp bài mà thẻ khác vừa lưu, để hai thẻ không xoá bài của nhau. */
@@ -424,7 +430,7 @@ export class App {
     this.crumb.textContent = exam ? exam.title : screen === 'hall' ? 'Phòng thi' : m ? `${m.title}${this.save.practising ? ' (đang luyện)' : ''}` : screen === 'drill' ? 'Luyện nhanh' : screen === 'profile' ? 'Hồ sơ kỹ năng' : '';
     this.panel.replaceChildren(...(exam ? this.exams.view() : screen === 'hall' ? this.exams.hall() : m && r ? (pause ? this.paused(m, r) : step ? this.step.view(m, r, step) : this.done(m, r))
       : screen === 'drill' ? this.drill.view() : screen === 'profile' ? profileView(this.save, this.actions) : homeView(this.save, this.askingRestart, { ...this.actions, cloud: this.cloudLink })));
-    if (!this.storageOk) this.panel.prepend(h('p', { class: 'warn' }, 'Trình duyệt đang chặn lưu dữ liệu. Bạn vẫn chơi được, nhưng tải lại trang sẽ mất bài.'));
+    this.warnStorage();
     this.showTip();
     this.syncWorld();
     if (toTop) {

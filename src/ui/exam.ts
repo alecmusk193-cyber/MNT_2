@@ -100,10 +100,11 @@ export class ExamPanel {
     panel.style.setProperty('--data-max', `${Math.max(160, panel.clientHeight - head.offsetHeight - panel.querySelector<HTMLElement>('.cta')!.offsetHeight - need - 34)}px`);
   }
 
-  private tick() {
+  /** Trả về true khi hết giờ và đề vừa tự sang câu hoặc phần khác. */
+  private tick(): boolean {
     const t = Date.now(), ms = Math.max(0, t - this.last);
     this.last = t;
-    if (!this.running) return;
+    if (!this.running) return false;
     const e = this.exam!, s = this.now, section = s.section;
     if (advance(e, s, ms)) {
       this.o.cue('twist');
@@ -112,10 +113,11 @@ export class ExamPanel {
       stampChanges(this.save, null);
       this.moved();
       this.alert.textContent = s.section !== section || this.now.phase === 'done' ? 'Hết giờ phần này. Bài đã được nộp.' : 'Hết giờ câu vừa rồi.';
-      return;
+      return true;
     }
     if ((this.sinceSave += ms) > 4000) { this.sinceSave = 0; this.o.persist(); }
     this.showTime();
+    return false;
   }
 
   private showTime() {
@@ -138,8 +140,8 @@ export class ExamPanel {
   }
 
   private act(f: (e: Exam, s: Sitting) => void) {
-    this.tick();
-    if (!this.running) return;
+    // Vừa hết giờ đúng lúc bấm thì đã sang câu khác, nên lần bấm đó không còn tính.
+    if (this.tick() || !this.running) return;
     f(this.exam!, this.now);
     this.finishIfDone();
     this.moved();

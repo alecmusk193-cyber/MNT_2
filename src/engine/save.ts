@@ -67,6 +67,7 @@ export interface Save {
 
 const KEY = 'mnt2.save.v2';
 const OLD_KEY = 'mnt2.save.v1';
+const BROKEN_KEY = 'mnt2.save.hong';
 export const HISTORY_MAX = 300;
 
 export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false }, sittings: {}, examHistory: [], stamps: {}, dropped: {}, shelf: {}, wiped: 0, wipedBy: '', wipedHere: 0 });
@@ -171,8 +172,19 @@ export function parseSave(raw: string | null, missions: Mission[], exams: Exam[]
   return save;
 }
 
+/** Bản lưu hỏng tới mức không đọc được chút nào. */
+export function isBroken(raw: string | null): boolean {
+  if (raw === null) return false;
+  try { const d: unknown = JSON.parse(raw); return !isObj(d) || (d.version !== 1 && d.version !== 2); } catch { return true; }
+}
+
 export function loadSave(missions: Mission[], exams: Exam[]): Save {
-  try { return parseSave(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY), missions, exams); } catch { return emptySave(); }
+  try {
+    const raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY);
+    // Game sẽ ghi đè ngay sau đây, nên cất bản hỏng sang chỗ khác để còn cứu được.
+    if (isBroken(raw)) try { localStorage.setItem(BROKEN_KEY, raw!); } catch { /* Hết chỗ thì vẫn phải mở được game. */ }
+    return parseSave(raw, missions, exams);
+  } catch { return emptySave(); }
 }
 
 /** Từng bài có thể đang làm, theo khoá dùng trong stamps. */

@@ -79,3 +79,19 @@ test('luyện nhanh hiểu dấu chấm hàng nghìn', async ({ browser }) => {
   await page.click('#go');
   await expect.poll(async () => (await stored(page)).drills[math.id].right).toBe(before + 1);
 });
+
+test('bản lưu hỏng được cất riêng, và hết chỗ lưu giữa bài thì báo ngay', async ({ page }) => {
+  await page.addInitScript(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('mnt2.save.v2', '{"version":2,"runs":'); } });
+  await openHome(page, '2d');
+  expect(await page.evaluate(() => localStorage.getItem('mnt2.save.hong'))).toBe('{"version":2,"runs":');
+  await page.click('[data-key=hall]');
+  await page.click('[data-key="exam-lam-quen"]');
+  await page.click('#go');
+  await expect(page.locator('#no-storage')).toHaveCount(0);
+  await page.evaluate(() => { const p = Storage.prototype as Storage & { real?: Storage['setItem'] }; p.real = p.setItem; p.setItem = () => { throw new Error('full'); }; });
+  await page.locator('.option').first().click();
+  await expect(page.locator('#no-storage')).toBeVisible();
+  await page.evaluate(() => { const p = Storage.prototype as Storage & { real?: Storage['setItem'] }; p.setItem = p.real!; });
+  await page.locator('.option').nth(1).click();
+  await expect(page.locator('#no-storage')).toHaveCount(0);
+});

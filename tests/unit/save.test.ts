@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MISSIONS } from '../../src/content';
 import { scoreMission } from '../../src/engine/engine';
-import { addAttempt, attemptOf, emptySave, newRun, parseSave } from '../../src/engine/save';
+import { addAttempt, attemptOf, emptySave, isBroken, newRun, parseSave } from '../../src/engine/save';
 import { MT_BEST } from '../paths';
 
 const MT = MISSIONS[0];
@@ -36,4 +36,9 @@ describe('bản lưu', () => {
     expect(s.history).toHaveLength(1);
     expect(s.history[0].total).toBe(scoreMission(MT, MT_BEST).total);
   });
+});
+
+it('nhận ra bản lưu hỏng hẳn, không nhầm với bản cũ hoặc máy chưa có bài', () => {
+  for (const raw of ['{"version":2,"runs":', 'null', '[]', '{"version":9}']) expect(isBroken(raw)).toBe(true);
+  for (const raw of [null, '{"version":1}', JSON.stringify(emptySave())]) expect(isBroken(raw)).toBe(false);
 });

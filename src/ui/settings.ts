@@ -1,7 +1,7 @@
 import type { Save } from '../engine/save';
 import { h } from './dom';
 
-export interface SettingsActions { change(): void; toggleView: (() => void) | null; viewLabel: string; transfer(): void; erase(): void }
+export interface SettingsActions { change(): void; toggleView: (() => void) | null; viewLabel: string; transfer(): void; erase(): void; synced: boolean }
 
 /** Hộp cài đặt. Mọi thay đổi có tác dụng ngay, không cần nút lưu. */
 export function openSettings(save: Save, o: SettingsActions) {
@@ -10,7 +10,8 @@ export function openSettings(save: Save, o: SettingsActions) {
   const check = (label: string, note: string, on: boolean, set: (v: boolean) => void, id: string) => h('label', { class: 'switch' },
     h('input', { type: 'checkbox', checked: on, id, onchange: (e: Event) => { set((e.target as HTMLInputElement).checked); o.change(); } }), h('span', {}, label, h('small', {}, note)));
   let sure = false;
-  const erase = h('button', { type: 'button', class: 'ghost danger', id: 'erase', onclick: () => { if (sure) { box.close(); o.erase(); } else { sure = true; erase.textContent = 'Bấm lần nữa để xoá hết, không lấy lại được'; } } }, 'Xoá toàn bộ bài làm');
+  const warn = o.synced ? 'Bấm lần nữa để xoá cả trên máy này lẫn trong tài khoản. Máy khác còn bản của nó và sẽ gửi lên lại' : 'Bấm lần nữa để xoá hết, không lấy lại được';
+  const erase = h('button', { type: 'button', class: 'ghost danger', id: 'erase', onclick: () => { if (sure) { box.close(); o.erase(); } else { sure = true; erase.textContent = warn; } } }, 'Xoá toàn bộ bài làm');
   const box = h('dialog', { class: 'dialog', 'aria-labelledby': 'settings-title' },
     h('h2', { id: 'settings-title' }, 'Cài đặt'),
     h('fieldset', { class: 'sizes' }, h('legend', {}, 'Cỡ chữ'), (['Vừa', 'Lớn', 'Rất lớn'] as const).map((t, i) => h('label', { class: 'bin' },

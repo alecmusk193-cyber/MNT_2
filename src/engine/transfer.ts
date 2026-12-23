@@ -1,7 +1,7 @@
 // Mang tiến trình sang máy khác: đóng gói bản lưu thành chữ, đọc lại, và gộp vào bản lưu đang có.
 
 import type { Exam, Sitting } from './exam';
-import { emptySave, HISTORY_MAX, parseSave, type Run, type Save } from './save';
+import { emptySave, HISTORY_MAX, parseSave, settle, type Run, type Save } from './save';
 import type { Mission } from './types';
 
 const APP = 'mnt2-tien-trinh';
@@ -25,8 +25,8 @@ export async function packCode(save: Save, at: number): Promise<string> {
   return PACKED + toText(new Uint8Array(await through(bytes, new CompressionStream('gzip')).arrayBuffer()));
 }
 
-export type Unpacked = { ok: true; save: Save; at: number; /** Số mục mà bản game này không đọc được. */ skipped: number } | { ok: false; why: string };
-const no = (why: string): Unpacked => ({ ok: false, why });
+export type Unpacked = { ok: true; save: Save; at: number; /** Số mục mà bản game này không đọc được. */ skipped: number } | { ok: false; why: string; /** Đọc được nhưng chưa có tiến trình nào. */ blank?: boolean };
+const no = (why: string, blank?: boolean): Unpacked => ({ ok: false, why, blank });
 const sizeOf = (x: unknown) => (Array.isArray(x) ? x.length : isObj(x) ? Object.keys(x).length : 0);
 
 /** Đọc tệp hoặc mã. Không đụng tới bản lưu đang có. */
@@ -49,7 +49,7 @@ export async function unpack(text: string, missions: Mission[], exams: Exam[]): 
   if (d.format !== 1 || d.save.version !== 2) return no('Tệp này đến từ bản game khác. Hãy tải lại trang ở cả hai máy rồi xuất lại.');
   const save = parseSave(JSON.stringify(d.save), missions, exams), raw = d.save;
   const skipped = (['runs', 'history', 'drills', 'sittings', 'examHistory'] as const).reduce((n, k) => n + Math.max(0, sizeOf(raw[k]) - sizeOf(save[k])), 0);
-  if (isBlank(save)) return no(skipped ? 'Tệp này bị hỏng nên không đọc được tiến trình nào.' : 'Tệp này chưa có tiến trình nào.');
+  if (isBlank(save)) return skipped ? no('Tệp này bị hỏng nên không đọc được tiến trình nào.') : no('Tệp này chưa có tiến trình nào.', true);
   return { ok: true, save, at: typeof d.at === 'number' && Number.isFinite(d.at) ? d.at : 0, skipped };
 }
 
@@ -80,19 +80,30 @@ export function mergeSaves(mine: Save, from: Save): Merged {
   let clashes = 0;
   for (const [id, v] of Object.entries(other.best)) if (v > (save.best[id] ?? -1)) { save.best[id] = v; added.best++; }
 
-  // Bài đang dở của máy này không bị bài đã xong thay. Hai bài cùng dở thì giữ bài đi xa hơn.
-  const take = (going: [boolean, boolean], done: [number, number], far: [number, number], put: () => void) => {
+  // Cùng một lượt làm thì bản sửa sau thắng. Khác lượt thì bài đang dở của máy này không bị bài đã xong thay,
+  // còn lại vẫn là bản sửa sau thắng. Bản lưu cũ chưa có giờ sửa thì xem bên nào làm được nhiều hơn.
+  const take = (key: string, going: [boolean, boolean], done: [number, number], far: [number, number], same: boolean, change: () => void) => {
+    const at = [mine.stamps[key] ?? 0, from.stamps[key] ?? 0], put = () => { change(); if (at[1]) save.stamps[key] = at[1]; else delete save.stamps[key]; };
+    if (at[0] && at[1]) {
+      // Bài mới mở ra mà chưa trả lời gì thì coi như chưa có, để không che mất bài đang dở ở máy kia.
+      if (!going[1] && !done[1]) return;
+      if ((going[0] || done[0]) && (at[1] <= at[0] || (!same && going[0] && !going[1]))) return;
+      if (going[0] && going[1]) clashes++;
+      put();
+      if (going[1]) added.going++; else added.reviews++;
+      return;
+    }
     if (going[0] && going[1]) { if (far[0] !== far[1]) clashes++; if (far[1] > far[0]) { put(); added.going++; } } else if (going[1]) { put(); added.going++; } else if (!going[0] && done[1] > done[0]) { put(); added.reviews++; }
   };
   const size = (x?: { answers: object }) => (x ? Object.keys(x.answers).length : 0);
   const last = (list: { at: number }[]) => (list.length ? Math.max(...list.map((x) => x.at)) + 2 : 1);
   for (const [id, r] of Object.entries(other.runs)) {
     const own = save.runs[id], when = (s: Save, x?: Run) => (x?.done ? last(s.history.filter((h) => h.mission === id)) : 0);
-    take([runGoing(own), runGoing(r)], [when(mine, own), when(from, r)], [size(own), size(r)], () => { save.runs[id] = r; });
+    take(`run:${id}`, [runGoing(own), runGoing(r)], [when(mine, own), when(from, r)], [size(own), size(r)], own?.seed === r.seed, () => { save.runs[id] = r; });
   }
   for (const [id, s] of Object.entries(other.sittings)) {
     const own = save.sittings[id], when = (x: Save, y?: Sitting) => (y?.phase === 'done' ? last(x.examHistory.filter((h) => h.exam === id)) : 0);
-    take([sitGoing(own), sitGoing(s)], [when(mine, own), when(from, s)], [size(own), size(s)], () => { save.sittings[id] = s; });
+    take(`sit:${id}`, [sitGoing(own), sitGoing(s)], [when(mine, own), when(from, s)], [size(own), size(s)], own?.seed === s.seed, () => { save.sittings[id] = s; });
   }
   // Số lần luyện nhanh không ghi từng lượt, nên giữ bên luyện nhiều hơn thay vì cộng trùng.
   for (const [id, d] of Object.entries(other.drills)) if (d.seen > (save.drills[id]?.seen ?? 0)) { save.drills[id] = d; added.drills++; }
@@ -106,4 +117,4 @@ export function mergeSaves(mine: Save, from: Save): Merged {
 }
 
 /** Đặt nội dung mới vào đúng đối tượng mà giao diện đang giữ. */
-export const replaceSave = (target: Save, next: Save) => Object.assign(target, emptySave(), { practice: undefined, active: undefined, practising: undefined, sitting: undefined }, next);
+export const replaceSave = (target: Save, next: Save) => { Object.assign(target, emptySave(), { practice: undefined, active: undefined, practising: undefined, sitting: undefined }, next); settle(target); };

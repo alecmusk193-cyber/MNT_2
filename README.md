@@ -69,3 +69,7 @@ Muốn sửa lời thoại hoặc điểm, chỉ cần sửa JSON rồi chạy `
 `docs/` chứa bản đã đóng gói cho GitHub Pages. Sau khi sửa game, chạy `npm run pages` rồi commit.
 
 Icon để thêm game vào màn hình chính nằm trong `art/icon`. Đổi icon bằng `npm run icon -- 3` (số là tên hình), rồi chạy `npm run pages`. Game không lưu bản ngoại tuyến, nên mở lại là có bản mới.
+
+## Đồng bộ giữa các máy
+
+Phần này chỉ hiện khi `src/cloud/config.ts` có cấu hình web của Firebase (thông tin công khai, không phải khoá bí mật). Quy tắc bảo mật nằm ở `firestore.rules`. Thử với bộ giả lập trên máy: `npm run e2e:cloud`, cần Java và `firebase-tools`.

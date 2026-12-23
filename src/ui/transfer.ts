@@ -1,12 +1,13 @@
 import { MISSIONS, SITTABLE } from '../content';
 import type { Save } from '../engine/save';
 import { mergeSaves, packCode, packFile, replaceSave, unpack } from '../engine/transfer';
+import { cloudBox, type CloudLink } from './cloud';
 import { h } from './dom';
 
 const when = (at: number) => new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(at);
 
 /** Xuất tiến trình ở máy này, hoặc gộp tiến trình của máy khác vào. "done" chạy sau khi đã gộp; trả về false khi trình duyệt không cho lưu. */
-export function openTransfer(save: Save, done: () => boolean) {
+export function openTransfer(save: Save, cloud: CloudLink | undefined, done: () => boolean) {
   const told = h('p', { class: 'fine', role: 'status', id: 'export-note' });
   const code = h('textarea', { id: 'export-code', rows: 3, readonly: true, hidden: true, 'aria-label': 'Mã tiến trình', onfocus: () => code.select() });
   const download = () => {
@@ -42,7 +43,7 @@ export function openTransfer(save: Save, done: () => boolean) {
     ].filter((x): x is string => !!x);
     preview.replaceChildren(...[
       h('p', {}, h('b', {}, `${from}Sẽ thêm vào máy này:`)), h('ul', {}, list.map((t) => h('li', {}, t))), skipped,
-      clashes > 0 && h('p', { class: 'fine' }, `${clashes} bài đang làm dở ở cả hai máy: giữ bản đã trả lời nhiều câu hơn.`),
+      clashes > 0 && h('p', { class: 'fine' }, `${clashes} bài đang làm dở ở cả hai máy: giữ bản mới hơn.`),
       h('p', { class: 'fine' }, 'Kết quả đang có trên máy này không bị xoá.'),
       h('button', { type: 'button', class: 'primary', id: 'import-apply', onclick: () => {
         // Gộp với bản lưu tại lúc bấm, vì đồng hồ có thể vừa ghi thêm.
@@ -63,7 +64,8 @@ export function openTransfer(save: Save, done: () => boolean) {
 
   const box = h('dialog', { class: 'dialog dialog-wide', 'aria-labelledby': 'transfer-title' },
     h('h2', { id: 'transfer-title' }, 'Chuyển tiến trình sang máy khác'),
-    h('p', {}, 'Tiến trình chỉ lưu trong trình duyệt này. Máy khác hoặc trình duyệt khác không tự thấy, và xoá dữ liệu trình duyệt thì mất.'),
+    cloud ? cloudBox(cloud) : h('p', {}, 'Tiến trình chỉ lưu trong trình duyệt này. Máy khác hoặc trình duyệt khác không tự thấy, và xoá dữ liệu trình duyệt thì mất.'),
+    cloud && h('p', {}, 'Không muốn đăng nhập thì chuyển bằng tệp hoặc mã:'),
     h('p', { class: 'fine' }, 'Trên iPhone, game mở từ màn hình chính có chỗ lưu riêng, tách khỏi Safari. Nếu đã chơi trong Safari thì chép mã ở đó, rồi dán vào game ở màn hình chính.'),
     h('section', { class: 'band' }, h('h3', {}, '1. Ở máy đang có tiến trình'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', id: 'export-file', onclick: download }, 'Tải tệp'), h('button', { type: 'button', class: 'ghost', id: 'export-copy', onclick: () => void copy() }, 'Chép mã')), code, told),

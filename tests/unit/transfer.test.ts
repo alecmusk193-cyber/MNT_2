@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EXAMS, MISSIONS, SITTABLE } from '../../src/content';
 import { examAttempt, newSitting, submitSection } from '../../src/engine/exam';
-import { addAttempt, attemptOf, emptySave, newRun, type Save } from '../../src/engine/save';
+import { addAttempt, attemptOf, emptySave, newRun, settle, stampChanges, type Save } from '../../src/engine/save';
 import { mergeSaves, packCode, packFile, replaceSave, unpack } from '../../src/engine/transfer';
 import { MT_BEST } from '../paths';
 import { perfect } from '../perfect';
@@ -69,6 +69,31 @@ describe('chuyển tiến trình', () => {
     expect(mergeSaves(mine, from)).toMatchObject({ clashes: 1, save: { runs: { [MT.id]: { index: 4 } } } });
     mine.runs[MT.id] = run(5);
     expect(mergeSaves(mine, from)).toMatchObject({ clashes: 1, save: { runs: { [MT.id]: { index: 5 } } } });
+  });
+
+  it('có giờ sửa thì bản sau thắng: xong ở máy kia, hay đã làm lại từ đầu ở máy này', () => {
+    const key = `run:${MT.id}`, half = { ...newRun(7), index: 2, answers: Object.fromEntries(Object.entries(MT_BEST).slice(0, 2)) }, full = { ...half, index: MT.steps.length - 1, answers: MT_BEST, done: true };
+    const at = (run: typeof half, t: number): Save => ({ ...emptySave(), runs: { [MT.id]: run }, stamps: { [key]: t } });
+    expect(mergeSaves(at(half, 10), at(full, 20)).save.runs[MT.id]).toEqual(full);
+    expect(mergeSaves(at(full, 20), at(half, 10)).nothing).toBe(true);
+    const again = { ...half, seed: 8, index: 1, answers: Object.fromEntries(Object.entries(MT_BEST).slice(0, 1)) };
+    expect(mergeSaves(at(again, 30), at(half, 10)).save.runs[MT.id]).toEqual(again);
+    // Mới mở mà chưa trả lời thì không che bài đang dở, dù mở sau.
+    expect(mergeSaves(at(newRun(8) as typeof half, 30), at(half, 10)).save.runs[MT.id]).toEqual(half);
+    // Một lượt khác đang dở ở máy này không bị lượt đã xong của máy kia xoá mất.
+    expect(mergeSaves(at({ ...half, seed: 9 }, 5), at(full, 20)).save.runs[MT.id].seed).toBe(9);
+    // Gộp hai chiều cho cùng kết quả.
+    expect(mergeSaves(at(half, 10), at(full, 20)).save.runs).toEqual(mergeSaves(at(full, 20), at(half, 10)).save.runs);
+  });
+
+  it('chỉ đóng dấu giờ cho bài vừa đổi', () => {
+    const s = played(1000);
+    settle(s);
+    stampChanges(s, 50);
+    expect(s.stamps).toEqual({});
+    s.runs[MT.id].seconds++;
+    stampChanges(s, 60);
+    expect(s.stamps).toEqual({ [`run:${MT.id}`]: 60 });
   });
 
   it('thay nội dung mà giữ nguyên đối tượng giao diện đang dùng', () => {

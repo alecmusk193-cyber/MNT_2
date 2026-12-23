@@ -1,0 +1,102 @@
+// Tự đồng bộ: gộp bản trên máy với bản trên đám mây. Chỗ lưu thật nằm sau Cloud, nên phần này thử được mà không cần mạng.
+
+import type { Exam } from './exam';
+import type { Save } from './save';
+import { mergeSaves, packCode, unpack } from './transfer';
+import type { Mission } from './types';
+
+export interface Cloud {
+  /** Gọi lại mỗi khi đăng nhập hoặc đăng xuất. */
+  watch(on: (name: string | null) => void): void;
+  signIn(): Promise<void>;
+  signOut(): Promise<void>;
+  /** Đọc rồi ghi trong một giao dịch, để hai máy ghi cùng lúc không đè nhau. Trả về null thì không ghi. */
+  update(change: (code: string | null) => Promise<string | null>): Promise<void>;
+}
+export type SyncState = { user: string | null; phase: 'off' | 'busy' | 'ok' | 'offline' | 'error'; at: number; why?: string };
+
+/** Lượt luyện từ giữa màn và chỗ đang mở chỉ thuộc về từng máy, nên không gửi đi. */
+const shared = (s: Save): Save => ({ ...structuredClone(s), practice: undefined, practising: undefined, active: undefined, sitting: undefined });
+const content = (s: Save) => JSON.stringify([s.runs, s.best, s.history, s.drills, s.sittings, s.examHistory]);
+
+export class Sync {
+  state: SyncState = { user: null, phase: 'off', at: 0 };
+  private sent = '';
+  private running: Promise<void> | null = null;
+  private again = false;
+  /** Đã thấy bài mới của máy khác nhưng chưa nhận được vì đang làm dở. */
+  private owed = false;
+
+  constructor(private cloud: Cloud, private o: { save: () => Save; missions: Mission[]; exams: Exam[]; /** Nhận bản đã gộp thêm từ máy khác. Trả về false khi đang làm dở, lần sau sẽ thử lại. */ receive(from: Save): boolean; changed(): void; now(): number }) {
+    cloud.watch((user) => { this.sent = ''; this.owed = false; this.set({ user, phase: user ? 'busy' : 'off', at: 0 }); if (user) void this.run(); });
+  }
+
+  private set(s: SyncState) { this.state = s; this.o.changed(); }
+
+  /** Có gì mới trên máy này mà chưa gửi. */
+  get waiting() { return !!this.state.user && (this.owed || content(this.o.save()) !== this.sent); }
+
+  async signIn() { try { await this.cloud.signIn(); } catch (e) { this.set({ ...this.state, phase: 'error', why: reason(e) }); } }
+  signOut() { return this.cloud.signOut(); }
+
+  /** Lấy bản trên đám mây, gộp hai chiều. Đang chạy mà gọi thêm thì chạy lại một lần sau đó. */
+  run(): Promise<void> {
+    if (!this.state.user) return Promise.resolve();
+    if (this.running) { this.again = true; return this.running; }
+    this.running = (async () => { do { this.again = false; await this.once(); } while (this.again && this.state.user); })().finally(() => { this.running = null; });
+    return this.running;
+  }
+
+  private async once() {
+    const user = this.state.user;
+    this.set({ ...this.state, phase: 'busy' });
+    try {
+      let got: Save | null = null, mine = shared(this.o.save());
+      await this.cloud.update(async (code) => {
+        // Giao dịch có thể chạy lại, nên lần nào cũng tính từ đầu.
+        got = null;
+        mine = shared(this.o.save());
+        if (code === null) return packCode(mine, this.o.now());
+        const r = await unpack(code, this.o.missions, this.o.exams);
+        // Bản trên đám mây không đọc được thì để nguyên, tránh một bản game cũ đè mất dữ liệu mới.
+        if (!r.ok) { if (r.blank) return packCode(mine, this.o.now()); throw new Error('unreadable'); }
+        if (r.skipped) throw new Error('unreadable');
+        got = r.save;
+        const all = mergeSaves(r.save, mine).save;
+        return content(all) === content(r.save) ? null : packCode(all, this.o.now());
+      });
+      if (this.state.user !== user) return;
+      this.sent = content(mine);
+      this.owed = false;
+      if (got && !mergeSaves(this.o.save(), got).nothing) {
+        // Bài đổi trong lúc chờ mạng thì chưa được gửi, nên không ghi nhận là đã gửi.
+        const same = content(this.o.save()) === this.sent;
+        if (!this.o.receive(got)) this.owed = true; else if (same) this.sent = content(this.o.save());
+      }
+      this.set({ user, phase: 'ok', at: this.o.now() });
+    } catch (e) { if (this.state.user === user) this.set({ ...this.state, phase: isOffline(e) ? 'offline' : 'error', why: reason(e) }); }
+  }
+
+  /** Người chơi xoá hết bài làm: xoá cả bản trên đám mây, nếu không lần sau nó lại quay về. */
+  async erase(): Promise<boolean> {
+    if (!this.state.user) return true;
+    await this.running;
+    this.owed = false;
+    try { await this.cloud.update(() => packCode(shared(this.o.save()), this.o.now())); this.sent = content(this.o.save()); return true; } catch (e) { this.set({ ...this.state, phase: 'error', why: reason(e) }); return false; }
+  }
+}
+
+const codeOf = (e: unknown) => (typeof e === 'object' && e !== null && 'code' in e ? String(e.code) : e instanceof Error ? e.message : '');
+const isOffline = (e: unknown) => globalThis.navigator?.onLine === false || /unavailable|network|offline|Failed to fetch/i.test(codeOf(e));
+function reason(e: unknown): string {
+  const c = codeOf(e);
+  if (/popup-closed|cancelled-popup/.test(c)) return 'Bạn đã đóng cửa sổ đăng nhập.';
+  if (/popup-blocked/.test(c)) return 'Trình duyệt chặn cửa sổ đăng nhập. Hãy cho phép cửa sổ bật lên rồi thử lại.';
+  if (/unauthorized-domain/.test(c)) return 'Địa chỉ trang này chưa có trong danh sách Authorized domains của Firebase.';
+  if (/operation-not-allowed|configuration-not-found/.test(c)) return 'Dự án Firebase chưa bật đăng nhập Google.';
+  if (/permission-denied/.test(c)) return 'Quy tắc bảo mật của Firestore đang chặn. Hãy kiểm tra lại bước dán quy tắc.';
+  if (/resource-exhausted/.test(c)) return 'Đã hết hạn mức miễn phí hôm nay. Bài làm vẫn lưu trên máy này.';
+  if (c === 'unreadable') return 'Bản trên đám mây đến từ bản game khác. Hãy tải lại trang để có bản game mới nhất.';
+  if (isOffline(e)) return 'Đang mất mạng. Bài làm vẫn lưu trên máy này và sẽ gộp khi có mạng.';
+  return `Chưa đồng bộ được${c ? ` (${c})` : ''}. Bài làm vẫn lưu trên máy này.`;
+}

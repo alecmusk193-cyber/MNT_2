@@ -1,12 +1,15 @@
 import { MISSIONS, SITTABLE } from '../content';
 import { isComplete, picksOf, resolve, scoreMission, scoreStep } from '../engine/engine';
 import { knownFacts, moodAt } from '../engine/mood';
+import { Sync } from '../engine/sync';
+import { mergeSaves, replaceSave } from '../engine/transfer';
 import { compareRoutes } from '../engine/route';
-import { addAttempt, attemptOf, emptySave, loadSave, newRun, writeSave, type Run, type Save } from '../engine/save';
+import { addAttempt, attemptOf, emptySave, loadSave, newRun, settle, stampChanges, writeSave, type Run, type Save } from '../engine/save';
 import type { Answer, Mission, Step } from '../engine/types';
 import { PLACES, type SiteId } from '../world/layout';
 import { CALM, type Pin, type WorldView } from '../world/view';
 import { World2D } from '../world/world2d';
+import { cloudFor } from '../cloud/firebase';
 import { h } from './dom';
 import { DrillPanel } from './drill';
 import { ExamPanel } from './exam';
@@ -25,6 +28,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 export class App {
   private save: Save = loadSave(MISSIONS, SITTABLE);
   private world: WorldView | null = null;
+  private sync?: Sync;
+  private syncViews = new Set<() => void>();
   private side: 'home' | 'drill' | 'profile' | 'hall' = 'home';
   private askingRestart: string | null = null;
   private no3d = false;
@@ -55,14 +60,19 @@ export class App {
       h('header', { class: 'bar' }, this.homeBtn, this.crumb, this.viewBtn, this.settingsBtn),
       h('div', { class: 'body' }, h('section', { class: 'stage-wrap', 'aria-label': 'Quang cảnh' }, this.stage, this.facts, this.wideBtn, h('div', { class: 'overlay' }, this.notice)), this.panel),
     );
+    settle(this.save);
     this.storageOk = writeSave(this.save);
     this.applySettings();
+    this.startSync();
     this.render();
     const asked = new URLSearchParams(location.search).get('view');
     if (asked === '2d' || asked === '3d') this.save.view = asked;
     void this.openWorld(this.save.view ?? '3d');
     setInterval(() => this.tickClock(), 1000);
     addEventListener('pagehide', () => this.persist());
+    // Rời trang thì gửi ngay; quay lại hoặc có mạng thì lấy bản mới.
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.persist(); void this.sync?.run(); });
+    addEventListener('online', () => void this.sync?.run());
     addEventListener('keydown', (e) => this.shortcut(e));
     // Bàn phím ảo che mất nút Chốt trên iPhone nếu khung không co theo phần còn nhìn thấy.
     visualViewport?.addEventListener('resize', () => {
@@ -137,11 +147,35 @@ export class App {
       toggleView: this.no3d ? null : () => this.toggleView(),
       viewLabel: this.world?.kind === '3d' ? 'Chuyển sang bản 2D' : 'Chuyển sang bản 3D',
       transfer: () => this.transfer(),
-      erase: () => { Object.assign(this.save, emptySave(), { practice: undefined, active: undefined, practising: undefined, sitting: undefined, settings: this.save.settings }); this.goHome(); },
+      erase: () => { Object.assign(this.save, emptySave(), { practice: undefined, active: undefined, practising: undefined, sitting: undefined, settings: this.save.settings }); this.goHome(); void this.sync?.erase(); },
+      synced: !!this.sync?.state.user,
     });
   }
 
-  private transfer() { openTransfer(this.save, () => { this.applySettings(); this.goHome(); this.persist(); return this.storageOk; }); }
+  private startSync() {
+    // Chỉ chạy ở nơi đăng nhập được: tệp mở ngoại tuyến và trang xem trước không có trong danh sách của Firebase.
+    const cloud = cloudFor();
+    if (!cloud) return;
+    this.sync = new Sync(cloud, {
+      save: () => this.save, missions: MISSIONS, exams: SITTABLE, now: () => Date.now(),
+      // Đang làm bài thì không thay dữ liệu dưới tay người chơi; về phố hoặc phòng thi sẽ gộp tiếp.
+      receive: (from) => {
+        if (!this.idle) return false;
+        replaceSave(this.save, mergeSaves(this.save, from).save);
+        this.storageOk = writeSave(this.save);
+        this.applySettings();
+        this.render();
+        return true;
+      },
+      changed: () => { for (const f of [...this.syncViews]) f(); },
+    });
+    // Gom các thay đổi lại, mỗi nửa phút gửi nhiều nhất một lần.
+    setInterval(() => { if (!document.hidden && this.sync!.state.phase !== 'busy' && this.sync!.waiting) void this.sync!.run(); }, 30_000);
+  }
+  private get cloudLink() { return this.sync && { sync: this.sync, views: this.syncViews }; }
+  private get idle() { return !this.save.active && !this.save.sitting && this.side !== 'drill' && !document.querySelector('dialog[open]:not(.dialog-wide)'); }
+
+  private transfer() { openTransfer(this.save, this.cloudLink, () => { this.applySettings(); this.goHome(); this.persist(); return this.storageOk; }); }
 
   private cue(c: Cue) { if (this.save.settings.sound) play(c); }
 
@@ -177,7 +211,7 @@ export class App {
     return m && r && !r.done && !(this.save.practising && this.save.practice?.pause) ? resolve(m.steps[r.index], r.answers) : null;
   }
 
-  private persist() { this.storageOk = writeSave(this.save); }
+  private persist() { stampChanges(this.save, Date.now()); this.storageOk = writeSave(this.save); }
 
   private tickClock() {
     const r = this.run;
@@ -348,7 +382,7 @@ export class App {
     this.homeBtn.textContent = screen === 'home' ? 'MNT 2' : '‹ Về phố';
     this.crumb.textContent = exam ? exam.title : screen === 'hall' ? 'Phòng thi' : m ? `${m.title}${this.save.practising ? ' (đang luyện)' : ''}` : screen === 'drill' ? 'Luyện nhanh' : screen === 'profile' ? 'Hồ sơ kỹ năng' : '';
     this.panel.replaceChildren(...(exam ? this.exams.view() : screen === 'hall' ? this.exams.hall() : m && r ? (pause ? this.paused(m, r) : step ? this.step.view(m, r, step) : this.done(m, r))
-      : screen === 'drill' ? this.drill.view() : screen === 'profile' ? profileView(this.save, this.actions) : homeView(this.save, this.askingRestart, this.actions)));
+      : screen === 'drill' ? this.drill.view() : screen === 'profile' ? profileView(this.save, this.actions) : homeView(this.save, this.askingRestart, { ...this.actions, cloud: this.cloudLink })));
     if (!this.storageOk) this.panel.prepend(h('p', { class: 'warn' }, 'Trình duyệt đang chặn lưu dữ liệu. Bạn vẫn chơi được, nhưng tải lại trang sẽ mất bài.'));
     this.showTip();
     this.syncWorld();

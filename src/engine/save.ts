@@ -51,13 +51,15 @@ export interface Save {
   examHistory: ExamAttempt[];
   /** Đề đang mở. */
   sitting?: string;
+  /** Lúc sửa gần nhất của từng bài, để gộp với máy khác thì biết bản nào mới hơn. */
+  stamps: Record<string, number>;
 }
 
 const KEY = 'mnt2.save.v2';
 const OLD_KEY = 'mnt2.save.v1';
 export const HISTORY_MAX = 300;
 
-export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false }, sittings: {}, examHistory: [] });
+export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false }, sittings: {}, examHistory: [], stamps: {} });
 export const newRun = (seed = Math.floor(Math.random() * 2 ** 31)): Run => ({ seed, index: 0, answers: {}, committed: false, done: false, seconds: 0 });
 
 type Obj = Record<string, unknown>;
@@ -146,11 +148,24 @@ export function parseSave(raw: string | null, missions: Mission[], exams: Exam[]
     if (d.sitting === e.id) save.sitting = e.id;
   }
   save.examHistory = readExamHistory(d.examHistory, exams);
+  for (const [k, at] of Object.entries(obj(d.stamps))) if (isNum(at) && k in itemsOf(save)) save.stamps[k] = at;
   return save;
 }
 
 export function loadSave(missions: Mission[], exams: Exam[]): Save {
   try { return parseSave(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY), missions, exams); } catch { return emptySave(); }
+}
+
+/** Từng bài có thể đang làm, theo khoá dùng trong stamps. */
+export const itemsOf = (s: Save): Record<string, Run | Sitting> => Object.fromEntries([...Object.entries(s.runs).map(([k, v]) => [`run:${k}`, v]), ...Object.entries(s.sittings).map(([k, v]) => [`sit:${k}`, v])]);
+const known = new WeakMap<Save, Record<string, string>>();
+/** Ghi nhớ trạng thái hiện tại là đã lưu, không tính là vừa sửa. */
+export const settle = (s: Save) => { known.set(s, Object.fromEntries(Object.entries(itemsOf(s)).map(([k, v]) => [k, JSON.stringify(v)]))); };
+/** Đóng dấu giờ cho những bài đã đổi từ lần lưu trước. */
+export function stampChanges(s: Save, now: number) {
+  const before = known.get(s) ?? {};
+  for (const [k, v] of Object.entries(itemsOf(s))) if (JSON.stringify(v) !== before[k]) s.stamps[k] = now;
+  settle(s);
 }
 
 /** Trả về false khi trình duyệt chặn lưu, để giao diện báo cho người chơi. */

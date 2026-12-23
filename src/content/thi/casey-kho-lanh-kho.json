@@ -98,7 +98,7 @@
      ],
      [
       "Large",
-      "90,000",
+      "110,000",
       "USD 1,500 thousand"
      ]
     ]
@@ -599,7 +599,7 @@
      "say": [
       "Two medium labs have tested the idea for six months, with another company acting as the hub."
      ],
-     "text": "Read the result of the pilot. All urgent customers of the two labs left, and so did some of the others. Assume that the same share of non-urgent customers would leave at all nine labs.",
+     "text": "Read the result of the pilot. All urgent customers of the two labs left, and so did some of the others. Assume that all nine labs would lose their urgent tests and the same share of their non-urgent tests.",
      "parts": [
       {
        "id": "p1",
@@ -652,7 +652,7 @@
       {
        "id": "p3",
        "kind": "number",
-       "text": "How many tests from outside hospitals would now be needed to reach the goal?",
+       "text": "How many tests from outside hospitals would now be needed to reach the goal? Use unrounded numbers.",
        "unit": "tests",
        "answer": 15250,
        "accept": [
@@ -664,7 +664,7 @@
       {
        "id": "p4",
        "kind": "number",
-       "text": "How many can the hub take?",
+       "text": "How many additional hospital tests can the hub take?",
        "unit": "tests",
        "answer": 13750,
        "accept": [
@@ -738,7 +738,7 @@
         },
         {
          "id": "c",
-         "text": "Move the nine labs to the small hub, and tell the CEO that the goal will probably be missed by a little"
+         "text": "Move the nine labs to the small hub in steps, and tell the CEO that even a full hub misses the goal"
         },
         {
          "id": "d",
@@ -765,7 +765,7 @@
      "options": [
       {
        "id": "a",
-       "text": "Move the special tests of the nine labs"
+       "text": "Move the special tests of the nine labs to the new hub"
       },
       {
        "id": "b",
@@ -779,7 +779,7 @@
       },
       {
        "id": "d",
-       "text": "Return the special equipment of the nine labs"
+       "text": "Return the equipment after all nine labs have moved"
       },
       {
        "id": "e",

@@ -13,6 +13,8 @@ test.afterEach(() => expect(errors).toEqual([]));
 
 async function openExam(page: Page, id: string) {
   await page.click('[data-key=hall]');
+  const e = EXAMS.find((x) => x.id === id)!;
+  if (EXAMS.some((x) => x.base === (e.base ?? id))) await page.locator(`label:has([data-key="muc-${id}"])`).click();
   await page.click(`[data-key=exam-${id}]`);
 }
 
@@ -216,7 +218,7 @@ test('bản luyện không tính giờ; lời khuyến nghị tự chấm theo t
   await page.click('[data-key=practice-casey-kho-lanh]');
   const e = EXAMS.find((x) => x.id === 'casey-kho-lanh')!;
   for (const sec of e.sections) {
-    await expect(page.locator('.rules')).toContainText('không giới hạn giờ');
+    await expect(page.locator('.rules')).toContainText('Không giới hạn giờ');
     await page.click('#go');
     for (const q of sec.questions) {
       if (q.kind === 'write') await expect(page.locator('.exam-data .exhibit')).toHaveCount(e.exhibits.length);
@@ -297,4 +299,30 @@ test('hết giờ phần: đề Bain mất câu chưa gửi, đề Casey giữ c
     expect(Object.keys((await saved(page)).sittings[id].answers)).toEqual(id === 'bain-testgorilla' ? [a.id] : [a.id, b.id]);
     await page.click('.brand');
   }
+});
+
+test('chọn mức cực khó trên thẻ, kết quả hai mức để riêng', async ({ page }) => {
+  await openHome(page, '2d');
+  await openExam(page, 'solve-dam-lay-kho');
+  await page.click('#go');
+  for (let i = 0; i < 3; i++) { await page.click('#skip'); await page.click('#skip'); }
+  await page.click('[data-key=to-hall]');
+  const card = page.locator('[data-exam=solve-dam-lay]');
+  await expect(card.locator('[data-key=muc-solve-dam-lay-kho]')).toBeChecked();
+  await expect(card).toContainText('Lần gần nhất 0/3');
+  await card.locator('label:has([data-key=muc-solve-dam-lay])').click();
+  await expect(card).not.toContainText('Lần gần nhất');
+  await expect(card.locator('[data-key=exam-solve-dam-lay]')).toHaveText('Vào thi');
+});
+
+test('nhịp làm bài: bấm một câu thì mở lời giải của câu đó', async ({ page }) => {
+  await openHome(page, '2d');
+  await openExam(page, 'solve-lab');
+  await page.click('#go');
+  await fill(page, EXAMS.find((e) => e.id === 'solve-lab')!, questionOf(EXAMS.find((e) => e.id === 'solve-lab')!, 'g1'));
+  await page.click('#go');
+  for (let i = 0; i < 12; i++) { await page.click('#skip'); await page.click('#skip'); }
+  await expect(page.locator('.beat')).toHaveCount(13);
+  await page.click('[data-beat=g1]');
+  await expect(page.locator('[data-row=g1] .solution')).toBeVisible();
 });

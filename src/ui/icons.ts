@@ -15,6 +15,18 @@ const PATHS: Record<string, string> = {
   survey: 'M5 4h14v16H5zM8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H16M14.5 15.5H16',
   capacity: 'M5 3h14v18H5zM12 17a4 4 0 1 0 0-8a4 4 0 0 0 0 8M8 6h.01M11 6h.01',
   staff: 'M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7M3 20c0-4 2.5-6 6-6s6 2 6 6M16 11a3 3 0 0 0 0-6M17 14c2.5.5 4 2.5 4 6',
+  clock: 'M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M12 7v5l3.5 2',
+  list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  oneway: 'M4 12h15M13 6l6 6l-6 6',
+  loop: 'M4 9h11a5 5 0 0 1 0 10H8M8 5L4 9l4 4',
+  calc: 'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',
+  pen: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+  shield: 'M12 3l7 3v5c0 5-3 8-7 10c-4-2-7-5-7-10V6zM9 12l2 2l4-4',
+  minus: 'M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18M8 12h8',
+  tick: 'M5 12.5l4.5 4.5L19 7.5', cross: 'M6 6l12 12M18 6L6 18', dash: 'M6 12h12', half: 'M5 9c3-3 5 3 7 0s4-3 7 0M5 16c3-3 5 3 7 0s4-3 7 0',
+  plant: 'M12 21v-9M12 12C12 7 9 5 4 5c0 5 3 7 8 7M12 15c0-4 3-6 8-6c0 4-3 6-8 6M7 21h10',
+  drop: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5',
+  start: 'M6 21V4h11l-2.5 4L17 12H6',
 };
 export const hasIcon = (id: string) => id in PATHS;
 

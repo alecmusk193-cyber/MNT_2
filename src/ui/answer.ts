@@ -4,6 +4,8 @@ import { sitePool } from '../engine/site';
 import { parseLocal } from '../engine/number';
 import { chart, figure, plot } from './chart';
 import { h } from './dom';
+import { scale } from './gauge';
+import { icon } from './icons';
 
 export const spell = (sec: number) => (sec < 60 ? `${sec} giây` : `${Math.floor(sec / 60)} phút${sec % 60 ? ` ${sec % 60} giây` : ''}`);
 export const numbers = (e: Exam) => (n: number) => n.toLocaleString(e.lang === 'en' ? 'en-US' : 'vi-VN', { maximumFractionDigits: 6 });
@@ -41,6 +43,11 @@ export function pickBoxes(items: { id: string; body: (Node | string)[] }[], key:
 
 export const goalList = (q: { goals: { stat: string; lo: number; hi: number }[]; needTag?: string; avoidTag?: string }, nf: (n: number) => string) =>
   h('ul', {}, q.goals.map((g) => h('li', {}, `${g.stat} ${nf(g.lo)} đến ${nf(g.hi)}`)), q.needTag && h('li', {}, `Có ${q.needTag}`), q.avoidTag && h('li', {}, `Không ${q.avoidTag}`));
+
+/** Yêu cầu của địa điểm dưới dạng thang 1 đến 10, dải đậm là khoảng cần đạt. */
+export const goalScales = (q: { goals: { stat: string; lo: number; hi: number }[]; needTag?: string; avoidTag?: string }, nf: (n: number) => string) =>
+  h('div', { class: 'goal-scales' }, h('div', { class: 'scales' }, q.goals.map((g) => scale(g.stat, `${nf(g.lo)}–${nf(g.hi)}`, { band: g }))),
+    (q.needTag || q.avoidTag) && h('div', { class: 'goal-tags' }, q.needTag && h('span', { class: 'tag-need' }, icon('tick'), `Có ${q.needTag}`), q.avoidTag && h('span', { class: 'tag-avoid' }, icon('cross'), `Không ${q.avoidTag}`)));
 
 /** Lớp tô nổi cho một đặc điểm của thẻ; value là chỉ số của thẻ, bỏ trống khi là đặc tính. */
 export type Highlight = (name: string, value?: number) => string | false;

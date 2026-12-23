@@ -1,0 +1,885 @@
+{
+ "id": "casey-kho-lanh-kho",
+ "level": "hard",
+ "base": "casey-kho-lanh",
+ "title": "Phòng xét nghiệm Orsa",
+ "family": "BCG Casey",
+ "track": "Consulting",
+ "about": "Mức cực khó: một case mới, 9 câu trong 35 phút, rồi một lời khuyến nghị 1 phút. Các bước tính nối nhau, và hai nguồn dữ liệu trái ngược nhau. Đề bằng tiếng Anh, giải thích bằng tiếng Việt. Được dùng máy tính bỏ túi và giấy nháp.",
+ "basis": "Bài tự viết, cố ý khó hơn mức mà các trang luyện thi mô tả; không phải đề thật hay đề chính thức của BCG. Kiểm tra ngày 22/12/2026. Thời gian, số câu và các dạng câu theo hướng dẫn cho ứng viên của BCG (2024). Chưa rõ văn phòng Việt Nam dùng bài nào.",
+ "rules": [
+  "Mỗi câu tính một điểm như nhau, câu nhiều ý tính theo phần đúng. Đây là cách tính của phòng luyện; đề thật có thể có trọng số khác nhau.",
+  "Câu tự viết và lời khuyến nghị do bạn tự chấm, không tính vào điểm."
+ ],
+ "lang": "en",
+ "exhibits": [
+  {
+   "id": "labs",
+   "short": "Labs",
+   "title": "Special tests by type of lab, per year",
+   "table": {
+    "columns": [
+     "Type of lab",
+     "Number of labs",
+     "Special tests per lab",
+     "Share that is urgent",
+     "Cost of special equipment per lab"
+    ],
+    "rows": [
+     [
+      "Large",
+      "3",
+      "20,000",
+      "40%",
+      "USD 250 thousand"
+     ],
+     [
+      "Medium",
+      "4",
+      "10,000",
+      "20%",
+      "USD 200 thousand"
+     ],
+     [
+      "Small",
+      "5",
+      "4,000",
+      "10%",
+      "USD 160 thousand"
+     ]
+    ]
+   },
+   "note": "Urgent tests need a result on the same day. The equipment cost disappears if a lab stops doing special tests."
+  },
+  {
+   "id": "unit",
+   "short": "Per test",
+   "title": "Price and variable cost of a special test",
+   "table": {
+    "columns": [
+     "Item",
+     "In a lab",
+     "At a hub"
+    ],
+    "rows": [
+     [
+      "Price",
+      "USD 60",
+      "USD 60"
+     ],
+     [
+      "Variable cost of the test",
+      "USD 35",
+      "USD 20"
+     ],
+     [
+      "Courier",
+      "none",
+      "USD 5"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "hub",
+   "short": "Hub",
+   "title": "Two possible hubs",
+   "table": {
+    "columns": [
+     "Hub",
+     "Tests per year, at most",
+     "Fixed cost per year"
+    ],
+    "rows": [
+     [
+      "Small",
+      "60,000",
+      "USD 900 thousand"
+     ],
+     [
+      "Large",
+      "90,000",
+      "USD 1,500 thousand"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pilot",
+   "short": "Pilot",
+   "title": "Pilot in two medium labs, as yearly figures",
+   "table": {
+    "columns": [
+     "Item",
+     "Before",
+     "During the pilot"
+    ],
+    "rows": [
+     [
+      "Special tests, both labs",
+      "20,000",
+      "14,800"
+     ],
+     [
+      "Of these, urgent",
+      "4,000",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "survey",
+   "short": "Survey",
+   "title": "Survey by the sales team",
+   "text": [
+    "Sales staff asked 40 customers whether they would stay if results took two days. Half of the urgent customers said yes, and all the others said yes."
+   ]
+  },
+  {
+   "id": "notes",
+   "short": "Notes",
+   "title": "Notes for the plan",
+   "text": [
+    "The landlord of the hub will sign only after seeing how customers of a small lab react.",
+    "A lab can return its special equipment only when it no longer does special tests.",
+    "Hospitals sign contracts only after visiting a hub that is already running."
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "case",
+   "title": "Orsa",
+   "minutes": 35,
+   "navigation": "forward",
+   "calculator": true,
+   "layout": "chat",
+   "questions": [
+    {
+     "id": "c1",
+     "kind": "multi",
+     "type": "Chọn dữ liệu cần hỏi",
+     "say": [
+      "Welcome. Your client is Orsa, a company with 12 medical test labs. Each lab does routine tests and special tests.",
+      "The CEO wants yearly profit to rise by USD 1,200 thousand. One idea is to stop doing special tests in some or all of the labs and send them to one new hub. Routine tests would stay where they are.",
+      "A hub is cheaper per test, but results would take two days instead of a few hours."
+     ],
+     "text": "You want to know whether moving the special tests to a hub would raise yearly profit. Select the FOUR facts that you need most.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Costs at each lab that disappear if it stops doing special tests"
+      },
+      {
+       "id": "b",
+       "text": "Share of special tests at each lab that need a result on the same day"
+      },
+      {
+       "id": "c",
+       "text": "Yearly fixed cost of hubs of different sizes"
+      },
+      {
+       "id": "d",
+       "text": "Number of routine tests that each lab does in a year",
+       "reason": "Xét nghiệm thường vẫn ở lại phòng, nên không đổi.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "e",
+       "text": "Cost per test at a hub, including the courier"
+      },
+      {
+       "id": "f",
+       "text": "Yearly rent and staff cost of each lab in total",
+       "reason": "Phần lớn vẫn còn sau khi chuyển. Chỉ phần biến mất mới đổi quyết định.",
+       "cause": "base"
+      },
+      {
+       "id": "g",
+       "text": "Price that Orsa paid for the special equipment in its labs",
+       "reason": "Tiền đã chi, không đổi theo quyết định.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "h",
+       "text": "Expected growth of special tests in the whole country",
+       "reason": "Hữu ích khi bàn quy mô về sau, chưa cần để biết hub có lợi không.",
+       "cause": "timing"
+      }
+     ],
+     "answer": [
+      "a",
+      "b",
+      "c",
+      "e"
+     ],
+     "pick": 4,
+     "seconds": 110,
+     "explain": "Chỉ những gì thay đổi mới đáng hỏi: khách mất đi, chi phí biến mất, chi phí mới cố định và chi phí mới trên mỗi xét nghiệm."
+    },
+    {
+     "id": "c2",
+     "kind": "parts",
+     "type": "Tính toán nhiều bước",
+     "exhibits": [
+      "labs",
+      "unit"
+     ],
+     "say": [
+      "Here is what special testing looks like today."
+     ],
+     "text": "Use the table to describe special tests today. \"Result\" here means contribution minus the cost of the special equipment.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "What is the yearly result of special tests for all 12 labs together?",
+       "unit": "USD thousand",
+       "answer": 650,
+       "accept": [
+        646.75,
+        653.25
+       ],
+       "explain": "Mỗi xét nghiệm góp 60 − 35 = 25 đô la. Phòng lớn 500 − 250 = 250, vừa 250 − 200 = 50, nhỏ 100 − 160 = −60. Cộng: 3 × 250 + 4 × 50 − 5 × 60 = 650.",
+       "wrong": [
+        {
+         "value": 3000,
+         "cause": "step",
+         "reason": "Chưa trừ chi phí thiết bị."
+        },
+        {
+         "value": 240,
+         "cause": "missed",
+         "reason": "Mới cộng mỗi nhóm một phòng, chưa nhân số phòng."
+        },
+        {
+         "value": 950,
+         "cause": "missed",
+         "reason": "Đã bỏ qua khoản lỗ của năm phòng nhỏ."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "What share of all special tests are urgent? Round to one decimal place.",
+       "unit": "%",
+       "answer": 28.3,
+       "accept": [
+        28.159,
+        28.442
+       ],
+       "explain": "24.000 + 8.000 + 2.000 = 34.000 trên 120.000, tức 28,3%.",
+       "wrong": [
+        {
+         "value": 23.3,
+         "cause": "base",
+         "reason": "Đã lấy trung bình cộng của ba tỷ lệ, chưa xét số xét nghiệm."
+        }
+       ]
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "text": "How many special tests a year must a small lab do to cover the cost of its equipment?",
+       "unit": "tests",
+       "answer": 6400,
+       "accept": [
+        6368.0,
+        6432.0
+       ],
+       "explain": "160.000 ÷ 25 = 6.400, trong khi mỗi phòng nhỏ chỉ có 4.000.",
+       "wrong": [
+        {
+         "value": 2667,
+         "cause": "step",
+         "reason": "Đã chia cho giá 60 đô la, chưa trừ chi phí biến đổi."
+        }
+       ]
+      }
+     ],
+     "seconds": 260,
+     "explain": "Trung bình che mất điều quan trọng: phòng nhỏ đang lỗ ở mảng này."
+    },
+    {
+     "id": "c3",
+     "kind": "multi",
+     "type": "Suy luận từ số liệu",
+     "exhibits": [
+      "labs",
+      "unit"
+     ],
+     "text": "Which statements follow from the two tables? Assume that nothing else changes. Select all that apply.",
+     "options": [
+      {
+       "id": "a",
+       "text": "If each lab lost one tenth of its special tests, every group would lose the same share of its result",
+       "reason": "Chi phí thiết bị không đổi, nên phòng vừa mất tới một nửa kết quả, phòng lớn chỉ mất một phần năm.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "The large labs do more urgent tests than the small labs do special tests in total"
+      },
+      {
+       "id": "c",
+       "text": "A medium lab would still make a positive result if it lost all its urgent tests",
+       "reason": "Còn 8.000 × 25 = 200 nghìn, vừa đúng bằng chi phí thiết bị. Kết quả là 0, không dương.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "Special tests bring large labs a better result because urgent tests earn more each",
+       "reason": "Giá và chi phí mỗi xét nghiệm như nhau. Khác biệt đến từ số lượng.",
+       "cause": "infer"
+      },
+      {
+       "id": "e",
+       "text": "Orsa would earn more if the small labs simply stopped doing special tests"
+      }
+     ],
+     "answer": [
+      "b",
+      "e"
+     ],
+     "seconds": 170,
+     "explain": "24.000 xét nghiệm gấp ở phòng lớn nhiều hơn 20.000 xét nghiệm của năm phòng nhỏ. Mỗi phòng nhỏ đang lỗ 60 nghìn, nên dừng lại thì bớt lỗ."
+    },
+    {
+     "id": "c4",
+     "kind": "parts",
+     "type": "Tính toán nhiều bước",
+     "exhibits": [
+      "labs",
+      "unit",
+      "hub"
+     ],
+     "say": [
+      "Now look at what a hub would cost."
+     ],
+     "text": "Assume that customers with urgent tests leave when a lab moves its special tests to the hub, and that all other customers stay. By how much does yearly profit change for each lab that moves, before the fixed cost of the hub?",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "One large lab",
+       "unit": "USD thousand",
+       "answer": 170,
+       "accept": [
+        169.15,
+        170.85
+       ],
+       "explain": "Còn 12.000 × 35 = 420 nghìn. Trước đó kết quả là 250, nên tăng 170.",
+       "wrong": [
+        {
+         "value": 420,
+         "cause": "missed",
+         "reason": "Đây là phần góp mới, chưa trừ kết quả đang có là 250."
+        },
+        {
+         "value": 450,
+         "cause": "missed",
+         "reason": "Chưa trừ khách gấp rời đi."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "One medium lab",
+       "unit": "USD thousand",
+       "answer": 230,
+       "accept": [
+        228.85,
+        231.15
+       ],
+       "explain": "Còn 8.000 × 35 = 280 nghìn, trước đó 50, nên tăng 230.",
+       "wrong": [
+        {
+         "value": 300,
+         "cause": "missed",
+         "reason": "Chưa trừ khách gấp rời đi."
+        },
+        {
+         "value": 280,
+         "cause": "missed",
+         "reason": "Chưa trừ kết quả đang có là 50."
+        }
+       ]
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "text": "One small lab",
+       "unit": "USD thousand",
+       "answer": 186,
+       "accept": [
+        185.07,
+        186.93
+       ],
+       "explain": "Còn 3.600 × 35 = 126 nghìn. Trước đó lỗ 60, nên tăng 186.",
+       "wrong": [
+        {
+         "value": 66,
+         "cause": "step",
+         "reason": "Đã trừ 60 thay vì cộng: phòng nhỏ đang lỗ, nên dừng lại là bớt lỗ."
+        },
+        {
+         "value": 200,
+         "cause": "missed",
+         "reason": "Chưa trừ khách gấp rời đi."
+        }
+       ]
+      },
+      {
+       "id": "p4",
+       "kind": "number",
+       "text": "All 12 labs move to the large hub. How much does Orsa's yearly profit change, after the fixed cost of the hub?",
+       "unit": "USD thousand",
+       "answer": 860,
+       "accept": [
+        855.7,
+        864.3
+       ],
+       "explain": "3 × 170 + 4 × 230 + 5 × 186 = 2.360. Trừ 1.500 chi phí cố định, còn 860.",
+       "wrong": [
+        {
+         "value": 2360,
+         "cause": "missed",
+         "reason": "Chưa trừ chi phí cố định của hub."
+        }
+       ]
+      }
+     ],
+     "seconds": 330,
+     "explain": "Phải so phần góp mới với kết quả đang có của từng phòng, không chỉ cộng phần mới."
+    },
+    {
+     "id": "c5",
+     "kind": "short",
+     "type": "Viết ngắn",
+     "exhibits": [
+      "labs",
+      "hub"
+     ],
+     "text": "Answer the CEO in two or three sentences, with numbers.",
+     "maxWords": 70,
+     "seconds": 200,
+     "say": [
+      "The CEO says: \"Each medium lab gains the most from moving. So let us build the small hub and move only those four.\""
+     ],
+     "rubric": [
+      {
+       "name": "Trả lời thẳng",
+       "levels": [
+        "Đồng ý, hoặc không trả lời",
+        "Không đồng ý, nhưng không nêu cách khác",
+        "Nói rõ là chưa nên, và đề nghị chuyển cả phòng nhỏ"
+       ],
+       "mistake": "Chọn theo mức tăng mỗi phòng mà quên chi phí cố định của hub."
+      },
+      {
+       "name": "Bằng chứng",
+       "levels": [
+        "Không có số, hoặc số sai",
+        "Có một số đúng",
+        "Bốn phòng vừa tăng 920 nhưng hub tốn 900, chỉ còn 20; thêm năm phòng nhỏ được 930 nữa"
+       ],
+       "mistake": "Quên kiểm xem hub nhỏ còn đủ chỗ không."
+      }
+     ],
+     "sample": "I would not stop at four. The medium labs gain 920 thousand together, but the small hub costs 900, so only 20 thousand is left. The five small labs fit into the same hub and add 930 thousand, which brings the total to 950.",
+     "explain": "4 × 230 = 920, trừ 900 còn 20. Thêm 5 × 186 = 930 mà không tốn thêm chi phí cố định, vì 32.000 + 18.000 = 50.000 vẫn dưới mức 60.000 của hub nhỏ."
+    },
+    {
+     "id": "c6",
+     "kind": "parts",
+     "type": "Tính toán nhiều bước",
+     "exhibits": [
+      "labs",
+      "unit",
+      "hub"
+     ],
+     "text": "Now assume that the four medium labs and the five small labs move to the small hub, and the large labs keep their special tests. Urgent customers of the nine labs leave.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "How many tests a year does the hub do?",
+       "unit": "tests",
+       "answer": 50000,
+       "accept": [
+        49750.0,
+        50250.0
+       ],
+       "explain": "4 × 8.000 + 5 × 3.600 = 50.000.",
+       "wrong": [
+        {
+         "value": 60000,
+         "cause": "missed",
+         "reason": "Chưa trừ khách gấp rời đi."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "By how much does Orsa's yearly profit rise?",
+       "unit": "USD thousand",
+       "answer": 950,
+       "accept": [
+        945.25,
+        954.75
+       ],
+       "explain": "920 + 930 − 900 = 950. Cao hơn phương án chuyển cả 12 phòng (860)."
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "text": "The hub could also do tests for outside hospitals, at USD 50 each and with the same costs per test. How many are needed to reach the CEO's goal?",
+       "unit": "tests",
+       "answer": 10000,
+       "accept": [
+        9950.0,
+        10050.0
+       ],
+       "explain": "Còn thiếu 1.200 − 950 = 250 nghìn. Mỗi xét nghiệm góp 50 − 20 − 5 = 25 đô la, nên cần 10.000.",
+       "wrong": [
+        {
+         "value": 7143,
+         "cause": "base",
+         "reason": "Đã dùng 35 đô la, là phần góp ở giá 60 của khách hiện tại."
+        },
+        {
+         "value": 8333,
+         "cause": "missed",
+         "reason": "Chưa trừ 5 đô la tiền chuyển mẫu."
+        }
+       ]
+      },
+      {
+       "id": "p4",
+       "kind": "single",
+       "text": "What does this mean for the goal?",
+       "options": [
+        {
+         "id": "a",
+         "text": "It cannot be reached, because the small hub has no free space",
+         "reason": "Hub còn chỗ cho 60.000 − 50.000 = 10.000 xét nghiệm.",
+         "cause": "missed"
+        },
+        {
+         "id": "b",
+         "text": "It can be reached, and about 10,000 tests of space remain",
+         "reason": "Đã bỏ qua việc 10.000 xét nghiệm đó chiếm đúng phần chỗ còn lại.",
+         "cause": "missed"
+        },
+        {
+         "id": "c",
+         "text": "It can be reached, but only if the hub is completely full"
+        }
+       ],
+       "answer": "c",
+       "explain": "Chỗ trống là 60.000 − 50.000 = 10.000, vừa đúng số cần. Không còn chỗ cho sai lệch nào."
+      }
+     ],
+     "seconds": 300,
+     "explain": "Hub nhỏ, ít phòng hơn lại lãi hơn hub lớn, vì phòng lớn mất nhiều khách gấp và cần thêm 600 nghìn chi phí cố định."
+    },
+    {
+     "id": "c7",
+     "kind": "parts",
+     "type": "Tính toán nhiều bước",
+     "exhibits": [
+      "pilot",
+      "unit",
+      "hub"
+     ],
+     "say": [
+      "Two medium labs have tested the idea for six months, with another company acting as the hub."
+     ],
+     "text": "Read the result of the pilot. All urgent customers of the two labs left, and so did some of the others. Assume that the same share of non-urgent customers would leave at all nine labs.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "What share of the non-urgent tests was lost?",
+       "unit": "%",
+       "answer": 7.5,
+       "accept": [
+        7.463,
+        7.537
+       ],
+       "explain": "Mất 20.000 − 14.800 = 5.200, trong đó 4.000 là gấp. Còn 1.200 trên 16.000 xét nghiệm không gấp, tức 7,5%.",
+       "wrong": [
+        {
+         "value": 26,
+         "cause": "base",
+         "reason": "Đây là tỷ lệ mất trên tổng, gồm cả khách gấp."
+        },
+        {
+         "value": 6,
+         "cause": "base",
+         "reason": "Đã chia 1.200 cho 20.000 thay vì cho 16.000 xét nghiệm không gấp."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "By how much would the plan with nine labs now raise yearly profit? Round to the nearest whole number.",
+       "unit": "USD thousand",
+       "answer": 819,
+       "accept": [
+        818.181,
+        819.819
+       ],
+       "explain": "Hub mất 7,5% của 50.000 = 3.750 xét nghiệm × 35 đô la = 131,25 nghìn. 950 − 131,25 = 818,75.",
+       "wrong": [
+        {
+         "value": 856,
+         "cause": "base",
+         "reason": "Đã nhân mức mất với 25 đô la. Ở hub mỗi xét nghiệm góp 35."
+        },
+        {
+         "value": 879,
+         "cause": "base",
+         "reason": "Đã lấy 7,5% của lợi nhuận thay vì của số xét nghiệm."
+        }
+       ]
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "text": "How many tests from outside hospitals would now be needed to reach the goal?",
+       "unit": "tests",
+       "answer": 15250,
+       "accept": [
+        15173.75,
+        15326.25
+       ],
+       "explain": "(1.200 − 818,75) ÷ 0,025 = 15.250."
+      },
+      {
+       "id": "p4",
+       "kind": "number",
+       "text": "How many can the hub take?",
+       "unit": "tests",
+       "answer": 13750,
+       "accept": [
+        13681.25,
+        13818.75
+       ],
+       "explain": "60.000 − 46.250 = 13.750, ít hơn 15.250. Mục tiêu nằm ngoài tầm với của phương án này.",
+       "wrong": [
+        {
+         "value": 10000,
+         "cause": "missed",
+         "reason": "Chưa cộng 3.750 chỗ trống do khách không gấp rời đi."
+        }
+       ]
+      }
+     ],
+     "seconds": 330,
+     "explain": "Dù hub đầy, lợi nhuận chỉ tăng 818,75 + 343,75 = 1.162,5 nghìn, thiếu 37,5 nghìn so với mục tiêu."
+    },
+    {
+     "id": "c8",
+     "kind": "parts",
+     "type": "Phán đoán kinh doanh",
+     "exhibits": [
+      "survey",
+      "pilot",
+      "labs",
+      "unit",
+      "hub"
+     ],
+     "say": [
+      "The sales team has sent its own evidence."
+     ],
+     "text": "A survey tells a different story from the pilot. Work out what it would mean, and then decide.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "Suppose the survey is right: half of the urgent customers stay, and so do all the others. By how much would moving all 12 labs to the large hub raise yearly profit?",
+       "unit": "USD thousand",
+       "answer": 1455,
+       "accept": [
+        1447.725,
+        1462.275
+       ],
+       "explain": "Giữ thêm 17.000 xét nghiệm gấp × 35 = 595 nghìn. 860 + 595 = 1.455.",
+       "wrong": [
+        {
+         "value": 1285,
+         "cause": "base",
+         "reason": "Đã nhân 17.000 với 25 đô la. Ở hub mỗi xét nghiệm góp 35."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "single",
+       "text": "What do you recommend?",
+       "options": [
+        {
+         "id": "a",
+         "text": "Move all 12 labs to the large hub, because it is the only plan that reaches the goal by a clear margin",
+         "reason": "Chỉ đúng nếu tin khảo sát. Theo tỷ lệ rời đi thấy ở chạy thử, phương án này chỉ tăng khoảng 634 nghìn.",
+         "cause": "infer"
+        },
+        {
+         "id": "b",
+         "text": "Take the average of the pilot and the survey, and choose the hub that has the higher profit on that basis",
+         "reason": "Lời nói và việc làm không phải hai phép đo ngang nhau để lấy trung bình.",
+         "cause": "step"
+        },
+        {
+         "id": "c",
+         "text": "Move the nine labs to the small hub, and tell the CEO that the goal will probably be missed by a little"
+        },
+        {
+         "id": "d",
+         "text": "Move the nine labs to the small hub, and promise the goal, because the survey shows that customers will stay",
+         "reason": "Đúng phương án nhưng hứa theo nguồn yếu hơn. Kể cả khi khảo sát đúng, chỉ tăng 1.125 nghìn nếu chưa có bệnh viện ngoài.",
+         "cause": "infer"
+        }
+       ],
+       "answer": "c",
+       "explain": "Khách trong đợt chạy thử đã rời đi thật. Khảo sát chỉ hỏi ý định, và do nhân viên bán hàng hỏi. Theo chạy thử, hub nhỏ hơn hub lớn: 819 so với khoảng 634 nghìn."
+      }
+     ],
+     "seconds": 240,
+     "explain": "Mục tiêu nằm trong tầm với nếu tin khảo sát, và đó chính là cái bẫy: con số đẹp hơn dựa trên bằng chứng yếu hơn."
+    },
+    {
+     "id": "c9",
+     "kind": "rank",
+     "type": "Phán đoán kinh doanh",
+     "exhibits": [
+      "notes"
+     ],
+     "text": "Select the FOUR steps that belong in the plan for the nine labs, and put them in the only order that these notes allow.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Move the special tests of the nine labs"
+      },
+      {
+       "id": "b",
+       "text": "Move the special tests of one large lab as a trial",
+       "reason": "Kế hoạch giữ phòng lớn như cũ, vì khách gấp ở đó nhiều nhất.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "Open the small hub"
+      },
+      {
+       "id": "d",
+       "text": "Return the special equipment of the nine labs"
+      },
+      {
+       "id": "e",
+       "text": "Repeat the pilot in one small lab"
+      },
+      {
+       "id": "f",
+       "text": "Sign contracts with hospitals before the hub is ready",
+       "reason": "Bệnh viện chỉ ký sau khi đã thăm hub đang chạy.",
+       "cause": "timing"
+      }
+     ],
+     "answer": [
+      "e",
+      "c",
+      "a",
+      "d"
+     ],
+     "pick": 4,
+     "seconds": 110,
+     "explain": "Chủ nhà cần kết quả ở phòng nhỏ trước khi cho thuê, hub phải mở mới có chỗ chuyển tới, và chỉ trả thiết bị khi phòng không còn dùng."
+    }
+   ]
+  },
+  {
+   "id": "rec",
+   "title": "Khuyến nghị 1 phút",
+   "intro": "A separate step, with 5 minutes to read, prepare and answer once.",
+   "minutes": 5,
+   "navigation": "forward",
+   "calculator": true,
+   "layout": "chat",
+   "questions": [
+    {
+     "id": "c11",
+     "kind": "write",
+     "type": "Khuyến nghị",
+     "say": [
+      "The board has one minute for you."
+     ],
+     "text": "Give your recommendation to the board in about 60 seconds. Say it aloud first (nothing is recorded), then write the main points.",
+     "seconds": 60,
+     "checklist": [
+      "Nêu khuyến nghị ngay câu đầu",
+      "Có ít nhất hai con số từ case",
+      "Nói thẳng khả năng không đạt mục tiêu",
+      "Nói vì sao tin đợt chạy thử hơn khảo sát",
+      "Nêu bước tiếp theo"
+     ],
+     "sample": "Orsa should move special tests from its medium and small labs to one small hub, and keep them in the three large labs. Based on the pilot, this adds about 820 thousand dollars of profit a year. If outside hospitals fill the hub, it adds about 1.16 million, just below your goal of 1.2 million. A large hub looks better only if we believe the survey. In the pilot, every urgent customer left, and the large labs have most of the urgent tests. The main risk is that small labs may behave differently, because the pilot covered only medium ones. So first repeat the pilot in one small lab. Then open the hub and move the nine labs.",
+     "rubric": [
+      {
+       "name": "Quyết định",
+       "levels": [
+        "Không chọn hướng nào",
+        "Có chọn, nhưng không nói phòng nào chuyển và phòng nào giữ",
+        "Nói rõ chuyển chín phòng vào hub nhỏ, giữ ba phòng lớn"
+       ],
+       "mistake": "Kể lại từng bước tính."
+      },
+      {
+       "name": "Bằng chứng",
+       "levels": [
+        "Không có số đúng",
+        "Một con số đúng",
+        "Mức tăng theo chạy thử, và khoảng cách tới mục tiêu"
+       ],
+       "mistake": "Dùng 950 hoặc 1.455 mà không nói giả định."
+      },
+      {
+       "name": "Rủi ro",
+       "levels": [
+        "Bỏ qua",
+        "Nêu một rủi ro cụ thể",
+        "Nêu rủi ro có thể làm đổi quyết định, và vì sao"
+       ],
+       "mistake": "Coi khảo sát và chạy thử đáng tin như nhau."
+      },
+      {
+       "name": "Bước tiếp theo",
+       "levels": [
+        "Chỉ nói \"tìm hiểu thêm\"",
+        "Nói rõ cần kiểm điều gì",
+        "Nói rõ cần kiểm điều gì và làm trước việc nào"
+       ],
+       "mistake": "Mở hub trước khi biết phòng nhỏ phản ứng ra sao."
+      },
+      {
+       "name": "Trình bày",
+       "levels": [
+        "Hết 60 giây vẫn chưa rõ ý chính",
+        "Rõ, nhưng kết luận đến muộn",
+        "Kết luận, lý do, hành động gọn trong 60 giây"
+       ],
+       "mistake": "Mở đầu bằng bối cảnh mà ai cũng đã biết."
+      }
+     ],
+     "explain": "Mẫu đi theo thứ tự: khuyến nghị, con số, khoảng cách tới mục tiêu, lý do chọn bằng chứng, rủi ro, bước tiếp theo. Khuyến nghị khác vẫn được điểm cao nếu nói rõ giả định."
+    }
+   ]
+  }
+ ]
+}

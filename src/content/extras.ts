@@ -65,6 +65,11 @@ export const EXAM_RULES: Record<string, Partial<Exam>> = {
   'casey-kho-lanh': { tip: 'Bài thật làm trên laptop có webcam. Làm trên điện thoại ở đây chỉ để luyện.' },
 };
 
+/** Biểu tượng trên thẻ của từng đề. Mức cực khó dùng chung với đề gốc. */
+export const EXAM_ICON: Record<string, string> = {
+  'lam-quen': 'start', 'mt-tong-hop': 'survey', 'solve-dam-lay': 'plant', 'solve-dao': 'drop', 'solve-lab': 'staff', 'casey-kho-lanh': 'service', 'bain-testgorilla': 'kpi',
+};
+
 /** Tên ngắn trên nút chuyển, cho những câu dùng nhiều bảng cùng lúc. */
 export const EXHIBIT_SHORT: Record<string, string> = {
   'lam-quen.doanh-so': 'Doanh số', 'lam-quen.chi-phi': 'Chi phí',

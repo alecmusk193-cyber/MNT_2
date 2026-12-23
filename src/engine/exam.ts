@@ -82,6 +82,8 @@ export interface ExamSection {
 }
 export interface Exam {
   id: string; title: string; family: string; track: 'MT' | 'Consulting'; about: string; basis: string; lang: 'vi' | 'en';
+  /** Mức cực khó của đề có mã "base". */
+  level?: 'hard'; base?: string;
   /** Điểm trừ cho một câu sai. Bỏ trống không bị trừ. */
   wrongPenalty?: number;
   /** Hết giờ thì câu đang làm mà chưa bấm sang câu kế không được tính. */
@@ -345,7 +347,8 @@ const DRILL_SIZE = 5;
 /** Bài luyện theo dạng: gom câu cùng dạng từ mọi đề, mỗi lượt rút năm câu. Câu trong case dạng chat cần mạch truyện nên không lấy. */
 export function drillExams(exams: Exam[]): Exam[] {
   const pools = new Map<string, { from: Exam; section: ExamSection; q: ExamQuestion }[]>();
-  for (const from of exams) for (const section of from.sections) {
+  // Bài luyện năm câu giữ mức chuẩn, không trộn câu cực khó.
+  for (const from of exams.filter((e) => !e.level)) for (const section of from.sections) {
     if (section.layout === 'chat' || isStudy(section)) continue;
     for (const q of section.questions) if (!selfRated(q) && q.kind !== 'site') { const key = `${from.lang}:${q.type}`; pools.set(key, [...(pools.get(key) ?? []), { from, section, q }]); }
   }

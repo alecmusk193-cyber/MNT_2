@@ -1,5 +1,5 @@
 import type { DrillBank } from '../engine/drill';
-import { drillExams, practiceExam, type Exam, type Exhibit } from '../engine/exam';
+import { drillExams, practiceExam, type Exam } from '../engine/exam';
 import type { Mission } from '../engine/types';
 import { EXAM_RULES, EXHIBIT_SHORT, EXTRAS } from './extras';
 import khachSan from './consulting-khach-san.json' with { type: 'json' };
@@ -8,8 +8,11 @@ import drills from './luyen-nhanh.json' with { type: 'json' };
 import donSai from './mt-don-sai.json' with { type: 'json' };
 import hatNang from './mt-hat-nang.json' with { type: 'json' };
 import bainTestGorilla from './thi/bain-testgorilla.json' with { type: 'json' };
+import bainTestGorillaKho from './thi/bain-testgorilla-kho.json' with { type: 'json' };
 import caseyKhoLanh from './thi/casey-kho-lanh.json' with { type: 'json' };
+import caseyKhoLanhKho from './thi/casey-kho-lanh-kho.json' with { type: 'json' };
 import solveDamLay from './thi/solve-dam-lay.json' with { type: 'json' };
+import solveDamLayKho from './thi/solve-dam-lay-kho.json' with { type: 'json' };
 import solveDao from './thi/solve-dao.json' with { type: 'json' };
 import solveLab from './thi/solve-lab.json' with { type: 'json' };
 import mtTongHop from './thi/mt-tong-hop.json' with { type: 'json' };
@@ -28,7 +31,11 @@ function prepare(raw: unknown): Mission {
 
 export const MISSIONS: Mission[] = [hatNang, donSai, mayTrang, khachSan].map(prepare);
 /** Đề trong phòng thi, theo thứ tự hiện ra. */
-export const EXAMS = [lamQuen, mtTongHop, solveDamLay, solveDao, solveLab, caseyKhoLanh, bainTestGorilla].map((e) => ({ ...(e as unknown as Exam), ...EXAM_RULES[e.id], exhibits: (e.exhibits as Exhibit[]).map((x) => ({ ...x, short: x.short ?? EXHIBIT_SHORT[`${e.id}.${x.id}`] })) }));
+export const EXAMS = [lamQuen, mtTongHop, solveDamLay, solveDamLayKho, solveDao, solveLab, caseyKhoLanh, caseyKhoLanhKho, bainTestGorilla, bainTestGorillaKho].map((raw) => {
+  const e = raw as unknown as Exam;
+  // Mức cực khó theo cùng luật với đề gốc.
+  return { ...e, ...EXAM_RULES[e.base ?? e.id], exhibits: e.exhibits.map((x) => ({ ...x, short: x.short ?? EXHIBIT_SHORT[`${e.id}.${x.id}`] })) };
+});
 export const EXAM_PRACTICE = EXAMS.map(practiceExam);
 export const EXAM_DRILLS = drillExams(EXAMS);
 /** Mọi thứ mở được trong phòng thi. */

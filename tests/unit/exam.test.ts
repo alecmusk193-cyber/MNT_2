@@ -175,3 +175,13 @@ it('máy tính', () => {
   expect(['12,000*0.05', '1,200+300', '4,800-3,600', '1200*0,15', '1,234.5*2', '1,2,3'].map((t) => calculate(t, 'en'))).toEqual([600, 1500, 1200, 180, 2469, null]);
   expect(['15.400/2', '1.200,5+1', '0,125*8', '0.125*8'].map((t) => calculate(t, 'vi'))).toEqual([7700, 1201.5, 1, 1]);
 });
+
+it('mỗi đề cực khó gắn với một đề chuẩn, và không lẫn vào bài luyện năm câu', () => {
+  for (const e of EXAMS.filter((x) => x.level || x.base)) {
+    expect(e.level).toBe('hard');
+    const base = EXAMS.find((x) => x.id === e.base);
+    expect(base && !base.level && base.track === e.track, e.id).toBe(true);
+    expect(e.sections.map((s) => s.minutes)).toEqual(base!.sections.map((s) => s.minutes));
+    expect(SITTABLE.filter((x) => x.id.startsWith('luyen:')).flatMap((x) => x.sections[0].questions).some((q) => q.id.startsWith(`${e.id}.`))).toBe(false);
+  }
+});

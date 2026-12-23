@@ -1,7 +1,9 @@
 import { tagsOf, type Bin, type BlendItem, type Exam, type ExamAnswer, type SiteAnswer, type SiteQ } from '../engine/exam';
 import { bestFrom, bestPool, focusIssues, newSite, siteGoals, siteScore, siteStage, SITE_PICK, sitePool } from '../engine/site';
-import { type Highlight, goalList, numbers, pickBoxes, pickTable } from './answer';
+import { icon } from './icons';
+import { type Highlight, goalScales, numbers, pickBoxes, pickTable } from './answer';
 import { h } from './dom';
+import { scale } from './gauge';
 
 const BINS: Record<Bin, string> = { here: 'Nơi này', next: 'Nơi kế tiếp', reject: 'Loại' };
 const TITLES = ['Chọn đặc điểm cần theo dõi', 'Phân loại thẻ', 'Lấy thêm thẻ', 'Chọn nhóm cuối cùng'];
@@ -16,7 +18,8 @@ export const siteNeed = (q: SiteQ, a: SiteAnswer) => (a.step === 0 ? (Object.val
 /** Một thẻ: tên, các chỉ số và đặc tính. Thứ đang theo dõi được tô nổi. */
 function card(q: SiteQ, i: BlendItem, lit: Highlight, nf: (n: number) => string): HTMLElement {
   return h('span', { class: 'site-card' }, h('strong', {}, i.name),
-    h('span', { class: 'chips' }, q.attrs.map((t) => h('span', { class: lit(t, i.stats[t] ?? 0) }, `${t} `, h('b', {}, nf(i.stats[t] ?? 0)))), tagsOf(i).map((t) => h('span', { class: `trait ${lit(t) || ''}` }, t))));
+    h('span', { class: 'scales' }, q.attrs.map((t) => scale(t, nf(i.stats[t] ?? 0), { value: i.stats[t] ?? 0, cls: lit(t, i.stats[t] ?? 0) }))),
+    h('span', { class: 'chips' }, tagsOf(i).map((t) => h('span', { class: `trait ${lit(t) || ''}` }, t))));
 }
 
 /** Màn của bước hiện tại. Yêu cầu của địa điểm luôn nằm trên cùng. */
@@ -36,8 +39,8 @@ export function siteStep(e: Exam, q: SiteQ, now: ExamAnswer | undefined, set: (a
   const average = () => { averages.textContent = a.picks.length === SITE_PICK ? siteGoals(q, pool, a.picks).filter((g) => g.value !== undefined).map((g) => `${g.label} ${nf(Math.round(g.value! * 100) / 100)}`).join(', ') : `Chọn đủ ${SITE_PICK} thẻ để xem.`; };
   average();
   return [
-    h('div', { class: 'goals site-goals' }, h('p', {}, `${q.name} cần trung bình ba thẻ:`), goalList(q, nf),
-      stage === 2 && q.sort.next && h('div', { class: 'next-goals' }, h('p', {}, `${q.sort.next.name} (kế tiếp), phần đã biết:`), goalList(q.sort.next, nf))),
+    h('div', { class: 'goals site-goals' }, h('p', {}, `${q.name} cần trung bình ba thẻ:`), goalScales(q, nf),
+      stage === 2 && q.sort.next && h('div', { class: 'next-goals' }, h('p', {}, `${q.sort.next.name} (kế tiếp), phần đã biết:`), goalScales(q.sort.next, nf))),
     h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, siteTitle(q, a)),
     ...(stage === 1 ? [
       h('p', {}, q.text), h('p', { class: 'fine' }, `Chọn ${q.profile.pick} đặc điểm. Chọn chỉ số thì đặt thêm khoảng cần tìm. Ở các bước sau, thẻ nào khớp sẽ được tô nổi.`),
@@ -62,7 +65,10 @@ export function siteStep(e: Exam, q: SiteQ, now: ExamAnswer | undefined, set: (a
 /** Phần xem lại: bước cuối tính điểm, ba bước đầu chỉ để học. */
 export function siteSolution(e: Exam, q: SiteQ, a: SiteAnswer | null): Node[] {
   const nf = numbers(e), best = bestPool(q), all = sitePool(q, q.pool.rounds.flat().map((i) => i.id));
-  const goals = (picks: string[]) => h('ul', {}, siteGoals(q, all, picks).map((g) => h('li', { class: g.met ? 'is-met' : 'is-miss' }, `${g.label}${g.value === undefined ? '' : `: trung bình ${nf(Math.round(g.value * 100) / 100)}`}, ${g.met ? 'đạt' : 'chưa đạt'}`)));
+  const goals = (picks: string[]) => h('ul', { class: 'goal-results' }, siteGoals(q, all, picks).map((g) => {
+    const band = q.goals.find((x) => x.stat === g.label);
+    return h('li', { class: g.met ? 'is-met' : 'is-miss' }, icon(g.met ? 'tick' : 'cross'), g.value === undefined || !band ? h('span', {}, g.label) : scale(g.label, `trung bình ${nf(Math.round(g.value * 100) / 100)}, cần ${nf(band.lo)}–${nf(band.hi)}`, { band, value: g.value }), h('b', {}, g.met ? 'đạt' : 'chưa đạt'));
+  }));
   const out: Node[] = [];
   if (a?.picks.length === SITE_PICK) out.push(h('p', {}, h('strong', {}, `Nhóm bạn chọn được ${total(siteScore(q, all, a.picks))}: `), `${names(all, a.picks)}.`), goals(a.picks));
   else out.push(h('p', {}, 'Bạn chưa gửi nhóm cuối cùng nên địa điểm này không có điểm.'));

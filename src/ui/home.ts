@@ -35,7 +35,7 @@ export function homeView(save: Save, asking: string | null, o: HomeActions): Nod
     h('h1', { tabindex: '-1' }, 'Hôm nay bạn nhận ca hay nhận case?'),
     h('p', { class: 'lead' }, 'Thử sức với tình huống Management Trainee và Consulting. Tự ra quyết định, xem hậu quả và nhận góp ý về cách bạn suy nghĩ.'),
     h('section', { class: 'band band-hall', id: 'hall' }, h('h2', {}, 'Phòng thi'), h('p', {}, 'Ôn bài test tuyển dụng: đề có tính giờ, chấm điểm và lời giải từng câu.'),
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-key': 'hall', onclick: () => o.hall() }, save.examHistory.length ? 'Vào phòng thi' : `Xem ${EXAMS.length} đề`))),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-key': 'hall', onclick: () => o.hall() }, save.examHistory.length ? 'Vào phòng thi' : `Xem ${EXAMS.filter((e) => !e.level).length} đề`))),
     ...TRACKS.map((t) => h('article', { class: `ticket ticket-${t.site}`, id: `track-${t.site}` }, h('p', { class: 'ticket-track' }, t.name), h('p', { class: 'ticket-learn' }, t.learn),
       MISSIONS.filter((m) => m.site === t.site).map((m) => missionRow(save, m, t.start, asking, o)))),
     h('section', { class: 'band', id: 'drills' }, h('h2', {}, 'Luyện nhanh'), h('p', {}, 'Năm câu, khoảng hai phút. Câu nào sai sẽ được hỏi lại ở vòng sau.'),

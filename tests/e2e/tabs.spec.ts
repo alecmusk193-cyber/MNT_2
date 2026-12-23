@@ -2,7 +2,7 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { MISSIONS } from '../../src/content';
 import { addAttempt, attemptOf, emptySave, newRun, type Save } from '../../src/engine/save';
 import { MT_BEST } from '../paths';
-import { openHome } from './player';
+import { openHome, pickExam } from './player';
 
 const MT = MISSIONS[0], key = `run:${MT.id}`;
 const stored = (page: Page): Promise<Save> => page.evaluate(() => JSON.parse(localStorage.getItem('mnt2.save.v2')!));
@@ -17,7 +17,7 @@ const going = (seed: number, n: number) => ({ ...newRun(seed), index: n, answers
 
 test('hai thẻ cùng mở không xoá bài của nhau, và xoá hết ở một thẻ thì bài không quay lại', async ({ browser }) => {
   const c = await browser.newContext(), a = await open(c, fresh()), b = await open(c, fresh());
-  await b.click('[data-key=hall]');
+  await pickExam(b, 'lam-quen');
   await b.click('[data-key="exam-lam-quen"]');
   await b.click('#go');
   await b.locator('.option').first().click();
@@ -84,7 +84,7 @@ test('bản lưu hỏng được cất riêng, và hết chỗ lưu giữa bài 
   await page.addInitScript(() => { if (!sessionStorage.getItem('x')) { sessionStorage.setItem('x', '1'); localStorage.setItem('mnt2.save.v2', '{"version":2,"runs":'); } });
   await openHome(page, '2d');
   expect(await page.evaluate(() => localStorage.getItem('mnt2.save.hong'))).toBe('{"version":2,"runs":');
-  await page.click('[data-key=hall]');
+  await pickExam(page, 'lam-quen');
   await page.click('[data-key="exam-lam-quen"]');
   await page.click('#go');
   await expect(page.locator('#no-storage')).toHaveCount(0);

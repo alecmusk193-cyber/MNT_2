@@ -3,7 +3,7 @@ import { EXAMS } from '../../src/content';
 import { forwardOnly, questionOf, reportOf, type Exam, type ExamQuestion, type FillQ, type PartQ, type PartsQ, type Sitting } from '../../src/engine/exam';
 import { factsOf, isStudy, type StudySection } from '../../src/engine/study';
 import { perfect, topScore } from '../perfect';
-import { openHome } from './player';
+import { openHome, pickExam } from './player';
 
 const LQ = EXAMS.find((e) => e.id === 'lam-quen')!;
 const saved = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('mnt2.save.v2')!));
@@ -12,8 +12,8 @@ test.beforeEach(({ page }) => { errors.length = 0; page.on('pageerror', (e) => e
 test.afterEach(() => expect(errors).toEqual([]));
 
 async function openExam(page: Page, id: string) {
-  await page.click('[data-key=hall]');
   const e = EXAMS.find((x) => x.id === id)!;
+  await pickExam(page, e.base ?? id);
   if (EXAMS.some((x) => x.base === (e.base ?? id))) await page.locator(`label:has([data-key="muc-${id}"])`).click();
   await page.click(`[data-key=exam-${id}]`);
 }
@@ -166,10 +166,12 @@ test('case dạng chat: không quay lại được, bỏ trống phải bấm ha
   await expect(page.locator('.score-num')).toHaveText('1/10');
   const s = (await saved(page)).sittings['lam-quen'] as Sitting;
   expect(reportOf(LQ, s)).toMatchObject({ got: 1, max: 10, blank: 8 });
+  await page.click('[data-tabid=solutions]');
   await page.click('[data-key=f-all]');
   await expect(page.locator('.review')).toHaveCount(11);
   await page.click('[data-row=q10] summary');
   await expect(page.locator('[data-row=q10]')).toContainText('Không nên, vì lãi gộp mỗi ngày giảm.');
+  await page.click('[data-tabid=overview]');
   await expect(page.locator('.lesson')).toContainText('Bạn bỏ trống 8 câu, hãy cải thiện tốc độ trước');
   await page.click('[data-key=to-hall]');
   await expect(page.locator('[data-exam=lam-quen]')).toContainText('Lần gần nhất 1/10');
@@ -178,6 +180,7 @@ test('case dạng chat: không quay lại được, bỏ trống phải bấm ha
 test('vào phòng thi từ phố 3D, rời giữa chừng rồi làm tiếp, nhiệm vụ cũ vẫn mở được', async ({ page }) => {
   await openHome(page, '3d');
   await page.click('[data-pin=hall]');
+  await page.click('.exam-tile[data-id=mt-tong-hop]');
   await page.click('[data-key=exam-mt-tong-hop]');
   await page.click('#go');
   await page.click('#go');
@@ -187,6 +190,7 @@ test('vào phòng thi từ phố 3D, rời giữa chừng rồi làm tiếp, nhi
   await expect(page.locator('.progress')).toContainText('Bước 1/11');
   await page.click('.brand');
   await page.click('[data-key=hall]');
+  await expect(page.locator('.exam-tile[aria-current]')).toHaveAttribute('data-id', 'mt-tong-hop');
   await page.click('[data-key=exam-mt-tong-hop]');
   await page.click('#go');
   await expect(page.locator('.exam-top')).toContainText('Câu 2/10');
@@ -214,11 +218,11 @@ test('báo cáo gợi ý dạng yếu nhất và mở ngay bài luyện năm câ
 
 test('bản luyện không tính giờ; lời khuyến nghị tự chấm theo thang và không đổi điểm', async ({ page }) => {
   await openHome(page, '2d');
-  await page.click('[data-key=hall]');
+  await pickExam(page, 'casey-kho-lanh');
   await page.click('[data-key=practice-casey-kho-lanh]');
   const e = EXAMS.find((x) => x.id === 'casey-kho-lanh')!;
   for (const sec of e.sections) {
-    await expect(page.locator('.rules')).toContainText('Không giới hạn giờ');
+    await expect(page.locator('.rule-facts')).toContainText('Không giới hạn giờ');
     await page.click('#go');
     for (const q of sec.questions) {
       if (q.kind === 'write') await expect(page.locator('.exam-data .exhibit')).toHaveCount(e.exhibits.length);
@@ -229,12 +233,14 @@ test('bản luyện không tính giờ; lời khuyến nghị tự chấm theo t
     }
   }
   await expect(page.locator('.score-num')).toHaveText('8/8');
+  await page.click('[data-tabid=solutions]');
   const w = page.locator('[data-row=c11]');
   await w.locator('summary').click();
   for (let i = 0; i < 5; i++) await w.locator(`label:has([data-key="rubric-${i}-${i % 3}"])`).click();
   await expect(w).toContainText('Bạn tự chấm 4/10');
   await page.reload();
   await expect(page.locator('.score-num')).toHaveText('8/8');
+  await page.click('[data-tabid=solutions]');
   await page.locator('[data-row=c11] summary').click();
   await expect(page.locator('[data-row=c11]')).toContainText('Bạn tự chấm 4/10');
 });
@@ -313,7 +319,7 @@ test('chọn mức cực khó trên thẻ, kết quả hai mức để riêng', 
   await expect(card).toContainText('Lần gần nhất 0/3');
   await card.locator('label:has([data-key=muc-solve-dam-lay])').click();
   await expect(card).not.toContainText('Lần gần nhất');
-  await expect(card.locator('[data-key=exam-solve-dam-lay]')).toHaveText('Vào thi');
+  await expect(card.locator('[data-key=exam-solve-dam-lay]')).toHaveText('Thi tính giờ');
 });
 
 test('nhịp làm bài: bấm một câu thì mở lời giải của câu đó', async ({ page }) => {
@@ -332,7 +338,7 @@ test('nhịp làm bài: bấm một câu thì mở lời giải của câu đó'
 test('bản luyện hai nhóm hình giải thích ngay sau mỗi câu và khoá câu đã xem', async ({ page }) => {
   const e = EXAMS.find((x) => x.id === 'mt-hai-nhom-kho')!;
   await openHome(page, '2d');
-  await page.click('[data-key=hall]');
+  await pickExam(page, e.id);
   await page.click(`[data-key=practice-${e.id}]`);
   await page.click('#go');
   await page.locator('.ask .option').first().click();

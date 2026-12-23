@@ -61,3 +61,9 @@ export async function playAll(page: Page, site: MissionKey, answers: Answers, op
 }
 
 export const score = async (page: Page) => Number(await page.locator('.score-num b').innerText());
+
+/** Mở phòng thi rồi chọn đề trong danh sách; trên điện thoại phần chi tiết hiện thành bảng trượt. */
+export async function pickExam(page: Page, base: string) {
+  await page.click('[data-key=hall]');
+  await page.click(`.exam-tile[data-id="${base}"]`);
+}

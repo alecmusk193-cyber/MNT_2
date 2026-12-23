@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { openHome } from './player';
+import { openHome, pickExam } from './player';
 
 const answers = (page: Page, id: string) => page.evaluate((x) => JSON.parse(localStorage.getItem('mnt2.save.v2')!).sittings[x].answers, id);
 async function start(page: Page, id: string) {
   await openHome(page, '2d');
-  await page.click('[data-key=hall]');
+  await pickExam(page, id);
   await page.click(`[data-key="exam-${id}"]`);
   await page.click('#go');
 }

@@ -1,3 +1,6 @@
+import { hallList, mountExam } from './examRoom.js';
+import type { World3D } from '../world/world3d';
+import './examRoom.css';
 import { MISSIONS, SITTABLE } from '../content';
 import { isComplete, picksOf, resolve, scoreMission, scoreStep } from '../engine/engine';
 import { knownFacts, moodAt } from '../engine/mood';
@@ -361,6 +364,8 @@ export class App {
     this.wideBtn.hidden = !this.step.looking;
     this.facts.replaceChildren();
     if (!w) return;
+    if (w.kind === '3d') (w as World3D).setExamRoom(this);
+    if (this.root.dataset.screen === 'hall') { w.setPins([]); return; }
     if (!m || !r) {
       w.setMood({ ...CALM, queue: 4, truck: true });
       w.show('hub');
@@ -428,8 +433,9 @@ export class App {
     Object.assign(this.root.dataset, { site: exam ? 'exam' : m?.site ?? 'home', screen, kind: step?.kind ?? '', stage: step && r!.committed ? 'reply' : '' });
     this.homeBtn.textContent = screen === 'home' ? 'MNT 2' : '‹ Về phố';
     this.crumb.textContent = exam ? exam.title : screen === 'hall' ? 'Phòng thi' : m ? `${m.title}${this.save.practising ? ' (đang luyện)' : ''}` : screen === 'drill' ? 'Luyện nhanh' : screen === 'profile' ? 'Hồ sơ kỹ năng' : '';
-    this.panel.replaceChildren(...(exam ? this.exams.view() : screen === 'hall' ? this.exams.hall() : m && r ? (pause ? this.paused(m, r) : step ? this.step.view(m, r, step) : this.done(m, r))
+    this.panel.replaceChildren(...(exam ? this.exams.view() : screen === 'hall' ? hallList(this) : m && r ? (pause ? this.paused(m, r) : step ? this.step.view(m, r, step) : this.done(m, r))
       : screen === 'drill' ? this.drill.view() : screen === 'profile' ? profileView(this.save, this.actions) : homeView(this.save, this.askingRestart, { ...this.actions, cloud: this.cloudLink })));
+    mountExam(this);
     this.warnStorage();
     this.showTip();
     this.syncWorld();

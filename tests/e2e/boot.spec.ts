@@ -3,6 +3,7 @@ import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
+import { pickExam } from './player';
 
 // Phát mã nguồn dưới /MNT_2/ như GitHub Pages: "/" là thư mục gốc của repo, còn bản chơi nằm trong docs/.
 let server: Server, base = '';
@@ -26,7 +27,7 @@ test.afterAll(() => { server.close(); });
 
 for (const path of ['', 'docs/']) test(`GitHub Pages phát từ ${path || 'thư mục gốc'}: game và một đề thi mở được`, async ({ page }) => {
   await page.goto(`${base}${path}`);
-  await page.click('[data-key=hall]');
+  await pickExam(page, 'solve-dam-lay');
   await page.click('[data-key=exam-solve-dam-lay]');
   await page.click('#go');
   await expect(page.locator('#prompt')).toHaveText('Chọn đặc điểm cần theo dõi');

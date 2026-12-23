@@ -1,3 +1,5 @@
+import type { App } from '../ui/app';
+import { examScene, pickRoomDesk } from './examRoom.js';
 import * as THREE from 'three';
 import { Batch } from './build';
 import { buildConsulting } from './siteConsulting';
@@ -39,6 +41,8 @@ function surroundings(mat: THREE.Material): THREE.Mesh {
 /** Ném lỗi khi trình duyệt không dựng được WebGL; nơi gọi sẽ chuyển sang bản 2D. */
 export class World3D implements WorldView {
   readonly kind = '3d' as const;
+  private inExamRoom = false;
+  setExamRoom(app: App) { examScene(app, this); }
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(36, 1, 0.5, 160);
@@ -178,10 +182,11 @@ export class World3D implements WorldView {
     this.sun.position.set(this.sunX - 9, this.sunHeight, 13);
   }
 
-  private pickAt(e: PointerEvent): Pin | undefined {
+  private pickAt(e: PointerEvent): Pick<Pin, 'onPick'> | undefined {
     const r = this.host.getBoundingClientRect();
     const ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), this.camera);
+    if (this.inExamRoom) return pickRoomDesk(ray.ray);
     for (const hit of ray.intersectObjects(this.hits)) {
       const pin = this.pins.list.find((p) => p.place === hit.object.userData.place && p.onPick);
       if (pin) return pin;
@@ -244,11 +249,11 @@ export class World3D implements WorldView {
     this.now.pitch += (this.goal.pitch + this.drag.pitch - this.now.pitch) * Math.min(1, k * 2);
     this.settled = this.now.target.distanceTo(this.goal.target) < 0.01 && Math.abs(this.goal.yaw + this.drag.yaw - this.now.yaw) < 0.002 && Math.abs(this.goal.pitch + this.drag.pitch - this.now.pitch) < 0.002;
     const { target, yaw, pitch } = this.now;
-    const d = this.now.dist * Math.max(1, (this.sceneId === 'hub' ? 1.62 : 1.3) / this.camera.aspect);
+    const d = this.now.dist * Math.max(1, (this.inExamRoom ? 1.64 : this.sceneId === 'hub' ? 1.62 : 1.3) / this.camera.aspect);
     this.camera.position.set(target.x + Math.sin(yaw) * Math.cos(pitch) * d, target.y + Math.sin(pitch) * d, target.z + Math.cos(yaw) * Math.cos(pitch) * d);
     this.camera.lookAt(target);
     this.camera.updateMatrixWorld();
-    if (!this.calm) for (const id of ['mt', 'consulting'] as const) if (this.sceneId === 'hub' || this.sceneId === id) this.sites[id].tick(t, dt);
+    if (!this.calm && !this.inExamRoom) for (const id of ['mt', 'consulting'] as const) if (this.sceneId === 'hub' || this.sceneId === id) this.sites[id].tick(t, dt);
     if (this.shadowFor > 0) {
       this.shadowFor -= dt;
       this.renderer.shadowMap.needsUpdate = true;

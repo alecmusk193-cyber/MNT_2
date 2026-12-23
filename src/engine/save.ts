@@ -183,17 +183,23 @@ export const isDone = (x: Run | Sitting) => ('phase' in x ? x.phase === 'done' :
 export const shelfKey = (key: string, x: { seed: number }) => `${key}#${x.seed}`;
 /** Phần do người chơi làm ra. Không tính đồng hồ, vì máy để mở không làm gì thì đồng hồ vẫn chạy. */
 const work = (x: Run | Sitting) => JSON.stringify({ ...x, seconds: 0, used: 0, spent: 0 });
-interface Seen { seed: number; going: boolean; work: string }
+interface Seen { seed: number; going: boolean; work: string; answered: string[] }
 const known = new WeakMap<Save, Record<string, Seen>>();
-export function drop(s: Save, key: string, seed: number) { s.dropped[key] = [...new Set([...(s.dropped[key] ?? []), seed])].slice(-20); }
+export function drop(s: Save, key: string, seed: number) { s.dropped[key] = joinSeeds(s.dropped[key], [seed]); }
+/** Luôn cùng một thứ tự, để hai máy gộp xong thì giống hệt nhau. */
+export const joinSeeds = (a: number[] = [], b: number[] = []) => [...new Set([...a, ...b])].sort((x, y) => x - y).slice(-200);
 /** Ghi nhớ trạng thái hiện tại là đã lưu, không tính là vừa sửa. */
-export const settle = (s: Save) => { known.set(s, Object.fromEntries(Object.entries(itemsOf(s)).map(([k, v]) => [k, { seed: v.seed, going: isGoing(v), work: work(v) }]))); };
-/** Đóng dấu giờ cho những bài đã đổi từ lần lưu trước. */
-export function stampChanges(s: Save, now: number) {
+export const settle = (s: Save) => { known.set(s, Object.fromEntries(Object.entries(itemsOf(s)).map(([k, v]) => [k, { seed: v.seed, going: isGoing(v), work: work(v), answered: Object.keys(v.answers) }]))); };
+/** Đóng dấu giờ cho những bài đã đổi từ lần lưu trước. "now" là null khi bài đổi vì hết giờ chứ không phải do người chơi. */
+export function stampChanges(s: Save, now: number | null) {
   const before = known.get(s) ?? {};
   for (const [k, v] of Object.entries(itemsOf(s))) {
     const was = before[k];
-    if (was?.work === work(v)) continue;
+    if ('phase' in v && was?.seed === v.seed) {
+      const gone = [...new Set([...(v.gone ?? []), ...was.answered])].filter((id) => !(id in v.answers)).sort();
+      if (gone.length) v.gone = gone; else delete v.gone;
+    }
+    if (now === null || was?.work === work(v)) continue;
     s.stamps[k] = now;
     if (was?.going && was.seed !== v.seed) drop(s, k, was.seed);
     if (isDone(v)) drop(s, k, v.seed);

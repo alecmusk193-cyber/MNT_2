@@ -5,7 +5,7 @@ import {
   type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type ExamSection, type Exhibit, type Mark, type Sitting, type WriteQ,
 } from '../engine/exam';
 import { parseLocal } from '../engine/number';
-import { HISTORY_MAX, settle, type Save } from '../engine/save';
+import { HISTORY_MAX, stampChanges, type Save } from '../engine/save';
 import { newSite, siteReady, siteStage, siteSteps } from '../engine/site';
 import { blankIn, isStudy, stateOf, STAGES, toStage, type Stage, type StudySection } from '../engine/study';
 import { answerInputs, answerText, calculatorBox, exhibit, figureSets, keyText, nameOf, numbers, spell, strings } from './answer';
@@ -109,7 +109,7 @@ export class ExamPanel {
       this.o.cue('twist');
       this.finishIfDone();
       // Đồng hồ tự chuyển phần không phải là người chơi vừa sửa bài, nên không đóng dấu giờ mới.
-      settle(this.save);
+      stampChanges(this.save, null);
       this.moved();
       this.alert.textContent = s.section !== section || this.now.phase === 'done' ? 'Hết giờ phần này. Bài đã được nộp.' : 'Hết giờ câu vừa rồi.';
       return;

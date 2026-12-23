@@ -128,6 +128,8 @@ export interface Sitting {
   study?: Record<string, StudyState>;
   /** Câu đã mở lời giải trong bản luyện, nên không đổi câu trả lời được nữa. */
   opened?: string[];
+  /** Câu mà câu trả lời đã bị bỏ, để khi gộp với máy khác nó không quay lại. */
+  gone?: string[];
 }
 
 /** types chỉ tính câu có trả lời, để không coi việc hết giờ là yếu một dạng. */
@@ -438,6 +440,7 @@ export function readSitting(e: Exam, raw: unknown): Sitting | null {
     exam: e.id, seed: isNum(raw.seed) ? raw.seed : 1, order: order as string[][], section: raw.section, at: raw.at, phase: raw.phase as Sitting['phase'], used: raw.used, spent: raw.spent as Record<string, number>,
     answers: raw.answers as Record<string, ExamAnswer>, flags: Array.isArray(raw.flags) ? raw.flags.filter((x): x is string => typeof x === 'string') : [],
     ...(Object.keys(study).length ? { study } : {}),
+    ...(Array.isArray(raw.gone) ? { gone: raw.gone.filter((x): x is string => typeof x === 'string') } : {}),
     ...(Array.isArray(raw.opened) ? { opened: raw.opened.filter((x): x is string => typeof x === 'string') } : {}),
   };
 }

@@ -1,7 +1,7 @@
 // Mang tiến trình sang máy khác: đóng gói bản lưu thành chữ, đọc lại, và gộp vào bản lưu đang có.
 
 import type { Exam, Sitting } from './exam';
-import { emptySave, HISTORY_MAX, isDone, isGoing, itemsOf, parseSave, settle, shelfKey, type Run, type Save } from './save';
+import { emptySave, HISTORY_MAX, isDone, isGoing, itemsOf, joinSeeds, parseSave, settle, shelfKey, type Run, type Save } from './save';
 import type { Mission } from './types';
 
 const APP = 'mnt2-tien-trinh';
@@ -103,7 +103,7 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
   let clashes = 0;
   for (const [id, v] of Object.entries(other.best)) if (v > (save.best[id] ?? -1)) { save.best[id] = v; added.best++; }
 
-  for (const [key, seeds] of Object.entries(other.dropped)) save.dropped[key] = [...new Set([...(save.dropped[key] ?? []), ...seeds])].slice(-20);
+  for (const [key, seeds] of Object.entries(other.dropped)) save.dropped[key] = joinSeeds(save.dropped[key], seeds);
   const out = (key: string, x: Item) => !isDone(x) && (save.dropped[key]?.includes(x.seed) ?? false);
   /** Lúc xong của một bài, lấy theo lịch sử khi bản lưu cũ chưa có giờ sửa. */
   const time = (s: Save, key: string) => s.stamps[key] ?? last(key.startsWith('run:') ? s.history.filter((x) => x.mission === key.slice(4)) : s.examHistory.filter((x) => x.exam === key.slice(4)));
@@ -118,7 +118,14 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
       // Nhiệm vụ không tự chạy tiếp, nên bên đi xa hơn thắng. Đề thi hết giờ thì tự sang phần, nên bên người chơi sửa sau cùng thắng.
       better = 'phase' in a && at[0] && at[1] ? compare(at, ...far) : compare(...far, at);
       // Hai máy cùng làm tiếp một lượt khi chưa kịp đồng bộ: giữ câu trả lời của cả hai.
-      if ('phase' in a && 'phase' in b) { const [win, lose] = better > 0 ? [b, a] : [a, b]; if (!isDone(win)) win.answers = { ...lose.answers, ...win.answers }; }
+      if ('phase' in a && 'phase' in b) { const [win, lose] = better > 0 ? [b, a] : [a, b]; 
+        if (!isDone(win)) {
+          // Trừ những câu mà người chơi đã xoá, bỏ qua hoặc để hết giờ khi chưa gửi.
+          win.answers = { ...Object.fromEntries(Object.entries(lose.answers).filter(([id]) => !win.gone?.includes(id))), ...win.answers };
+          const gone = [...new Set([...(win.gone ?? []), ...(lose.gone ?? [])])].filter((id) => !(id in win.answers)).sort();
+          if (gone.length) win.gone = gone; else delete win.gone;
+        }
+      }
     }
     else if (out(key, a) !== out(key, b)) better = out(key, a) ? 1 : -1;
     // Bài mới mở ra mà chưa trả lời gì thì coi như chưa có.

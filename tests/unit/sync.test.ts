@@ -165,6 +165,24 @@ describe('đồng bộ', () => {
     }
   });
 
+  it('câu trả lời đã bỏ không quay lại khi gộp, trừ khi được trả lời lại', () => {
+    const e = SITTABLE.find((x) => x.id === 'mt-tong-hop')!, id = e.sections[0].questions[0].id, key = `sit:${e.id}`, pick = (x: string) => ({ kind: 'single' as const, pick: x });
+    const s = emptySave(), sit = Object.assign(newSitting(e, () => .5), { seed: 7, phase: 'questions', answers: { [id]: pick('a') } });
+    s.sittings[e.id] = sit;
+    stampChanges(s, 10);
+    const cloud = structuredClone(s);
+    // Bỏ câu vì hết giờ: không đóng dấu giờ mới nhưng vẫn nhớ là đã bỏ.
+    sit.answers = {} as typeof sit.answers;
+    sit.section = 1;
+    stampChanges(s, null);
+    expect(s.stamps[key]).toBe(10);
+    for (const m of [mergeSaves(s, cloud), mergeSaves(cloud, s)]) expect(m.save.sittings[e.id].answers).toEqual({});
+    sit.answers = { [id]: pick('b') };
+    stampChanges(s, 20);
+    expect(sit).not.toHaveProperty('gone');
+    expect(mergeSaves(cloud, s).save.sittings[e.id].answers).toEqual({ [id]: pick('b') });
+  });
+
   it('xoá hết ở tài khoản này không xoá bài của tài khoản khác', async () => {
     const one = new Store(), other = new Store();
     await machine(other, played(1)).sync.run();

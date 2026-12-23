@@ -5,7 +5,7 @@ import { chromium } from '@playwright/test';
 const pick = process.argv[2] ?? '1', svg = readFileSync(`art/icon/${pick}.svg`, 'utf8');
 // Android cắt icon theo nhiều hình, nên bản "maskable" thu nhỏ phần vẽ vào vùng an toàn ở giữa.
 const [head, art] = [svg.slice(0, svg.indexOf('/>') + 2), svg.slice(svg.indexOf('/>') + 2, svg.lastIndexOf('</svg>'))];
-const safe = `${head}<g transform="translate(26 26) scale(.9)">${art}</g></svg>`;
+const safe = `${head}<g transform="translate(46 46) scale(.82)">${art}</g></svg>`;
 
 const browser = await chromium.launch(), page = await browser.newPage();
 for (const [name, size, src] of [['icon-180', 180, svg], ['icon-192', 192, svg], ['icon-512', 512, svg], ['icon-maskable-512', 512, safe]]) {

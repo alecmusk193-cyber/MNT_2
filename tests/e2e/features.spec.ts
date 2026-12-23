@@ -108,7 +108,7 @@ for (const set of DRILLS.sets) {
       await page.click('#go');
     }
     expect(await score(page)).toBe(3);
-    expect((await saved(page)).drills[set.id]).toEqual({ right: 3, seen: 5, missed });
+    expect((await saved(page)).drills[set.id]).toMatchObject({ right: 3, seen: 5, missed });
     await page.click('#again');
     await expect(page.locator('.progress')).toContainText('Câu 1/5');
   });

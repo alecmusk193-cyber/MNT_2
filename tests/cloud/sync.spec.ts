@@ -7,9 +7,10 @@ import { openHome } from '../e2e/player';
 const DOCS = 'http://localhost:8080/v1/projects/demo-mnt2/databases/(default)/documents/progress', AUTH = 'http://localhost:9099';
 const times = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('mnt2.save.v2')!).history.map((x: { at: number }) => x.at));
 const synced = (page: Page) => expect(page.locator('#cloud-state')).toContainText('Đã đồng bộ lúc');
-async function machine(browser: Browser, at: number, viewport = { width: 390, height: 844 }) {
+async function machine(browser: Browser, at: number, viewport = { width: 390, height: 844 }, before = '') {
   const s = emptySave();
   s.settings.tipsOff = true;
+  s.wipedBy = before;
   addAttempt(s, attemptOf(MISSIONS[0], { ...newRun(1), answers: MT_BEST, seconds: 300 }, at));
   const context = await browser.newContext({ viewport }), page = await context.newPage();
   await page.addInitScript((x) => localStorage.getItem('mnt2.save.v2') ?? localStorage.setItem('mnt2.save.v2', x), JSON.stringify(s));
@@ -60,6 +61,21 @@ test('xoá toàn bộ bài làm thì xoá cả bản trong tài khoản', async 
   await page.reload();
   await synced(page);
   expect(await times(page)).toEqual([]);
+});
+
+test('máy đã dùng tài khoản khác thì hỏi trước khi gộp', async ({ browser }) => {
+  const one = await machine(browser, 1000), two = await machine(browser, 2000, undefined, 'nguoi-khac');
+  await one.page.click('#cloud-in');
+  await synced(one.page);
+  await two.page.click('#cloud-in');
+  await expect(two.page.locator('#cloud')).toContainText('khác với tài khoản lần trước');
+  if (process.env.SHOTS) await two.page.locator('#cloud').screenshot({ path: `${process.env.SHOTS}/hoi-gop.png` });
+  await two.page.reload();
+  await expect(two.page.locator('#cloud-join')).toBeVisible();
+  expect(await times(two.page)).toEqual([2000]);
+  await two.page.click('#cloud-join');
+  await synced(two.page);
+  await expect.poll(() => times(two.page)).toEqual([1000, 2000]);
 });
 
 test('quy tắc bảo mật: chỉ chủ tài khoản đọc và ghi được', async ({ request }) => {

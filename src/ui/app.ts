@@ -150,11 +150,11 @@ export class App {
       viewLabel: this.world?.kind === '3d' ? 'Chuyển sang bản 2D' : 'Chuyển sang bản 3D',
       transfer: () => this.transfer(),
       erase: () => {
-        const now = Date.now(), wiped = this.sync?.state.user ? now : this.save.wiped;
+        const now = Date.now(), wiped = this.sync?.linked ? now : this.save.wiped;
         replaceSave(this.save, { ...emptySave(), settings: this.save.settings, view: this.save.view, wiped, wipedBy: this.save.wipedBy, wipedHere: now });
         this.goHome(); void this.sync?.erase();
       },
-      synced: !!this.sync?.state.user,
+      synced: !!this.sync?.linked,
     });
   }
 

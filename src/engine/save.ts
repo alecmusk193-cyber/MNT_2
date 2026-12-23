@@ -22,7 +22,13 @@ export interface Practice {
 
 export interface Attempt { mission: string; at: number; total: number; seconds: number; criteria: Record<string, number> }
 
-export interface DrillStat { right: number; seen: number; /** Mã câu trả lời sai lần gần nhất, lần sau hỏi lại trước. */ missed: string[] }
+export interface Tally { right: number; seen: number }
+export interface DrillStat extends Tally {
+  /** Mã câu trả lời sai lần gần nhất, lần sau hỏi lại trước. */
+  missed: string[];
+  /** Phần của từng máy trong tổng, để gộp hai máy thì cộng được mà không đếm trùng. Khoá rỗng là số có từ trước khi tách theo máy. */
+  by?: Record<string, Tally>;
+}
 
 export interface Settings {
   text: 0 | 1 | 2;
@@ -68,6 +74,7 @@ export interface Save {
 const KEY = 'mnt2.save.v2';
 const OLD_KEY = 'mnt2.save.v1';
 const BROKEN_KEY = 'mnt2.save.hong';
+const DEVICE_KEY = 'mnt2.may';
 export const HISTORY_MAX = 300;
 
 export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false }, sittings: {}, examHistory: [], stamps: {}, dropped: {}, shelf: {}, wiped: 0, wipedBy: '', wipedHere: 0 });
@@ -140,7 +147,10 @@ export function parseSave(raw: string | null, missions: Mission[], exams: Exam[]
   if (Array.isArray(d.history)) {
     save.history = d.history.filter((h): h is Attempt => isObj(h) && missions.some((m) => m.id === h.mission) && isNum(h.at) && isNum(h.total) && isNum(h.seconds) && isObj(h.criteria) && Object.values(h.criteria).every(isNum)).slice(-HISTORY_MAX);
   }
-  for (const [k, v] of Object.entries(obj(d.drills))) if (isObj(v) && isNum(v.right) && isNum(v.seen) && isList(v.missed)) save.drills[k] = { right: v.right, seen: v.seen, missed: v.missed };
+  for (const [k, v] of Object.entries(obj(d.drills))) if (isObj(v) && isNum(v.right) && isNum(v.seen) && isList(v.missed)) {
+    const by = Object.entries(obj(v.by)).filter((x): x is [string, Tally] => isObj(x[1]) && isNum(x[1].right) && isNum(x[1].seen)).map(([id, t]) => [id, { right: t.right, seen: t.seen }] as const);
+    save.drills[k] = { right: v.right, seen: v.seen, missed: v.missed, ...(by.length && { by: Object.fromEntries(by) }) };
+  }
   const st = obj(d.settings);
   save.settings = {
     text: st.text === 1 || st.text === 2 ? st.text : 0, calm: typeof st.calm === 'boolean' ? st.calm : null,
@@ -217,6 +227,15 @@ export function stampChanges(s: Save, now: number | null) {
     if (isDone(v)) drop(s, k, v.seed);
   }
   settle(s);
+}
+
+let device = '';
+/** Mã ngẫu nhiên của trình duyệt này. Để ngoài bản lưu, vì bản lưu được chép sang máy khác. */
+export function deviceId(): string {
+  if (device) return device;
+  const fresh = `m${Math.random().toString(36).slice(2, 10)}`;
+  try { device = localStorage.getItem(DEVICE_KEY) ?? fresh; localStorage.setItem(DEVICE_KEY, device); } catch { device ||= fresh; }
+  return device;
 }
 
 export const readRaw = (): string | null => { try { return localStorage.getItem(KEY); } catch { return null; } };

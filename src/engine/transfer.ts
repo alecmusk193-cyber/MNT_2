@@ -1,5 +1,6 @@
 // Mang tiến trình sang máy khác: đóng gói bản lưu thành chữ, đọc lại, và gộp vào bản lưu đang có.
 
+import { mergeDrill } from './drill';
 import type { Exam, Sitting } from './exam';
 import { emptySave, HISTORY_MAX, isDone, isGoing, itemsOf, joinSeeds, parseSave, settle, shelfKey, type Run, type Save } from './save';
 import type { Mission } from './types';
@@ -55,7 +56,8 @@ export async function unpack(text: string, missions: Mission[], exams: Exam[]): 
   return { ok: true, save, at: typeof d.at === 'number' && Number.isFinite(d.at) ? d.at : 0, skipped, build };
 }
 
-const isBlank = (s: Save) => !s.history.length && !s.examHistory.length && !Object.keys(s.drills).length && !Object.keys(s.best).length
+/** Chưa có bài làm nào đáng giữ. */
+export const isBlank = (s: Save) => !s.history.length && !s.examHistory.length && !Object.keys(s.drills).length && !Object.keys(s.best).length
   && !Object.values(s.runs).some((r) => r.done || isGoing(r)) && !Object.values(s.sittings).some((x) => x.phase === 'done' || isGoing(x)) && !s.practice;
 
 export interface Merged {
@@ -146,8 +148,12 @@ export function mergeSaves(mine: Save, from: Save, held?: string): Merged {
   for (const [k, x] of Object.entries(save.shelf)) { const key = k.split('#')[0]; if (out(key, x) || now[key]?.seed === x.seed) delete save.shelf[k]; else if (!mine.shelf[k]) clashes++; }
   save.shelf = Object.fromEntries(Object.entries(save.shelf).sort(([a], [b]) => (a < b ? -1 : 1)));
 
-  // Số lần luyện nhanh không ghi từng lượt, nên giữ bên luyện nhiều hơn thay vì cộng trùng.
-  for (const [id, d] of Object.entries(other.drills)) if (d.seen > (save.drills[id]?.seen ?? 0)) { save.drills[id] = d; added.drills++; }
+  for (const [id, d] of Object.entries(other.drills)) {
+    const old = save.drills[id], all = mergeDrill(old, d);
+    if (JSON.stringify(all) === JSON.stringify(old)) continue;
+    save.drills[id] = all;
+    if (all.seen > (old?.seen ?? 0)) added.drills++;
+  }
   if (!save.practice && other.practice) { save.practice = other.practice; added.going++; }
   save.history = attempts.list;
   save.examHistory = exams.list;

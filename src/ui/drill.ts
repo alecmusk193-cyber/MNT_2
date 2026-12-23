@@ -1,6 +1,6 @@
 import { DRILLS } from '../content';
 import { drawRound, gradeQuestion, isMath, isPriority, record, type DrillSet, type Question, type Verdict } from '../engine/drill';
-import type { Save } from '../engine/save';
+import { deviceId, type Save } from '../engine/save';
 import { h } from './dom';
 import { parseLocal } from '../engine/number';
 import { dataTable, numberBox, withUnit } from './parts';
@@ -37,7 +37,9 @@ export class DrillPanel {
     this.verdict = gradeQuestion(q, given);
     this.results.push(this.verdict.level);
     const set = this.setOf(q).id;
-    this.save.drills[set] = record(this.save.drills, set, q.id, this.verdict.level === 'right');
+    // Lấy số mà thẻ khác của cùng máy vừa lưu trước khi cộng thêm.
+    this.o.persist();
+    this.save.drills[set] = record(this.save.drills, set, q.id, this.verdict.level === 'right', deviceId());
     this.o.persist();
     this.o.cue(this.verdict.level === 'wrong' ? 'wrong' : 'right');
     this.o.redraw();

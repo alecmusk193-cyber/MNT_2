@@ -183,6 +183,38 @@ describe('đồng bộ', () => {
     expect(mergeSaves(cloud, s).save.sittings[e.id].answers).toEqual({ [id]: pick('b') });
   });
 
+  it('đăng nhập tài khoản khác thì hỏi trước khi gộp, và chưa đồng ý thì không gửi gì', async () => {
+    const store = new Store(), m = machine(store, played(2), null);
+    m.on('mot');
+    await m.sync.run();
+    m.on(null);
+    const other = new Store();
+    await machine(other, played(1)).sync.run();
+    store.code = other.code;
+    const { writes } = store;
+    m.on('hai');
+    await m.sync.run();
+    expect([m.sync.state.phase, m.sync.waiting, store.writes, times(m.save)]).toEqual(['ask', false, writes, [2]]);
+    // Quay lại tài khoản cũ thì không cần hỏi.
+    m.on('mot');
+    expect(m.sync.state.phase).toBe('busy');
+    await m.sync.run();
+    m.on('ba');
+    expect(m.sync.state.phase).toBe('ask');
+    await m.sync.join();
+    expect([m.sync.state.phase, m.save.wipedBy, times(m.save)]).toEqual(['ok', 'ba', [1, 2]]);
+  });
+
+  it('đang chờ chọn mà xoá hết bài trên máy thì bản của tài khoản mới còn nguyên', async () => {
+    const store = new Store(), m = machine(store, played(2), null);
+    m.save.wipedBy = 'mot';
+    await machine(store, played(1)).sync.run();
+    m.on('hai');
+    replaceSave(m.save, { ...emptySave(), wipedBy: 'mot', wipedHere: 50 });
+    await m.sync.erase();
+    expect([m.sync.state.phase, times(m.save), m.save.wiped]).toEqual(['ok', [1], 0]);
+  });
+
   it('xoá hết ở tài khoản này không xoá bài của tài khoản khác', async () => {
     const one = new Store(), other = new Store();
     await machine(other, played(1)).sync.run();

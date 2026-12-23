@@ -324,7 +324,8 @@ details[open]>summary::before{transform:rotate(45deg)}
 /* Bảng và biểu đồ luôn nhìn thấy trong lúc trả lời, cuộn riêng khi dài. */
 .exam-data{position:sticky;top:calc(var(--head,100px) + 10px);max-height:calc(100cqh - var(--head,100px) - 110px);overflow-y:auto;align-content:start}
 .data-tabs{position:sticky;top:0;z-index:1;display:flex;gap:6px;overflow-x:auto;background:#fff;padding-bottom:6px;scrollbar-width:none}
-.data-tabs .ghost{flex:none;font-size:14px;padding:6px 12px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.data-tabs .ghost[aria-current]{background:var(--brand);border-color:var(--brand);color:#fff}
+.data-tabs .ghost{flex:none;min-height:44px;font-size:14px;padding:6px 12px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .exam-clock{display:flex;align-items:center;gap:8px}
 .exam-clock small{font-weight:400;color:var(--soft)}
 .exam-q{font:600 19px/1.45 'Be Vietnam Pro',sans-serif;text-wrap:pretty}
@@ -400,6 +401,7 @@ textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--brand)
 .solution dt{font-weight:600}.solution dd{margin:0}
 /* Chọn mẫu cho địa điểm */
 .site-goals{display:grid;gap:6px}
+.sort-rules p{font-size:16px;line-height:1.5}
 .site-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .site-cards .statement{padding:10px 12px;align-content:space-between}
 .site-cards legend{float:left;width:100%;padding:0}
@@ -562,6 +564,10 @@ small .is-focus{background:#ffeebd;color:var(--ink);font-weight:600}
   .blend table{font-size:14px}
   .blend th,.blend td{padding:6px 5px}
   .goals{font-size:14px}
+  .goals.site-goals:has(.is-first){position:static}
+  .panel:has(.is-sorting){overflow-anchor:none}
+  .sort-rules p{max-height:34cqh;overflow-y:auto}
+  .is-first p{max-height:none}
   .site-goals{padding:4px 0;gap:3px;font-size:13px;line-height:1.35}
   .scales{gap:6px}
   .scale{font-size:14px;gap:8px;padding:4px 4px 9px}

@@ -2,7 +2,7 @@ import { EXAM_DRILLS, EXAMS, SITTABLE } from '../content';
 import { EXAM_ICON } from '../content/extras';
 import {
   explainsNow, advance, blendGoals, CAUSES, causesOf, countOf, currentId, skipQuestion, examAttempt, forwardOnly, goNext, gradeExam, goTo, isAnswered, newSitting, pointRight, questionOf, remaining, reportOf, selfRated, slipOf, solvedIds, submitSection, weakTypes, wordsIn,
-  type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type ExamSection, type Mark, type Sitting, type WriteQ,
+  type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type ExamSection, type Exhibit, type Mark, type Sitting, type WriteQ,
 } from '../engine/exam';
 import { parseLocal } from '../engine/number';
 import type { Save } from '../engine/save';
@@ -303,7 +303,7 @@ export class ExamPanel {
       if (stage !== 'investigate' && !this.asking) {
         const blank = stage === 'analysis' || stage === 'report' ? blankIn(e, s, sec.phases[stage]) : 0;
         this.asking = true;
-        document.querySelector('#need')!.textContent = `${blank ? `Còn ${blank} câu chưa xong. ` : ''}${stage === 'analysis' ? 'Mở báo cáo rồi thì không sửa phân tích và không xem lại tài liệu được.' : 'Gửi báo cáo rồi thì không sửa được.'} Bấm lần nữa để tiếp tục.`;
+        document.querySelector('#need')!.replaceChildren(blank ? h('b', {}, `Còn ${blank} câu chưa xong. `) : '', `${stage === 'analysis' ? 'Mở báo cáo rồi thì không sửa phân tích và không xem lại tài liệu được.' : 'Gửi báo cáo rồi thì không sửa được.'} Bấm lần nữa để tiếp tục.`);
         return;
       }
       this.act(goNext);
@@ -376,18 +376,34 @@ export class ExamPanel {
     return !next ? 'Gửi và nộp bài' : next.questions[0].kind === 'write' ? 'Gửi và sang phần khuyến nghị' : 'Gửi và nộp phần này';
   }
 
+  /** Nút chuyển bảng giữ một thứ tự ở mọi câu; bảng câu này cần vẫn mở sẵn. */
+  private tabs(list: Exhibit[], first: Exhibit): HTMLElement {
+    return h('nav', { class: 'data-tabs', 'aria-label': 'Chuyển dữ liệu' }, list.map((x) => h('button', { type: 'button', class: 'ghost', 'data-tab': x.id, 'data-key': `tab-${x.id}`, 'aria-current': x === first && 'true', onclick: () => {
+      const pane = document.querySelector<HTMLElement>('.exam-data')!, el = pane.querySelector<HTMLElement>(`[data-exhibit="${CSS.escape(x.id)}"]`)!;
+      pane.scrollTop += el.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.querySelector<HTMLElement>('.data-tabs')!.offsetHeight - 8;
+      // Bảng cuối có thể không cuộn lên tới đỉnh được, nên đánh dấu theo nút vừa bấm.
+      this.tabHeld = performance.now() + 300;
+      this.markTab(x.id);
+    } }, x.short ?? x.title)));
+  }
+  private tabHeld = 0;
+  /** Tô nút của bảng đang nằm trên cùng khung dữ liệu. */
+  private markTab(id?: string) {
+    const pane = document.querySelector<HTMLElement>('.exam-data'), nav = pane?.querySelector<HTMLElement>('.data-tabs');
+    if (!pane || !nav || (!id && performance.now() < this.tabHeld)) return;
+    const edge = nav.getBoundingClientRect().bottom + 40, open = id ?? [...pane.querySelectorAll<HTMLElement>('.exhibit')].find((x) => x.getBoundingClientRect().bottom > edge)?.dataset.exhibit;
+    nav.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => { if (b.dataset.tab === open) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+
   private question(e: Exam, s: Sitting): Node[] {
     const sec = e.sections[s.section], ids = s.order[s.section], q = questionOf(e, ids[s.at]), chat = sec.layout === 'chat';
     // Phần khuyến nghị nối tiếp case nên vẫn xem lại được mọi thứ đã nhận.
     const past = chat ? [...e.sections.flatMap((x, i) => (i < s.section && x.layout === 'chat' ? s.order[i] : [])), ...ids.slice(0, s.at)] : [];
     const seen = past.flatMap((id) => questionOf(e, id).exhibits ?? []);
-    // Trong case, dữ liệu đã nhận luôn nằm cạnh câu hỏi; phần câu này cần thì đứng trước.
-    const shown = [...e.exhibits.filter((x) => q.exhibits?.includes(x.id)), ...e.exhibits.filter((x) => seen.includes(x.id) && !q.exhibits?.includes(x.id))];
-    const data = q.sets ? h('section', { class: 'exam-data', 'data-key': q.id, 'aria-label': 'Các nhóm hình' }, figureSets(q.sets)) : shown.length > 0 && h('section', { class: 'exam-data', 'data-key': shown.map((x) => x.id).join(), 'aria-label': 'Dữ liệu' },
-      shown.length > 1 && h('nav', { class: 'data-tabs', 'aria-label': 'Chuyển dữ liệu' }, shown.map((x) => h('button', { type: 'button', class: 'ghost', 'data-tab': x.id, onclick: () => {
-        const pane = document.querySelector<HTMLElement>('.exam-data')!, el = pane.querySelector<HTMLElement>(`[data-exhibit="${CSS.escape(x.id)}"]`)!;
-        pane.scrollTop += el.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.querySelector<HTMLElement>('.data-tabs')!.offsetHeight - 8;
-      } }, x.short ?? x.title))),
+    // Trong case, dữ liệu đã nhận luôn nằm cạnh câu hỏi; bảng câu này nêu đầu tiên thì mở sẵn.
+    const shown = [...(q.exhibits ?? []).flatMap((id) => e.exhibits.filter((x) => x.id === id)), ...e.exhibits.filter((x) => seen.includes(x.id) && !q.exhibits?.includes(x.id))];
+    const data = q.sets ? h('section', { class: 'exam-data', 'data-key': q.id, 'aria-label': 'Các nhóm hình' }, figureSets(q.sets)) : shown.length > 0 && h('section', { class: 'exam-data', 'data-key': shown.map((x) => x.id).join(), 'aria-label': 'Dữ liệu', onscroll: () => this.markTab() },
+      shown.length > 1 && this.tabs(e.exhibits.filter((x) => shown.includes(x)), shown[0]),
       shown.map((x) => exhibit(e, x)));
     const free = !forwardOnly(sec), opened = !!s.opened?.includes(q.id), given = s.answers[q.id];
     return [

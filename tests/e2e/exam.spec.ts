@@ -347,3 +347,45 @@ test('bản luyện hai nhóm hình giải thích ngay sau mỗi câu và khoá 
   await expect(page.locator('[data-nav="1"]')).toHaveAttribute('aria-current', /.+/);
   await expect(page.locator('.explained')).toHaveCount(0);
 });
+
+test.describe('điện thoại, góp ý từ thử chơi', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test('Casey: nút chuyển bảng giữ một thứ tự và tô đúng bảng đang mở', async ({ page }) => {
+    const e = EXAMS.find((x) => x.id === 'casey-kho-lanh')!, order = e.exhibits.map((x) => x.id);
+    await openHome(page, '2d');
+    await openExam(page, e.id);
+    await page.click('#go');
+    for (const q of e.sections[0].questions) {
+      const tabs = await page.locator('[data-tab]').evaluateAll((l) => l.map((b) => (b as HTMLElement).dataset.tab!));
+      expect(tabs, q.id).toEqual(order.filter((id) => tabs.includes(id)));
+      if (tabs.length) {
+        const open = page.locator('[data-tab][aria-current]');
+        await expect(open).toHaveCount(1);
+        if (q.exhibits) await expect(open, q.id).toHaveAttribute('data-tab', q.exhibits[0]);
+        await page.locator('[data-tab]').last().click();
+        await expect(open).toHaveAttribute('data-tab', tabs.at(-1)!);
+      }
+      await fill(page, e, q);
+      await page.click('#go');
+    }
+  });
+
+  test('Solve: quy tắc phân loại tự thu gọn khi cuộn qua, điều kiện vẫn thấy và mở lại được', async ({ page }) => {
+    const e = EXAMS.find((x) => x.id === 'solve-dam-lay')!;
+    await openHome(page, '2d');
+    await openExam(page, e.id);
+    await page.click('#go');
+    await page.locator('.ask input[type=checkbox]').nth(0).click();
+    await page.locator('.ask input[type=checkbox]').nth(1).click();
+    await page.click('#go');
+    const rules = page.locator('.sort-rules');
+    await expect(rules).toHaveAttribute('open', '');
+    await page.locator('.site-cards .statement').nth(3).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(rules).not.toHaveAttribute('open');
+    await expect(page.locator('.site-goals')).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.site-cards .statement').nth(3)).toBeInViewport();
+    await rules.locator('summary').click();
+    await expect(rules.locator('p')).toBeInViewport();
+  });
+});

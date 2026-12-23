@@ -19,7 +19,7 @@
    "title": "The port of Halden",
    "text": [
     "Between 2015 and 2020, the weight of goods that the port of Halden handled in a year doubled. The number of ships did not change. After 2020, the weight fell every year, but in 2024 it was still above the level of 2015.",
-    "The port charges its customers by weight. It has never lowered its price per tonne."
+    "The port charges its customers by weight. It has never lowered its price per tonne. All customers pay the same price per tonne in a given year."
    ]
   },
   {
@@ -45,7 +45,7 @@
    "short": "Archive",
    "title": "Rules of an archive",
    "text": [
-    "Visitors may enter the archive only if they have a letter from a university or an invitation from the director. Visitors with a letter must also book a seat. Visitors with an invitation do not need to.",
+    "Visitors may enter the archive only if they have a letter from a university or an invitation from the director. Visitors with a letter must also book a seat in their own name. Visitors with an invitation do not need to.",
     "Last Tuesday, every seat was booked by a student. Lin, who is not a student, entered the archive that day. Nobody entered against the rules."
    ]
   },
@@ -140,7 +140,7 @@
      "exhibits": [
       "p1"
      ],
-     "text": "For each ship, the port handled on average twice as much weight in 2020 as in 2015.",
+     "text": "The port handled twice as much weight per ship on average in 2020 as in 2015.",
      "options": [
       {
        "id": "a",

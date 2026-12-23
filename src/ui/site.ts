@@ -22,6 +22,24 @@ function card(q: SiteQ, i: BlendItem, lit: Highlight, nf: (n: number) => string)
     h('span', { class: 'chips' }, tagsOf(i).map((t) => h('span', { class: `trait ${lit(t) || ''}` }, t))));
 }
 
+/** Quy tắc phân loại. Màn hình hẹp: cuộn qua lần đầu thì tự thu gọn, còn một dòng bấm được đứng cùng điều kiện ở trên cùng. */
+function sortRules(q: SiteQ, open: boolean): HTMLElement {
+  const box = h('details', { class: 'sort-rules', open: open || innerWidth > 820 }, h('summary', {}, 'Xem lại quy tắc phân loại'), h('p', {}, q.sort.text)) as HTMLDetailsElement;
+  if (!open || innerWidth > 820) return box;
+  box.classList.add('is-first');
+  const seen = new IntersectionObserver(([x]) => {
+    const cards = document.querySelector('.site-cards'), panel = box.closest('.panel');
+    if (!cards || !panel || x.isIntersecting || x.boundingClientRect.top > (x.rootBounds?.top ?? 0)) return;
+    seen.disconnect();
+    const before = cards.getBoundingClientRect().top;
+    box.classList.remove('is-first');
+    box.open = false;
+    panel.scrollTop += cards.getBoundingClientRect().top - before;
+  }, { rootMargin: '-100px 0px 0px 0px' });
+  seen.observe(box);
+  return box;
+}
+
 /** Màn của bước hiện tại. Yêu cầu của địa điểm luôn nằm trên cùng. */
 export function siteStep(e: Exam, q: SiteQ, now: ExamAnswer | undefined, set: (a: SiteAnswer) => void): Node[] {
   const a = now?.kind === 'site' ? now : newSite(), nf = numbers(e), stage = siteStage(q, a.step), put = (x: Partial<SiteAnswer>) => { Object.assign(a, x); set(a); };
@@ -39,15 +57,15 @@ export function siteStep(e: Exam, q: SiteQ, now: ExamAnswer | undefined, set: (a
   const average = () => { averages.textContent = a.picks.length === SITE_PICK ? siteGoals(q, pool, a.picks).filter((g) => g.value !== undefined).map((g) => `${g.label} ${nf(Math.round(g.value! * 100) / 100)}`).join(', ') : `Chọn đủ ${SITE_PICK} thẻ để xem.`; };
   average();
   return [
-    h('div', { class: 'goals site-goals' }, h('p', {}, `${q.name} cần trung bình ba thẻ:`), goalScales(q, nf),
-      stage === 2 && q.sort.next && h('div', { class: 'next-goals' }, h('p', {}, `${q.sort.next.name} (kế tiếp), phần đã biết:`), goalScales(q.sort.next, nf))),
+    h('div', { class: `goals site-goals${stage === 2 ? ' is-sorting' : ''}` }, h('p', {}, `${q.name} cần trung bình ba thẻ:`), goalScales(q, nf),
+      stage === 2 && q.sort.next && h('div', { class: 'next-goals' }, h('p', {}, `${q.sort.next.name} (kế tiếp), phần đã biết:`), goalScales(q.sort.next, nf)),
+      stage === 2 && sortRules(q, Object.keys(a.sort).length === 0)),
     h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, siteTitle(q, a)),
     ...(stage === 1 ? [
       h('p', {}, q.text), h('p', { class: 'fine' }, `Chọn ${q.profile.pick} đặc điểm. Chọn chỉ số thì đặt thêm khoảng cần tìm. Ở các bước sau, thẻ nào khớp sẽ được tô nổi.`),
       pickBoxes([...q.attrs, ...q.traits].map((t) => ({ id: t, body: [t] })), q.id, q.profile.pick, a.focus, 'prompt', (focus) => { put({ focus, ranges: Object.fromEntries(focus.filter((f) => q.attrs.includes(f)).map((f) => [f, a.ranges[f] ?? [1, 10]])) }); ranges(); }),
       ask,
     ] : stage === 2 ? [
-      h('p', {}, q.sort.text),
       h('div', { class: 'site-cards' }, q.sort.items.map((i) => h('fieldset', { class: 'statement' }, h('legend', {}, card(q, i, lit, nf)), h('div', { class: `bins bins-${bins.length}` }, bins.map((b) => bin(i, b)))))),
     ] : stage === 3 ? [
       h('p', {}, `Lượt ${a.step - 1}/${q.pool.rounds.length}: chọn một thẻ để thêm vào kho. Hai thẻ còn lại sẽ mất.`),

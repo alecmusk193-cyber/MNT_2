@@ -4093,126 +4093,41 @@
         "cells": [
          [
           {
-           "shape": "circle",
-           "fill": "solid",
+           "shape": "diamond",
+           "fill": "empty",
            "size": 1
           },
           null,
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          }
+          null
          ],
          [
           {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 1,
-           "turn": 180
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 1
           },
           null,
           {
            "shape": "square",
-           "fill": "solid",
+           "fill": "empty",
            "size": 2
           }
          ],
          [
           {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 2
+           "shape": "triangle",
+           "fill": "half",
+           "size": 1
           },
-          null,
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
           {
-           "shape": "circle",
-           "fill": "empty",
+           "shape": "triangle",
+           "fill": "solid",
            "size": 1
           },
           {
            "shape": "square",
-           "fill": "empty",
-           "size": 1
-          },
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "square",
            "fill": "solid",
            "size": 2
-          },
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 2
-          },
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          },
-          null,
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 2,
-           "turn": 180
-          }
-         ],
-         [
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          },
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "triangle",
-           "fill": "half",
-           "size": 1
-          },
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 1,
-           "turn": 270
           }
          ]
         ]
@@ -4220,79 +4135,148 @@
        {
         "cells": [
          [
+          null,
           {
            "shape": "diamond",
+           "fill": "empty",
+           "size": 1
+          },
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "arrow",
            "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          },
-          null
-         ],
-         [
-          null,
-          null,
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 2,
-           "turn": 0
-          }
-         ],
-         [
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 1
-          },
-          null,
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "triangle",
-           "fill": "half",
-           "size": 2
-          },
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 2
-          },
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 1
-          },
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "arrow",
-           "fill": "half",
            "size": 1,
            "turn": 270
           },
           {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "triangle",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 1,
+           "turn": 90
+          },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
            "shape": "arrow",
            "fill": "solid",
+           "size": 2,
+           "turn": 180
+          },
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 270
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "arrow",
+           "fill": "half",
            "size": 1,
            "turn": 180
+          }
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 90
           },
           null
          ]
@@ -4306,126 +4290,83 @@
           null,
           {
            "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 2
-          },
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          },
-          null,
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 1
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 2
-          }
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          {
-           "shape": "triangle",
            "fill": "half",
            "size": 2
-          }
-         ],
-         [
-          null,
-          null,
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
-          null,
+          },
           null
          ],
          [
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
           null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 1
+          },
           {
            "shape": "triangle",
            "fill": "solid",
-           "size": 2
-          },
-          {
-           "shape": "square",
-           "fill": "half",
            "size": 2
           }
          ],
          [
           {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
            "shape": "arrow",
-           "fill": "half",
+           "fill": "empty",
            "size": 1,
            "turn": 90
-          },
+          }
+         ],
+         [
+          null,
           {
            "shape": "triangle",
-           "fill": "empty",
+           "fill": "solid",
            "size": 2
           },
           {
            "shape": "triangle",
            "fill": "empty",
-           "size": 1
+           "size": 2
           }
          ]
         ]
@@ -4435,38 +4376,84 @@
          [
           null,
           {
-           "shape": "arrow",
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
            "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "arrow",
+           "fill": "half",
            "size": 1,
            "turn": 270
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "triangle",
+           "fill": "solid",
+           "size": 1
           },
           null
          ],
          [
           {
-           "shape": "triangle",
-           "fill": "solid",
+           "shape": "square",
+           "fill": "empty",
            "size": 2
           },
           null,
           {
            "shape": "circle",
-           "fill": "empty",
-           "size": 1
+           "fill": "half",
+           "size": 2
           }
          ],
          [
           null,
           {
-           "shape": "diamond",
-           "fill": "half",
+           "shape": "circle",
+           "fill": "empty",
            "size": 2
           },
           {
-           "shape": "arrow",
+           "shape": "triangle",
            "fill": "empty",
-           "size": 2,
-           "turn": 270
+           "size": 1
           }
          ]
         ]
@@ -4478,38 +4465,30 @@
           null,
           {
            "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          }
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "diamond",
            "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "triangle",
-           "fill": "empty",
            "size": 2
           }
          ],
          [
           null,
+          null,
+          null
+         ],
+         [
           {
-           "shape": "square",
-           "fill": "half",
+           "shape": "triangle",
+           "fill": "empty",
            "size": 1
           },
           {
            "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
            "fill": "empty",
-           "size": 1
+           "size": 2
           }
          ]
         ]
@@ -4519,46 +4498,42 @@
        "cells": [
         [
          null,
+         {
+          "shape": "diamond",
+          "fill": "solid",
+          "size": 1
+         },
+         {
+          "shape": "triangle",
+          "fill": "solid",
+          "size": 1
+         }
+        ],
+        [
          null,
          {
           "shape": "circle",
           "fill": "solid",
+          "size": 2
+         },
+         {
+          "shape": "square",
+          "fill": "half",
           "size": 1
          }
         ],
         [
+         null,
          {
           "shape": "diamond",
-          "fill": "solid",
+          "fill": "half",
           "size": 2
          },
          {
           "shape": "arrow",
-          "fill": "empty",
-          "size": 2,
-          "turn": 90
-         },
-         {
-          "shape": "diamond",
           "fill": "solid",
-          "size": 1
-         }
-        ],
-        [
-         {
-          "shape": "circle",
-          "fill": "half",
-          "size": 1
-         },
-         {
-          "shape": "circle",
-          "fill": "half",
-          "size": 2
-         },
-         {
-          "shape": "triangle",
-          "fill": "half",
-          "size": 1
+          "size": 2,
+          "turn": 270
          }
         ]
        ]
@@ -4568,7 +4543,7 @@
       {
        "id": "a",
        "text": "Set A",
-       "reason": "Mọi hộp của nhóm A có hai hình lớn, và cột trái nhiều hình hơn cột phải. Hộp mới có 3 hình lớn, 2 hình ở cột trái và 3 hình ở cột phải.",
+       "reason": "Mọi hộp của nhóm A có hai hình lớn, và cột trái nhiều hình hơn cột phải. Hộp mới có 3 hình lớn, 0 hình ở cột trái và 3 hình ở cột phải.",
        "cause": "missed"
       },
       {
@@ -4578,13 +4553,13 @@
       {
        "id": "c",
        "text": "Neither set",
-       "reason": "Hộp mới có 3 hình lớn, 2 hình ở cột trái và 3 hình ở cột phải, đúng với luật của nhóm B.",
+       "reason": "Hộp mới có 3 hình lớn, 0 hình ở cột trái và 3 hình ở cột phải, đúng với luật của nhóm B.",
        "cause": "missed"
       }
      ],
      "answer": "b",
      "seconds": 50,
-     "explain": "Nhóm A: mỗi hộp có hai hình lớn, và cột trái nhiều hình hơn cột phải. Nhóm B: mỗi hộp có ba hình lớn, và cột trái ít hình hơn cột phải. Hộp mới có 3 hình lớn, 2 hình ở cột trái và 3 hình ở cột phải, nên thuộc nhóm B. Loại hình và kiểu tô chỉ là nhiễu."
+     "explain": "Nhóm A: mỗi hộp có hai hình lớn, và cột trái nhiều hình hơn cột phải. Nhóm B: mỗi hộp có ba hình lớn, và cột trái ít hình hơn cột phải. Hộp mới có 3 hình lớn, 0 hình ở cột trái và 3 hình ở cột phải, nên thuộc nhóm B. Loại hình và kiểu tô chỉ là nhiễu."
     },
     {
      "id": "q10",
@@ -6086,165 +6061,129 @@
          [
           null,
           {
-           "shape": "triangle",
+           "shape": "square",
            "fill": "empty",
            "size": 1
           },
-          null
+          {
+           "shape": "triangle",
+           "fill": "solid",
+           "size": 1
+          }
          ],
          [
+          null,
           {
            "shape": "diamond",
-           "fill": "empty",
+           "fill": "half",
            "size": 1
-          },
-          {
-           "shape": "arrow",
-           "fill": "empty",
-           "size": 1,
-           "turn": 0
           },
           null
          ],
          [
           null,
           {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 1,
-           "turn": 0
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "diamond",
+           "shape": "triangle",
            "fill": "solid",
            "size": 2
           },
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 2
-          }
-         ],
-         [
-          null,
           {
            "shape": "arrow",
            "fill": "empty",
            "size": 2,
-           "turn": 270
-          },
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 2
-          },
-          null
+           "turn": 90
+          }
          ]
         ]
        },
        {
         "cells": [
          [
-          null,
           {
            "shape": "arrow",
-           "fill": "empty",
-           "size": 1,
+           "fill": "solid",
+           "size": 2,
            "turn": 0
-          },
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 2
-          },
-          null
-         ],
-         [
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          },
-          null,
-          {
-           "shape": "circle",
-           "fill": "half",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 1
-          },
-          null
-         ],
-         [
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 1
           },
           {
            "shape": "diamond",
            "fill": "solid",
            "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 90
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          },
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 1,
+           "turn": 0
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
           }
          ]
         ]
@@ -6255,36 +6194,84 @@
           null,
           null,
           {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 1
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
           }
          ],
          [
           {
-           "shape": "square",
-           "fill": "solid",
-           "size": 2
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 1,
+           "turn": 90
           },
+          null,
+          null
+         ],
+         [
           {
-           "shape": "triangle",
+           "shape": "circle",
            "fill": "half",
            "size": 2
           },
           {
            "shape": "square",
-           "fill": "solid",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "triangle",
+           "fill": "empty",
            "size": 2
           }
          ],
          [
           {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 1
+          },
+          {
            "shape": "circle",
            "fill": "solid",
            "size": 2
           },
-          null,
-          null
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          }
          ]
         ]
        }
@@ -6293,112 +6280,42 @@
        {
         "cells": [
          [
-          null,
-          null,
-          null
-         ],
-         [
           {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          },
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 2
-          },
-          null
-         ],
-         [
-          {
-           "shape": "circle",
+           "shape": "square",
            "fill": "empty",
-           "size": 1
+           "size": 2
           },
           {
            "shape": "square",
-           "fill": "solid",
+           "fill": "half",
            "size": 2
           },
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
           {
-           "shape": "arrow",
+           "shape": "square",
            "fill": "half",
-           "size": 1,
-           "turn": 270
-          },
-          null,
-          {
-           "shape": "circle",
-           "fill": "solid",
            "size": 1
           }
          ],
          [
-          {
-           "shape": "circle",
-           "fill": "half",
-           "size": 2
-          },
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          },
-          null,
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          },
-          null,
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          },
-          null,
           {
            "shape": "circle",
            "fill": "empty",
            "size": 1
-          }
+          },
+          null,
+          null
          ],
          [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          },
           null,
           {
            "shape": "triangle",
-           "fill": "solid",
-           "size": 2
-          },
-          {
-           "shape": "diamond",
-           "fill": "half",
+           "fill": "empty",
            "size": 2
           }
          ]
@@ -6413,36 +6330,108 @@
            "size": 2,
            "turn": 180
           },
-          {
-           "shape": "arrow",
-           "fill": "solid",
-           "size": 1,
-           "turn": 180
-          },
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 2
-          }
+          null,
+          null
          ],
          [
           {
            "shape": "triangle",
-           "fill": "empty",
+           "fill": "solid",
            "size": 1
           },
           null,
           null
          ],
          [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 90
+          },
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 1,
+           "turn": 180
+          },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
           null,
           {
            "shape": "square",
            "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 1,
+           "turn": 0
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "triangle",
+           "fill": "empty",
            "size": 2
           },
           {
-           "shape": "diamond",
+           "shape": "circle",
            "fill": "half",
            "size": 2
           }
@@ -6452,34 +6441,44 @@
        {
         "cells": [
          [
-          null,
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          },
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 1
-          },
           {
            "shape": "square",
            "fill": "half",
            "size": 2
+          },
+          null,
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 0
           }
          ],
          [
           {
-           "shape": "triangle",
+           "shape": "square",
            "fill": "solid",
            "size": 2
           },
           null,
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 2,
+           "turn": 180
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 1
+          },
           null
          ]
         ]
@@ -6488,41 +6487,34 @@
       "item": {
        "cells": [
         [
+         null,
          {
-          "shape": "circle",
+          "shape": "square",
           "fill": "solid",
           "size": 1
          },
-         null,
-         {
-          "shape": "triangle",
-          "fill": "half",
-          "size": 1
-         }
+         null
         ],
         [
          {
-          "shape": "diamond",
+          "shape": "arrow",
           "fill": "empty",
-          "size": 1
+          "size": 1,
+          "turn": 90
          },
          {
-          "shape": "diamond",
+          "shape": "triangle",
           "fill": "solid",
-          "size": 2
+          "size": 1
          },
          null
         ],
         [
          null,
+         null,
          {
           "shape": "circle",
-          "fill": "solid",
-          "size": 1
-         },
-         {
-          "shape": "square",
-          "fill": "empty",
+          "fill": "half",
           "size": 1
          }
         ]
@@ -6533,13 +6525,13 @@
       {
        "id": "a",
        "text": "Set A",
-       "reason": "Mọi hộp của nhóm A có một hình tô nửa, và tổng số hình là số lẻ. Hộp mới có 1 hình tô nửa trong tổng số 6 hình.",
+       "reason": "Mọi hộp của nhóm A có một hình tô nửa, và tổng số hình là số lẻ. Hộp mới có 1 hình tô nửa trong tổng số 4 hình.",
        "cause": "missed"
       },
       {
        "id": "b",
        "text": "Set B",
-       "reason": "Mọi hộp của nhóm B có hai hình tô nửa, và tổng số hình là số chẵn. Hộp mới có 1 hình tô nửa trong tổng số 6 hình.",
+       "reason": "Mọi hộp của nhóm B có hai hình tô nửa, và tổng số hình là số chẵn. Hộp mới có 1 hình tô nửa trong tổng số 4 hình.",
        "cause": "missed"
       },
       {
@@ -6549,7 +6541,7 @@
      ],
      "answer": "c",
      "seconds": 50,
-     "explain": "Nhóm A: mỗi hộp có một hình tô nửa, và tổng số hình là số lẻ. Nhóm B: mỗi hộp có hai hình tô nửa, và tổng số hình là số chẵn. Hộp mới có 1 hình tô nửa trong tổng số 6 hình, nên không thuộc nhóm nào. Loại hình, cỡ và vị trí chỉ là nhiễu."
+     "explain": "Nhóm A: mỗi hộp có một hình tô nửa, và tổng số hình là số lẻ. Nhóm B: mỗi hộp có hai hình tô nửa, và tổng số hình là số chẵn. Hộp mới có 1 hình tô nửa trong tổng số 4 hình, nên không thuộc nhóm nào. Loại hình, cỡ và vị trí chỉ là nhiễu."
     },
     {
      "id": "q14",
@@ -10505,28 +10497,23 @@
        {
         "cells": [
          [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
           null,
           null,
           {
            "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "arrow",
-           "fill": "solid",
-           "size": 1,
-           "turn": 180
-          },
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "square",
            "fill": "empty",
            "size": 2
           }
@@ -10534,43 +10521,100 @@
          [
           {
            "shape": "arrow",
-           "fill": "half",
+           "fill": "solid",
            "size": 2,
            "turn": 180
           },
           {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 2
-          },
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 1
-          },
-          {
            "shape": "arrow",
-           "fill": "empty",
-           "size": 1,
+           "fill": "solid",
+           "size": 2,
            "turn": 270
           },
           {
            "shape": "arrow",
            "fill": "solid",
-           "size": 2,
-           "turn": 90
+           "size": 1,
+           "turn": 270
           }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 180
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "solid",
+           "size": 2
+          },
+          null
          ],
          [
           {
@@ -10578,17 +10622,16 @@
            "fill": "empty",
            "size": 1
           },
-          null,
           {
-           "shape": "circle",
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "diamond",
            "fill": "solid",
            "size": 2
           }
-         ],
-         [
-          null,
-          null,
-          null
          ]
         ]
        },
@@ -10598,101 +10641,55 @@
           null,
           {
            "shape": "circle",
-           "fill": "solid",
+           "fill": "empty",
            "size": 1
           },
           {
            "shape": "circle",
-           "fill": "half",
-           "size": 1
+           "fill": "solid",
+           "size": 2
           }
          ],
          [
           null,
           {
-           "shape": "diamond",
+           "shape": "circle",
            "fill": "solid",
-           "size": 1
+           "size": 2
           },
+          null
+         ],
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          },
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
           {
            "shape": "arrow",
            "fill": "half",
            "size": 1,
-           "turn": 0
-          }
-         ],
-         [
-          null,
-          null,
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 2
-          },
-          null
-         ],
-         [
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 2
-          },
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 2
+           "turn": 180
           },
           null
          ],
          [
           null,
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "circle",
-           "fill": "half",
-           "size": 1
-          },
-          null
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 1
-          },
+          null,
           {
            "shape": "triangle",
            "fill": "solid",
@@ -10700,9 +10697,18 @@
           }
          ],
          [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 180
+          },
           null,
-          null,
-          null
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 1
+          }
          ]
         ]
        }
@@ -10711,158 +10717,74 @@
        {
         "cells": [
          [
-          null,
           {
            "shape": "square",
+           "fill": "half",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
            "fill": "empty",
            "size": 1
           },
           null
          ],
          [
-          null,
           {
-           "shape": "triangle",
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
            "fill": "empty",
            "size": 2
           },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
           {
            "shape": "arrow",
            "fill": "solid",
            "size": 1,
-           "turn": 90
-          }
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          null,
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 1
-          },
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 1
-          },
-          null,
-          {
-           "shape": "arrow",
-           "fill": "empty",
-           "size": 2,
-           "turn": 90
-          }
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          null,
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          }
-         ],
-         [
-          null,
-          null,
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 1
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "arrow",
-           "fill": "solid",
-           "size": 2,
            "turn": 270
           },
           {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          },
-          {
            "shape": "square",
            "fill": "half",
-           "size": 1
+           "size": 2
           }
          ],
          [
           {
            "shape": "square",
-           "fill": "solid",
+           "fill": "half",
            "size": 1
           },
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          },
+          null,
           null
          ],
          [
           {
-           "shape": "circle",
+           "shape": "triangle",
            "fill": "half",
            "size": 1
           },
@@ -10875,6 +10797,64 @@
         "cells": [
          [
           null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 1,
+           "turn": 0
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 1
+          },
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          },
           {
            "shape": "arrow",
            "fill": "half",
@@ -10882,36 +10862,47 @@
            "turn": 90
           },
           {
-           "shape": "diamond",
+           "shape": "circle",
            "fill": "solid",
            "size": 2
           }
-         ],
+         ]
+        ]
+       },
+       {
+        "cells": [
          [
           {
-           "shape": "circle",
-           "fill": "solid",
+           "shape": "diamond",
+           "fill": "empty",
            "size": 1
           },
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 1
-          },
+          null,
           null
          ],
          [
           null,
           {
-           "shape": "triangle",
-           "fill": "half",
+           "shape": "diamond",
+           "fill": "empty",
            "size": 2
           },
           {
-           "shape": "triangle",
-           "fill": "half",
-           "size": 2
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 1,
+           "turn": 270
           }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 180
+          },
+          null
          ]
         ]
        }
@@ -10919,38 +10910,41 @@
       "item": {
        "cells": [
         [
-         null,
-         null,
          {
-          "shape": "arrow",
-          "fill": "solid",
-          "size": 1,
-          "turn": 180
-         }
-        ],
-        [
-         {
-          "shape": "square",
+          "shape": "diamond",
           "fill": "solid",
           "size": 1
          },
          null,
          {
-          "shape": "arrow",
-          "fill": "half",
-          "size": 1,
-          "turn": 180
+          "shape": "diamond",
+          "fill": "empty",
+          "size": 2
          }
         ],
         [
          {
-          "shape": "diamond",
+          "shape": "arrow",
           "fill": "solid",
-          "size": 2
+          "size": 2,
+          "turn": 270
          },
          {
           "shape": "circle",
-          "fill": "solid",
+          "fill": "half",
+          "size": 2
+         },
+         null
+        ],
+        [
+         {
+          "shape": "triangle",
+          "fill": "half",
+          "size": 1
+         },
+         {
+          "shape": "square",
+          "fill": "half",
           "size": 2
          },
          {
@@ -10966,13 +10960,13 @@
       {
        "id": "a",
        "text": "Set A",
-       "reason": "Mọi hộp của nhóm A có đúng ba hình đặc. Hộp mới có 4 hình đặc.",
+       "reason": "Mọi hộp của nhóm A có đúng ba hình đặc. Hộp mới có 2 hình đặc.",
        "cause": "missed"
       },
       {
        "id": "b",
        "text": "Set B",
-       "reason": "Mọi hộp của nhóm B có đúng hai hình đặc. Hộp mới có 4 hình đặc.",
+       "reason": "Mọi hộp của nhóm B có đúng một hình đặc. Hộp mới có 2 hình đặc.",
        "cause": "missed"
       },
       {
@@ -10982,7 +10976,7 @@
      ],
      "answer": "c",
      "seconds": 50,
-     "explain": "Nhóm A: mỗi hộp có đúng ba hình đặc. Nhóm B: mỗi hộp có đúng hai hình đặc. Hộp mới có 4 hình đặc, nên không thuộc nhóm nào. Loại hình, cỡ và vị trí chỉ là nhiễu."
+     "explain": "Nhóm A: mỗi hộp có đúng ba hình đặc. Nhóm B: mỗi hộp có đúng một hình đặc. Hộp mới có 2 hình đặc, nên không thuộc nhóm nào. Loại hình, cỡ và vị trí chỉ là nhiễu."
     },
     {
      "id": "q23",
@@ -12477,210 +12471,203 @@
          [
           null,
           {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 1,
+           "turn": 90
           },
-          null
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          }
          ],
          [
           {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          {
            "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
            "fill": "solid",
            "size": 1
           },
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
           {
            "shape": "triangle",
            "fill": "empty",
            "size": 2
           },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
           {
            "shape": "arrow",
-           "fill": "empty",
+           "fill": "solid",
            "size": 2,
            "turn": 180
           }
          ],
          [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
           null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 1
+          },
           {
            "shape": "arrow",
            "fill": "empty",
            "size": 2,
-           "turn": 270
+           "turn": 90
           },
           {
            "shape": "triangle",
            "fill": "solid",
-           "size": 1
+           "size": 2
           }
-         ]
-        ]
-       },
-       {
-        "cells": [
+         ],
          [
-          {
-           "shape": "circle",
-           "fill": "half",
-           "size": 1
-          },
           {
            "shape": "circle",
            "fill": "empty",
            "size": 2
           },
-          null
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          },
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 2
-          }
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "triangle",
-           "fill": "half",
-           "size": 2
-          },
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
           null,
           {
            "shape": "diamond",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 2
-          }
-         ],
-         [
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 2
-          },
-          null,
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "square",
            "fill": "half",
            "size": 1
-          },
-          {
-           "shape": "circle",
-           "fill": "half",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 2
-          },
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 1
-          }
-         ],
-         [
-          null,
-          {
-           "shape": "arrow",
-           "fill": "empty",
-           "size": 1,
-           "turn": 0
-          },
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "arrow",
-           "fill": "empty",
-           "size": 1,
-           "turn": 180
-          },
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          },
-          null,
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          }
-         ],
-         [
-          null,
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 1,
-           "turn": 0
-          },
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 1,
-           "turn": 180
           }
          ]
         ]
@@ -12690,37 +12677,45 @@
        {
         "cells": [
          [
-          null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 1
+          },
           {
            "shape": "square",
-           "fill": "half",
+           "fill": "empty",
            "size": 1
           },
           null
          ],
          [
-          null,
           {
            "shape": "diamond",
            "fill": "half",
-           "size": 2
-          },
-          {
-           "shape": "triangle",
-           "fill": "empty",
            "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
           },
           null,
           {
-           "shape": "circle",
-           "fill": "empty",
+           "shape": "triangle",
+           "fill": "half",
            "size": 1
           }
          ]
@@ -12730,126 +12725,86 @@
         "cells": [
          [
           {
-           "shape": "circle",
+           "shape": "square",
            "fill": "empty",
-           "size": 1
+           "size": 2
           },
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          },
-          null
-         ],
-         [
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 1
-          },
-          null,
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          },
-          null,
           {
            "shape": "square",
            "fill": "half",
            "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "arrow",
-           "fill": "solid",
-           "size": 2,
-           "turn": 270
           },
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          },
-          null
-         ],
-         [
-          {
-           "shape": "arrow",
-           "fill": "solid",
-           "size": 2,
-           "turn": 270
-          },
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 2
-          },
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 2,
-           "turn": 90
-          }
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          null,
           {
            "shape": "arrow",
            "fill": "empty",
            "size": 1,
+           "turn": 180
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 1,
+           "turn": 0
+          },
+          null,
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 2,
            "turn": 270
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
-          {
-           "shape": "square",
-           "fill": "solid",
-           "size": 1
-          },
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 1
-          }
-         ],
-         [
-          null,
-          {
-           "shape": "triangle",
-           "fill": "half",
-           "size": 2
-          },
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 2
           },
           null
          ]
@@ -12860,14 +12815,63 @@
          [
           null,
           {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
            "shape": "triangle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "square",
            "fill": "solid",
            "size": 2
           },
           {
            "shape": "diamond",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
            "fill": "half",
-           "size": 2
+           "size": 1
+          },
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 270
+          },
+          {
+           "shape": "triangle",
+           "fill": "solid",
+           "size": 1
           }
          ],
          [
@@ -12875,7 +12879,7 @@
           null,
           {
            "shape": "diamond",
-           "fill": "empty",
+           "fill": "solid",
            "size": 2
           }
          ],
@@ -12886,7 +12890,11 @@
            "size": 1
           },
           null,
-          null
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          }
          ]
         ]
        }
@@ -12896,44 +12904,37 @@
         [
          {
           "shape": "square",
-          "fill": "solid",
+          "fill": "half",
           "size": 2
          },
+         null,
          {
-          "shape": "square",
-          "fill": "half",
-          "size": 1
-         },
-         null
+          "shape": "arrow",
+          "fill": "solid",
+          "size": 1,
+          "turn": 90
+         }
         ],
         [
          {
           "shape": "square",
-          "fill": "half",
-          "size": 1
+          "fill": "empty",
+          "size": 2
          },
          null,
          {
-          "shape": "square",
+          "shape": "triangle",
           "fill": "solid",
           "size": 1
          }
         ],
         [
+         null,
+         null,
          {
           "shape": "diamond",
-          "fill": "empty",
-          "size": 1
-         },
-         {
-          "shape": "circle",
           "fill": "half",
           "size": 1
-         },
-         {
-          "shape": "triangle",
-          "fill": "solid",
-          "size": 2
          }
         ]
        ]
@@ -12943,13 +12944,13 @@
       {
        "id": "a",
        "text": "Set A",
-       "reason": "Mọi hộp của nhóm A có số hình đặc bằng số hình rỗng. Hộp mới có 3 hình đặc, 1 hình rỗng và 3 hình tô nửa.",
+       "reason": "Mọi hộp của nhóm A có số hình đặc bằng số hình rỗng. Hộp mới có 2 hình đặc, 1 hình rỗng và 2 hình tô nửa.",
        "cause": "missed"
       },
       {
        "id": "b",
        "text": "Set B",
-       "reason": "Mọi hộp của nhóm B có số hình tô nửa bằng số hình rỗng. Hộp mới có 3 hình đặc, 1 hình rỗng và 3 hình tô nửa.",
+       "reason": "Mọi hộp của nhóm B có số hình tô nửa bằng số hình rỗng. Hộp mới có 2 hình đặc, 1 hình rỗng và 2 hình tô nửa.",
        "cause": "missed"
       },
       {
@@ -12959,7 +12960,7 @@
      ],
      "answer": "c",
      "seconds": 50,
-     "explain": "Nhóm A: mỗi hộp có số hình đặc bằng số hình rỗng. Nhóm B: mỗi hộp có số hình tô nửa bằng số hình rỗng. Hộp mới có 3 hình đặc, 1 hình rỗng và 3 hình tô nửa, nên không thuộc nhóm nào. Loại hình, cỡ và vị trí chỉ là nhiễu."
+     "explain": "Nhóm A: mỗi hộp có số hình đặc bằng số hình rỗng. Nhóm B: mỗi hộp có số hình tô nửa bằng số hình rỗng. Hộp mới có 2 hình đặc, 1 hình rỗng và 2 hình tô nửa, nên không thuộc nhóm nào. Loại hình, cỡ và vị trí chỉ là nhiễu."
     },
     {
      "id": "q27",

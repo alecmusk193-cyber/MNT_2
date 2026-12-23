@@ -504,6 +504,8 @@ small .is-focus{background:#ffeebd;color:var(--ink);font-weight:600}
 .site-track .is-done{background:var(--brand)}.site-track .is-now{background:var(--accent);box-shadow:inset 0 0 0 1px var(--ink)}
 .scales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px}
 .scale{display:grid;gap:5px;font-size:14px;font-weight:400;padding:3px 7px 9px;border-radius:7px;line-height:1.25;min-width:0}
+.scale{grid-template-rows:1fr auto}
+.scale b{white-space:nowrap}
 .scale.is-focus{background:var(--accent)}
 .scale-line{position:relative;height:4px;margin:0 5px;border-radius:2px;background:#c3d2ce}
 .is-focus .scale-line{background:rgba(18,41,43,.3)}
@@ -524,7 +526,8 @@ small .is-focus{background:#ffeebd;color:var(--ink);font-weight:600}
 .lesson .meter{background:#ecd9a8}
 .rhythm{display:flex;gap:3px;overflow-x:auto;padding:4px 3px 8px}
 .beat{flex:1 0 44px;max-width:72px;display:grid;justify-items:center;gap:3px;padding:4px 0;border:0;border-radius:8px;background:none;--m:var(--soft)}
-.beat:hover{background:var(--wash)}
+.beat:hover,.beat.is-picked{background:var(--wash)}
+.beat em{font:600 13px/18px 'Be Vietnam Pro',sans-serif;height:18px;font-variant-numeric:tabular-nums}
 .beat.mark-right{--m:var(--good)}.beat.mark-part{--m:#a86a00}.beat.mark-wrong{--m:var(--bad)}
 .beat-col{position:relative;width:22px;height:84px;border-bottom:2px solid var(--rule)}
 .beat-col i{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0;background:var(--m)}
@@ -560,8 +563,8 @@ small .is-focus{background:#ffeebd;color:var(--ink);font-weight:600}
   .blend th,.blend td{padding:6px 5px}
   .goals{font-size:14px}
   .site-goals{padding:4px 0;gap:3px;font-size:13px;line-height:1.35}
-  .scales{gap:4px 6px}
-  .scale{font-size:13px;padding:2px 4px 8px}
+  .scales{gap:6px}
+  .scale{font-size:14px;gap:8px;padding:4px 4px 9px}
   .goal-tags{font-size:13px}
   .score .ring{width:88px;height:88px;font-size:20px}
   .rule-facts{grid-template-columns:1fr;gap:6px}

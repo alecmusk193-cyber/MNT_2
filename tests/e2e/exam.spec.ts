@@ -325,6 +325,7 @@ test('nhịp làm bài: bấm một câu thì mở lời giải của câu đó'
   for (let i = 0; i < 12; i++) { await page.click('#skip'); await page.click('#skip'); }
   await expect(page.locator('.beat')).toHaveCount(13);
   await page.click('[data-beat=g1]');
+  await expect(page.locator('.beat.is-picked')).toHaveCount(1);
   await expect(page.locator('[data-row=g1] .solution')).toBeVisible();
 });
 

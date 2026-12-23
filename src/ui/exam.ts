@@ -45,6 +45,8 @@ export class ExamPanel {
   private sinceSave = 0;
   private asking = false;
   private filter: 'all' | 'miss' = 'miss';
+  /** Câu vừa bấm trong biểu đồ nhịp làm bài. */
+  private beat?: string;
   private texts: Record<string, string> = {};
   private timer = h('b', { class: 'timer', role: 'timer' });
   private alert = h('p', { class: 'sr', role: 'status' });
@@ -66,6 +68,7 @@ export class ExamPanel {
     if (fresh || !this.save.sittings[id]) this.save.sittings[id] = newSitting(SITTABLE.find((e) => e.id === id)!, Math.random, solvedIds(SITTABLE, this.save.sittings));
     this.save.sitting = id;
     this.filter = 'miss';
+    this.beat = undefined;
     this.moved();
   }
 
@@ -183,7 +186,7 @@ export class ExamPanel {
     const parts = e.sections.map((x) => ({ name: x.title, minutes: minutesOf(x) })), min = parts.reduce((a, x) => a + x.minutes, 0), timed = parts.every((x) => x.minutes);
     const level = (x: Exam, name: string) => h('label', { class: 'bin' }, h('input', { type: 'radio', name: `muc-${base.id}`, checked: x === e, 'data-key': `muc-${x.id}`, onchange: () => { this.hard[base.id] = x === hard; this.o.redraw(); } }), name);
     return h('article', { class: `band exam-card${e.level ? ' is-hard' : ''}`, 'data-exam': base.id },
-      h('div', { class: 'exam-id' }, h('span', { class: 'exam-icon' }, icon(EXAM_ICON[base.id] ?? 'list')), h('div', {}, h('p', { class: 'exam-family' }, e.family), h('h3', {}, e.title), e.level && !e.base && h('p', { class: 'hard-tag' }, 'Cực khó')), last && ring(percent(last), `Lần gần nhất đạt ${points(last.got)}/${last.max}`)),
+      h('div', { class: 'exam-id' }, h('span', { class: 'exam-icon' }, icon(EXAM_ICON[base.id] ?? 'list')), h('div', {}, h('p', { class: 'exam-family' }, e.family), h('h3', {}, e.base ? e.title.replace(', mức cực khó', '') : e.title), e.level && !e.base && h('p', { class: 'hard-tag' }, 'Cực khó')), last && ring(percent(last), `Lần gần nhất đạt ${points(last.got)}/${last.max}`)),
       hard && h('div', { class: 'bins bins-2 levels-pick', role: 'radiogroup', 'aria-label': `Mức của ${base.title}` }, level(base, 'Chuẩn'), level(hard, 'Cực khó')),
       h('ul', { class: 'exam-facts' }, h('li', {}, icon('clock'), timed ? spell(Math.round(min * 60)) : 'Không giới hạn giờ'), h('li', {}, icon('list'), `${n} ${unit}`), e.lang === 'en' && h('li', {}, icon('service'), 'Tiếng Anh')),
       timed && parts.length > 1 && strip(parts),
@@ -479,8 +482,9 @@ export class ExamPanel {
       ...e.sections.filter(isStudy).map((x) => studyReview(e, s, x)),
       h('h2', {}, 'Nhịp làm bài'),
       h('p', { class: 'fine' }, r.rows.some((x) => x.seconds) ? 'Cột là thời gian đã dùng, vạch ngang là thời gian nên dùng. Bấm một câu để xem lời giải.' : 'Bấm một câu để xem lời giải.'),
-      rhythm(r.rows.map((x) => ({ id: x.q.id, mark: x.mark, seconds: x.seconds, target: x.seconds ? x.q.seconds : undefined, label: `${MARKS[x.mark]}${x.seconds ? `, ${spell(x.seconds)}${x.q.seconds ? `, nên dùng ${spell(x.q.seconds)}` : ''}` : ''}` })), (id) => {
+      rhythm(r.rows.map((x) => ({ id: x.q.id, mark: x.mark, seconds: x.seconds, target: x.seconds ? x.q.seconds : undefined, label: `${MARKS[x.mark]}${x.seconds ? `, ${spell(x.seconds)}${x.q.seconds ? `, nên dùng ${spell(x.q.seconds)}` : ''}` : ''}`, time: x.seconds ? short(x.seconds) : undefined })), this.beat, (id) => {
         this.filter = 'all';
+        this.beat = id;
         this.o.redraw();
         const row = document.querySelector<HTMLDetailsElement>(`[data-row="${CSS.escape(id)}"]`);
         if (row) { row.open = true; row.scrollIntoView({ block: 'start' }); row.querySelector('summary')?.focus({ preventScroll: true }); }

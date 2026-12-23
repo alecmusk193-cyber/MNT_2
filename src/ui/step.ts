@@ -3,7 +3,7 @@ import type { Run } from '../engine/save';
 import type { Answer, AnswerOf, Mission, Option, Source, Step, StepOf } from '../engine/types';
 import { h } from './dom';
 import { hasIcon, icon } from './icons';
-import { parseNumber } from '../engine/number';
+import { parseLocal } from '../engine/number';
 import { dataTable, dialogue, numberBox, withUnit } from './parts';
 
 /** Những gì khung bước cần từ phần điều khiển. */
@@ -212,10 +212,10 @@ export class StepPanel {
     const go = (label: string, ready: boolean, act: () => void) => h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', disabled: !ready, onclick: act }, label);
     if (this.r.committed) return h('div', { class: 'cta' }, go(last ? 'Xem phản hồi' : 'Tiếp tục', true, () => this.host.next()));
     if (step.kind === 'calc') {
-      const btn = go('Chốt', parseNumber(this.calcText) !== null, () => this.host.commit());
+      const btn = go('Chốt', parseLocal(this.calcText, 'vi') !== null, () => this.host.commit());
       return h('div', { class: 'cta cta-calc' }, numberBox({
         value: this.calcText, unit: step.unit, allowNegative: step.allowNegative, onEnter: () => this.host.commit(),
-        onInput: (v) => { this.calcText = v; btn.disabled = parseNumber(v) === null; },
+        onInput: (v) => { this.calcText = v; btn.disabled = parseLocal(v, 'vi') === null; },
       }), btn);
     }
     const ready = isComplete(this.m, step, a, this.r.answers);

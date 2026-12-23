@@ -10,7 +10,7 @@ export function openSettings(save: Save, o: SettingsActions) {
   const check = (label: string, note: string, on: boolean, set: (v: boolean) => void, id: string) => h('label', { class: 'switch' },
     h('input', { type: 'checkbox', checked: on, id, onchange: (e: Event) => { set((e.target as HTMLInputElement).checked); o.change(); } }), h('span', {}, label, h('small', {}, note)));
   let sure = false;
-  const warn = o.synced ? 'Bấm lần nữa để xoá cả trên máy này lẫn trong tài khoản. Máy khác còn bản của nó và sẽ gửi lên lại' : 'Bấm lần nữa để xoá hết, không lấy lại được';
+  const warn = o.synced ? 'Bấm lần nữa để xoá ở máy này, trong tài khoản và ở mọi máy đã đăng nhập, không lấy lại được' : 'Bấm lần nữa để xoá hết, không lấy lại được';
   const erase = h('button', { type: 'button', class: 'ghost danger', id: 'erase', onclick: () => { if (sure) { box.close(); o.erase(); } else { sure = true; erase.textContent = warn; } } }, 'Xoá toàn bộ bài làm');
   const box = h('dialog', { class: 'dialog', 'aria-labelledby': 'settings-title' },
     h('h2', { id: 'settings-title' }, 'Cài đặt'),

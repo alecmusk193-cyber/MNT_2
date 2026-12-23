@@ -53,13 +53,21 @@ export interface Save {
   sitting?: string;
   /** Lúc sửa gần nhất của từng bài, để gộp với máy khác thì biết bản nào mới hơn. */
   stamps: Record<string, number>;
+  /** Mã của những lượt đang dở mà người chơi đã chủ động bỏ, để máy khác không đưa chúng trở lại. */
+  dropped: Record<string, number[]>;
+  /** Lượt dở khác của cùng một bài, đến từ máy khác, chờ người chơi chọn. */
+  shelf: Record<string, Run | Sitting>;
+  /** Lúc xoá hết bài làm khi đang đăng nhập: mọi máy bỏ những gì cũ hơn. */
+  wiped: number;
+  /** Lúc xoá hết trong trình duyệt này: chỉ có nghĩa với các thẻ khác của cùng trình duyệt. */
+  wipedHere: number;
 }
 
 const KEY = 'mnt2.save.v2';
 const OLD_KEY = 'mnt2.save.v1';
 export const HISTORY_MAX = 300;
 
-export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false }, sittings: {}, examHistory: [], stamps: {} });
+export const emptySave = (): Save => ({ version: 2, runs: {}, best: {}, history: [], drills: {}, settings: { text: 0, calm: null, sound: false, tips: [], tipsOff: false }, sittings: {}, examHistory: [], stamps: {}, dropped: {}, shelf: {}, wiped: 0, wipedHere: 0 });
 export const newRun = (seed = Math.floor(Math.random() * 2 ** 31)): Run => ({ seed, index: 0, answers: {}, committed: false, done: false, seconds: 0 });
 
 type Obj = Record<string, unknown>;
@@ -149,6 +157,14 @@ export function parseSave(raw: string | null, missions: Mission[], exams: Exam[]
   }
   save.examHistory = readExamHistory(d.examHistory, exams);
   for (const [k, at] of Object.entries(obj(d.stamps))) if (isNum(at) && k in itemsOf(save)) save.stamps[k] = at;
+  for (const [k, seeds] of Object.entries(obj(d.dropped))) if (Array.isArray(seeds) && seeds.every(isNum)) save.dropped[k] = seeds;
+  for (const [k, v] of Object.entries(obj(d.shelf))) {
+    const [kind, id] = [k.slice(0, 4), k.slice(4)], m = missions.find((x) => x.id === id), e = exams.find((x) => x.id === id);
+    const item = kind === 'run:' && m ? readRun(m, v) : kind === 'sit:' && e ? readSitting(e, v) : null;
+    if (item) save.shelf[k] = item;
+  }
+  if (isNum(d.wiped)) save.wiped = d.wiped;
+  if (isNum(d.wipedHere)) save.wipedHere = d.wipedHere;
   return save;
 }
 
@@ -158,16 +174,29 @@ export function loadSave(missions: Mission[], exams: Exam[]): Save {
 
 /** Từng bài có thể đang làm, theo khoá dùng trong stamps. */
 export const itemsOf = (s: Save): Record<string, Run | Sitting> => Object.fromEntries([...Object.entries(s.runs).map(([k, v]) => [`run:${k}`, v]), ...Object.entries(s.sittings).map(([k, v]) => [`sit:${k}`, v])]);
-const known = new WeakMap<Save, Record<string, string>>();
+/** Bài đã bắt đầu làm nhưng chưa xong. */
+export const isGoing = (x?: Run | Sitting): boolean => !!x && ('phase' in x ? x.phase !== 'done' && (x.section > 0 || x.phase !== 'intro') : !x.done && (x.index > 0 || Object.keys(x.answers).length > 0));
+/** Phần do người chơi làm ra. Không tính đồng hồ, vì máy để mở không làm gì thì đồng hồ vẫn chạy. */
+const work = (x: Run | Sitting) => JSON.stringify({ ...x, seconds: 0, used: 0, spent: 0 });
+interface Seen { seed: number; going: boolean; work: string }
+const known = new WeakMap<Save, Record<string, Seen>>();
+export function drop(s: Save, key: string, seed: number) { s.dropped[key] = [...new Set([...(s.dropped[key] ?? []), seed])].slice(-20); }
 /** Ghi nhớ trạng thái hiện tại là đã lưu, không tính là vừa sửa. */
-export const settle = (s: Save) => { known.set(s, Object.fromEntries(Object.entries(itemsOf(s)).map(([k, v]) => [k, JSON.stringify(v)]))); };
+export const settle = (s: Save) => { known.set(s, Object.fromEntries(Object.entries(itemsOf(s)).map(([k, v]) => [k, { seed: v.seed, going: isGoing(v), work: work(v) }]))); };
 /** Đóng dấu giờ cho những bài đã đổi từ lần lưu trước. */
 export function stampChanges(s: Save, now: number) {
   const before = known.get(s) ?? {};
-  for (const [k, v] of Object.entries(itemsOf(s))) if (JSON.stringify(v) !== before[k]) s.stamps[k] = now;
+  for (const [k, v] of Object.entries(itemsOf(s))) {
+    const was = before[k];
+    if (was?.work === work(v)) continue;
+    s.stamps[k] = now;
+    if (was?.going && was.seed !== v.seed) drop(s, k, was.seed);
+  }
   settle(s);
 }
 
+export const readRaw = (): string | null => { try { return localStorage.getItem(KEY); } catch { return null; } };
+export const SAVE_KEY = KEY;
 /** Trả về false khi trình duyệt chặn lưu, để giao diện báo cho người chơi. */
 export function writeSave(s: Save): boolean {
   try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; }

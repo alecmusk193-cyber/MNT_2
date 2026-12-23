@@ -2,9 +2,9 @@ import { MISSIONS, SITTABLE } from '../content';
 import { isComplete, picksOf, resolve, scoreMission, scoreStep } from '../engine/engine';
 import { knownFacts, moodAt } from '../engine/mood';
 import { Sync } from '../engine/sync';
-import { mergeSaves, replaceSave } from '../engine/transfer';
+import { afterWipe, mergeSaves, replaceSave } from '../engine/transfer';
 import { compareRoutes } from '../engine/route';
-import { addAttempt, attemptOf, emptySave, loadSave, newRun, settle, stampChanges, writeSave, type Run, type Save } from '../engine/save';
+import { addAttempt, attemptOf, emptySave, drop, loadSave, newRun, parseSave, readRaw, SAVE_KEY, settle, stampChanges, writeSave, type Run, type Save } from '../engine/save';
 import type { Answer, Mission, Step } from '../engine/types';
 import { PLACES, type SiteId } from '../world/layout';
 import { CALM, type Pin, type WorldView } from '../world/view';
@@ -15,7 +15,7 @@ import { DrillPanel } from './drill';
 import { ExamPanel } from './exam';
 import { homeView, profileView, type HomeActions } from './home';
 import { icon } from './icons';
-import { parseNumber } from '../engine/number';
+import { parseLocal } from '../engine/number';
 import { pauseView, resultView } from './result';
 import { openSettings } from './settings';
 import { openTransfer } from './transfer';
@@ -61,7 +61,7 @@ export class App {
       h('div', { class: 'body' }, h('section', { class: 'stage-wrap', 'aria-label': 'Quang cảnh' }, this.stage, this.facts, this.wideBtn, h('div', { class: 'overlay' }, this.notice)), this.panel),
     );
     settle(this.save);
-    this.storageOk = writeSave(this.save);
+    this.write();
     this.applySettings();
     this.startSync();
     this.render();
@@ -72,6 +72,8 @@ export class App {
     addEventListener('pagehide', () => this.persist());
     // Rời trang thì gửi ngay; quay lại hoặc có mạng thì lấy bản mới.
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.persist(); void this.sync?.run(); });
+    // Thẻ khác vừa lưu: đang rảnh thì nhận ngay, đang làm bài thì đợi tới lần lưu kế tiếp.
+    addEventListener('storage', (e) => { if (e.key === SAVE_KEY && this.idle && this.absorb()) { this.applySettings(); this.render(); } });
     addEventListener('online', () => void this.sync?.run());
     addEventListener('keydown', (e) => this.shortcut(e));
     // Bàn phím ảo che mất nút Chốt trên iPhone nếu khung không co theo phần còn nhìn thấy.
@@ -147,7 +149,11 @@ export class App {
       toggleView: this.no3d ? null : () => this.toggleView(),
       viewLabel: this.world?.kind === '3d' ? 'Chuyển sang bản 2D' : 'Chuyển sang bản 3D',
       transfer: () => this.transfer(),
-      erase: () => { Object.assign(this.save, emptySave(), { practice: undefined, active: undefined, practising: undefined, sitting: undefined, settings: this.save.settings }); this.goHome(); void this.sync?.erase(); },
+      erase: () => {
+        const now = Date.now(), wiped = this.sync?.state.user ? now : this.save.wiped;
+        replaceSave(this.save, { ...emptySave(), settings: this.save.settings, view: this.save.view, wiped, wipedHere: now });
+        this.goHome(); void this.sync?.erase();
+      },
       synced: !!this.sync?.state.user,
     });
   }
@@ -157,12 +163,13 @@ export class App {
     const cloud = cloudFor();
     if (!cloud) return;
     this.sync = new Sync(cloud, {
-      save: () => this.save, missions: MISSIONS, exams: SITTABLE, now: () => Date.now(),
+      save: () => this.save, missions: MISSIONS, exams: SITTABLE, now: () => Date.now(), build: __BUILD__,
       // Đang làm bài thì không thay dữ liệu dưới tay người chơi; về phố hoặc phòng thi sẽ gộp tiếp.
       receive: (from) => {
         if (!this.idle) return false;
         replaceSave(this.save, mergeSaves(this.save, from).save);
-        this.storageOk = writeSave(this.save);
+        this.absorb();
+        this.write();
         this.applySettings();
         this.render();
         return true;
@@ -211,7 +218,29 @@ export class App {
     return m && r && !r.done && !(this.save.practising && this.save.practice?.pause) ? resolve(m.steps[r.index], r.answers) : null;
   }
 
-  private persist() { stampChanges(this.save, Date.now()); this.storageOk = writeSave(this.save); }
+  private persist() {
+    stampChanges(this.save, Date.now());
+    this.absorb();
+    this.write();
+  }
+  private write() { this.storageOk = writeSave(this.save); this.written = readRaw(); }
+  /** Bản mà thẻ này đọc hoặc ghi lần cuối. Khác với bản trong trình duyệt nghĩa là một thẻ khác vừa ghi. */
+  private written: string | null = null;
+  /** Gộp bài mà thẻ khác vừa lưu, để hai thẻ không xoá bài của nhau. */
+  private absorb(): boolean {
+    const raw = readRaw();
+    if (raw === null || raw === this.written) return false;
+    this.written = raw;
+    const from = parseSave(raw, MISSIONS, SITTABLE), mine = this.save, wiped = from.wipedHere > mine.wipedHere;
+    // Thẻ kia vừa xoá hết thì thẻ này cũng bỏ bài cũ; ngược lại thì không nhận lại bài đã xoá.
+    const base = wiped ? { ...afterWipe(mine, from.wipedHere), wipedHere: from.wipedHere } : mine, held = mine.sitting ? `sit:${mine.sitting}` : mine.active ? `run:${mine.active}` : undefined;
+    const { save, changed } = mergeSaves(base, mine.wipedHere > from.wipedHere ? afterWipe(from, mine.wipedHere) : from, held);
+    if (!changed && !wiped) return false;
+    const open = (s: Save) => JSON.stringify([s.active, s.sitting, s.active && s.runs[s.active], s.sitting && s.sittings[s.sitting]]), before = open(mine);
+    replaceSave(this.save, save);
+    if (open(this.save) !== before) queueMicrotask(() => { this.render(true); });
+    return true;
+  }
 
   private tickClock() {
     const r = this.run;
@@ -231,6 +260,14 @@ export class App {
     drill: (set) => { this.leaveMission(); this.side = 'drill'; this.drill.start(set); this.enter(); },
     profile: () => { this.side = 'profile'; this.enter(); },
     hall: () => this.openHall(),
+    shelf: (key, take) => {
+      const x = this.save.shelf[key], id = key.slice(4);
+      delete this.save.shelf[key];
+      // Lượt bị thay được ghi là đã bỏ khi lưu, vì mã lượt đổi.
+      if (!take) drop(this.save, key, x.seed); else if ('phase' in x) this.save.sittings[id] = x; else this.save.runs[id] = x;
+      this.persist();
+      this.render();
+    },
     transfer: () => this.transfer(),
     home: () => this.goHome(),
   };
@@ -258,7 +295,7 @@ export class App {
   private commit() {
     const m = this.mission!, r = this.run!, step = this.now!;
     if (step.kind === 'calc') {
-      const value = parseNumber(this.step.calcText);
+      const value = parseLocal(this.step.calcText, 'vi');
       if (value === null) return;
       r.answers[step.id] = { kind: 'calc', value };
     }

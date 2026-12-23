@@ -2,7 +2,7 @@
 
 import type { Exam } from './exam';
 import type { Save } from './save';
-import { mergeSaves, packCode, unpack } from './transfer';
+import { mergeSaves, packCode, progress as content, unpack } from './transfer';
 import type { Mission } from './types';
 
 export interface Cloud {
@@ -16,8 +16,7 @@ export interface Cloud {
 export type SyncState = { user: string | null; phase: 'off' | 'busy' | 'ok' | 'offline' | 'error'; at: number; why?: string };
 
 /** Lượt luyện từ giữa màn và chỗ đang mở chỉ thuộc về từng máy, nên không gửi đi. */
-const shared = (s: Save): Save => ({ ...structuredClone(s), practice: undefined, practising: undefined, active: undefined, sitting: undefined });
-const content = (s: Save) => JSON.stringify([s.runs, s.best, s.history, s.drills, s.sittings, s.examHistory]);
+const shared = (s: Save): Save => ({ ...structuredClone(s), practice: undefined, practising: undefined, active: undefined, sitting: undefined, wipedHere: 0 });
 
 export class Sync {
   state: SyncState = { user: null, phase: 'off', at: 0 };
@@ -27,7 +26,7 @@ export class Sync {
   /** Đã thấy bài mới của máy khác nhưng chưa nhận được vì đang làm dở. */
   private owed = false;
 
-  constructor(private cloud: Cloud, private o: { save: () => Save; missions: Mission[]; exams: Exam[]; /** Nhận bản đã gộp thêm từ máy khác. Trả về false khi đang làm dở, lần sau sẽ thử lại. */ receive(from: Save): boolean; changed(): void; now(): number }) {
+  constructor(private cloud: Cloud, private o: { save: () => Save; missions: Mission[]; exams: Exam[]; /** Nhận bản đã gộp thêm từ máy khác. Trả về false khi đang làm dở, lần sau sẽ thử lại. */ receive(from: Save): boolean; changed(): void; now(): number; /** Số của bản game này, bản sau lớn hơn. */ build: number }) {
     cloud.watch((user) => { this.sent = ''; this.owed = false; this.set({ user, phase: user ? 'busy' : 'off', at: 0 }); if (user) void this.run(); });
   }
 
@@ -48,7 +47,7 @@ export class Sync {
   }
 
   private async once() {
-    const user = this.state.user;
+    const user = this.state.user, pack = (s: Save) => packCode(s, this.o.now(), this.o.build);
     this.set({ ...this.state, phase: 'busy' });
     try {
       let got: Save | null = null, mine = shared(this.o.save());
@@ -56,19 +55,20 @@ export class Sync {
         // Giao dịch có thể chạy lại, nên lần nào cũng tính từ đầu.
         got = null;
         mine = shared(this.o.save());
-        if (code === null) return packCode(mine, this.o.now());
+        if (code === null) return pack(mine);
         const r = await unpack(code, this.o.missions, this.o.exams);
-        // Bản trên đám mây không đọc được thì để nguyên, tránh một bản game cũ đè mất dữ liệu mới.
-        if (!r.ok) { if (r.blank) return packCode(mine, this.o.now()); throw new Error('unreadable'); }
-        if (r.skipped) throw new Error('unreadable');
+        if (!r.ok) { if (r.blank) return pack(mine); throw new Error('unreadable'); }
+        // Bản game mới hơn đã ghi thứ mà bản này không hiểu: để nguyên, tránh đè mất dữ liệu mới.
+        // Ngược lại là nội dung cũ đã bị bỏ khỏi game, nên bỏ qua những mục đó và gộp phần còn lại.
+        if (r.skipped && r.build > this.o.build) throw new Error('unreadable');
         got = r.save;
         const all = mergeSaves(r.save, mine).save;
-        return content(all) === content(r.save) ? null : packCode(all, this.o.now());
+        return content(all) === content(r.save) && !r.skipped ? null : pack(all);
       });
       if (this.state.user !== user) return;
       this.sent = content(mine);
       this.owed = false;
-      if (got && !mergeSaves(this.o.save(), got).nothing) {
+      if (got && mergeSaves(this.o.save(), got).changed) {
         // Bài đổi trong lúc chờ mạng thì chưa được gửi, nên không ghi nhận là đã gửi.
         const same = content(this.o.save()) === this.sent;
         if (!this.o.receive(got)) this.owed = true; else if (same) this.sent = content(this.o.save());
@@ -82,7 +82,7 @@ export class Sync {
     if (!this.state.user) return true;
     await this.running;
     this.owed = false;
-    try { await this.cloud.update(() => packCode(shared(this.o.save()), this.o.now())); this.sent = content(this.o.save()); return true; } catch (e) { this.set({ ...this.state, phase: 'error', why: reason(e) }); return false; }
+    try { await this.cloud.update(() => packCode(shared(this.o.save()), this.o.now(), this.o.build)); this.sent = content(this.o.save()); return true; } catch (e) { this.set({ ...this.state, phase: 'error', why: reason(e) }); return false; }
   }
 }
 

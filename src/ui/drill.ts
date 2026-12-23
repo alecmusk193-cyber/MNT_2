@@ -2,7 +2,7 @@ import { DRILLS } from '../content';
 import { drawRound, gradeQuestion, isMath, isPriority, record, type DrillSet, type Question, type Verdict } from '../engine/drill';
 import type { Save } from '../engine/save';
 import { h } from './dom';
-import { parseNumber } from '../engine/number';
+import { parseLocal } from '../engine/number';
 import { dataTable, numberBox, withUnit } from './parts';
 import type { Cue } from './sound';
 
@@ -31,7 +31,7 @@ export class DrillPanel {
 
   private check() {
     const q = this.round[this.at];
-    const given = isMath(q) ? parseNumber(this.text) : this.given;
+    const given = isMath(q) ? parseLocal(this.text, 'vi') : this.given;
     if (given === null || this.verdict) return;
     this.given = given;
     this.verdict = gradeQuestion(q, given);
@@ -50,7 +50,7 @@ export class DrillPanel {
   view(): Node[] {
     if (this.at >= this.round.length) return this.summary();
     const q = this.round[this.at], v = this.verdict;
-    const go = h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', disabled: !v && (isMath(q) ? parseNumber(this.text) === null : this.given === null), onclick: () => (v ? this.next() : this.check()) },
+    const go = h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', disabled: !v && (isMath(q) ? parseLocal(this.text, 'vi') === null : this.given === null), onclick: () => (v ? this.next() : this.check()) },
       !v ? 'Trả lời' : this.at + 1 < this.round.length ? 'Câu tiếp' : 'Xem kết quả');
     const pick = (list: { id: string; text: string }[]) => h('div', { class: 'options', role: 'radiogroup', 'aria-labelledby': 'prompt' }, list.map((o) => h('label', { class: 'option' },
       h('input', { type: 'radio', name: q.id, checked: this.given === o.id, 'data-key': `${q.id}-${o.id}`, onchange: () => { this.given = o.id; this.o.redraw(); } }), h('span', {}, o.text))));
@@ -70,7 +70,7 @@ export class DrillPanel {
           h('p', {}, v.reason), v.reason !== q.explain && h('p', {}, q.explain)),
       ] : isMath(q) ? [] : [pick(isPriority(q) ? q.options : bins)]),
       h('div', { class: `cta ${isMath(q) && !v ? 'cta-calc' : ''}` },
-        isMath(q) && !v && numberBox({ value: this.text, unit: q.unit, allowNegative: q.allowNegative, onEnter: () => this.check(), onInput: (t) => { this.text = t; go.disabled = parseNumber(t) === null; } }), go),
+        isMath(q) && !v && numberBox({ value: this.text, unit: q.unit, allowNegative: q.allowNegative, onEnter: () => this.check(), onInput: (t) => { this.text = t; go.disabled = parseLocal(t, 'vi') === null; } }), go),
     ];
   }
 

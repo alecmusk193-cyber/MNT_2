@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { MISSIONS, SITTABLE } from '../../src/content';
-import { addAttempt, attemptOf, emptySave, newRun, stampChanges, type Save } from '../../src/engine/save';
+import { addAttempt, attemptOf, emptySave, newRun, settle, stampChanges, type Save } from '../../src/engine/save';
 import { Sync, type Cloud } from '../../src/engine/sync';
-import { mergeSaves, replaceSave } from '../../src/engine/transfer';
+import { mergeSaves, packCode, replaceSave } from '../../src/engine/transfer';
 import { MT_BEST } from '../paths';
 
 const MT = MISSIONS[0];
@@ -15,11 +15,12 @@ function machine(store: Store, save: Save, user: string | null = 'a') {
     update: async (change) => { if (store.fail) throw Object.assign(new Error('x'), { code: store.fail }); await store.hold; const next = await change(store.code); if (next !== null) { store.code = next; store.writes++; } },
   };
   const m = { save, busy: false, got: 0, clock: 100, sync: null as unknown as Sync };
-  m.sync = new Sync(cloud, { save: () => m.save, missions: MISSIONS, exams: SITTABLE, now: () => ++m.clock, changed: () => {}, receive: (from) => { if (m.busy) return false; replaceSave(m.save, mergeSaves(m.save, from).save); m.got++; return true; } });
+  m.sync = new Sync(cloud, { save: () => m.save, missions: MISSIONS, exams: SITTABLE, now: () => ++m.clock, build: 5, changed: () => {}, receive: (from) => { if (m.busy) return false; replaceSave(m.save, mergeSaves(m.save, from).save); m.got++; return true; } });
   if (user) on(user);
   return m;
 }
 const played = (at: number) => { const s = emptySave(); addAttempt(s, attemptOf(MT, { ...newRun(1), answers: MT_BEST, seconds: 300 }, at)); return s; };
+const going = (seed: number, n: number, at: number) => { const s = emptySave(); settle(s); s.runs[MT.id] = { ...newRun(seed), index: n, answers: Object.fromEntries(MT.steps.slice(0, n).map((x) => [x.id, MT_BEST[x.id]])) }; stampChanges(s, at); return s; };
 const times = (s: Save) => s.history.map((x) => x.at);
 
 describe('đồng bộ', () => {
@@ -105,6 +106,74 @@ describe('đồng bộ', () => {
     store.fail = null;
     await a.sync.run();
     expect([a.sync.state.phase, a.sync.waiting]).toEqual(['ok', false]);
+  });
+
+  it('lượt dở trên máy để mở không kéo lùi máy đang làm, dù đồng hồ vẫn chạy', async () => {
+    const store = new Store(), a = machine(store, going(1, 2, 10));
+    await a.sync.run();
+    const b = machine(store, emptySave());
+    await b.sync.run();
+    b.save.runs[MT.id] = { ...going(1, 5, 0).runs[MT.id] };
+    stampChanges(b.save, 20);
+    await b.sync.run();
+    a.busy = true;
+    settle(a.save);
+    a.save.runs[MT.id].seconds += 500;
+    stampChanges(a.save, 30);
+    await a.sync.run(); await b.sync.run();
+    a.busy = false;
+    await a.sync.run();
+    expect([a, b].map((m) => m.save.runs[MT.id].index)).toEqual([5, 5]);
+  });
+
+  it('hai lượt dở khác nhau: giữ lượt làm nhiều hơn, lượt kia chờ người chơi chọn, chọn xong thì mọi máy theo', async () => {
+    const store = new Store(), key = `run:${MT.id}`, a = machine(store, going(1, 5, 10)), b = machine(store, going(2, 1, 20), null);
+    await a.sync.run(); await b.sync.signIn(); await b.sync.run(); await a.sync.run();
+    for (const m of [a, b]) expect([m.save.runs[MT.id].seed, m.save.shelf[key]?.seed]).toEqual([1, 2]);
+    settle(a.save);
+    a.save.runs[MT.id] = a.save.shelf[key] as Save['runs'][string];
+    delete a.save.shelf[key];
+    stampChanges(a.save, 30);
+    await a.sync.run(); await b.sync.run(); await a.sync.run();
+    for (const m of [a, b]) expect([m.save.runs[MT.id].seed, m.save.shelf[key]]).toEqual([2, undefined]);
+  });
+
+  it('chủ động làm lại từ đầu thì lượt cũ không quay về', async () => {
+    const store = new Store(), a = machine(store, going(1, 5, 10));
+    await a.sync.run();
+    const b = machine(store, emptySave());
+    await b.sync.run();
+    settle(a.save);
+    a.save.runs[MT.id] = newRun(9);
+    stampChanges(a.save, 20);
+    await a.sync.run(); await b.sync.run(); await a.sync.run();
+    for (const m of [a, b]) expect([m.save.runs[MT.id].seed, m.save.shelf]).toEqual([9, {}]);
+  });
+
+  it('nội dung đã bỏ khỏi game không làm kẹt, còn dữ liệu của bản mới hơn thì không bị đè', async () => {
+    const odd = played(1);
+    odd.examHistory.push({ exam: 'de-khong-con', at: 1, got: 1, max: 2, seconds: 3, types: {} });
+    const store = new Store();
+    store.code = await packCode(odd, 1, 5);
+    const a = machine(store, played(2));
+    await a.sync.run();
+    expect([a.sync.state.phase, times(a.save)]).toEqual(['ok', [1, 2]]);
+    const newer = store.code = await packCode(odd, 1, 6);
+    await a.sync.run();
+    expect([a.sync.state.phase, store.code]).toEqual(['error', newer]);
+  });
+
+  it('xoá hết khi đang đăng nhập thì máy khác cũng xoá bài cũ, bài làm sau đó vẫn còn', async () => {
+    const store = new Store(), a = machine(store, played(1));
+    await a.sync.run();
+    const b = machine(store, played(2));
+    await b.sync.run();
+    replaceSave(a.save, { ...emptySave(), wiped: 50 });
+    await a.sync.erase();
+    addAttempt(b.save, attemptOf(MT, { ...newRun(1), answers: MT_BEST, seconds: 300 }, 60));
+    await b.sync.run(); await a.sync.run();
+    expect([times(a.save), times(b.save)]).toEqual([[60], [60]]);
+    expect(b.save.best[MT.id]).toBeGreaterThan(0);
   });
 
   it('xoá hết thì bản cũ không quay lại', async () => {

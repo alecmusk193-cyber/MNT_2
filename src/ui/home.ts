@@ -1,6 +1,6 @@
-import { DRILLS, EXAMS, MISSIONS } from '../content';
+import { DRILLS, EXAMS, MISSIONS, SITTABLE } from '../content';
 import { profile, standouts, type SkillScore } from '../engine/profile';
-import type { Save } from '../engine/save';
+import { itemsOf, type Save } from '../engine/save';
 import type { Mission } from '../engine/types';
 import type { SiteId } from '../world/layout';
 import { cloudBox, type CloudLink } from './cloud';
@@ -15,6 +15,8 @@ export interface HomeActions {
   profile(): void;
   hall(): void;
   transfer(): void;
+  /** Chọn giữa hai lượt dở của cùng một bài: lấy lượt từ máy khác, hoặc bỏ nó. */
+  shelf(key: string, take: boolean): void;
   /** Có khi bản này đồng bộ được. */
   cloud?: CloudLink;
   home(): void;
@@ -33,11 +35,21 @@ function missionRow(save: Save, m: Mission, start: string, asking: string | null
       run?.done && h('button', { type: 'button', class: 'ghost', 'data-key': `review-${m.id}`, onclick: () => o.open(m.id, false) }, 'Xem lại phản hồi')));
 }
 
+/** Hai lượt dở khác nhau của cùng một bài, gặp nhau khi gộp hai máy. */
+function shelved(save: Save, o: HomeActions): HTMLElement[] {
+  return Object.entries(save.shelf).map(([key, x]) => {
+    const id = key.slice(4), title = MISSIONS.find((m) => m.id === id)?.title ?? SITTABLE.find((e) => e.id === id)?.title ?? '', mine = itemsOf(save)[key], count = (y?: { answers: object }) => `${y ? Object.keys(y.answers).length : 0} câu`;
+    return h('section', { class: 'band', 'data-shelf': key }, h('h2', {}, 'Bạn có hai lượt làm dở'), h('p', {}, `${title}: lượt đang giữ đã trả lời ${count(mine)}, lượt từ máy khác ${count(x)}. Chọn một lượt để làm tiếp, lượt kia sẽ bị bỏ.`),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': `keep-${key}`, onclick: () => o.shelf(key, false) }, `Giữ lượt ${count(mine)}`), h('button', { type: 'button', class: 'ghost', 'data-key': `take-${key}`, onclick: () => o.shelf(key, true) }, `Lấy lượt ${count(x)}`)));
+  });
+}
+
 export function homeView(save: Save, asking: string | null, o: HomeActions): Node[] {
   const known = standouts(profile(save, MISSIONS));
   return [
     h('h1', { tabindex: '-1' }, 'Hôm nay bạn nhận ca hay nhận case?'),
     h('p', { class: 'lead' }, 'Thử sức với tình huống Management Trainee và Consulting. Tự ra quyết định, xem hậu quả và nhận góp ý về cách bạn suy nghĩ.'),
+    ...shelved(save, o),
     h('section', { class: 'band band-hall', id: 'hall' }, h('h2', {}, 'Phòng thi'), h('p', {}, 'Ôn bài test tuyển dụng: đề có tính giờ, chấm điểm và lời giải từng câu.'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', 'data-key': 'hall', onclick: () => o.hall() }, save.examHistory.length ? 'Vào phòng thi' : `Xem ${EXAMS.filter((e) => !e.base).length} đề`))),
     ...TRACKS.map((t) => h('article', { class: `ticket ticket-${t.site}`, id: `track-${t.site}` }, h('p', { class: 'ticket-track' }, t.name), h('p', { class: 'ticket-learn' }, t.learn),

@@ -26,7 +26,7 @@ function played(at: number): Save {
 describe('chuyển tiến trình', () => {
   it('tệp và mã đọc lại đúng thứ đã xuất, kể cả khi mã bị chèn xuống dòng', async () => {
     const s = played(1000);
-    for (const text of [packFile(s, 9), await packCode(s, 9), (await packCode(s, 9)).replace(/(.{60})/g, '$1\n')]) expect(await read(text)).toEqual({ ok: true, save: s, at: 9, skipped: 0 });
+    for (const text of [packFile(s, 9), await packCode(s, 9), (await packCode(s, 9)).replace(/(.{60})/g, '$1\n')]) expect(await read(text)).toEqual({ ok: true, save: s, at: 9, skipped: 0, build: 0 });
   });
 
   it('từ chối tệp lạ, tệp hỏng và mã thiếu', async () => {
@@ -77,7 +77,10 @@ describe('chuyển tiến trình', () => {
     expect(mergeSaves(at(half, 10), at(full, 20)).save.runs[MT.id]).toEqual(full);
     expect(mergeSaves(at(full, 20), at(half, 10)).nothing).toBe(true);
     const again = { ...half, seed: 8, index: 1, answers: Object.fromEntries(Object.entries(MT_BEST).slice(0, 1)) };
-    expect(mergeSaves(at(again, 30), at(half, 10)).save.runs[MT.id]).toEqual(again);
+    // Hai lượt dở khác nhau thì giữ lượt làm nhiều hơn và cất lượt kia; lượt đang mở thì không bị đổi.
+    const both = mergeSaves(at(again, 30), at(half, 10));
+    expect([both.save.runs[MT.id], both.save.shelf[key], both.clashes]).toEqual([half, again, 1]);
+    expect(mergeSaves(at(again, 30), at(half, 10), key).save.runs[MT.id]).toEqual(again);
     // Mới mở mà chưa trả lời thì không che bài đang dở, dù mở sau.
     expect(mergeSaves(at(newRun(8) as typeof half, 30), at(half, 10)).save.runs[MT.id]).toEqual(half);
     // Một lượt khác đang dở ở máy này không bị lượt đã xong của máy kia xoá mất.
@@ -92,6 +95,9 @@ describe('chuyển tiến trình', () => {
     stampChanges(s, 50);
     expect(s.stamps).toEqual({});
     s.runs[MT.id].seconds++;
+    stampChanges(s, 55);
+    expect(s.stamps).toEqual({});
+    s.runs[MT.id].seed++;
     stampChanges(s, 60);
     expect(s.stamps).toEqual({ [`run:${MT.id}`]: 60 });
   });

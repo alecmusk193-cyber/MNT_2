@@ -383,6 +383,7 @@ textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--brand)
 .set-new{background:none;border:1.5px dashed var(--brand)}
 .set-row{display:grid;grid-template-columns:repeat(5,minmax(0,84px));gap:8px}
 .set-row .fig{width:100%;height:auto;aspect-ratio:1}
+.mono :is(.option,.exhibit td,.exhibit p,dd){font-family:ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;font-variant-numeric:slashed-zero;font-variant-ligatures:none;overflow-wrap:anywhere}
 .plain{border:0;margin:0;padding:0}
 .hard-tag{justify-self:start;width:fit-content;margin-top:4px;padding:1px 10px;border-radius:99px;background:var(--bad);color:#fff;font-size:14px;font-weight:600}
 .fig-ask{font:800 34px Phudu,sans-serif;color:var(--brand);border-style:dashed}

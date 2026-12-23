@@ -1,0 +1,10530 @@
+{
+ "id": "mt-quy-luat-kho",
+ "level": "hard",
+ "title": "Quy luật hình, nhiều luật cùng lúc",
+ "family": "MT aptitude test",
+ "track": "MT",
+ "about": "30 câu trong 25 phút. Năm hộp đi theo hai hoặc ba luật cùng lúc, bạn chọn hộp thứ sáu trong năm phương án. Đề bằng tiếng Anh, giải thích bằng tiếng Việt.",
+ "basis": "Bài tự viết theo dạng quy luật hình thường gặp trong bài đánh giá năng lực; không phải đề thật hay đề chính thức của công ty nào. Hình do chương trình tạo ra và kiểm tra. Số câu và thời gian là giả định theo các bài luyện cùng dạng.",
+ "rules": [
+  "Theo dõi từng đặc điểm một: vị trí, hướng, số lượng, loại hình, kiểu tô, cỡ. Tìm được một luật thì loại ngay các phương án sai luật đó.",
+  "Có câu mà bước đi lớn dần, và có câu mà hộp này cho biết hộp sau."
+ ],
+ "lang": "en",
+ "exhibits": [
+  {
+   "id": "f1",
+   "short": "Pattern 1",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 0
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 45
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 135
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 270
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 90
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f2",
+   "short": "Pattern 2",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 0
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 90
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 180
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 270
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 0
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f3",
+   "short": "Pattern 3",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 270
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 225
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 315
+       },
+       null
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 45
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 0
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f4",
+   "short": "Pattern 4",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f5",
+   "short": "Pattern 5",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 2,
+        "turn": 45
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "half",
+        "size": 1,
+        "turn": 180
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 315
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 1,
+        "turn": 90
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "half",
+        "size": 2,
+        "turn": 225
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f6",
+   "short": "Pattern 6",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 135
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 270
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 45
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 180
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 315
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f7",
+   "short": "Pattern 7",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f8",
+   "short": "Pattern 8",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f9",
+   "short": "Pattern 9",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "diamond",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f10",
+   "short": "Pattern 10",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 1,
+        "turn": 225
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 2,
+        "turn": 90
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "half",
+        "size": 1,
+        "turn": 315
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 180
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 1,
+        "turn": 45
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f11",
+   "short": "Pattern 11",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 2,
+        "turn": 180
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 225
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 2,
+        "turn": 270
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 315
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 2,
+        "turn": 0
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f12",
+   "short": "Pattern 12",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 315
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 180
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 45
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 270
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 135
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f13",
+   "short": "Pattern 13",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 0
+       },
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 315
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 135
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 90
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 45
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f14",
+   "short": "Pattern 14",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 1,
+        "turn": 90
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 2,
+        "turn": 135
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "half",
+        "size": 1,
+        "turn": 225
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 0
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 1,
+        "turn": 180
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f15",
+   "short": "Pattern 15",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "triangle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f16",
+   "short": "Pattern 16",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f17",
+   "short": "Pattern 17",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f18",
+   "short": "Pattern 18",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 1,
+        "turn": 45
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "half",
+        "size": 2,
+        "turn": 90
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 1,
+        "turn": 180
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "size": 2,
+        "turn": 315
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "half",
+        "size": 1,
+        "turn": 135
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f19",
+   "short": "Pattern 19",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f20",
+   "short": "Pattern 20",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "triangle",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f21",
+   "short": "Pattern 21",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f22",
+   "short": "Pattern 22",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 315
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 270
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 225
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 180
+       },
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "size": 2,
+        "turn": 135
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f23",
+   "short": "Pattern 23",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f24",
+   "short": "Pattern 24",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f25",
+   "short": "Pattern 25",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "diamond",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f26",
+   "short": "Pattern 26",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "half",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f27",
+   "short": "Pattern 27",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "triangle",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       },
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "triangle",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f28",
+   "short": "Pattern 28",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "solid",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f29",
+   "short": "Pattern 29",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "diamond",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "half",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       },
+       {
+        "shape": "triangle",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f30",
+   "short": "Pattern 30",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "empty",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "diamond",
+        "fill": "half",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "triangle",
+        "fill": "empty",
+        "size": 2
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "half",
+        "size": 2
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       {
+        "shape": "diamond",
+        "fill": "empty",
+        "size": 2
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ind",
+   "title": "Quy luật hình",
+   "intro": "Find the rules that all five boxes follow, and choose the box that fits. At least two rules work at the same time.",
+   "minutes": 25,
+   "navigation": "free",
+   "calculator": false,
+   "questions": [
+    {
+     "id": "q1",
+     "exhibits": [
+      "f1"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Ô giữa và viền theo luật riêng",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 225
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 270
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay theo chiều kim đồng hồ, mỗi lần thêm 45 độ so với lần trước: 45, 90, 135, 180, 225 độ. Số hình tròn ở viền tăng 1 ở mỗi bước. Các hình tròn có kiểu tô đổi qua lại giữa rỗng và tô nửa."
+    },
+    {
+     "id": "q2",
+     "exhibits": [
+      "f2"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Ô giữa và viền theo luật riêng",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 135
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay 90 độ theo chiều kim đồng hồ ở mỗi bước. Số hình tròn ở viền giảm 1 ở mỗi bước. Các hình tròn có kiểu tô đổi qua lại giữa rỗng và đặc."
+    },
+    {
+     "id": "q3",
+     "exhibits": [
+      "f3"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hộp này nói về hộp sau",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Hình ở viền nằm nơi mũi tên của chính hộp này chỉ tới. Phải theo mũi tên của hộp trước.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       "reason": "Nằm ngược phía so với hướng mũi tên của hộp trước.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai chỗ và sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Đúng chỗ, sai kiểu tô.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "Mũi tên ở giữa chỉ tới ô mà hình ở viền sẽ đứng trong hộp sau. Kiểu tô của hình ở viền đổi qua lại giữa rỗng và tô nửa. Hướng mũi tên trong hộp cuối không theo luật nào, và giống nhau ở mọi phương án."
+    },
+    {
+     "id": "q4",
+     "exhibits": [
+      "f4"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hai hình cùng đi quanh viền",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô của hình thứ hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình vuông đi 1 ô quanh viền theo chiều kim đồng hồ ở mỗi bước. Hình tròn đi 3 ô quanh viền ngược chiều kim đồng hồ ở mỗi bước. Hình tròn có kiểu tô đổi qua lại giữa đặc và rỗng."
+    },
+    {
+     "id": "q5",
+     "exhibits": [
+      "f5"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Quay và đổi kiểu tô",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 45
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 1,
+           "turn": 0
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 0
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          }
+         ]
+        ]
+       },
+       "reason": "Sai cỡ.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 1,
+           "turn": 0
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay 135 độ theo chiều kim đồng hồ ở mỗi bước. Kiểu tô lặp theo ba bước: rỗng, tô nửa, đặc. Cỡ đổi qua lại giữa lớn và nhỏ."
+    },
+    {
+     "id": "q6",
+     "exhibits": [
+      "f6"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Ô giữa và viền theo luật riêng",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 180
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay 135 độ theo chiều kim đồng hồ ở mỗi bước. Số hình tròn ở viền tăng 1 ở mỗi bước. Các hình tròn có kiểu tô đổi qua lại giữa rỗng và đặc."
+    },
+    {
+     "id": "q7",
+     "exhibits": [
+      "f7"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Đi quanh viền và biến đổi",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình đi 3 ô quanh viền theo chiều kim đồng hồ ở mỗi bước. Loại hình lặp theo ba bước: tam giác, tròn, vuông. Kiểu tô đổi qua lại giữa tô nửa và rỗng."
+    },
+    {
+     "id": "q8",
+     "exhibits": [
+      "f8"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Số lượng và loại hình",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Số hình tăng 1 ở mỗi bước. Loại hình lặp theo ba bước: thoi, tròn, vuông. Kiểu tô đổi qua lại giữa rỗng và đặc."
+    },
+    {
+     "id": "q9",
+     "exhibits": [
+      "f9"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Đi quanh viền và biến đổi",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình đi quanh viền theo chiều kim đồng hồ, mỗi lần nhiều hơn lần trước một ô: 1, 2, 3, 4, 5 ô. Loại hình lặp theo ba bước: vuông, thoi, tròn. Kiểu tô đổi qua lại giữa tô nửa và rỗng."
+    },
+    {
+     "id": "q10",
+     "exhibits": [
+      "f10"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Quay và đổi kiểu tô",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 45
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 180
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 1,
+           "turn": 270
+          }
+         ]
+        ]
+       },
+       "reason": "Sai cỡ.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 2,
+           "turn": 270
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 270
+          }
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay 135 độ ngược chiều kim đồng hồ ở mỗi bước. Kiểu tô lặp theo ba bước: đặc, rỗng, tô nửa. Cỡ đổi qua lại giữa nhỏ và lớn."
+    },
+    {
+     "id": "q11",
+     "exhibits": [
+      "f11"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Quay và đổi kiểu tô",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 2,
+           "turn": 90
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên và kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 45
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 2,
+           "turn": 45
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "d",
+     "seconds": 50,
+     "explain": "Có hai luật chạy cùng lúc. Mũi tên quay 45 độ theo chiều kim đồng hồ ở mỗi bước. Kiểu tô đổi qua lại giữa rỗng và đặc."
+    },
+    {
+     "id": "q12",
+     "exhibits": [
+      "f12"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Ô giữa và viền theo luật riêng",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 135
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 45
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay 135 độ ngược chiều kim đồng hồ ở mỗi bước. Số hình tròn ở viền tăng 1 ở mỗi bước. Các hình tròn có kiểu tô đổi qua lại giữa đặc và rỗng."
+    },
+    {
+     "id": "q13",
+     "exhibits": [
+      "f13"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hộp này nói về hộp sau",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Nằm ngược phía so với hướng mũi tên của hộp trước.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Hình ở viền nằm nơi mũi tên của chính hộp này chỉ tới. Phải theo mũi tên của hộp trước.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Đúng chỗ, sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Đúng chỗ, sai loại hình.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "Mũi tên ở giữa chỉ tới ô mà hình ở viền sẽ đứng trong hộp sau. Kiểu tô của hình ở viền đổi qua lại giữa rỗng và tô nửa. Loại hình lặp theo ba bước: tam giác, vuông, tròn. Hướng mũi tên trong hộp cuối không theo luật nào, và giống nhau ở mọi phương án."
+    },
+    {
+     "id": "q14",
+     "exhibits": [
+      "f14"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Quay và đổi kiểu tô",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 180
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 315
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 1,
+           "turn": 45
+          }
+         ]
+        ]
+       },
+       "reason": "Sai cỡ.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 45
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 45
+          }
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay theo chiều kim đồng hồ, mỗi lần thêm 45 độ so với lần trước: 45, 90, 135, 180, 225 độ. Kiểu tô lặp theo ba bước: đặc, rỗng, tô nửa. Cỡ đổi qua lại giữa nhỏ và lớn."
+    },
+    {
+     "id": "q15",
+     "exhibits": [
+      "f15"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Số lượng và loại hình",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Số hình lần lượt tăng 2 rồi giảm 1. Loại hình lặp theo ba bước: tam giác, vuông, tròn. Kiểu tô đổi qua lại giữa đặc và tô nửa."
+    },
+    {
+     "id": "q16",
+     "exhibits": [
+      "f16"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hai hình cùng đi quanh viền",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình vuông đi quanh viền theo chiều kim đồng hồ, mỗi lần nhiều hơn lần trước một ô: 1, 2, 3, 4, 5 ô. Hình tròn đi 3 ô quanh viền ngược chiều kim đồng hồ ở mỗi bước. Hình tròn có kiểu tô đổi qua lại giữa đặc và rỗng."
+    },
+    {
+     "id": "q17",
+     "exhibits": [
+      "f17"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Số lượng và loại hình",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Số hình giảm 1 ở mỗi bước. Loại hình lặp theo ba bước: thoi, vuông, tròn. Kiểu tô đổi qua lại giữa rỗng và đặc."
+    },
+    {
+     "id": "q18",
+     "exhibits": [
+      "f18"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Quay và đổi kiểu tô",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 0
+          }
+         ]
+        ]
+       },
+       "reason": "Sai cỡ.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 315
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 0
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 270
+          }
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 0
+          }
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay theo chiều kim đồng hồ, mỗi lần thêm 45 độ so với lần trước: 45, 90, 135, 180, 225 độ. Kiểu tô lặp theo ba bước: rỗng, tô nửa, đặc. Cỡ đổi qua lại giữa nhỏ và lớn."
+    },
+    {
+     "id": "q19",
+     "exhibits": [
+      "f19"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hộp này nói về hộp sau",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Số hình đặc phải bằng số hình rỗng của hộp trước.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Đúng số lượng, sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Thừa một hình đặc.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Số hình đặc không khớp với hộp trước.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "Số hình đặc trong mỗi hộp bằng số hình rỗng trong hộp trước. Loại hình đổi qua lại giữa tròn và vuông. Số hình rỗng trong hộp cuối không theo luật nào, và giống nhau ở mọi phương án."
+    },
+    {
+     "id": "q20",
+     "exhibits": [
+      "f20"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Đi quanh viền và biến đổi",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình đi 2 ô quanh viền ngược chiều kim đồng hồ ở mỗi bước. Loại hình lặp theo ba bước: tam giác, vuông, tròn. Kiểu tô đổi qua lại giữa đặc và rỗng."
+    },
+    {
+     "id": "q21",
+     "exhibits": [
+      "f21"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hai hình cùng đi quanh viền",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình vuông đi 3 ô quanh viền ngược chiều kim đồng hồ ở mỗi bước. Hình tròn đi 2 ô quanh viền theo chiều kim đồng hồ ở mỗi bước. Hình tròn có kiểu tô đổi qua lại giữa tô nửa và đặc."
+    },
+    {
+     "id": "q22",
+     "exhibits": [
+      "f22"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Ô giữa và viền theo luật riêng",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 1
+          },
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 180
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai hướng mũi tên.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 2,
+           "turn": 90
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "d",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Mũi tên quay 45 độ ngược chiều kim đồng hồ ở mỗi bước. Số hình tròn ở viền giảm 1 ở mỗi bước. Các hình tròn có kiểu tô đổi qua lại giữa tô nửa và đặc."
+    },
+    {
+     "id": "q23",
+     "exhibits": [
+      "f23"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hai hình cùng đi quanh viền",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình vuông đi 2 ô quanh viền theo chiều kim đồng hồ ở mỗi bước. Hình tròn đi quanh viền theo chiều kim đồng hồ, mỗi lần nhiều hơn lần trước một ô: 1, 2, 3, 4, 5 ô. Hình tròn có kiểu tô đổi qua lại giữa rỗng và tô nửa."
+    },
+    {
+     "id": "q24",
+     "exhibits": [
+      "f24"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hộp này nói về hộp sau",
+     "text": "Which box can come next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Đúng số lượng, sai kiểu tô ở giữa.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Thừa một hình tròn.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Thừa một hình tròn.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Thiếu một hình tròn.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "Số hình tròn ở viền nhiều hơn số cạnh của hình ở giữa một hình. Kiểu tô ở giữa đổi qua lại giữa rỗng và tô nửa. Loại hình ở giữa không theo luật nào."
+    },
+    {
+     "id": "q25",
+     "exhibits": [
+      "f25"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Đi quanh viền và biến đổi",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình đi quanh viền ngược chiều kim đồng hồ, mỗi lần nhiều hơn lần trước một ô: 1, 2, 3, 4, 5 ô. Loại hình lặp theo ba bước: vuông, tam giác, thoi. Kiểu tô đổi qua lại giữa tô nửa và rỗng."
+    },
+    {
+     "id": "q26",
+     "exhibits": [
+      "f26"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Số lượng và loại hình",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Số hình tăng 1 ở mỗi bước. Loại hình lặp theo ba bước: tam giác, vuông, tròn. Kiểu tô đổi qua lại giữa tô nửa và rỗng."
+    },
+    {
+     "id": "q27",
+     "exhibits": [
+      "f27"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hộp này nói về hộp sau",
+     "text": "Which box can come next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Thiếu một hình tròn.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Đúng số lượng, sai kiểu tô ở giữa.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "reason": "Thừa một hình tròn.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Thừa một hình tròn.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Số hình tròn ở viền bằng số cạnh của hình ở giữa. Kiểu tô ở giữa đổi qua lại giữa đặc và tô nửa. Loại hình ở giữa không theo luật nào."
+    },
+    {
+     "id": "q28",
+     "exhibits": [
+      "f28"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Hai hình cùng đi quanh viền",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí của hình thứ hai.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô của hình thứ hai.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "d",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình vuông đi 1 ô quanh viền ngược chiều kim đồng hồ ở mỗi bước. Hình tròn đi 2 ô quanh viền ngược chiều kim đồng hồ ở mỗi bước. Hình tròn có kiểu tô đổi qua lại giữa đặc và rỗng."
+    },
+    {
+     "id": "q29",
+     "exhibits": [
+      "f29"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Số lượng và loại hình",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       "reason": "Sai số hình.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Số hình lần lượt tăng 3 rồi giảm 1. Loại hình lặp theo ba bước: thoi, tam giác, vuông. Kiểu tô đổi qua lại giữa tô nửa và rỗng."
+    },
+    {
+     "id": "q30",
+     "exhibits": [
+      "f30"
+     ],
+     "kind": "single",
+     "type": "Quy luật hình",
+     "group": "Đi quanh viền và biến đổi",
+     "text": "Which box comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai kiểu tô.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "reason": "Sai loại hình.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          }
+         ],
+         [
+          null,
+          null,
+          null
+         ]
+        ]
+       },
+       "reason": "Sai vị trí.",
+       "cause": "missed"
+      },
+      {
+       "id": "e",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          }
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "e",
+     "seconds": 50,
+     "explain": "Có ba luật chạy cùng lúc. Hình đi 3 ô quanh viền ngược chiều kim đồng hồ ở mỗi bước. Loại hình lặp theo ba bước: vuông, thoi, tam giác. Kiểu tô đổi qua lại giữa rỗng và tô nửa."
+    }
+   ]
+  }
+ ]
+}

@@ -337,7 +337,7 @@ test('bản luyện hai nhóm hình giải thích ngay sau mỗi câu và khoá 
   await page.locator('.ask .option').first().click();
   await expect(page.locator('.explained')).toHaveCount(0);
   await page.click('#go');
-  await expect(page.locator('.explained')).toContainText('Kiểu quy luật');
+  await expect(page.locator('.explained')).toContainText('Dạng: ');
   await expect(page.locator('.ask .option input').first()).toBeDisabled();
   await page.reload();
   await page.click('#go');

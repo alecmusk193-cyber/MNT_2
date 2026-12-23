@@ -62,12 +62,13 @@ export const EXTRAS: Record<string, MissionExtras> = {
 /** Luật riêng của từng đề, ngoài phần câu hỏi. */
 export const EXAM_RULES: Record<string, Partial<Exam>> = {
   'bain-testgorilla': { loseUnsent: true },
+  'mt-soat-loi-kho': { mono: true },
   'casey-kho-lanh': { tip: 'Bài thật làm trên laptop có webcam. Làm trên điện thoại ở đây chỉ để luyện.' },
 };
 
 /** Biểu tượng trên thẻ của từng đề. Mức cực khó dùng chung với đề gốc. */
 export const EXAM_ICON: Record<string, string> = {
-  'lam-quen': 'start', 'mt-tong-hop': 'survey', 'mt-hai-nhom-kho': 'list', 'solve-dam-lay': 'plant', 'solve-dao': 'drop', 'solve-lab': 'staff', 'casey-kho-lanh': 'service', 'bain-testgorilla': 'kpi',
+  'lam-quen': 'start', 'mt-tong-hop': 'survey', 'mt-hai-nhom-kho': 'list', 'mt-quy-luat-kho': 'loop', 'mt-suy-luan-kho': 'pen', 'solve-dam-lay': 'plant', 'solve-dao': 'drop', 'solve-lab': 'staff', 'casey-kho-lanh': 'service', 'bain-testgorilla': 'kpi',
 };
 
 /** Câu ghép hình: hai hình đầu cho ra hình thứ ba, nên mỗi phép ghép nằm trên một hàng. */

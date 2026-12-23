@@ -98,6 +98,8 @@ export interface Exam {
   example?: { title: string; text: string[] };
   /** Nhắc thêm trước khi vào thi. */
   tip?: string;
+  /** Dữ liệu cần so từng ký tự, nên hiện bằng chữ đều nét. */
+  mono?: boolean;
   /** Bản luyện: không tính giờ, được quay lại. */
   practice?: boolean;
   sections: ExamSection[]; exhibits: Exhibit[];

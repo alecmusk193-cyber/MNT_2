@@ -185,7 +185,7 @@ export class ExamPanel {
     return h('article', { class: `band exam-card${e.level ? ' is-hard' : ''}`, 'data-exam': base.id },
       h('div', { class: 'exam-id' }, h('span', { class: 'exam-icon' }, icon(EXAM_ICON[base.id] ?? 'list')), h('div', {}, h('p', { class: 'exam-family' }, e.family), h('h3', {}, e.title), e.level && !e.base && h('p', { class: 'hard-tag' }, 'Cực khó')), last && ring(percent(last), `Lần gần nhất đạt ${points(last.got)}/${last.max}`)),
       hard && h('div', { class: 'bins bins-2 levels-pick', role: 'radiogroup', 'aria-label': `Mức của ${base.title}` }, level(base, 'Chuẩn'), level(hard, 'Cực khó')),
-      h('ul', { class: 'exam-facts' }, h('li', {}, icon('clock'), timed ? `${Math.round(min)} phút` : 'Không giới hạn giờ'), h('li', {}, icon('list'), `${n} ${unit}`), e.lang === 'en' && h('li', {}, icon('service'), 'Tiếng Anh')),
+      h('ul', { class: 'exam-facts' }, h('li', {}, icon('clock'), timed ? spell(Math.round(min * 60)) : 'Không giới hạn giờ'), h('li', {}, icon('list'), `${n} ${unit}`), e.lang === 'en' && h('li', {}, icon('service'), 'Tiếng Anh')),
       timed && parts.length > 1 && strip(parts),
       h('p', {}, e.about),
       last && h('div', { class: 'exam-past' }, tries.length > 1 && trend(tries.slice(-8).map(percent)), h('p', { class: 'fine' }, `Lần gần nhất ${points(last.got)}/${last.max}${tries.length > 1 ? `, cao nhất ${points(Math.max(...tries.map((t) => t.got)))}/${last.max}` : ''}.`)),
@@ -230,7 +230,7 @@ export class ExamPanel {
     const sec = e.sections[s.section], n = s.order[s.section].length, sites = hasSites(sec), study = isStudy(sec);
     const per = sec.minutes && n > 1 ? (sites ? `Khoảng ${Math.round(sec.minutes / n)} phút mỗi nơi` : study ? 'Một đồng hồ cho cả bốn bước' : `Trung bình ${Math.round((sec.minutes * 60) / n)} giây mỗi câu`) : undefined;
     const facts = [
-      fact('clock', sec.minutes ? `${sec.minutes} phút` : sec.secondsPerQuestion ? `${sec.secondsPerQuestion} giây mỗi câu` : 'Không giới hạn giờ', per),
+      fact('clock', sec.minutes ? spell(Math.round(sec.minutes * 60)) : sec.secondsPerQuestion ? `${sec.secondsPerQuestion} giây mỗi câu` : 'Không giới hạn giờ', per),
       fact('list', amount(sec), sites ? 'Mỗi nơi bốn bước, bước cuối tính điểm' : undefined),
       sites ? fact('oneway', 'Không quay lại', 'Chốt bước nào là xong bước đó') : study ? fact('oneway', 'Mở báo cáo là khoá', 'Trước đó vẫn đọc lại tài liệu được') : forwardOnly(sec) ? fact('oneway', 'Không quay lại', 'Gửi câu nào là xong câu đó') : fact('loop', 'Được quay lại', 'Bỏ qua, đánh dấu rồi làm sau'),
       sec.calculator !== undefined && (sec.calculator ? fact('calc', 'Được dùng máy tính', study ? 'Có sẵn trong sổ ghi' : 'Có sẵn dưới câu hỏi') : fact('pen', 'Không dùng máy tính', 'Được dùng giấy nháp')),
@@ -389,7 +389,7 @@ export class ExamPanel {
     const free = !forwardOnly(sec), opened = !!s.opened?.includes(q.id), given = s.answers[q.id];
     return [
       this.head(e, s),
-      h('div', { class: `exam-grid${data ? '' : ' is-single'}` },
+      h('div', { class: `exam-grid${data ? '' : ' is-single'}${e.mono ? ' mono' : ''}` },
         past.length > 0 && h('details', { class: 'notebook transcript' }, h('summary', {}, `Xem lại các câu trước (${past.length})`), past.map((id) => { const p = questionOf(e, id); return h('div', { class: 'turn' }, (p.say ?? []).map((t) => h('p', { class: 'bubble' }, t)), h('p', { class: 'bubble' }, p.text), h('p', { class: 'bubble mine' }, answerText(e, s, p, s.answers[id]))); })),
         data,
         h('section', { class: 'ask', 'aria-label': 'Câu hỏi' },
@@ -429,7 +429,7 @@ export class ExamPanel {
     const right = gradeExam(q, a).mark === 'right', reason = q.kind === 'single' && a?.kind === 'single' ? q.options.find((o) => o.id === a.pick)?.reason : slipOf(q, a)?.reason;
     return h('div', { class: `explained after calc-${right ? 'ok' : 'off'}`, tabindex: '-1' },
       h('p', { class: 'after-title' }, right ? 'Đúng rồi.' : ['Chưa đúng. Đáp án: ', keyText(e, s, q), '.']),
-      h('p', { class: 'fine' }, `Kiểu quy luật: ${q.group}`), !right && reason && h('p', {}, reason), h('p', {}, q.explain));
+      h('p', { class: 'fine' }, `Dạng: ${q.group}`), !right && reason && h('p', {}, reason), h('p', {}, q.explain));
   }
 
   /** Bài không cho quay lại nên phải bấm hai lần mới bỏ qua. Câu bỏ qua thì không giữ câu trả lời dở. */
@@ -498,7 +498,7 @@ export class ExamPanel {
     const reasons = q.kind === 'judge' ? [...q.options].sort((p, r) => r.value - p.value) : q.kind === 'single' || q.kind === 'multi' || q.kind === 'rank' ? q.options.filter((o) => o.reason) : [];
     const goals = q.kind === 'blend' ? blendGoals(q, a?.kind === 'blend' ? a.picks : []) : [];
     return h('details', { class: `review mark-${x.mark}`, 'data-row': q.id }, h('summary', {}, h('span', {}, `${n}. ${titleOf(q)}`), h('b', {}, x.mark === 'blank' ? `Bỏ qua${q.seconds ? ` (chuẩn ${spell(q.seconds)})` : ''}` : `${MARKS[x.mark]}${x.seconds ? `, ${spell(x.seconds)}` : ''}${x.slow ? ' (chậm)' : ''}`)),
-      h('div', { class: 'solution' },
+      h('div', { class: `solution${e.mono ? ' mono' : ''}` },
         q.sets && figureSets(q.sets),
         e.exhibits.filter((d) => q.exhibits?.includes(d.id)).map((d) => exhibit(e, d)),
         q.kind !== 'site' && !selfRated(q) && h('dl', {}, h('dt', {}, 'Bạn trả lời'), h('dd', {}, answerText(e, s, q, a)), h('dt', {}, 'Đáp án'), h('dd', {}, keyText(e, s, q), q.kind === 'single' && q.options.filter((o) => o.id === q.answer && o.figure).map((o) => figure(o.figure!, nameOf(s, q, o))))),

@@ -1,0 +1,874 @@
+{
+ "id": "mt-suy-luan-kho",
+ "level": "hard",
+ "title": "Suy luận từ đoạn văn",
+ "family": "MT aptitude test",
+ "track": "MT",
+ "about": "22 câu trong 25 phút: đúng, sai hay thiếu dữ kiện, chọn theo điều kiện, và điều chắc chắn đúng. Đề bằng tiếng Anh, giải thích bằng tiếng Việt.",
+ "basis": "Bài tự viết theo dạng suy luận thường gặp trong bài đánh giá năng lực; không phải đề thật hay đề chính thức của công ty nào. Số câu và thời gian là giả định theo các bài luyện cùng dạng.",
+ "rules": [
+  "\"False\" nghĩa là đoạn văn cho thấy điều ngược lại. \"Insufficient information\" nghĩa là câu đó có thể đúng mà cũng có thể sai.",
+  "Mẹo: thử nghĩ ra một trường hợp làm câu đó đúng và một trường hợp làm nó sai. Có cả hai thì là thiếu dữ kiện.",
+  "Chỉ dùng điều đoạn văn nói, không dùng hiểu biết bên ngoài."
+ ],
+ "lang": "en",
+ "exhibits": [
+  {
+   "id": "p1",
+   "short": "Port",
+   "title": "The port of Halden",
+   "text": [
+    "Between 2015 and 2020, the weight of goods that the port of Halden handled in a year doubled. The number of ships did not change. After 2020, the weight fell every year, but in 2024 it was still above the level of 2015.",
+    "The port charges its customers by weight. It has never lowered its price per tonne."
+   ]
+  },
+  {
+   "id": "p2",
+   "short": "Reports",
+   "title": "Four reports",
+   "text": [
+    "Ada, Ben, Cleo and Dan each wrote one of four reports: on water, roads, schools and parks. Ada wrote about neither water nor roads. Dan wrote about roads.",
+    "The report on parks was finished first. Ben's report was finished before the report on schools."
+   ]
+  },
+  {
+   "id": "p3",
+   "short": "Staff",
+   "title": "Employees of a company",
+   "text": [
+    "Three in five employees of a company work in its factories. One in four of the factory employees works at night, and nobody outside the factories does.",
+    "Half of the employees who work at night have been with the company for more than ten years. Of all employees, 30% have been there for more than ten years."
+   ]
+  },
+  {
+   "id": "p4",
+   "short": "Archive",
+   "title": "Rules of an archive",
+   "text": [
+    "Visitors may enter the archive only if they have a letter from a university or an invitation from the director. Visitors with a letter must also book a seat. Visitors with an invitation do not need to.",
+    "Last Tuesday, every seat was booked by a student. Lin, who is not a student, entered the archive that day. Nobody entered against the rules."
+   ]
+  },
+  {
+   "id": "venues",
+   "short": "Venues",
+   "title": "Venues for a meeting",
+   "table": {
+    "columns": [
+     "Venue",
+     "Seats",
+     "Fixed fee",
+     "Price per person",
+     "Distance",
+     "Closed on"
+    ],
+    "rows": [
+     [
+      "Harbour Hall",
+      "60",
+      "$300",
+      "$22",
+      "12 km",
+      "Monday"
+     ],
+     [
+      "Mill House",
+      "45",
+      "$0",
+      "$29",
+      "8 km",
+      "Friday"
+     ],
+     [
+      "Oak Centre",
+      "80",
+      "$500",
+      "$18",
+      "14 km",
+      "Sunday"
+     ],
+     [
+      "Park Rooms",
+      "50",
+      "$200",
+      "$24",
+      "18 km",
+      "never"
+     ],
+     [
+      "Station Loft",
+      "40",
+      "$100",
+      "$20",
+      "3 km",
+      "never"
+     ]
+    ]
+   },
+   "note": "Total cost = fixed fee + price per person × number of people."
+  },
+  {
+   "id": "p6",
+   "short": "Teams",
+   "title": "Five presentations",
+   "text": [
+    "Five teams, Red, Blue, Green, Gold and Grey, each present on a different day from Monday to Friday. Red presents before Blue. Green and Gold present on days that follow each other, in either order. Grey presents on Wednesday."
+   ]
+  },
+  {
+   "id": "p7",
+   "short": "Zals",
+   "title": "Zals, mips, tors and ludes",
+   "text": [
+    "There are zals, mips, tors and ludes. Every zal is a mip. No mip is a tor. Some tors are ludes. Every lude that is not a tor is a mip."
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "ded",
+   "title": "Suy luận",
+   "intro": "Use only what each text or table says.",
+   "minutes": 25,
+   "navigation": "free",
+   "calculator": true,
+   "questions": [
+    {
+     "id": "d1",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p1"
+     ],
+     "text": "For each ship, the port handled on average twice as much weight in 2020 as in 2015.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Số tàu không đổi, nên bình quân tăng đúng như tổng.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Đoạn văn cho cả hai phần của phép chia: khối lượng và số tàu.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Khối lượng tăng gấp đôi và số tàu không đổi, nên bình quân mỗi tàu cũng gấp đôi.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d2",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p1"
+     ],
+     "text": "The port earned more from its charges by weight in 2024 than in 2015.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Cả khối lượng lẫn giá đều không thấp hơn năm 2015.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Không cần biết con số: một phần tăng, phần kia không giảm.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Khối lượng năm 2024 cao hơn 2015, và giá mỗi tấn chưa bao giờ giảm. Nhân hai phần thì khoản thu này phải cao hơn.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d3",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p1"
+     ],
+     "text": "The total income of the port was higher in 2024 than in 2015.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Đúng với khoản thu theo khối lượng, nhưng câu này nói về tổng thu nhập.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Đoạn văn không nói tổng thu nhập giảm. \"Không được nêu\" khác với \"sai\".",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information"
+      }
+     ],
+     "answer": "c",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Chỉ biết khoản thu theo khối lượng. Cảng có thể có nguồn thu khác, và đoạn văn không nhắc tới.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d4",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p1"
+     ],
+     "text": "The port handled more goods in 2022 than in 2021.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Vẫn cao hơn năm 2015, nhưng thấp hơn năm 2021.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "False"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "\"Mỗi năm\" bao gồm cả năm 2022.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Từ năm 2020, khối lượng giảm mỗi năm, nên năm 2022 phải thấp hơn năm 2021. Câu này trái với đoạn văn, không phải thiếu dữ kiện.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d5",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p2"
+     ],
+     "text": "Ben wrote the report on schools.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Một báo cáo không thể xong trước chính nó.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "False"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Câu về thứ tự hoàn thành đã loại trừ khả năng này.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Báo cáo của Ben xong trước báo cáo về trường học, nên hai báo cáo đó khác nhau.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d6",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p2"
+     ],
+     "text": "Cleo wrote the report on water.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Có thể, nhưng Cleo cũng có thể viết về trường học hoặc công viên.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Không dữ kiện nào loại trừ điều này.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information"
+      }
+     ],
+     "answer": "c",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Có hai cách đều hợp: Ada viết về trường học, Ben về công viên, Cleo về nước; hoặc Ada viết về công viên, Ben về nước, Cleo về trường học.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d7",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p2"
+     ],
+     "text": "If Cleo wrote the report on schools, then Ben wrote the report on water.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Thử lần lượt từng người thì chỉ còn đúng cách này.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Điều kiện \"nếu\" đã thêm đủ dữ kiện.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Cleo viết về trường học thì Ada chỉ còn công viên, Dan viết về đường, nên Ben viết về nước.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d8",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p3"
+     ],
+     "text": "Of the employees who have been with the company for more than ten years, one in four works at night.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "7,5% chia 30% đúng bằng 25%.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Các tỷ lệ nối được với nhau, vì đều quy về toàn bộ nhân viên.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Làm đêm: 60% × 1/4 = 15%. Một nửa trong đó là 7,5%, trên 30% tổng số người làm lâu năm, tức một phần tư.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d9",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p3"
+     ],
+     "text": "Fewer than one in eight employees work at night.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "15% lớn hơn 12,5%.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "False"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Người làm đêm chỉ có ở nhà máy, nên tính được chính xác.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "15% nhân viên làm đêm, cao hơn một phần tám (12,5%).",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d10",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p3"
+     ],
+     "text": "Employees in the factories are more likely than others to have been with the company for more than ten years.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Một nửa người làm đêm là lâu năm, nhưng họ chỉ là một phần tư số người ở nhà máy.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Đoạn văn không cho thấy điều ngược lại.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information"
+      }
+     ],
+     "answer": "c",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Trong nhà máy, chỉ biết về người làm đêm. Không biết gì về người làm ngày, nên không so được với phần còn lại.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d11",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p4"
+     ],
+     "text": "Lin had an invitation from the director.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Nếu không có thư mời, Lin đã vào trái quy định.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Ghép quy định đặt chỗ với việc mọi chỗ đều do sinh viên đặt là đủ.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Lin không đặt chỗ, vì mọi chỗ đều do sinh viên đặt. Ai vào bằng thư thì phải đặt chỗ. Vậy Lin vào bằng thư mời của giám đốc.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d12",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p4"
+     ],
+     "text": "Every student who entered the archive that day had a letter from a university.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Rất dễ xảy ra, nhưng đoạn văn không nói vậy.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Đoạn văn không nhắc tới sinh viên nào vào mà không có thư.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information"
+      }
+     ],
+     "answer": "c",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Sinh viên cũng có thể được giám đốc mời và vẫn đặt chỗ. Người được mời không bắt buộc đặt chỗ, nhưng không bị cấm.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d13",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p4"
+     ],
+     "text": "At least one person without a letter and without an invitation entered the archive that day.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Trái với câu cuối của đoạn văn.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "False"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Câu cuối áp dụng cho mọi người vào hôm đó.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Phải có thư hoặc thư mời mới được vào, và không ai vào trái quy định.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d14",
+     "kind": "single",
+     "type": "Chọn theo điều kiện",
+     "exhibits": [
+      "venues"
+     ],
+     "text": "A group of 42 people needs a venue on a Friday. It must be no more than 15 km away, and the total cost must not be above $1,250. Which venue fits?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Harbour Hall"
+      },
+      {
+       "id": "b",
+       "text": "Oak Centre",
+       "reason": "500 + 42 × 18 = 1.256, vượt đúng 6 đô la.",
+       "cause": "step"
+      },
+      {
+       "id": "c",
+       "text": "Mill House",
+       "reason": "Đóng cửa thứ Sáu.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "Park Rooms",
+       "reason": "Cách 18 km.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 70,
+     "explain": "Harbour Hall: 300 + 42 × 22 = 1.224 đô la, đủ chỗ, cách 12 km và mở cửa thứ Sáu.",
+     "group": "Chọn theo điều kiện"
+    },
+    {
+     "id": "d15",
+     "kind": "single",
+     "type": "Chọn theo điều kiện",
+     "exhibits": [
+      "venues"
+     ],
+     "text": "A group of 60 people wants the lowest total cost, on any day. Which venue should it choose?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Harbour Hall",
+       "reason": "300 + 60 × 22 = 1.620, đắt hơn 40 đô la.",
+       "cause": "step"
+      },
+      {
+       "id": "b",
+       "text": "Oak Centre"
+      },
+      {
+       "id": "c",
+       "text": "Station Loft",
+       "reason": "Rẻ nhất, nhưng chỉ có 40 chỗ.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "Mill House",
+       "reason": "Không có phí cố định, nhưng chỉ có 45 chỗ.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 60,
+     "explain": "Chỉ hai nơi đủ 60 chỗ. Oak Centre: 500 + 60 × 18 = 1.580 đô la.",
+     "group": "Chọn theo điều kiện"
+    },
+    {
+     "id": "d16",
+     "kind": "single",
+     "type": "Chọn theo điều kiện",
+     "exhibits": [
+      "venues"
+     ],
+     "text": "A group of 36 people needs a venue on a Monday, for no more than $1,070 in total. Distance does not matter. How many venues fit?",
+     "options": [
+      {
+       "id": "a",
+       "text": "1",
+       "reason": "Có nhiều hơn một nơi.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "2",
+       "reason": "Dễ bỏ sót Park Rooms: 200 + 36 × 24 = 1.064.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "3"
+      },
+      {
+       "id": "d",
+       "text": "4",
+       "reason": "Harbour Hall đóng cửa thứ Hai, còn Oak Centre tốn 1.148.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "keepOrder": true,
+     "seconds": 80,
+     "explain": "Mill House 1.044, Park Rooms 1.064 và Station Loft 820 đô la.",
+     "group": "Chọn theo điều kiện"
+    },
+    {
+     "id": "d17",
+     "kind": "single",
+     "type": "Điều chắc chắn đúng",
+     "exhibits": [
+      "p6"
+     ],
+     "text": "Which statement must be true?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Red presents on Monday or on Thursday"
+      },
+      {
+       "id": "b",
+       "text": "Red presents before Grey",
+       "reason": "Red cũng có thể ở thứ Năm.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Blue presents on the last day",
+       "reason": "Blue cũng có thể ở thứ Ba.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "Green presents before Gold",
+       "reason": "Hai đội ở hai ngày liền nhau, nhưng không biết đội nào trước.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "a",
+     "seconds": 75,
+     "explain": "Grey ở giữa tuần, nên Green và Gold chiếm trọn hai ngày đầu hoặc hai ngày cuối. Red và Blue chiếm hai ngày còn lại, và Red đi trước.",
+     "group": "Điều chắc chắn đúng"
+    },
+    {
+     "id": "d18",
+     "kind": "single",
+     "type": "Điều chắc chắn đúng",
+     "exhibits": [
+      "p6"
+     ],
+     "text": "Which statement cannot be true?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Green presents on Monday",
+       "reason": "Được: Green thứ Hai, Gold thứ Ba.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "Red presents on Thursday",
+       "reason": "Được: Red thứ Năm, Blue thứ Sáu.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Blue presents on Monday"
+      },
+      {
+       "id": "d",
+       "text": "Gold presents on Friday",
+       "reason": "Được: Green thứ Năm, Gold thứ Sáu.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 55,
+     "explain": "Red phải trước Blue, nên Blue không thể ở ngày đầu tiên.",
+     "group": "Điều chắc chắn đúng"
+    },
+    {
+     "id": "d19",
+     "kind": "single",
+     "type": "Điều chắc chắn đúng",
+     "exhibits": [
+      "p6"
+     ],
+     "text": "Gold presents on Tuesday. Which statement must be true?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Red presents on Friday",
+       "reason": "Khi đó Blue không còn ngày nào ở sau Red.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "Red presents before Green",
+       "reason": "Green ở thứ Hai, trước mọi đội khác.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Blue presents on Friday"
+      },
+      {
+       "id": "d",
+       "text": "Green presents on Thursday",
+       "reason": "Green phải ở ngay cạnh Gold, tức thứ Hai.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 60,
+     "explain": "Gold thứ Ba thì Green thứ Hai. Red và Blue còn thứ Năm và thứ Sáu, theo đúng thứ tự đó.",
+     "group": "Điều chắc chắn đúng"
+    },
+    {
+     "id": "d20",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p7"
+     ],
+     "text": "At least one zal is a tor.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Trái với hai câu đầu ghép lại.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "False"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Hai câu đầu đã đủ để loại trừ.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Mọi zal là mip, và không mip nào là tor, nên không zal nào là tor.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d21",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p7"
+     ],
+     "text": "At least one zal is a lude.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "reason": "Có thể, nhưng không bắt buộc.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Không câu nào cấm một zal là lude.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information"
+      }
+     ],
+     "answer": "c",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Zal là mip, và có thể có mip vừa là lude, nhưng không câu nào nói chắc có zal nào như vậy.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    },
+    {
+     "id": "d22",
+     "kind": "single",
+     "type": "Đúng, sai hay thiếu dữ kiện",
+     "exhibits": [
+      "p7"
+     ],
+     "text": "At least one lude is not a mip.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "reason": "Những lude là tor không thể là mip.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Insufficient information",
+       "reason": "Câu hai và câu ba ghép lại là đủ.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "keepOrder": true,
+     "seconds": 68,
+     "explain": "Có vài tor là lude. Không tor nào là mip, nên những lude đó không phải mip.",
+     "group": "Đúng, sai hay thiếu dữ kiện"
+    }
+   ]
+  }
+ ]
+}

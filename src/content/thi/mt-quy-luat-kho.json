@@ -3503,7 +3503,7 @@
       [
        null,
        {
-        "shape": "square",
+        "shape": "triangle",
         "fill": "half",
         "size": 2
        },
@@ -3516,11 +3516,7 @@
       [
        null,
        null,
-       {
-        "shape": "circle",
-        "fill": "empty",
-        "size": 1
-       }
+       null
       ]
      ]
     },
@@ -4044,11 +4040,15 @@
       [
        null,
        {
-        "shape": "triangle",
+        "shape": "square",
         "fill": "half",
         "size": 2
        },
-       null
+       {
+        "shape": "circle",
+        "fill": "empty",
+        "size": 1
+       }
       ],
       [
        null,
@@ -9131,7 +9131,7 @@
           null,
           {
            "shape": "square",
-           "fill": "half",
+           "fill": "empty",
            "size": 2
           },
           {
@@ -9142,11 +9142,7 @@
          ],
          [
           null,
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 1
-          },
+          null,
           {
            "shape": "circle",
            "fill": "empty",
@@ -9155,7 +9151,7 @@
          ]
         ]
        },
-       "reason": "Thừa một hình tròn.",
+       "reason": "Khớp số cạnh, sai kiểu tô ở giữa.",
        "cause": "missed"
       },
       {
@@ -9200,7 +9196,7 @@
          ]
         ]
        },
-       "reason": "Thiếu một hình tròn.",
+       "reason": "Số hình tròn không khớp với số cạnh của hình ở giữa.",
        "cause": "missed"
       }
      ],
@@ -9678,7 +9674,11 @@
            "fill": "empty",
            "size": 1
           },
-          null
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
          ],
          [
           null,
@@ -9687,7 +9687,11 @@
            "fill": "half",
            "size": 2
           },
-          null
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
          ],
          [
           null,
@@ -9696,7 +9700,7 @@
          ]
         ]
        },
-       "reason": "Thiếu một hình tròn.",
+       "reason": "Số hình tròn không khớp với số cạnh của hình ở giữa.",
        "cause": "missed"
       },
       {
@@ -9819,14 +9823,10 @@
           null,
           {
            "shape": "triangle",
-           "fill": "half",
+           "fill": "solid",
            "size": 2
           },
-          {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 1
-          }
+          null
          ],
          [
           null,
@@ -9835,7 +9835,7 @@
          ]
         ]
        },
-       "reason": "Thừa một hình tròn.",
+       "reason": "Khớp số cạnh, sai kiểu tô ở giữa.",
        "cause": "missed"
       },
       {

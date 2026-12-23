@@ -8,7 +8,8 @@
  "basis": "Bài tự viết theo dạng suy luận hình thường gặp trong bài đánh giá năng lực; không phải đề thật hay đề chính thức của công ty nào. Hình do chương trình tạo ra và kiểm tra. Số câu và thời gian là giả định theo các bài luyện cùng dạng.",
  "rules": [
   "Hai nhóm thường xét cùng một đặc điểm nhưng với giá trị khác nhau. Một vài câu có hai điều kiện, và hộp mới phải thỏa cả hai.",
-  "Mẹo: đếm trước, rồi xem kiểu tô, vị trí, các cặp giống nhau, và cuối cùng là hai số lượng bằng nhau."
+  "Mẹo: đếm trước, rồi xem kiểu tô, vị trí, các cặp giống nhau, và cuối cùng là hai số lượng bằng nhau.",
+  "Nếu có nhiều cách giải thích đều khớp, chọn luật đơn giản nhất. Với năm hộp mỗi nhóm, một luật phức tạp có thể khớp chỉ do tình cờ."
  ],
  "lang": "en",
  "exhibits": [],
@@ -13450,195 +13451,26 @@
         "cells": [
          [
           {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "arrow",
-           "fill": "empty",
-           "size": 1,
-           "turn": 0
-          },
-          null,
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 1
-          }
-         ],
-         [
-          null,
-          null,
-          {
-           "shape": "triangle",
-           "fill": "solid",
-           "size": 1
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 1
-          }
-         ],
-         [
-          {
            "shape": "triangle",
            "fill": "half",
-           "size": 1
-          },
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "half",
            "size": 2
           },
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 1,
-           "turn": 270
-          },
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "triangle",
-           "fill": "half",
-           "size": 1
-          }
-         ],
-         [
-          null,
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          null
-         ],
-         [
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "arrow",
-           "fill": "half",
-           "size": 1,
-           "turn": 0
-          },
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 1
-          },
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
-          }
-         ],
-         [
-          null,
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "half",
-           "size": 1
-          },
-          null,
-          {
-           "shape": "arrow",
-           "fill": "empty",
-           "size": 1,
-           "turn": 270
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
           {
            "shape": "square",
            "fill": "solid",
            "size": 2
           },
-          null
-         ],
-         [
-          null,
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 1
-          },
           {
            "shape": "circle",
-           "fill": "half",
-           "size": 2
+           "fill": "solid",
+           "size": 1
           }
          ],
          [
           {
-           "shape": "circle",
-           "fill": "empty",
-           "size": 2
+           "shape": "triangle",
+           "fill": "solid",
+           "size": 1
           },
           {
            "shape": "circle",
@@ -13647,10 +13479,195 @@
           },
           {
            "shape": "arrow",
-           "fill": "empty",
+           "fill": "half",
            "size": 2,
            "turn": 270
           }
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          null,
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          null
+         ],
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 0
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 90
+          },
+          {
+           "shape": "circle",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 270
+          },
+          null
+         ],
+         [
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 1,
+           "turn": 180
+          },
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          null
          ]
         ]
        }
@@ -13660,169 +13677,77 @@
         "cells": [
          [
           {
-           "shape": "triangle",
-           "fill": "half",
-           "size": 2
-          },
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 2
-          },
-          null
-         ],
-         [
-          null,
-          {
            "shape": "arrow",
-           "fill": "empty",
-           "size": 2,
-           "turn": 90
-          },
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 2
-          }
-         ],
-         [
-          null,
-          null,
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          },
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 1
+           "fill": "half",
+           "size": 1,
+           "turn": 180
           },
           {
            "shape": "circle",
            "fill": "solid",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
            "size": 1
           }
          ],
          [
           {
            "shape": "square",
-           "fill": "solid",
+           "fill": "empty",
            "size": 2
           },
           null,
+          null
+         ],
+         [
           {
-           "shape": "square",
+           "shape": "diamond",
+           "fill": "half",
+           "size": 2
+          },
+          {
+           "shape": "circle",
            "fill": "solid",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          null,
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "diamond",
+           "fill": "half",
            "size": 2
           }
          ],
          [
+          null,
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 1
+          },
           {
            "shape": "arrow",
-           "fill": "empty",
+           "fill": "solid",
            "size": 1,
-           "turn": 0
-          },
-          null,
-          null
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
-          null,
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 2
-          }
-         ],
-         [
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "arrow",
-           "fill": "solid",
-           "size": 2,
-           "turn": 180
-          },
-          null
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 1
-          },
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 2
-          }
-         ]
-        ]
-       },
-       {
-        "cells": [
-         [
-          null,
-          null,
-          {
-           "shape": "triangle",
-           "fill": "empty",
-           "size": 1
-          }
-         ],
-         [
-          {
-           "shape": "diamond",
-           "fill": "solid",
-           "size": 2
-          },
-          {
-           "shape": "square",
-           "fill": "half",
-           "size": 1
-          },
-          {
-           "shape": "diamond",
-           "fill": "half",
-           "size": 2
-          }
-         ],
-         [
-          null,
-          {
-           "shape": "square",
-           "fill": "empty",
-           "size": 1
-          },
-          {
-           "shape": "arrow",
-           "fill": "empty",
-           "size": 2,
            "turn": 270
           }
          ]
@@ -13833,36 +13758,140 @@
          [
           null,
           {
-           "shape": "arrow",
-           "fill": "solid",
-           "size": 1,
-           "turn": 180
-          },
-          null
-         ],
-         [
-          {
-           "shape": "circle",
-           "fill": "solid",
-           "size": 2
-          },
-          null,
-          null
-         ],
-         [
-          {
-           "shape": "circle",
+           "shape": "square",
            "fill": "half",
            "size": 1
           },
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          },
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 1
+          },
+          {
+           "shape": "arrow",
+           "fill": "half",
+           "size": 2,
+           "turn": 180
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "half",
+           "size": 1
+          },
+          null,
+          {
+           "shape": "square",
+           "fill": "empty",
+           "size": 2
+          }
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "half",
+           "size": 2
+          },
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 1
+          }
+         ],
+         [
           {
            "shape": "square",
            "fill": "half",
            "size": 1
           },
           {
-           "shape": "triangle",
+           "shape": "arrow",
+           "fill": "empty",
+           "size": 2,
+           "turn": 270
+          },
+          {
+           "shape": "square",
            "fill": "solid",
+           "size": 2
+          }
+         ],
+         [
+          {
+           "shape": "diamond",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          null
+         ]
+        ]
+       },
+       {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid",
+           "size": 1
+          },
+          {
+           "shape": "triangle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "circle",
+           "fill": "solid",
+           "size": 1
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "half",
+           "size": 2
+          },
+          null
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty",
+           "size": 2
+          },
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "size": 1,
+           "turn": 0
+          },
+          {
+           "shape": "square",
+           "fill": "half",
            "size": 2
           }
          ]
@@ -13873,42 +13902,42 @@
        "cells": [
         [
          {
-          "shape": "triangle",
+          "shape": "diamond",
           "fill": "half",
-          "size": 2
+          "size": 1
          },
          {
-          "shape": "triangle",
+          "shape": "square",
           "fill": "empty",
-          "size": 1
+          "size": 2
          },
          null
         ],
         [
          {
-          "shape": "diamond",
+          "shape": "circle",
           "fill": "solid",
           "size": 1
          },
          null,
-         null
+         {
+          "shape": "triangle",
+          "fill": "solid",
+          "size": 2
+         }
         ],
         [
          {
-          "shape": "square",
+          "shape": "circle",
           "fill": "solid",
-          "size": 1
+          "size": 2
          },
+         null,
          {
           "shape": "arrow",
-          "fill": "empty",
-          "size": 1,
-          "turn": 0
-         },
-         {
-          "shape": "diamond",
           "fill": "half",
-          "size": 2
+          "size": 2,
+          "turn": 0
          }
         ]
        ]

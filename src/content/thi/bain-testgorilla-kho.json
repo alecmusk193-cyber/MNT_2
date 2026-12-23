@@ -1098,27 +1098,27 @@
      "id": "i15",
      "kind": "single",
      "type": "Tư duy phản biện",
-     "text": "In every quarter, a chain sold more than in the same quarter of the year before. In every quarter, the online share of its sales was lower than in the same quarter of the year before. Which statement must be true for the whole year?",
+     "text": "A chain compared each quarter with the same quarter of the year before. In every quarter, total revenue was higher, and the online share of that revenue was lower. Which statement must be true for the whole year?",
      "options": [
       {
        "id": "a",
-       "text": "Sales in the online shop fell",
+       "text": "Revenue in the online shop fell",
        "reason": "Tỷ trọng giảm, nhưng tổng tăng, nên doanh số trực tuyến vẫn có thể tăng.",
        "cause": "infer"
       },
       {
        "id": "b",
-       "text": "Sales in the online shop rose",
+       "text": "Revenue in the online shop rose",
        "reason": "Nếu tỷ trọng giảm mạnh, doanh số trực tuyến có thể giảm.",
        "cause": "infer"
       },
       {
        "id": "c",
-       "text": "Sales outside the online shop rose"
+       "text": "Revenue outside the online shop rose"
       },
       {
        "id": "d",
-       "text": "Total sales rose in every shop",
+       "text": "Revenue rose in every single shop",
        "reason": "Chỉ biết tổng của cả chuỗi, không biết từng cửa hàng.",
        "cause": "infer"
       }

@@ -350,7 +350,7 @@
      "exhibits": [
       "market"
      ],
-     "text": "Which company lost sales from 2024 to 2025, and by what percentage?",
+     "text": "Among Pella, Quanto and Rovo, which company lost sales from 2024 to 2025, and by what percentage?",
      "options": [
       {
        "id": "a",
@@ -424,7 +424,7 @@
      "exhibits": [
       "trains"
      ],
-     "text": "How much does the operator earn on route B for every 100 seat-kilometres? (One seat-kilometre is one seat, taken or empty, moved over one kilometre.)",
+     "text": "How much does the operator collect in fares on route B for every 100 seat-kilometres? (One seat-kilometre is one seat, taken or empty, moved over one kilometre.)",
      "options": [
       {
        "id": "a",

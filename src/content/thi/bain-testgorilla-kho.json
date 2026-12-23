@@ -744,7 +744,7 @@
       },
       {
        "id": "b",
-       "text": "Those companies do not spend more on training because few employees leave"
+       "text": "Training is part of the reason why those companies lose fewer employees"
       },
       {
        "id": "c",
@@ -761,7 +761,7 @@
      ],
      "answer": "b",
      "seconds": 50,
-     "explain": "Nếu chiều ngược lại đúng, tức ít người nghỉ nên công ty mới dám đào tạo, thì chi thêm sẽ không giữ được người."
+     "explain": "Hai việc đi cùng nhau chưa cho biết việc nào gây ra việc nào. Có thể ít người nghỉ nên công ty mới dám chi cho đào tạo. Nếu đào tạo không góp phần giữ người, lập luận sụp đổ."
     },
     {
      "id": "i5",
@@ -998,7 +998,7 @@
      "id": "i12",
      "kind": "single",
      "type": "Tư duy phản biện",
-     "text": "Statement 1: Sales of electric fans in the town doubled in July. Statement 2: The town's swimming lake had a record number of visitors in July. What is the most likely relation between the two?",
+     "text": "Statement 1: Sales of electric fans in the town doubled in July. Statement 2: The town's swimming lake had a record number of visitors in July. July was unusually hot. Which relation between the two statements is best supported?",
      "options": [
       {
        "id": "a",
@@ -1097,7 +1097,7 @@
      "id": "i15",
      "kind": "single",
      "type": "Tư duy phản biện",
-     "text": "Did the store make a profit last year? Fact 1: Its revenue rose by 20% last year. Fact 2: Its total costs last year were 90% of its revenue. Which facts do you need to answer the question?",
+     "text": "The store had positive revenue last year. Did it make a profit? Fact 1: Its revenue rose by 20% last year. Fact 2: Its total costs last year were 90% of its revenue. Which facts do you need to answer the question?",
      "options": [
       {
        "id": "a",
@@ -1574,7 +1574,7 @@
      "exhibits": [
       "orders"
      ],
-     "text": "The original papers show that order 105 was 260, not 2,600. The value of order 103 remains unknown. What is the average order value?",
+     "text": "The original papers show that order 105 was 260, not 2,600. The value of order 103 remains unknown. What is the average value of the unique orders with known values?",
      "options": [
       {
        "id": "a",

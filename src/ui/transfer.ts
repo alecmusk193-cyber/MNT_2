@@ -64,6 +64,7 @@ export function openTransfer(save: Save, done: () => boolean) {
   const box = h('dialog', { class: 'dialog dialog-wide', 'aria-labelledby': 'transfer-title' },
     h('h2', { id: 'transfer-title' }, 'Chuyển tiến trình sang máy khác'),
     h('p', {}, 'Tiến trình chỉ lưu trong trình duyệt này. Máy khác hoặc trình duyệt khác không tự thấy, và xoá dữ liệu trình duyệt thì mất.'),
+    h('p', { class: 'fine' }, 'Trên iPhone, game mở từ màn hình chính có chỗ lưu riêng, tách khỏi Safari. Nếu đã chơi trong Safari thì chép mã ở đó, rồi dán vào game ở màn hình chính.'),
     h('section', { class: 'band' }, h('h3', {}, '1. Ở máy đang có tiến trình'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', id: 'export-file', onclick: download }, 'Tải tệp'), h('button', { type: 'button', class: 'ghost', id: 'export-copy', onclick: () => void copy() }, 'Chép mã')), code, told),
     h('section', { class: 'band' }, h('h3', {}, '2. Ở máy muốn chuyển sang'), h('label', { class: 'file-pick' }, h('span', {}, 'Chọn tệp đã tải'), file),

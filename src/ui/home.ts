@@ -46,7 +46,9 @@ export function homeView(save: Save, asking: string | null, o: HomeActions): Nod
       h('p', {}, known ? summary(known) : 'Chơi xong một nhiệm vụ để biết mình mạnh và yếu ở đâu.'),
       h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': 'profile', onclick: () => o.profile() }, 'Xem hồ sơ'))),
     h('section', { class: 'band', id: 'carry' }, h('h2', {}, 'Học trên nhiều máy'), h('p', {}, 'Tiến trình chỉ lưu trong trình duyệt này. Muốn học tiếp ở máy khác thì chuyển sang bằng tệp hoặc mã.'),
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': 'transfer', onclick: () => o.transfer() }, 'Chuyển tiến trình sang máy khác'))),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': 'transfer', onclick: () => o.transfer() }, 'Chuyển tiến trình sang máy khác')),
+      !matchMedia('(display-mode: standalone)').matches && h('details', { class: 'basis' }, h('summary', {}, 'Thêm game vào màn hình chính điện thoại'),
+        h('ul', {}, h('li', {}, h('b', {}, 'iPhone: '), 'mở trang này bằng Safari, bấm nút Chia sẻ, rồi chọn “Thêm vào MH chính”.'), h('li', {}, h('b', {}, 'Android: '), 'mở bằng Chrome, bấm nút ba chấm, rồi chọn “Thêm vào màn hình chính”.')))),
     h('p', { class: 'fine' }, 'Cửa hàng, nhân vật và số liệu đều là hư cấu.'),
   ];
 }

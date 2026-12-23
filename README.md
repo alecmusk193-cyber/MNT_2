@@ -67,3 +67,5 @@ Muốn sửa lời thoại hoặc điểm, chỉ cần sửa JSON rồi chạy `
 ## Trang chơi trên web
 
 `docs/` chứa bản đã đóng gói cho GitHub Pages. Sau khi sửa game, chạy `npm run pages` rồi commit.
+
+Icon để thêm game vào màn hình chính nằm trong `art/icon`. Đổi icon bằng `npm run icon -- 3` (số là tên hình), rồi chạy `npm run pages`. Game không lưu bản ngoại tuyến, nên mở lại là có bản mới.

@@ -84,7 +84,7 @@ export class StepPanel {
       const value = (a as AnswerOf<'calc'>).value, g = gradeCalc(step, value);
       return [
         h('div', { class: `after calc-${g.correct ? 'ok' : g.points > 0 ? 'near' : 'off'}`, tabindex: '-1' },
-          h('p', { class: 'after-title' }, g.correct ? `Đúng, ${withUnit(step.answer, step.unit)}.` : `${g.points > 0 ? 'Gần đúng. ' : ''}Bạn trả lời ${withUnit(value, step.unit)}, đáp án là ${withUnit(step.answer, step.unit)}.`),
+          h('p', { class: 'after-title' }, g.correct ? `Đúng, ${withUnit(step.answer, step.unit)}.` : `${!g.points ? '' : g.points * 2 < step.max ? 'Đúng một phần. ' : 'Gần đúng. '}Bạn trả lời ${withUnit(value, step.unit)}, đáp án là ${withUnit(step.answer, step.unit)}.`),
           h('p', {}, g.reason)),
         ...(step.table ? [dataTable(null, step.table)] : []),
       ];

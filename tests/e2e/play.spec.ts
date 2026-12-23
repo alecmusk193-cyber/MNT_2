@@ -137,3 +137,17 @@ test.describe('khi chuyển động đang bật', () => {
     expect(await score(page)).toBe(100);
   });
 });
+
+test('câu tính: dưới nửa điểm là đúng một phần, từ nửa điểm mới là gần đúng', async ({ page }) => {
+  const { steps } = missionOf('mt-khuyen-mai'), said: string[] = [];
+  await openHome(page, '2d');
+  await start(page, 'mt-khuyen-mai');
+  for (let i = 0; i < 5; i++) {
+    await answer(page, steps[i], MT3_PLAUSIBLE);
+    if (steps[i].kind !== 'calc') { await finishStep(page, i, steps.length); continue; }
+    await page.click('#go');
+    said.push((await page.locator('.after-title').textContent())!.split('.')[0]);
+    await page.click('#go');
+  }
+  expect(said).toEqual(['Đúng một phần', 'Gần đúng']);
+});

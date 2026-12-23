@@ -1,5 +1,5 @@
 import { calculate } from '../engine/calculator';
-import { bestBlend, PLOTS, shownOptions, tagsOf, wordsIn, type Blank, type BlendItem, type ChartQ, type Choice, type Exam, type ExamAnswer, type ExamQuestion, type Exhibit, type FillQ, type PartQ, type PartsQ, type Plot, type SiteQ, type Sitting } from '../engine/exam';
+import { bestBlend, PLOTS, shownOptions, tagsOf, wordsIn, type Blank, type BlendItem, type ChartQ, type Choice, type Exam, type ExamAnswer, type ExamQuestion, type Exhibit, type Figure, type FillQ, type PartQ, type PartsQ, type Plot, type SiteQ, type Sitting } from '../engine/exam';
 import { sitePool } from '../engine/site';
 import { parseLocal } from '../engine/number';
 import { chart, figure, plot } from './chart';
@@ -178,6 +178,12 @@ export function keyText(e: Exam, s: Sitting, q: ExamQuestion | PartQ): string {
     case 'chart': return answerText(e, s, q, { kind: 'chart', plot: q.answer, values: q.points.map((p) => p.answer) });
     case 'site': return answerText(e, s, q, { kind: 'site', step: 0, focus: [], ranges: {}, sort: {}, pool: q.bestPath.rounds, picks: q.bestPath.picks });
   }
+}
+
+/** Hai nhóm hình và hình mới, luôn hiện cùng lúc để so được. */
+export function figureSets(x: NonNullable<ExamQuestion['sets']>): HTMLElement {
+  const row = (name: string, cls: string, list: Figure[]) => h('div', { class: `set ${cls}`, role: 'group', 'aria-label': name }, h('h3', {}, name), h('div', { class: 'set-row' }, list.map((f, i) => figure(f, list.length > 1 ? `${name}, hình ${i + 1}` : name))));
+  return h('div', { class: 'sets' }, row('Set A', 'set-a', x.a), row('Set B', 'set-b', x.b), row('New box', 'set-new', [x.item]));
 }
 
 /** "swap" cho phép thay nội dung một ô của bảng, dùng cho dữ kiện ghi được vào sổ. */

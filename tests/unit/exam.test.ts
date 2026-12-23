@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EXAMS, MISSIONS, SITTABLE } from '../../src/content';
 import { calculate } from '../../src/engine/calculator';
-import { advance, CAUSES, causesOf, blendGoals, currentId, examAttempt, goNext, goTo, gradeExam, newSitting, questionOf, readSitting, reportOf, shownOptions, solvedIds, submitSection, weakTypes, type BlendQ, type Exam } from '../../src/engine/exam';
+import { advance, CAUSES, causesOf, blendGoals, currentId, examAttempt, goNext, goTo, gradeExam, newSitting, practiceExam, questionOf, readSitting, reportOf, shownOptions, solvedIds, submitSection, weakTypes, type BlendQ, type Exam } from '../../src/engine/exam';
 import { emptySave, parseSave } from '../../src/engine/save';
 import { parseLocal } from '../../src/engine/number';
 import { perfect, topScore } from '../perfect';
@@ -179,9 +179,23 @@ it('máy tính', () => {
 it('mỗi đề cực khó gắn với một đề chuẩn, và không lẫn vào bài luyện năm câu', () => {
   for (const e of EXAMS.filter((x) => x.level || x.base)) {
     expect(e.level).toBe('hard');
+    // Đề chỉ có mức cực khó thì có thẻ riêng trong danh sách.
+    if (!e.base) continue;
     const base = EXAMS.find((x) => x.id === e.base);
     expect(base && !base.level && base.track === e.track, e.id).toBe(true);
     expect(e.sections.map((s) => s.minutes)).toEqual(base!.sections.map((s) => s.minutes));
     expect(SITTABLE.filter((x) => x.id.startsWith('luyen:')).flatMap((x) => x.sections[0].questions).some((q) => q.id.startsWith(`${e.id}.`))).toBe(false);
   }
+});
+
+describe('câu hai nhóm hình', () => {
+  const e = EXAMS.find((x) => x.id === 'mt-hai-nhom-kho')!, all = e.sections.flatMap((s) => s.questions), tap = practiceExam(e).sections.flatMap((s) => s.questions);
+  it('đủ năm hình mỗi nhóm, một hình mới và có kiểu quy luật', () => {
+    for (const q of all) { expect([q.sets?.a.length, q.sets?.b.length, !!q.sets?.item, !!q.group], q.id).toEqual([5, 5, true, true]); expect(q.explain, q.id).not.toBe(''); }
+  });
+  it('bản luyện gom theo kiểu quy luật, không mất câu nào', () => {
+    const runs = tap.filter((q, i) => q.group !== tap[i - 1]?.group).length;
+    expect(runs).toBe(new Set(all.map((q) => q.group)).size);
+    expect(tap.map((q) => q.id).sort()).toEqual(all.map((q) => q.id).sort());
+  });
 });

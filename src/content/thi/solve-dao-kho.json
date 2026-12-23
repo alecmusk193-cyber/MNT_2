@@ -21,7 +21,7 @@
     "columns": [
      "District",
      "Orchard area, ha",
-     "Share of early trees",
+     "Share of orchard area with early trees",
      "Average age of trees, years"
     ],
     "rows": [
@@ -64,7 +64,8 @@
      "Week 2",
      "Week 3",
      "Week 4",
-     "Week 5"
+     "Week 5",
+     "Week 6"
     ],
     "series": [
      {
@@ -74,7 +75,8 @@
        15,
        17,
        16,
-       19
+       19,
+       18
       ]
      }
     ],
@@ -240,7 +242,7 @@
       "title": "The orchards",
       "exhibit": "orchards",
       "text": [
-       "Every orchard grows early trees, late trees or both. Early trees flower for {{e1}}, starting in week 1. Late trees flower for {{e2}}, starting in week 3. While they flower, each hectare of early trees needs {{e3}}, and each hectare of late trees needs {{e4}}. A hive can serve only one hectare at a time."
+       "Every orchard grows early trees, late trees or both. Early trees flower for {{e1}}, starting in week 1. Late trees flower for {{e2}}, starting in week 3. While they flower, each hectare of early trees needs {{e3}}, and each hectare of late trees needs {{e4}}. A hive can serve only one hectare at a time, but hives can be moved between districts every week."
       ],
       "facts": [
        {
@@ -455,7 +457,7 @@
       "title": "Temperature",
       "exhibit": "temp",
       "text": [
-       "Bees fly only when it is warmer than about {{t1}}. This was the case in all five weeks of flowering last year."
+       "Bees fly only when it is warmer than about {{t1}}. This was the case in all six weeks last year."
       ],
       "facts": [
        {
@@ -473,7 +475,7 @@
       "text": [
        "Feeding: extra food in winter raises the strong share of the surviving hives by {{m1}}. It costs {{m2}} a year for the whole valley.",
        "Later flowering: cooling the late trees in Colne delays them by one week, so that they flower in weeks 4 to 6. It works only for all of Colne, and it costs {{m3}} a year.",
-       "Renting: hives from outside the valley cost {{m4}} each a year. No more than {{m5}} can be rented, and {{m6}} of them are strong. Within this limit, any number can be rented.",
+       "Renting: hives from outside the valley cost {{m4}} each a year. No more than {{m5}} can be rented, and for planning, count {{m6}} of them as strong. Within this limit, any number can be rented.",
        "The effects can be added together. Feeding and later flowering are each done in full or not at all."
       ],
       "facts": [
@@ -682,7 +684,7 @@
         {
          "value": 17280,
          "cause": "missed",
-         "reason": "Đã dùng 90% theo lời người nuôi ong thay vì kết quả kiểm tra."
+         "reason": "Đã dùng 90% theo lời người nuôi ong. Họ chưa mở tổ ra xem, còn đợt kiểm tra vào mùa xuân thì có."
         },
         {
          "value": 13200,
@@ -729,7 +731,7 @@
       }
      ],
      "seconds": 200,
-     "explain": "Tuần 1 và 2 còn dư tổ. Vấn đề chỉ nằm ở tuần 3."
+     "explain": "Con số 75% đáng tin hơn vì đến từ việc kiểm tra tổ vào mùa xuân, còn 90% chỉ là dự đoán của người chưa mở tổ. Chọn nhầm nguồn sẽ đổi cả kế hoạch: chỉ thấy thiếu 2.320 tổ, và tưởng rằng cho ăn thêm cùng thuê 500 tổ là đủ, với 121.800 đô la. Tuần 1 và 2 còn dư tổ; vấn đề nằm ở tuần 3."
     },
     {
      "id": "r3",
@@ -820,6 +822,11 @@
          "value": 342000,
          "cause": "missed",
          "reason": "Đã tính tổ thuê nào cũng khỏe. Cách này thật ra tốn 378.000, và vẫn còn cách rẻ hơn."
+        },
+        {
+         "value": 121800,
+         "cause": "missed",
+         "reason": "Đã dùng tỷ lệ 90% mà người nuôi ong đoán, nên tính thiếu quá ít."
         },
         {
          "value": 378000,

@@ -376,6 +376,15 @@ textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--brand)
 .fig{display:inline-grid;place-items:center;width:84px;height:84px;border:1.5px solid var(--rule);border-radius:8px;background:#fff}
 .fig svg{width:100%;height:100%}
 .figs-one{grid-template-columns:180px}
+.sets{display:grid;gap:12px}
+.set{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--wash)}
+.set h3{font-size:16px}
+.set-b{background:#fdf1d3}
+.set-new{background:none;border:1.5px dashed var(--brand)}
+.set-row{display:grid;grid-template-columns:repeat(5,minmax(0,84px));gap:8px}
+.set-row .fig{width:100%;height:auto;aspect-ratio:1}
+.plain{border:0;margin:0;padding:0}
+.hard-tag{justify-self:start;width:fit-content;margin-top:4px;padding:1px 10px;border-radius:99px;background:var(--bad);color:#fff;font-size:14px;font-weight:600}
 .fig-ask{font:800 34px Phudu,sans-serif;color:var(--brand);border-style:dashed}
 .options-fig{grid-template-columns:1fr 1fr;max-width:400px}
 .options-fig .option>span{display:grid;gap:6px}
@@ -556,6 +565,10 @@ small .is-focus{background:#ffeebd;color:var(--ink);font-weight:600}
   .stages li,.stages button{padding:0 8px}
   .stages ol{gap:2px}
   .figs-one{grid-template-columns:150px}
+  .sets{gap:6px}
+  .set{grid-template-columns:36px 1fr;gap:6px;padding:6px}
+  .set h3{font-size:14px}
+  .set-row{gap:5px}
   .figs-rows{grid-template-columns:repeat(var(--n,1),58px)}
   .exam-nav{scrollbar-width:none}
   [data-screen=exam] .cta{gap:8px}

@@ -18,6 +18,7 @@ import solveDaoKho from './thi/solve-dao-kho.json' with { type: 'json' };
 import solveLab from './thi/solve-lab.json' with { type: 'json' };
 import mtTongHop from './thi/mt-tong-hop.json' with { type: 'json' };
 import mtTongHopKho from './thi/mt-tong-hop-kho.json' with { type: 'json' };
+import mtHaiNhomKho from './thi/mt-hai-nhom-kho.json' with { type: 'json' };
 import lamQuen from './thi/lam-quen.json' with { type: 'json' };
 
 /** Ghép nội dung case với phần dành cho cảnh. */
@@ -33,7 +34,7 @@ function prepare(raw: unknown): Mission {
 
 export const MISSIONS: Mission[] = [hatNang, donSai, mayTrang, khachSan].map(prepare);
 /** Đề trong phòng thi, theo thứ tự hiện ra. */
-export const EXAMS = [lamQuen, mtTongHop, mtTongHopKho, solveDamLay, solveDamLayKho, solveDao, solveDaoKho, solveLab, caseyKhoLanh, caseyKhoLanhKho, bainTestGorilla, bainTestGorillaKho].map((raw) => {
+export const EXAMS = [lamQuen, mtTongHop, mtTongHopKho, mtHaiNhomKho, solveDamLay, solveDamLayKho, solveDao, solveDaoKho, solveLab, caseyKhoLanh, caseyKhoLanhKho, bainTestGorilla, bainTestGorillaKho].map((raw) => {
   const e = raw as unknown as Exam;
   // Mức cực khó theo cùng luật với đề gốc.
   return { ...e, ...EXAM_RULES[e.base ?? e.id], exhibits: e.exhibits.map((x) => ({ ...x, short: x.short ?? EXHIBIT_SHORT[`${e.id}.${x.id}`], perRow: FIGURES_PER_ROW[`${e.id}.${x.id}`] })) };

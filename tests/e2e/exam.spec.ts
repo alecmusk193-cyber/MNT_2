@@ -258,6 +258,7 @@ test.describe('390x844', () => {
           // Câu mở đầu case có lời giới thiệu dài và không có bảng, nên phải cuộn để đọc.
           if (q.exhibits || !q.say) expect.soft(gap, q.id).toBeGreaterThanOrEqual(0);
           if (await page.locator('.figs:not(.figs-one)').count()) expect.soft(await page.locator('.figs .fig').evaluateAll((l) => new Set(l.map((x) => Math.round(x.getBoundingClientRect().top))).size), q.id).toBe(await page.locator('.figs-rows').count() ? 2 : 1);
+          if (q.sets) expect.soft(await page.locator('.sets').evaluate((el) => { const pane = el.closest('.exam-data')!; return { boxes: el.querySelectorAll('.fig').length, fits: pane.scrollHeight <= pane.clientHeight + 1 }; }), q.id).toEqual({ boxes: 11, fits: true });
           if (await page.locator('.data-tabs').count()) expect.soft(await page.locator('.data-tabs').evaluate((el) => el.scrollWidth <= el.clientWidth && [...el.children].every((b) => b.scrollWidth <= b.clientWidth)), q.id).toBe(true);
           await fill(page, e, q);
           await page.click('#go');
@@ -325,4 +326,23 @@ test('nhịp làm bài: bấm một câu thì mở lời giải của câu đó'
   await expect(page.locator('.beat')).toHaveCount(13);
   await page.click('[data-beat=g1]');
   await expect(page.locator('[data-row=g1] .solution')).toBeVisible();
+});
+
+test('bản luyện hai nhóm hình giải thích ngay sau mỗi câu và khoá câu đã xem', async ({ page }) => {
+  const e = EXAMS.find((x) => x.id === 'mt-hai-nhom-kho')!;
+  await openHome(page, '2d');
+  await page.click('[data-key=hall]');
+  await page.click(`[data-key=practice-${e.id}]`);
+  await page.click('#go');
+  await page.locator('.ask .option').first().click();
+  await expect(page.locator('.explained')).toHaveCount(0);
+  await page.click('#go');
+  await expect(page.locator('.explained')).toContainText('Kiểu quy luật');
+  await expect(page.locator('.ask .option input').first()).toBeDisabled();
+  await page.reload();
+  await page.click('#go');
+  await expect(page.locator('.explained')).toBeVisible();
+  await page.click('#go');
+  await expect(page.locator('[data-nav="1"]')).toHaveAttribute('aria-current', /.+/);
+  await expect(page.locator('.explained')).toHaveCount(0);
 });

@@ -1,14 +1,14 @@
 import { EXAM_DRILLS, EXAMS, SITTABLE } from '../content';
 import { EXAM_ICON } from '../content/extras';
 import {
-  advance, blendGoals, CAUSES, causesOf, countOf, currentId, skipQuestion, examAttempt, forwardOnly, goNext, gradeExam, goTo, isAnswered, newSitting, pointRight, questionOf, remaining, reportOf, selfRated, slipOf, solvedIds, submitSection, weakTypes, wordsIn,
+  explainsNow, advance, blendGoals, CAUSES, causesOf, countOf, currentId, skipQuestion, examAttempt, forwardOnly, goNext, gradeExam, goTo, isAnswered, newSitting, pointRight, questionOf, remaining, reportOf, selfRated, slipOf, solvedIds, submitSection, weakTypes, wordsIn,
   type Exam, type ExamAnswer, type ExamQuestion, type ExamRow, type ExamSection, type Mark, type Sitting, type WriteQ,
 } from '../engine/exam';
 import { parseLocal } from '../engine/number';
 import type { Save } from '../engine/save';
 import { newSite, siteReady, siteStage, siteSteps } from '../engine/site';
 import { blankIn, isStudy, stateOf, STAGES, toStage, type Stage, type StudySection } from '../engine/study';
-import { answerInputs, answerText, calculatorBox, exhibit, keyText, nameOf, numbers, spell } from './answer';
+import { answerInputs, answerText, calculatorBox, exhibit, figureSets, keyText, nameOf, numbers, spell } from './answer';
 import { figure, plot } from './chart';
 import { h } from './dom';
 import { fact, MARK_ICON, rhythm, ring, strip, trend } from './gauge';
@@ -150,7 +150,7 @@ export class ExamPanel {
       h('p', { class: 'lead' }, 'Đề tự soạn, mô phỏng dạng bài test tuyển dụng. Không báo đúng sai cho tới khi nộp.'),
       weak.length > 0 && h('div', { class: 'lesson' }, h('h2', {}, 'Dạng câu nên luyện thêm'), h('ul', { class: 'bars' }, weak.slice(0, 4).map((w) => this.bar(w.type, w.percent, `${w.percent}%`))), h('p', { class: 'fine' }, 'Tính từ lượt gần nhất của mỗi đề.'), this.drillButton(weak[0].type, 'ghost')),
       ...(['MT', 'Consulting'] as const).map((track) => {
-        const list = EXAMS.filter((e) => e.track === track && !e.level);
+        const list = EXAMS.filter((e) => e.track === track && !e.base);
         return list.length > 0 && h('section', { class: 'exams' }, h('h2', {}, track === 'MT' ? 'Management Trainee' : 'Management Consulting'), list.map((e) => this.card(e)));
       }),
       h('p', { class: 'fine' }, 'Đây không phải đề chính thức của công ty nào. Thư mời của nhà tuyển dụng luôn đúng hơn phần mô phỏng này.'),
@@ -183,7 +183,7 @@ export class ExamPanel {
     const parts = e.sections.map((x) => ({ name: x.title, minutes: minutesOf(x) })), min = parts.reduce((a, x) => a + x.minutes, 0), timed = parts.every((x) => x.minutes);
     const level = (x: Exam, name: string) => h('label', { class: 'bin' }, h('input', { type: 'radio', name: `muc-${base.id}`, checked: x === e, 'data-key': `muc-${x.id}`, onchange: () => { this.hard[base.id] = x === hard; this.o.redraw(); } }), name);
     return h('article', { class: `band exam-card${e.level ? ' is-hard' : ''}`, 'data-exam': base.id },
-      h('div', { class: 'exam-id' }, h('span', { class: 'exam-icon' }, icon(EXAM_ICON[base.id] ?? 'list')), h('div', {}, h('p', { class: 'exam-family' }, e.family), h('h3', {}, e.title)), last && ring(percent(last), `Lần gần nhất đạt ${points(last.got)}/${last.max}`)),
+      h('div', { class: 'exam-id' }, h('span', { class: 'exam-icon' }, icon(EXAM_ICON[base.id] ?? 'list')), h('div', {}, h('p', { class: 'exam-family' }, e.family), h('h3', {}, e.title), e.level && !e.base && h('p', { class: 'hard-tag' }, 'Cực khó')), last && ring(percent(last), `Lần gần nhất đạt ${points(last.got)}/${last.max}`)),
       hard && h('div', { class: 'bins bins-2 levels-pick', role: 'radiogroup', 'aria-label': `Mức của ${base.title}` }, level(base, 'Chuẩn'), level(hard, 'Cực khó')),
       h('ul', { class: 'exam-facts' }, h('li', {}, icon('clock'), timed ? `${Math.round(min)} phút` : 'Không giới hạn giờ'), h('li', {}, icon('list'), `${n} ${unit}`), e.lang === 'en' && h('li', {}, icon('service'), 'Tiếng Anh')),
       timed && parts.length > 1 && strip(parts),
@@ -364,6 +364,7 @@ export class ExamPanel {
   }
   private goLabel(e: Exam, s: Sitting): string {
     const sec = e.sections[s.section], last = s.at + 1 === s.order[s.section].length;
+    if (this.toOpen(e, s, questionOf(e, currentId(s)))) return 'Giải thích';
     if (!forwardOnly(sec)) return last ? 'Xem lại và nộp' : 'Câu tiếp';
     const q = questionOf(e, currentId(s)), a = s.answers[q.id], step = a?.kind === 'site' ? a.step : 0;
     if (q.kind === 'site' && step + 1 < siteSteps(q)) return siteStage(q, step) !== 3 ? 'Chốt bước này' : 'Lấy thẻ này';
@@ -379,13 +380,13 @@ export class ExamPanel {
     const seen = past.flatMap((id) => questionOf(e, id).exhibits ?? []);
     // Trong case, dữ liệu đã nhận luôn nằm cạnh câu hỏi; phần câu này cần thì đứng trước.
     const shown = [...e.exhibits.filter((x) => q.exhibits?.includes(x.id)), ...e.exhibits.filter((x) => seen.includes(x.id) && !q.exhibits?.includes(x.id))];
-    const data = shown.length > 0 && h('section', { class: 'exam-data', 'data-key': shown.map((x) => x.id).join(), 'aria-label': 'Dữ liệu' },
+    const data = q.sets ? h('section', { class: 'exam-data', 'data-key': q.id, 'aria-label': 'Các nhóm hình' }, figureSets(q.sets)) : shown.length > 0 && h('section', { class: 'exam-data', 'data-key': shown.map((x) => x.id).join(), 'aria-label': 'Dữ liệu' },
       shown.length > 1 && h('nav', { class: 'data-tabs', 'aria-label': 'Chuyển dữ liệu' }, shown.map((x) => h('button', { type: 'button', class: 'ghost', 'data-tab': x.id, onclick: () => {
         const pane = document.querySelector<HTMLElement>('.exam-data')!, el = pane.querySelector<HTMLElement>(`[data-exhibit="${CSS.escape(x.id)}"]`)!;
         pane.scrollTop += el.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.querySelector<HTMLElement>('.data-tabs')!.offsetHeight - 8;
       } }, x.short ?? x.title))),
       shown.map((x) => exhibit(e, x)));
-    const free = !forwardOnly(sec);
+    const free = !forwardOnly(sec), opened = !!s.opened?.includes(q.id), given = s.answers[q.id];
     return [
       this.head(e, s),
       h('div', { class: `exam-grid${data ? '' : ' is-single'}` },
@@ -395,12 +396,13 @@ export class ExamPanel {
           (q.say ?? []).map((t) => h('p', { class: 'bubble' }, t)),
           q.kind === 'site' ? siteStep(e, q, s.answers[q.id], (a) => this.set(q, a)) : [
             h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, q.kind === 'fill' ? 'Điền vào chỗ trống' : q.text),
-            answerInputs({ e, s, texts: this.texts, solo: true }, q, s.answers[q.id], (a) => this.set(q, a))],
+            h('fieldset', { class: 'plain', disabled: opened }, answerInputs({ e, s, texts: this.texts, solo: true }, q, given, (a) => this.set(q, a))),
+            opened && this.explained(e, s, q, given)],
           sec.calculator && calculatorBox(e).el)),
       h('div', { class: 'cta' },
         free && h('button', { type: 'button', class: 'ghost', 'data-key': 'prev', disabled: s.at === 0, onclick: () => this.act((x, y) => goTo(x, y, y.at - 1)) }, 'Câu trước'),
         !free && h('button', { type: 'button', class: 'ghost', id: 'skip', 'data-key': 'skip', onclick: () => this.skip(q) }, q.kind === 'site' ? 'Bỏ địa điểm này' : 'Bỏ qua'),
-        h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', disabled: !free && !this.ready(q, s.answers[q.id]), onclick: () => this.act(goNext) }, this.goLabel(e, s)),
+        h('button', { type: 'button', class: 'primary', id: 'go', 'data-key': 'go', disabled: !free && !this.ready(q, s.answers[q.id]), onclick: () => this.press(e, s, q) }, this.goLabel(e, s)),
         free && h('button', { type: 'button', class: 'ghost', 'data-key': 'flag', 'aria-pressed': String(s.flags.includes(q.id)), onclick: (ev: Event) => {
           s.flags = s.flags.includes(q.id) ? s.flags.filter((x) => x !== q.id) : [...s.flags, q.id];
           (ev.currentTarget as HTMLElement).setAttribute('aria-pressed', String(s.flags.includes(q.id)));
@@ -409,6 +411,25 @@ export class ExamPanel {
         } }, 'Đánh dấu'),
         h('span', { class: 'cta-need', id: 'need', role: 'status' }, this.need(q, s.answers[q.id]))),
     ];
+  }
+
+  /** Bản luyện có kiểu quy luật: lần bấm đầu mở lời giải, lần sau mới sang câu kế. */
+  private press(e: Exam, s: Sitting, q: ExamQuestion) {
+    if (!this.toOpen(e, s, q)) { this.act(goNext); return; }
+    s.opened = [...(s.opened ?? []), q.id];
+    this.o.persist();
+    this.o.redraw();
+    const box = document.querySelector<HTMLElement>('.explained');
+    box?.focus({ preventScroll: true });
+    box?.scrollIntoView({ block: 'nearest' });
+  }
+  private toOpen(e: Exam, s: Sitting, q: ExamQuestion) { return explainsNow(e, q) && isAnswered(q, s.answers[q.id]) && !s.opened?.includes(q.id); }
+
+  private explained(e: Exam, s: Sitting, q: ExamQuestion, a: ExamAnswer | undefined): HTMLElement {
+    const right = gradeExam(q, a).mark === 'right', reason = q.kind === 'single' && a?.kind === 'single' ? q.options.find((o) => o.id === a.pick)?.reason : slipOf(q, a)?.reason;
+    return h('div', { class: `explained after calc-${right ? 'ok' : 'off'}`, tabindex: '-1' },
+      h('p', { class: 'after-title' }, right ? 'Đúng rồi.' : ['Chưa đúng. Đáp án: ', keyText(e, s, q), '.']),
+      h('p', { class: 'fine' }, `Kiểu quy luật: ${q.group}`), !right && reason && h('p', {}, reason), h('p', {}, q.explain));
   }
 
   /** Bài không cho quay lại nên phải bấm hai lần mới bỏ qua. Câu bỏ qua thì không giữ câu trả lời dở. */
@@ -478,6 +499,7 @@ export class ExamPanel {
     const goals = q.kind === 'blend' ? blendGoals(q, a?.kind === 'blend' ? a.picks : []) : [];
     return h('details', { class: `review mark-${x.mark}`, 'data-row': q.id }, h('summary', {}, h('span', {}, `${n}. ${titleOf(q)}`), h('b', {}, x.mark === 'blank' ? `Bỏ qua${q.seconds ? ` (chuẩn ${spell(q.seconds)})` : ''}` : `${MARKS[x.mark]}${x.seconds ? `, ${spell(x.seconds)}` : ''}${x.slow ? ' (chậm)' : ''}`)),
       h('div', { class: 'solution' },
+        q.sets && figureSets(q.sets),
         e.exhibits.filter((d) => q.exhibits?.includes(d.id)).map((d) => exhibit(e, d)),
         q.kind !== 'site' && !selfRated(q) && h('dl', {}, h('dt', {}, 'Bạn trả lời'), h('dd', {}, answerText(e, s, q, a)), h('dt', {}, 'Đáp án'), h('dd', {}, keyText(e, s, q), q.kind === 'single' && q.options.filter((o) => o.id === q.answer && o.figure).map((o) => figure(o.figure!, nameOf(s, q, o))))),
         goals.length > 0 && a && h('ul', {}, goals.map((g) => h('li', {}, `${g.label}${g.value === undefined ? '' : `: trung bình ${nf(Math.round(g.value * 100) / 100)}`}, ${g.met ? 'đạt' : 'chưa đạt'}`))),

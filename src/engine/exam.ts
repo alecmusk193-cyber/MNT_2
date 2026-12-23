@@ -21,6 +21,10 @@ interface Base {
   seconds?: number;
   /** Phương án có thứ tự tự nhiên, không xáo. */
   keepOrder?: boolean;
+  /** Hai nhóm hình và một hình mới cần xếp nhóm. */
+  sets?: { a: Figure[]; b: Figure[]; item: Figure };
+  /** Kiểu quy luật. Bản luyện xếp câu theo kiểu và giải thích ngay sau mỗi câu; bản thi không hiện. */
+  group?: string;
 }
 /** Kiểu lỗi dẫn tới một phương án sai, để gom trong báo cáo. */
 export const CAUSES = {
@@ -120,6 +124,8 @@ export interface Sitting {
   flags: string[];
   /** Bước đang làm và sổ ghi của phần nghiên cứu. */
   study?: Record<string, StudyState>;
+  /** Câu đã mở lời giải trong bản luyện, nên không đổi câu trả lời được nữa. */
+  opened?: string[];
 }
 
 /** types chỉ tính câu có trả lời, để không coi việc hết giờ là yếu một dạng. */
@@ -337,10 +343,15 @@ export function reportOf(e: Exam, s: Sitting): ExamReport {
   };
 }
 
+/** Câu cùng kiểu quy luật đứng cạnh nhau, kiểu nào gặp trước thì đứng trước. */
+const byGroup = (list: ExamQuestion[]) => { const seen = [...new Set(list.map((q) => q.group))]; return seen.length > 1 ? seen.flatMap((g) => list.filter((q) => q.group === g)) : list; };
+/** Trong bản luyện, câu có kiểu quy luật được giải thích ngay khi đã trả lời. */
+export const explainsNow = (e: Exam, q: ExamQuestion) => !!e.practice && !!q.group;
+
 /** Bản luyện của một đề: cùng câu hỏi nhưng không tính giờ và được quay lại. */
 export const practiceExam = (e: Exam): Exam => ({
   ...e, id: `tap:${e.id}`, title: `${e.title} (luyện)`, practice: true, loseUnsent: false,
-  sections: e.sections.map((s) => ({ ...s, minutes: undefined, secondsPerQuestion: undefined, navigation: forwardOnly({ ...s, navigation: 'free', secondsPerQuestion: undefined }) ? 'forward' : 'free' })),
+  sections: e.sections.map((s) => ({ ...s, questions: byGroup(s.questions), minutes: undefined, secondsPerQuestion: undefined, navigation: forwardOnly({ ...s, navigation: 'free', secondsPerQuestion: undefined }) ? 'forward' : 'free' })),
 });
 
 const DRILL_SIZE = 5;
@@ -425,6 +436,7 @@ export function readSitting(e: Exam, raw: unknown): Sitting | null {
     exam: e.id, seed: isNum(raw.seed) ? raw.seed : 1, order: order as string[][], section: raw.section, at: raw.at, phase: raw.phase as Sitting['phase'], used: raw.used, spent: raw.spent as Record<string, number>,
     answers: raw.answers as Record<string, ExamAnswer>, flags: Array.isArray(raw.flags) ? raw.flags.filter((x): x is string => typeof x === 'string') : [],
     ...(Object.keys(study).length ? { study } : {}),
+    ...(Array.isArray(raw.opened) ? { opened: raw.opened.filter((x): x is string => typeof x === 'string') } : {}),
   };
 }
 

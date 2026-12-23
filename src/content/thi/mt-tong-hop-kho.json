@@ -578,12 +578,12 @@
       [
        {
         "shape": "arrow",
-        "fill": "solid",
+        "fill": "empty",
         "turn": 45
        },
        {
         "shape": "arrow",
-        "fill": "solid",
+        "fill": "empty",
         "turn": 90
        },
        {
@@ -982,7 +982,7 @@
      "exhibits": [
       "stores"
      ],
-     "text": "Which region gained the most sales for each store that it added?",
+     "text": "Divide the increase in total sales by the number of stores added. Which region has the highest result?",
      "options": [
       {
        "id": "a",
@@ -1076,7 +1076,7 @@
      "exhibits": [
       "demand"
      ],
-     "text": "The warehouse has 30 thousand packs at the start of week 1. At the start of every week, 10 thousand more arrive. In which week does it first run out?",
+     "text": "The warehouse has 30 thousand packs before the first delivery arrives. At the start of every week, including week 1, 10 thousand more arrive. In which week can it first not meet the demand? A week may end with zero packs.",
      "options": [
       {
        "id": "a",
@@ -1096,7 +1096,7 @@
       },
       {
        "id": "d",
-       "text": "It does not run out",
+       "text": "It always meets the demand",
        "reason": "Tổng nhu cầu sáu tuần là 96, còn nguồn chỉ có 90 nghìn.",
        "cause": "missed"
       }
@@ -1113,7 +1113,7 @@
      "exhibits": [
       "demand"
      ],
-     "text": "With the same stock at the start, what is the smallest equal delivery every week that keeps the warehouse from running out in any of the six weeks?",
+     "text": "The warehouse again has 30 thousand packs before the first delivery. What is the smallest equal weekly delivery that meets the demand in all six weeks? A week may end with zero packs.",
      "unit": "thousand packs",
      "answer": 11,
      "accept": [
@@ -2015,13 +2015,13 @@
          ]
         ]
        },
-       "reason": "Hướng đúng. Nhưng hai mũi tên đầu cùng kiểu tô thì kết quả là đặc.",
+       "reason": "Hướng đúng. Nhưng hàng đầu cũng có hai mũi tên rỗng, và kết quả ở đó là đặc.",
        "cause": "missed"
       }
      ],
      "answer": "b",
      "seconds": 65,
-     "explain": "Trong mỗi hàng, góc của mũi tên thứ ba bằng tổng hai góc đầu, tính từ hướng lên: 270 + 135 = 405, tức 45 độ. Hai mũi tên đầu cùng kiểu tô thì kết quả đặc, khác kiểu thì rỗng."
+     "explain": "Trong mỗi hàng, góc của mũi tên thứ ba bằng tổng hai góc đầu, tính từ hướng lên: 270 + 135 = 405, tức 45 độ. Về kiểu tô, hàng đầu cho thấy hai mũi tên rỗng cho kết quả đặc. Hàng cuối cũng có hai mũi tên rỗng."
     },
     {
      "id": "l6",
@@ -2257,7 +2257,7 @@
      "id": "s1",
      "kind": "judge",
      "type": "Tình huống",
-     "text": "Your manager is on a flight until 6 p.m. At 3 p.m. a supermarket asks for a 5% extra discount, or it will give your display space to a competitor at 5 p.m. You may approve up to 3%. The regional director can approve more, but you have never spoken to them.",
+     "text": "Your manager is on a flight until 6 p.m. At 3 p.m. a supermarket asks for a 5% extra discount, or it will give your display space to a competitor at 5 p.m. It will not hold the space any longer. You may approve up to 3%. The regional director can approve more, but you have never spoken to them.",
      "options": [
       {
        "id": "a",
@@ -2291,7 +2291,7 @@
      "id": "s2",
      "kind": "judge",
      "type": "Tình huống",
-     "text": "You find that a report by a popular colleague counts some sales twice. The error makes the team look 8% better. The colleague is on leave until Monday, and the report goes to head office on Friday.",
+     "text": "You find that a report by a popular colleague counts some sales twice. The error makes the team look 8% better. The colleague is on leave until Monday, and the report goes to head office on Friday. Trainees may not change a colleague's report themselves.",
      "options": [
       {
        "id": "a",
@@ -2315,7 +2315,7 @@
        "id": "d",
        "text": "Correct the figures yourself, and send the report on Friday as planned.",
        "value": 1,
-       "reason": "Số đúng, nhưng đổi báo cáo của người khác mà không ai biết."
+       "reason": "Số đúng, nhưng bạn không được tự sửa báo cáo của người khác, và không ai biết."
       }
      ],
      "seconds": 80,
@@ -2325,7 +2325,7 @@
      "id": "s3",
      "kind": "judge",
      "type": "Tình huống",
-     "text": "You lead a small project. A senior colleague from another department keeps giving your two teammates urgent extra tasks. Your deadline is in one week, and one teammate has started to work late every night.",
+     "text": "You lead a small project. A senior colleague from another department keeps giving your two teammates urgent extra tasks. Your deadline is in one week, and one teammate has started to work late every night. You have not yet spoken to the senior colleague.",
      "options": [
       {
        "id": "a",
@@ -2359,7 +2359,7 @@
      "id": "s4",
      "kind": "judge",
      "type": "Tình huống",
-     "text": "A test in ten shops shows that a new shelf layout raises sales by 6%. Your manager is excited and wants to present it to the director tomorrow. You notice that seven of the ten shops also had a price promotion.",
+     "text": "A test in ten shops shows that a new shelf layout raises sales by 6%. Your manager is excited and wants to present it to the director tomorrow. No decision about other shops is planned for tomorrow. You notice that seven of the ten shops also had a price promotion.",
      "options": [
       {
        "id": "a",
@@ -2393,7 +2393,7 @@
      "id": "s5",
      "kind": "judge",
      "type": "Tình huống",
-     "text": "During your store rotation, the store manager asks you to sign that a cold room was checked every morning this week. You checked it on three of the five days. The other two were your days off, and you do not know who was on duty.",
+     "text": "During your store rotation, the store manager asks you to sign that a cold room was checked every morning this week. You checked it on three of the five days. The other two were your days off, and you do not know who was on duty. The form can be signed day by day.",
      "options": [
       {
        "id": "a",
@@ -2427,7 +2427,7 @@
      "id": "s6",
      "kind": "judge",
      "type": "Tình huống",
-     "text": "You are asked to choose between two suppliers by tonight. Supplier A is 4% cheaper. Supplier B has delivered on time for three years. Your data on A covers only one month. A late delivery would stop the production line.",
+     "text": "You are asked to choose between two suppliers by tonight. Supplier A is 4% cheaper. Supplier B has delivered on time for three years. Your data on A covers only one month. A late delivery would stop the production line. A small trial order would not be used on that line.",
      "options": [
       {
        "id": "a",

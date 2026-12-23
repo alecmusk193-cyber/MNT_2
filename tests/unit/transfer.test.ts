@@ -79,7 +79,7 @@ describe('chuyển tiến trình', () => {
     const again = { ...half, seed: 8, index: 1, answers: Object.fromEntries(Object.entries(MT_BEST).slice(0, 1)) };
     // Hai lượt dở khác nhau thì giữ lượt làm nhiều hơn và cất lượt kia; lượt đang mở thì không bị đổi.
     const both = mergeSaves(at(again, 30), at(half, 10));
-    expect([both.save.runs[MT.id], both.save.shelf[key], both.clashes]).toEqual([half, again, 1]);
+    expect([both.save.runs[MT.id], both.save.shelf[`${key}#8`], both.clashes]).toEqual([half, again, 1]);
     expect(mergeSaves(at(again, 30), at(half, 10), key).save.runs[MT.id]).toEqual(again);
     // Mới mở mà chưa trả lời thì không che bài đang dở, dù mở sau.
     expect(mergeSaves(at(newRun(8) as typeof half, 30), at(half, 10)).save.runs[MT.id]).toEqual(half);

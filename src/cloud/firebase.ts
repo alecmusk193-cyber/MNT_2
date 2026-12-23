@@ -12,7 +12,7 @@ function firebaseCloud(config: FirebaseOptions): Cloud {
   const app = initializeApp(config), auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence], popupRedirectResolver: browserPopupRedirectResolver }), db = getFirestore(app);
   if (EMULATED) { connectAuthEmulator(auth, 'http://localhost:9099', { disableWarnings: true }); connectFirestoreEmulator(db, 'localhost', 8080); }
   return {
-    watch: (on) => { onAuthStateChanged(auth, (u) => on(u ? (u.email ?? u.displayName ?? 'tài khoản Google') : null)); },
+    watch: (on) => { onAuthStateChanged(auth, (u) => on(u ? (u.email ?? u.displayName ?? 'tài khoản Google') : null, u?.uid)); },
     signIn: async () => {
       // Bộ giả lập nhận tài khoản giả, không mở cửa sổ của Google.
       if (EMULATED) { await signInWithCredential(auth, GoogleAuthProvider.credential(JSON.stringify({ sub: 'thu', email: 'thu@example.com', email_verified: true }))); return; }

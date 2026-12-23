@@ -53,10 +53,10 @@ test('thẻ đang rảnh thấy ngay bài mà thẻ khác vừa lưu', async ({ 
 for (const take of [true, false]) test(`hai lượt dở: ${take ? 'lấy lượt từ máy khác' : 'giữ lượt đang có'}`, async ({ browser }) => {
   const c = await browser.newContext({ viewport: { width: 390, height: 844 } }), s = fresh();
   s.runs[MT.id] = going(1, 5);
-  s.shelf[key] = going(2, 2);
+  s.shelf[`${key}#2`] = going(2, 2);
   const page = await open(c, s);
   await expect(page.locator('[data-shelf]')).toContainText('đã trả lời 5 câu, lượt từ máy khác 2 câu');
-  await page.click(`[data-key="${take ? 'take' : 'keep'}-${key}"]`);
+  await page.click(`[data-key="${take ? 'take' : 'keep'}-${key}#2"]`);
   await expect(page.locator('[data-shelf]')).toHaveCount(0);
   const now = await stored(page);
   expect([now.runs[MT.id].seed, now.shelf, now.dropped[key]]).toEqual(take ? [2, {}, [1]] : [1, {}, [2]]);

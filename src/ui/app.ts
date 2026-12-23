@@ -151,7 +151,7 @@ export class App {
       transfer: () => this.transfer(),
       erase: () => {
         const now = Date.now(), wiped = this.sync?.state.user ? now : this.save.wiped;
-        replaceSave(this.save, { ...emptySave(), settings: this.save.settings, view: this.save.view, wiped, wipedHere: now });
+        replaceSave(this.save, { ...emptySave(), settings: this.save.settings, view: this.save.view, wiped, wipedBy: this.save.wipedBy, wipedHere: now });
         this.goHome(); void this.sync?.erase();
       },
       synced: !!this.sync?.state.user,
@@ -199,8 +199,10 @@ export class App {
   /** Phím 1 đến 9 chọn phương án, Enter để chốt. */
   private shortcut(e: KeyboardEvent) {
     const at = e.target as HTMLElement;
-    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || at instanceof HTMLTextAreaElement || (at instanceof HTMLInputElement && at.type === 'text')) return;
-    if (/^[1-9]$/.test(e.key)) this.panel.querySelectorAll<HTMLInputElement>('.option input')[Number(e.key) - 1]?.click();
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || at instanceof HTMLTextAreaElement || at instanceof HTMLSelectElement || (at instanceof HTMLInputElement && at.type === 'text')) return;
+    // Màn có nhiều câu thì phím số chỉ trả lời câu đang có con trỏ.
+    const many = '.study-q, .part-q, .levels', scope = this.panel.querySelectorAll(many).length > 1 ? at.closest(many) : this.panel;
+    if (/^[1-9]$/.test(e.key)) scope?.querySelectorAll<HTMLInputElement>('.option input')[Number(e.key) - 1]?.click();
     else if (e.key === 'Enter' && !at.closest('button, summary, a')) { e.preventDefault(); this.panel.querySelector<HTMLButtonElement>('#go')?.click(); }
   }
 
@@ -231,7 +233,9 @@ export class App {
     const raw = readRaw();
     if (raw === null || raw === this.written) return false;
     this.written = raw;
-    const from = parseSave(raw, MISSIONS, SITTABLE), mine = this.save, wiped = from.wipedHere > mine.wipedHere;
+    const from = parseSave(raw, MISSIONS, SITTABLE);
+    if (from.wipedBy !== this.save.wipedBy) from.wiped = 0;
+    const mine = this.save, wiped = from.wipedHere > mine.wipedHere;
     // Thẻ kia vừa xoá hết thì thẻ này cũng bỏ bài cũ; ngược lại thì không nhận lại bài đã xoá.
     const base = wiped ? { ...afterWipe(mine, from.wipedHere), wipedHere: from.wipedHere } : mine, held = mine.sitting ? `sit:${mine.sitting}` : mine.active ? `run:${mine.active}` : undefined;
     const { save, changed } = mergeSaves(base, mine.wipedHere > from.wipedHere ? afterWipe(from, mine.wipedHere) : from, held);
@@ -260,9 +264,9 @@ export class App {
     drill: (set) => { this.leaveMission(); this.side = 'drill'; this.drill.start(set); this.enter(); },
     profile: () => { this.side = 'profile'; this.enter(); },
     hall: () => this.openHall(),
-    shelf: (key, take) => {
-      const x = this.save.shelf[key], id = key.slice(4);
-      delete this.save.shelf[key];
+    shelf: (shelved, take) => {
+      const x = this.save.shelf[shelved], key = shelved.split('#')[0], id = key.slice(4);
+      delete this.save.shelf[shelved];
       // Lượt bị thay được ghi là đã bỏ khi lưu, vì mã lượt đổi.
       if (!take) drop(this.save, key, x.seed); else if ('phase' in x) this.save.sittings[id] = x; else this.save.runs[id] = x;
       this.persist();

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { MISSIONS, SITTABLE } from '../../src/content';
 import { addAttempt, attemptOf, emptySave, newRun, settle, stampChanges, type Save } from '../../src/engine/save';
+import { newSitting } from '../../src/engine/exam';
 import { Sync, type Cloud } from '../../src/engine/sync';
 import { mergeSaves, packCode, replaceSave } from '../../src/engine/transfer';
 import { MT_BEST } from '../paths';
@@ -9,12 +10,12 @@ const MT = MISSIONS[0];
 /** Đám mây giả: một ô nhớ dùng chung cho nhiều máy. */
 class Store { code: string | null = null; writes = 0; fail: string | null = null; hold: Promise<void> | null = null; }
 function machine(store: Store, save: Save, user: string | null = 'a') {
-  let on: (u: string | null) => void = () => {};
+  let on: (u: string | null, id?: string) => void = () => {};
   const cloud: Cloud = {
     watch: (f) => { on = f; }, signIn: async () => on('a'), signOut: async () => on(null),
     update: async (change) => { if (store.fail) throw Object.assign(new Error('x'), { code: store.fail }); await store.hold; const next = await change(store.code); if (next !== null) { store.code = next; store.writes++; } },
   };
-  const m = { save, busy: false, got: 0, clock: 100, sync: null as unknown as Sync };
+  const m = { on: (u: string | null) => on(u, u ?? undefined), save, busy: false, got: 0, clock: 100, sync: null as unknown as Sync };
   m.sync = new Sync(cloud, { save: () => m.save, missions: MISSIONS, exams: SITTABLE, now: () => ++m.clock, build: 5, changed: () => {}, receive: (from) => { if (m.busy) return false; replaceSave(m.save, mergeSaves(m.save, from).save); m.got++; return true; } });
   if (user) on(user);
   return m;
@@ -127,7 +128,7 @@ describe('đồng bộ', () => {
   });
 
   it('hai lượt dở khác nhau: giữ lượt làm nhiều hơn, lượt kia chờ người chơi chọn, chọn xong thì mọi máy theo', async () => {
-    const store = new Store(), key = `run:${MT.id}`, a = machine(store, going(1, 5, 10)), b = machine(store, going(2, 1, 20), null);
+    const store = new Store(), key = `run:${MT.id}#2`, a = machine(store, going(1, 5, 10)), b = machine(store, going(2, 1, 20), null);
     await a.sync.run(); await b.sync.signIn(); await b.sync.run(); await a.sync.run();
     for (const m of [a, b]) expect([m.save.runs[MT.id].seed, m.save.shelf[key]?.seed]).toEqual([1, 2]);
     settle(a.save);
@@ -148,6 +149,46 @@ describe('đồng bộ', () => {
     stampChanges(a.save, 20);
     await a.sync.run(); await b.sync.run(); await a.sync.run();
     for (const m of [a, b]) expect([m.save.runs[MT.id].seed, m.save.shelf]).toEqual([9, {}]);
+  });
+
+  it('máy để mở tới hết giờ không thắng máy đang làm, và câu trả lời ở hai bên được giữ cả', async () => {
+    const e = SITTABLE.find((x) => x.id === 'mt-tong-hop')!, ids = e.sections[0].questions.map((q) => q.id), at = (section: number, picks: string[], stamp: number) => {
+      const s = emptySave(), sit = newSitting(e, () => .5);
+      Object.assign(sit, { seed: 7, section, phase: 'questions', answers: Object.fromEntries(picks.map((id) => [id, { kind: 'single', pick: 'a' }])) });
+      s.sittings[e.id] = sit; s.stamps[`sit:${e.id}`] = stamp;
+      return s;
+    };
+    const idle = at(1, [ids[0], ids[2]], 10), used = at(0, [ids[0], ids[3], ids[4]], 20);
+    for (const [x, y] of [[idle, used], [used, idle]]) {
+      const got = mergeSaves(x, y).save.sittings[e.id];
+      expect([got.section, Object.keys(got.answers).sort()]).toEqual([0, [ids[0], ids[2], ids[3], ids[4]].sort()]);
+    }
+  });
+
+  it('xoá hết ở tài khoản này không xoá bài của tài khoản khác', async () => {
+    const one = new Store(), other = new Store();
+    await machine(other, played(1)).sync.run();
+    const m = machine(one, played(2), null);
+    m.on('mot');
+    await m.sync.run();
+    replaceSave(m.save, { ...emptySave(), wiped: 50, wipedBy: 'mot' });
+    await m.sync.erase();
+    m.on(null);
+    one.code = other.code;
+    m.on('hai');
+    await m.sync.run();
+    expect([times(m.save), m.save.wiped]).toEqual([[1], 0]);
+  });
+
+  it('bản trên đám mây chỉ toàn mục cũ không đọc được thì ghi bản mới, của bản game mới hơn thì để yên', async () => {
+    const odd = emptySave(), store = new Store();
+    odd.examHistory.push({ exam: 'de-khong-con', at: 1, got: 1, max: 2, seconds: 3, types: {} });
+    const newer = store.code = await packCode(odd, 1, 6), a = machine(store, played(2));
+    await a.sync.run();
+    expect([a.sync.state.phase, store.code]).toEqual(['error', newer]);
+    store.code = await packCode(odd, 1, 5);
+    await a.sync.run();
+    expect([a.sync.state.phase, a.sync.waiting]).toEqual(['ok', false]);
   });
 
   it('nội dung đã bỏ khỏi game không làm kẹt, còn dữ liệu của bản mới hơn thì không bị đè', async () => {

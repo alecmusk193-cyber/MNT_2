@@ -7,7 +7,7 @@ import type { Mission } from './types';
 
 export interface Cloud {
   /** Gọi lại mỗi khi đăng nhập hoặc đăng xuất. */
-  watch(on: (name: string | null) => void): void;
+  watch(on: (name: string | null, id?: string) => void): void;
   signIn(): Promise<void>;
   signOut(): Promise<void>;
   /** Đọc rồi ghi trong một giao dịch, để hai máy ghi cùng lúc không đè nhau. Trả về null thì không ghi. */
@@ -16,7 +16,7 @@ export interface Cloud {
 export type SyncState = { user: string | null; phase: 'off' | 'busy' | 'ok' | 'offline' | 'error'; at: number; why?: string };
 
 /** Lượt luyện từ giữa màn và chỗ đang mở chỉ thuộc về từng máy, nên không gửi đi. */
-const shared = (s: Save): Save => ({ ...structuredClone(s), practice: undefined, practising: undefined, active: undefined, sitting: undefined, wipedHere: 0 });
+const shared = (s: Save): Save => ({ ...structuredClone(s), practice: undefined, practising: undefined, active: undefined, sitting: undefined, wipedHere: 0, wipedBy: '' });
 
 export class Sync {
   state: SyncState = { user: null, phase: 'off', at: 0 };
@@ -27,7 +27,12 @@ export class Sync {
   private owed = false;
 
   constructor(private cloud: Cloud, private o: { save: () => Save; missions: Mission[]; exams: Exam[]; /** Nhận bản đã gộp thêm từ máy khác. Trả về false khi đang làm dở, lần sau sẽ thử lại. */ receive(from: Save): boolean; changed(): void; now(): number; /** Số của bản game này, bản sau lớn hơn. */ build: number }) {
-    cloud.watch((user) => { this.sent = ''; this.owed = false; this.set({ user, phase: user ? 'busy' : 'off', at: 0 }); if (user) void this.run(); });
+    cloud.watch((user, id = '') => {
+      const s = this.o.save();
+      // Lệnh xoá hết chỉ có nghĩa với tài khoản đã xoá.
+      if (user && s.wipedBy !== id) { s.wiped = 0; s.wipedBy = id; }
+      this.sent = ''; this.owed = false; this.set({ user, phase: user ? 'busy' : 'off', at: 0 }); if (user) void this.run();
+    });
   }
 
   private set(s: SyncState) { this.state = s; this.o.changed(); }
@@ -57,7 +62,7 @@ export class Sync {
         mine = shared(this.o.save());
         if (code === null) return pack(mine);
         const r = await unpack(code, this.o.missions, this.o.exams);
-        if (!r.ok) { if (r.blank) return pack(mine); throw new Error('unreadable'); }
+        if (!r.ok) { if (r.blank && !(r.skipped && (r.build ?? 0) > this.o.build)) return pack(mine); throw new Error('unreadable'); }
         // Bản game mới hơn đã ghi thứ mà bản này không hiểu: để nguyên, tránh đè mất dữ liệu mới.
         // Ngược lại là nội dung cũ đã bị bỏ khỏi game, nên bỏ qua những mục đó và gộp phần còn lại.
         if (r.skipped && r.build > this.o.build) throw new Error('unreadable');

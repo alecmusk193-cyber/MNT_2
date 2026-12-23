@@ -9,7 +9,7 @@ const when = (at: number) => new Intl.DateTimeFormat('vi-VN', { day: '2-digit', 
 /** Xuất tiến trình ở máy này, hoặc gộp tiến trình của máy khác vào. "done" chạy sau khi đã gộp; trả về false khi trình duyệt không cho lưu. */
 export function openTransfer(save: Save, cloud: CloudLink | undefined, done: () => boolean) {
   // Tệp là bản sao lưu, nên không mang theo lệnh xoá hết sang máy khác, và nhập lại được cả sau khi đã xoá.
-  const mine = () => ({ ...save, wiped: 0, wipedHere: 0 }), merge = (from: Save) => mergeSaves(save, { ...from, wiped: save.wiped });
+  const mine = () => ({ ...save, wiped: 0, wipedBy: '', wipedHere: 0 }), merge = (from: Save) => mergeSaves(save, { ...from, wiped: save.wiped });
   const told = h('p', { class: 'fine', role: 'status', id: 'export-note' });
   const code = h('textarea', { id: 'export-code', rows: 3, readonly: true, hidden: true, 'aria-label': 'Mã tiến trình', onfocus: () => code.select() });
   const download = () => {

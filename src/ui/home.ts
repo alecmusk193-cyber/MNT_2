@@ -37,10 +37,10 @@ function missionRow(save: Save, m: Mission, start: string, asking: string | null
 
 /** Hai lượt dở khác nhau của cùng một bài, gặp nhau khi gộp hai máy. */
 function shelved(save: Save, o: HomeActions): HTMLElement[] {
-  return Object.entries(save.shelf).map(([key, x]) => {
-    const id = key.slice(4), title = MISSIONS.find((m) => m.id === id)?.title ?? SITTABLE.find((e) => e.id === id)?.title ?? '', mine = itemsOf(save)[key], count = (y?: { answers: object }) => `${y ? Object.keys(y.answers).length : 0} câu`;
-    return h('section', { class: 'band', 'data-shelf': key }, h('h2', {}, 'Bạn có hai lượt làm dở'), h('p', {}, `${title}: lượt đang giữ đã trả lời ${count(mine)}, lượt từ máy khác ${count(x)}. Chọn một lượt để làm tiếp, lượt kia sẽ bị bỏ.`),
-      h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': `keep-${key}`, onclick: () => o.shelf(key, false) }, `Giữ lượt ${count(mine)}`), h('button', { type: 'button', class: 'ghost', 'data-key': `take-${key}`, onclick: () => o.shelf(key, true) }, `Lấy lượt ${count(x)}`)));
+  return Object.entries(save.shelf).map(([shelved, x]) => {
+    const key = shelved.split('#')[0], id = key.slice(4), title = MISSIONS.find((m) => m.id === id)?.title ?? SITTABLE.find((e) => e.id === id)?.title ?? '', mine = itemsOf(save)[key], count = (y?: { answers: object }) => `${y ? Object.keys(y.answers).length : 0} câu`;
+    return h('section', { class: 'band', 'data-shelf': shelved }, h('h2', {}, 'Bạn có hai lượt làm dở'), h('p', {}, `${title}: lượt đang giữ đã trả lời ${count(mine)}, lượt từ máy khác ${count(x)}. Chọn một lượt để làm tiếp, lượt kia sẽ bị bỏ.`),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'ghost', 'data-key': `keep-${shelved}`, onclick: () => o.shelf(shelved, false) }, `Giữ lượt ${count(mine)}`), h('button', { type: 'button', class: 'ghost', 'data-key': `take-${shelved}`, onclick: () => o.shelf(shelved, true) }, `Lấy lượt ${count(x)}`)));
   });
 }
 

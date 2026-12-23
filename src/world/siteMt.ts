@@ -105,9 +105,9 @@ export function buildMt(mat: THREE.Material): Site {
   name.position.set(-3.2, 4.55, -5.5);
   g.add(name);
 
-  const drawKpi = (note: string): Draw => (c, w, ht) => {
+  const drawKpi = (note: string, shift = 'chiều'): Draw => (c, w, ht) => {
     c.fillStyle = '#12292b'; c.fillRect(0, 0, w, ht);
-    c.fillStyle = '#ffc23c'; c.font = `700 ${ht * 0.16}px Phudu`; c.fillText('KPI ca chiều', w * 0.07, ht * 0.21);
+    c.fillStyle = '#ffc23c'; c.font = `700 ${ht * 0.16}px Phudu`; c.fillText(`KPI ca ${shift}`, w * 0.07, ht * 0.21);
     [['#d8432e', 0.82], ['#ffc23c', 0.55], ['#5cc38a', 0.7]].forEach(([col, v], i) => {
       const y = ht * (0.32 + i * 0.17);
       c.fillStyle = '#29484a'; c.fillRect(w * 0.07, y, w * 0.86, ht * 0.1);
@@ -209,7 +209,7 @@ export function buildMt(mat: THREE.Material): Site {
   const alarmMat = alarm.material;
   const actors: Record<string, Actor> = Object.fromEntries(Object.entries({ you, tu, loc, vy, mai, khoa, staff }).map(([id, p], i) => [id, new Actor(p, i)]));
   const homes = Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, { x: a.obj.position.x, z: a.obj.position.z, ry: a.obj.rotation.y }]));
-  let kpiNote = '';
+  let kpiKey = '|chiều';
   return {
     group: g,
     apply(m) {
@@ -220,7 +220,8 @@ export function buildMt(mat: THREE.Material): Site {
       backlogPop.set(m.onlineBacklog);
       truckX = m.truck ? -11.2 : -34;
       khoa.visible = m.truck;
-      if (m.kpiNote !== kpiNote) { kpiNote = m.kpiNote; kpi.redraw(drawKpi(kpiNote)); }
+      const shift = m.clock && Number(m.clock.split(':')[0]) < 12 ? 'sáng' : 'chiều', key = `${m.kpiNote}|${shift}`;
+      if (key !== kpiKey) { kpiKey = key; kpi.redraw(drawKpi(m.kpiNote, shift)); }
       const spots = castSpots(m.cast);
       for (const [id, a] of Object.entries(actors)) a.set(m.faces[id] ?? 'normal', spots[id] ?? homes[id]);
     },

@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { CONSULTING2_PLAUSIBLE, CONSULTING_PLAUSIBLE, MT2_PLAUSIBLE, MT_PLAUSIBLE } from '../paths';
+import { CONSULTING2_PLAUSIBLE, CONSULTING3_PLAUSIBLE, CONSULTING_PLAUSIBLE, MT2_PLAUSIBLE, MT3_PLAUSIBLE, MT_PLAUSIBLE } from '../paths';
 import { answer, missionOf, openHome, start } from './player';
 
 const out = process.env.SHOTS;
@@ -7,7 +7,7 @@ test.skip(!out, 'Chỉ chạy khi cần chụp màn hình: SHOTS=<thư mục> np
 
 for (const [device, viewport] of [['desktop', { width: 1280, height: 760 }], ['phone', { width: 390, height: 844 }]] as const) {
   for (const view of ['3d', '2d'] as const) {
-    for (const [site, path] of [['mt', MT_PLAUSIBLE], ['mt-don-sai', MT2_PLAUSIBLE], ['consulting', CONSULTING_PLAUSIBLE], ['consulting-khach-san', CONSULTING2_PLAUSIBLE]] as const) {
+    for (const [site, path] of [['mt', MT_PLAUSIBLE], ['mt-don-sai', MT2_PLAUSIBLE], ['mt-khuyen-mai', MT3_PLAUSIBLE], ['consulting', CONSULTING_PLAUSIBLE], ['consulting-khach-san', CONSULTING2_PLAUSIBLE], ['consulting-dong-cua', CONSULTING3_PLAUSIBLE]] as const) {
       test(`${device} ${view} ${site}`, async ({ browser }) => {
         const page = await browser.newPage({ viewport, deviceScaleFactor: device === 'phone' ? 2 : 1, reducedMotion: 'reduce' });
         let n = 0;

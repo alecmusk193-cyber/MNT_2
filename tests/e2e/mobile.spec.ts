@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { CONSULTING2_BEST, CONSULTING_BEST, MT2_BEST, MT_BEST } from '../paths';
+import { CONSULTING2_BEST, CONSULTING3_BEST, CONSULTING_BEST, MT2_BEST, MT3_BEST, MT_BEST } from '../paths';
 import { answer, finishStep, missionOf, openHome, playAll, score, start } from './player';
 
 test.use({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });
@@ -50,7 +50,7 @@ for (const [site, best, view] of [['mt', MT_BEST, '3d'], ['consulting', CONSULTI
 
 test.describe('điện thoại 390x844', () => {
   test.use({ viewport: { width: 390, height: 844 } });
-  for (const [site, best] of [['mt', MT_BEST], ['mt-don-sai', MT2_BEST], ['consulting', CONSULTING_BEST], ['consulting-khach-san', CONSULTING2_BEST]] as const) {
+  for (const [site, best] of [['mt', MT_BEST], ['mt-don-sai', MT2_BEST], ['mt-khuyen-mai', MT3_BEST], ['consulting', CONSULTING_BEST], ['consulting-khach-san', CONSULTING2_BEST], ['consulting-dong-cua', CONSULTING3_BEST]] as const) {
     test(`${site}: mở bước nào cũng thấy ngay một lựa chọn hoặc ô nhập`, async ({ page }) => {
       await openHome(page, '2d');
       await start(page, site);

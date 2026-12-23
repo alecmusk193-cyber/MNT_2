@@ -92,3 +92,55 @@ export const CONSULTING2_PLAUSIBLE: Answers = {
   recommendation: { kind: 'recommend', conclusion: 'anchor_deal', evidence: ['e_big', 'e_deal', 'e_consider'], assumption: 'a_switch', next: 'prepare' },
   defend: { kind: 'decide', option: 'average' },
 };
+
+export const MT3_BEST: Answers = {
+  brief: { kind: 'talk', option: 'goal' },
+  scan: { kind: 'inspect', opened: ['kpi', 'dock', 'chiller', 'checkout'] },
+  calc_promo: { kind: 'calc', value: -300 },
+  vy_talk: { kind: 'decide', option: 'fix' },
+  calc_even: { kind: 'calc', value: 329 },
+  deal: { kind: 'decide', option: 'gap' },
+  plan: { kind: 'decide', option: 'split' },
+  region: { kind: 'decide', option: 'stop' },
+  handover: { kind: 'recommend', conclusion: 'less', evidence: ['week', 'dip', 'even'], next: 'stopline' },
+};
+
+/** Sai nhưng có lý: chỉ đếm chai bán được, quên phần mất ở tuần sau, giữ hoà khí. */
+export const MT3_PLAUSIBLE: Answers = {
+  brief: { kind: 'talk', option: 'after' },
+  scan: { kind: 'inspect', opened: ['kpi', 'dock', 'chiller', 'online'] },
+  calc_promo: { kind: 'calc', value: 1500 },
+  vy_talk: { kind: 'decide', option: 'soft' },
+  calc_even: { kind: 'calc', value: 200 },
+  deal: { kind: 'decide', option: 'decline' },
+  plan: { kind: 'decide', option: 'self' },
+  region: { kind: 'decide', option: 'seven' },
+  handover: { kind: 'recommend', conclusion: 'unclear', evidence: ['week', 'dip', 'praise'], next: 'gift' },
+};
+
+export const CONSULTING3_BEST: Answers = {
+  brief: { kind: 'talk', option: 'goal' },
+  structure: { kind: 'decide', option: 'change' },
+  dataroom: { kind: 'inspect', opened: ['orders', 'pnl', 'delivery', 'capacity'] },
+  calc_close: { kind: 'calc', value: -15 },
+  interview: { kind: 'decide', option: 'safe' },
+  twist_road: { kind: 'talk' },
+  calc_keep: { kind: 'calc', value: 104.2 },
+  rumour: { kind: 'decide', option: 'honest' },
+  recommendation: { kind: 'recommend', conclusion: 'hold', evidence: ['e_shared', 'e_own', 'e_road'], assumption: 'a_back', next: 'review' },
+  defend: { kind: 'decide', option: 'shift' },
+};
+
+/** Sai nhưng có lý: tin báo cáo lãi lỗ từng cửa hàng, quên rằng phần chi phí chung không mất đi. */
+export const CONSULTING3_PLAUSIBLE: Answers = {
+  brief: { kind: 'talk', option: 'shared' },
+  structure: { kind: 'decide', option: 'buckets' },
+  dataroom: { kind: 'inspect', opened: ['pnl', 'orders', 'survey', 'staff'] },
+  calc_close: { kind: 'calc', value: 52 },
+  interview: { kind: 'decide', option: 'why' },
+  twist_road: { kind: 'talk' },
+  calc_keep: { kind: 'calc', value: 83.3 },
+  rumour: { kind: 'decide', option: 'silent' },
+  recommendation: { kind: 'recommend', conclusion: 'close_one', evidence: ['e_paper', 'e_line', 'e_rating'], assumption: 'a_back', next: 'report' },
+  defend: { kind: 'decide', option: 'contribution' },
+};

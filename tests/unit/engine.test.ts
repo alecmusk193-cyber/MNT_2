@@ -6,10 +6,10 @@ import type { Answers, StepOf } from '../../src/engine/types';
 import { parseNumber } from '../../src/engine/number';
 import { placeOf } from '../../src/world/layout';
 import { compareRoutes, strongRoute } from '../../src/engine/route';
-import { CONSULTING2_BEST, CONSULTING2_PLAUSIBLE, CONSULTING_BEST, CONSULTING_PLAUSIBLE, MT2_BEST, MT2_PLAUSIBLE, MT_BEST, MT_PLAUSIBLE } from '../paths';
+import { CONSULTING2_BEST, CONSULTING2_PLAUSIBLE, CONSULTING3_BEST, CONSULTING3_PLAUSIBLE, CONSULTING_BEST, CONSULTING_PLAUSIBLE, MT2_BEST, MT2_PLAUSIBLE, MT3_BEST, MT3_PLAUSIBLE, MT_BEST, MT_PLAUSIBLE } from '../paths';
 
-const [mt, mt2, consulting, consulting2] = MISSIONS;
-const PLAYED = [[mt, MT_BEST, MT_PLAUSIBLE], [mt2, MT2_BEST, MT2_PLAUSIBLE], [consulting, CONSULTING_BEST, CONSULTING_PLAUSIBLE], [consulting2, CONSULTING2_BEST, CONSULTING2_PLAUSIBLE]] as const;
+const [mt, mt2, mt3, consulting, consulting2, consulting3] = MISSIONS;
+const PLAYED = [[mt, MT_BEST, MT_PLAUSIBLE], [mt2, MT2_BEST, MT2_PLAUSIBLE], [mt3, MT3_BEST, MT3_PLAUSIBLE], [consulting, CONSULTING_BEST, CONSULTING_PLAUSIBLE], [consulting2, CONSULTING2_BEST, CONSULTING2_PLAUSIBLE], [consulting3, CONSULTING3_BEST, CONSULTING3_PLAUSIBLE]] as const;
 const total = (m: typeof mt, a: Answers) => scoreMission(m, a).total;
 
 describe('nội dung', () => {
@@ -194,4 +194,19 @@ describe('mọi nhánh của mọi nhiệm vụ', () => {
       }
     }
   });
+});
+
+it('nhiệm vụ khuyến mãi: giới hạn điểm khi ôm hàng, và sửa lời kịp thì gỡ được giới hạn', () => {
+  const with_ = (a: Record<string, string>) => total(mt3, { ...MT3_BEST, ...Object.fromEntries(Object.entries(a).map(([k, option]) => [k, { kind: 'decide', option }])) } as Answers);
+  expect([total(mt3, MT3_BEST), total(mt3, MT3_PLAUSIBLE)]).toEqual([100, 47]);
+  expect([with_({ deal: 'take' }), with_({ deal: 'gap', plan: 'buyers', region: 'send' })]).toEqual([70, 85]);
+  const last = MT3_BEST.handover as Extract<Answers[string], { kind: 'recommend' }>;
+  expect(total(mt3, { ...MT3_BEST, region: { kind: 'decide', option: 'send' }, handover: { ...last, conclusion: 'unclear' } })).toBe(60);
+});
+
+it('nhiệm vụ đóng cửa hàng: ba hướng giữ đều được điểm cao, đóng cả ba thì bị giới hạn', () => {
+  const last = CONSULTING3_BEST.recommendation as Extract<Answers[string], { kind: 'recommend' }>;
+  const with_ = (conclusion: string, assumption: string) => total(consulting3, { ...CONSULTING3_BEST, recommendation: { ...last, conclusion, assumption } });
+  expect([total(consulting3, CONSULTING3_BEST), total(consulting3, CONSULTING3_PLAUSIBLE)]).toEqual([100, 55]);
+  expect([with_('trim', 'a_hours'), with_('shared', 'a_office'), with_('close_all', 'a_move')]).toEqual([100, 98, 74]);
 });

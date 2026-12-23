@@ -1,0 +1,1143 @@
+{
+ "id": "consulting-dong-cua",
+ "track": "Consulting",
+ "site": "consulting",
+ "version": 3,
+ "reviewed": false,
+ "level": 3,
+ "title": "Đóng cửa hàng nào?",
+ "tagline": "Ba cửa hàng lỗ 52 triệu mỗi tháng. Đóng cả ba thì có lại 52 triệu không?",
+ "disclaimer": "Doanh nghiệp, nhân vật và số liệu đều là hư cấu.",
+ "durationMin": [
+  6,
+  8
+ ],
+ "units": "triệu đồng mỗi tháng",
+ "characters": [
+  {
+   "id": "diep",
+   "name": "Diệp",
+   "role": "Giám đốc chuỗi giặt ủi Mây Trắng"
+  },
+  {
+   "id": "quan",
+   "name": "Quân",
+   "role": "Giám đốc vận hành"
+  },
+  {
+   "id": "nam",
+   "name": "Nam",
+   "role": "Phân tích tài chính"
+  },
+  {
+   "id": "linh",
+   "name": "Linh",
+   "role": "Trưởng nhóm tư vấn của bạn"
+  }
+ ],
+ "places": [
+  {
+   "id": "table",
+   "label": "Bàn họp"
+  },
+  {
+   "id": "pnl",
+   "label": "Lãi lỗ ba cửa hàng"
+  },
+  {
+   "id": "orders",
+   "label": "Doanh thu từng tháng"
+  },
+  {
+   "id": "delivery",
+   "label": "Giá phải trả khi đóng"
+  },
+  {
+   "id": "survey",
+   "label": "Khách chấm điểm"
+  },
+  {
+   "id": "capacity",
+   "label": "Bản đồ cửa hàng"
+  },
+  {
+   "id": "staff",
+   "label": "Ghi chép ở cửa hàng"
+  },
+  {
+   "id": "board",
+   "label": "Bảng trắng"
+  },
+  {
+   "id": "calc",
+   "label": "Bàn tính"
+  },
+  {
+   "id": "screen",
+   "label": "Màn hình trình bày"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "clarify",
+   "label": "Làm rõ và chia bài toán",
+   "max": 13,
+   "about": "Chốt mục tiêu, rồi chia câu hỏi thành phần tìm được câu trả lời."
+  },
+  {
+   "id": "data",
+   "label": "Chọn dữ liệu",
+   "max": 16,
+   "about": "Mở nguồn có thể đổi quyết định, không mở cho đủ."
+  },
+  {
+   "id": "numbers",
+   "label": "Tính và hiểu con số",
+   "max": 17,
+   "about": "Chỉ tính những gì thay đổi khi ra quyết định."
+  },
+  {
+   "id": "adapt",
+   "label": "Hỏi khi người khác né",
+   "max": 10,
+   "about": "Đặt câu hỏi khiến người ta kể được chuyện thật."
+  },
+  {
+   "id": "customer",
+   "label": "Nói với người bị ảnh hưởng",
+   "max": 9,
+   "about": "Không giấu, không hứa điều chưa chắc, có ngày trả lời."
+  },
+  {
+   "id": "recommend",
+   "label": "Khuyến nghị có bằng chứng",
+   "max": 25,
+   "about": "Chọn hướng đi, kèm bằng chứng đúng và mốc xem lại."
+  },
+  {
+   "id": "defend",
+   "label": "Bảo vệ lập luận",
+   "max": 10,
+   "about": "Trả lời đúng điều người ta lo mà không buông bằng chứng."
+  }
+ ],
+ "placeStatus": {
+  "pnl": "Lỗ 10, 17 và 25 triệu",
+  "orders": "Cầu Đá tụt từ tháng 7",
+  "delivery": "84 triệu mỗi nơi",
+  "capacity": "Chỉ Cầu Đá có nơi gần",
+  "staff": "Bụi, khách ngại ghé",
+  "survey": "Cầu Đá 4,6 trên 5"
+ },
+ "steps": [
+  {
+   "id": "brief",
+   "kind": "talk",
+   "title": "Ba cửa hàng lỗ",
+   "place": "table",
+   "lines": [
+    {
+     "who": "diep",
+     "text": "Ba cửa hàng lỗ 52 triệu mỗi tháng. Nam bảo đóng hết là gỡ lại 52 triệu. Em xem nên đóng nơi nào."
+    }
+   ],
+   "choice": {
+    "criterion": "clarify",
+    "max": 5,
+    "prompt": "Hỏi chị Diệp một câu trước khi bắt đầu.",
+    "options": [
+     {
+      "id": "goal",
+      "text": "Chị cần lãi cả chuỗi, hay cần sổ không còn nơi nào lỗ ạ?",
+      "points": 5,
+      "reason": "Hai mục tiêu nghe giống nhau, nhưng có thể dẫn tới hai quyết định ngược nhau.",
+      "reply": {
+       "who": "diep",
+       "text": "Lãi cả chuỗi. Và việc gì khó quay lại thì phải chắc rồi hẵng làm."
+      }
+     },
+     {
+      "id": "shared",
+      "text": "Khoản lỗ đó đã gồm chi phí của văn phòng chưa ạ?",
+      "points": 5,
+      "reason": "Bạn hỏi con số được tính thế nào trước khi dùng nó để quyết.",
+      "reply": {
+       "who": "diep",
+       "text": "Có chia xuống đó em. Mà việc gì khó quay lại thì phải chắc rồi hẵng làm."
+      }
+     },
+     {
+      "id": "staff",
+      "text": "Nếu đóng thì nhân viên ba nơi đó sẽ đi đâu ạ?",
+      "points": 2,
+      "reason": "Câu hỏi tử tế và sẽ cần tới, nhưng là việc của bước sau. Lúc này còn chưa biết có nên đóng hay không.",
+      "reply": {
+       "who": "diep",
+       "text": "Chưa em. Mà chị còn chưa biết có nên đóng không."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "structure",
+   "kind": "decide",
+   "title": "Chia bài toán",
+   "place": "board",
+   "criterion": "clarify",
+   "max": 8,
+   "lines": [
+    {
+     "who": "linh",
+     "text": "Mình có buổi sáng thôi. Bạn định chia câu hỏi này ra sao?"
+    }
+   ],
+   "prompt": "Chọn cách chia để tìm câu trả lời.",
+   "options": [
+    {
+     "id": "change",
+     "text": "Đóng thì khoản nào hết, khoản nào còn, và khách đi đâu?",
+     "points": 8,
+     "reason": "Bạn chỉ xét những gì thay đổi khi đóng cửa, nên mỗi nhánh đều dẫn tới một con số cần tìm.",
+     "reply": {
+      "who": "linh",
+      "text": "Gọn. Vậy cần số chi phí với bản đồ cửa hàng."
+     }
+    },
+    {
+     "id": "lasting",
+     "text": "Nơi nào lỗ thật khi tính riêng, và lỗ tạm thời hay lâu dài?",
+     "points": 8,
+     "reason": "Bạn tách lỗ trên sổ khỏi lỗ thật, và hỏi luôn về thời gian. Còn thiếu phần khách chuyển đi, nhớ bổ sung.",
+     "reply": {
+      "who": "linh",
+      "text": "Hay. Nhớ xem doanh thu theo từng tháng nhé."
+     }
+    },
+    {
+     "id": "buckets",
+     "text": "Ba nơi này khác chín nơi còn lại ở khách, giá hay nhân sự?",
+     "points": 4,
+     "reason": "So sánh giúp tìm nguyên nhân, nhưng câu chị Diệp hỏi là nên đóng hay không. Bạn có thể biết hết điểm khác mà vẫn chưa trả lời được.",
+     "reply": {
+      "who": "linh",
+      "text": "Biết khác ở đâu rồi, thì nên đóng hay không?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dataroom",
+   "kind": "inspect",
+   "title": "Phòng dữ liệu",
+   "place": "pnl",
+   "criterion": "data",
+   "max": 16,
+   "minOpen": 4,
+   "maxOpen": 4,
+   "prompt": "Mở đúng 4 trong 6 nguồn.",
+   "items": [
+    {
+     "id": "orders",
+     "place": "orders",
+     "title": "Doanh thu từng tháng",
+     "info": [
+      "Chợ Mới và Bình An đứng yên cả năm.",
+      "Cầu Đá: 110 triệu mỗi tháng tới tháng 6, từ tháng 7 còn 75."
+     ],
+     "points": 4,
+     "reason": "Trung bình cả năm che mất cú tụt từ tháng 7. Phải có lý do cho nó."
+    },
+    {
+     "id": "pnl",
+     "place": "pnl",
+     "title": "Lãi lỗ ba cửa hàng",
+     "info": [
+      "Chợ Mới lỗ 10, Bình An lỗ 17, Cầu Đá lỗ 25 triệu.",
+      "Trong đó có chi phí chung của văn phòng chia xuống: 25, 22 và 20 triệu."
+     ],
+     "points": 5,
+     "reason": "Cho thấy phần lớn khoản lỗ là chi phí chung, thứ không tự mất đi khi đóng cửa hàng."
+    },
+    {
+     "id": "delivery",
+     "place": "delivery",
+     "title": "Giá phải trả khi đóng",
+     "info": [
+      "Đóng nơi nào cũng tốn 84 triệu: mất cọc, dời máy, trợ cấp cho nhân viên.",
+      "Trả mặt bằng rồi thì không thuê lại được."
+     ],
+     "points": 3,
+     "reason": "Đóng cửa là việc khó quay lại, nên cần biết giá của nó."
+    },
+    {
+     "id": "capacity",
+     "place": "capacity",
+     "title": "Bản đồ cửa hàng",
+     "info": [
+      "Cầu Đá cách một cửa hàng khác của chuỗi 1 km. Nơi đó còn trống máy.",
+      "Quanh Chợ Mới và Bình An 5 km không có cửa hàng nào của mình."
+     ],
+     "points": 4,
+     "reason": "Cho biết khách nào còn ở lại với chuỗi sau khi đóng."
+    },
+    {
+     "id": "staff",
+     "place": "staff",
+     "title": "Ghi chép ở Cầu Đá",
+     "info": [
+      "\"Bụi quá, khách quen cũng ngại ghé.\""
+     ],
+     "points": 2,
+     "reason": "Có manh mối về cú tụt doanh thu, nhưng chưa rõ bụi ở đâu ra và tới bao giờ."
+    },
+    {
+     "id": "survey",
+     "place": "survey",
+     "title": "Khách chấm điểm",
+     "info": [
+      "Cầu Đá được 4,6 trên 5, cao nhất chuỗi."
+     ],
+     "points": 1,
+     "reason": "Khách không chê dịch vụ, nhưng điểm cao không trả tiền mặt bằng."
+    }
+   ],
+   "missed": {
+    "pnl": "Bạn chưa xem lãi lỗ, nên chưa biết trong 52 triệu lỗ có chi phí chung chia xuống.",
+    "orders": "Bạn chưa xem doanh thu từng tháng, nên chưa thấy Cầu Đá mới tụt từ tháng 7.",
+    "capacity": "Bạn chưa xem bản đồ, nên chưa biết chỉ Cầu Đá có cửa hàng khác ở gần."
+   }
+  },
+  {
+   "id": "calc_close",
+   "kind": "calc",
+   "title": "Đóng cả ba được bao nhiêu?",
+   "place": "calc",
+   "onStage": "nam",
+   "criterion": "numbers",
+   "max": 9,
+   "lines": [
+    {
+     "who": "nam",
+     "text": "Đóng cả ba là hết lỗ 52 triệu. Còn kế toán, xe, phần mềm ở văn phòng thì vẫn dùng như cũ."
+    }
+   ],
+   "table": [
+    [
+     "Chợ Mới",
+     "thu 100; nước, hoá chất 40; người, mặt bằng 45; chi phí chung 25"
+    ],
+    [
+     "Bình An",
+     "thu 85; nước, hoá chất 34; người, mặt bằng 46; chi phí chung 22"
+    ],
+    [
+     "Cầu Đá",
+     "thu 75; nước, hoá chất 30; người, mặt bằng 50; chi phí chung 20"
+    ]
+   ],
+   "prompt": "Đóng cả ba thì lãi cả chuỗi tăng bao nhiêu triệu mỗi tháng? Nếu giảm thì nhập số âm. Coi như khách nghỉ hẳn.",
+   "unit": "triệu mỗi tháng",
+   "allowNegative": true,
+   "answer": -15,
+   "tolerance": 0,
+   "correct": "Chi phí chung vẫn còn nguyên. Tính riêng, ba nơi góp 15, 5 và âm 5, cộng lại là 15 triệu. Đóng cả ba thì mất luôn 15 triệu đó.",
+   "wrong": [
+    {
+     "value": 52,
+     "tolerance": 0,
+     "points": 3,
+     "reason": "Bạn coi 67 triệu chi phí chung cũng hết theo. Nam vừa nói văn phòng vẫn chạy như cũ. Bỏ khoản đó ra thì lãi giảm 15."
+    },
+    {
+     "value": -52,
+     "tolerance": 0,
+     "points": 1,
+     "reason": "Đó là tổng lỗ trên sổ, có cả 67 triệu chi phí chung. Tính riêng, ba nơi góp 15 triệu, nên đóng thì giảm 15."
+    },
+    {
+     "value": 15,
+     "tolerance": 0,
+     "points": 6,
+     "reason": "Đúng con số, ngược chiều. Ba nơi đang góp 15 triệu, đóng thì mất đi."
+    },
+    {
+     "value": 5,
+     "tolerance": 0,
+     "points": 4,
+     "reason": "Đó là khi chỉ đóng Cầu Đá. Đóng cả ba thì mất thêm 15 của Chợ Mới và 5 của Bình An, nên giảm 15."
+    },
+    {
+     "value": -67,
+     "tolerance": 0,
+     "points": 2,
+     "reason": "67 là chi phí chung, vẫn còn dù đóng hay mở nên không tính vào. Ba nơi góp 15, đóng thì giảm 15."
+    },
+    {
+     "value": -20,
+     "tolerance": 0,
+     "points": 5,
+     "reason": "Bạn mới tính Chợ Mới và Bình An. Đóng Cầu Đá đỡ được 5 triệu, nên còn giảm 15."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "Bỏ chi phí chung ra: Chợ Mới 100 − 40 − 45 = 15, Bình An 5, Cầu Đá −5. Cộng lại là 15 triệu, đóng cả ba thì mất khoản này."
+   }
+  },
+  {
+   "id": "interview",
+   "kind": "decide",
+   "title": "Quân né câu hỏi",
+   "place": "table",
+   "criterion": "adapt",
+   "max": 10,
+   "lines": [
+    {
+     "who": "linh",
+     "text": "Cầu Đá tụt hẳn từ tháng 7. Anh Quân có biết vì sao không ạ?"
+    },
+    {
+     "who": "quan",
+     "text": "Cầu Đá hả... Lúc lên lúc xuống bình thường thôi, đội tôi vẫn làm tốt."
+    }
+   ],
+   "prompt": "Bạn hỏi tiếp câu nào?",
+   "options": [
+    {
+     "id": "day",
+     "text": "Một ngày ở Cầu Đá bây giờ khác gì hồi đầu năm vậy anh?",
+     "points": 10,
+     "reason": "Câu hỏi về việc cụ thể dễ trả lời hơn câu hỏi vì sao, và khó đáp bằng lời chung chung.",
+     "reply": {
+      "who": "quan",
+      "text": "Thì... sáng mở cửa là bụi mù. Người ta đào đường ngay trước mặt."
+     }
+    },
+    {
+     "id": "safe",
+     "text": "Em không tìm người có lỗi đâu. Có gì mà số chưa cho thấy không anh?",
+     "points": 10,
+     "reason": "Quân né vì sợ đội bị trách. Gỡ nỗi lo đó trước thì mới nghe được chuyện thật.",
+     "reply": {
+      "who": "quan",
+      "text": "Có. Đường trước cửa bị đào. Tôi ngại nói, sợ nghe như viện cớ."
+     }
+    },
+    {
+     "id": "why",
+     "text": "Theo anh thì nguyên nhân chính khiến Cầu Đá tụt từ tháng 7 là gì ạ?",
+     "points": 4,
+     "reason": "Câu hỏi hợp lý, nhưng Quân đang thủ thế. Hỏi thẳng nguyên nhân lúc này thì thường chỉ nhận được một lý do an toàn.",
+     "reply": {
+      "who": "quan",
+      "text": "Thì thị trường chung thôi. Em hỏi Nam ấy, số bên đó."
+     }
+    },
+    {
+     "id": "closed",
+     "text": "Khách ở Cầu Đá giảm theo mùa, hay họ đã sang tiệm khác hả anh?",
+     "points": 3,
+     "reason": "Bạn đưa sẵn hai lý do, nên Quân chỉ cần chọn cái dễ chịu hơn. Lý do thật không nằm trong hai cái đó.",
+     "reply": {
+      "who": "quan",
+      "text": "Ừ, chắc theo mùa thôi."
+     }
+    }
+   ]
+  },
+  {
+   "id": "twist_road",
+   "kind": "talk",
+   "title": "Con đường trước cửa",
+   "place": "staff",
+   "twist": true,
+   "lines": [
+    {
+     "who": "linh",
+     "text": "Mình hỏi Cầu Đá rồi. Đường trước cửa bị đào từ tháng 7, cuối tháng sau mới xong. Trước đó họ thu 110 triệu."
+    }
+   ]
+  },
+  {
+   "id": "calc_keep",
+   "kind": "calc",
+   "title": "Mốc nào thì nên giữ?",
+   "place": "calc",
+   "onStage": "nam",
+   "criterion": "numbers",
+   "max": 8,
+   "lines": [
+    {
+     "who": "nam",
+     "text": "Nếu đóng Cầu Đá, mình đoán 20% khách sẽ sang nơi cách đó 1 km. Nơi đó đủ người, đủ máy."
+    }
+   ],
+   "table": [
+    [
+     "Nước và hoá chất",
+     "40% doanh thu, ở cả hai nơi"
+    ],
+    [
+     "Người và mặt bằng Cầu Đá",
+     "50 triệu mỗi tháng"
+    ],
+    [
+     "Nếu đóng",
+     "20% khách sang nơi kia, chi tiêu như cũ"
+    ]
+   ],
+   "prompt": "Doanh thu Cầu Đá phải trên bao nhiêu triệu mỗi tháng thì giữ mới lãi hơn đóng? Chưa tính 84 triệu tiền đóng cửa, làm tròn tới hàng đơn vị.",
+   "unit": "triệu mỗi tháng",
+   "answer": 104.2,
+   "accept": [
+    104,
+    105
+   ],
+   "correct": "Giữ thì góp 60% doanh thu trừ 50. Đóng thì vẫn có 20% của 60%, tức 12%. Vậy 48% doanh thu phải bù được 50 triệu: khoảng 104 triệu.",
+   "wrong": [
+    {
+     "value": 83.3,
+     "tolerance": 0.5,
+     "points": 5,
+     "reason": "Đó là mốc để Cầu Đá tự hoà vốn. Nhưng nếu đóng, chuỗi vẫn giữ 20% khách, nên mốc phải cao hơn: khoảng 104."
+    },
+    {
+     "value": 125,
+     "tolerance": 0.5,
+     "points": 3,
+     "reason": "Bạn chia cho 40%. Phần còn lại sau chi phí là 60%, và 20% khách ở lại cũng tốn chi phí nên chỉ góp 12%. Vậy chia cho 48%, mốc là khoảng 104."
+    },
+    {
+     "value": 62.5,
+     "tolerance": 0.5,
+     "points": 2,
+     "reason": "Bạn quên trừ nước và hoá chất. Mỗi 100 đồng thu chỉ còn 60, trừ tiếp 12 giữ được khi đóng. Mốc là khoảng 104."
+    },
+    {
+     "value": 69.4,
+     "tolerance": 0.5,
+     "points": 4,
+     "reason": "Bạn cộng 12% vào 60% thay vì trừ ra. Đóng vẫn giữ được 12%, nên giữ chỉ hơn 48%. Mốc là khoảng 104."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "Gọi doanh thu là R. Giữ: 0,6R − 50. Đóng: 0,2 × 0,6R = 0,12R. Giữ hơn khi 0,48R > 50, tức R trên khoảng 104 triệu."
+   }
+  },
+  {
+   "id": "rumour",
+   "kind": "decide",
+   "title": "Tin đồn tới trước",
+   "place": "table",
+   "twist": true,
+   "criterion": "customer",
+   "max": 9,
+   "lines": [
+    {
+     "who": "diep",
+     "text": "Trưởng cửa hàng Cầu Đá vừa nhắn: \"Nghe nói chị sắp đóng ba nơi hả chị?\" Chị trả lời sao đây em?"
+    }
+   ],
+   "prompt": "Bạn khuyên chị Diệp thế nào?",
+   "options": [
+    {
+     "id": "honest",
+     "text": "Chị nói thật là đang xem, chưa chốt. Thứ Sáu chị sẽ báo bạn ấy trước tiên.",
+     "points": 9,
+     "reason": "Không hứa điều chưa chắc, không giấu, và có ngày rõ ràng để mọi người bớt đoán.",
+     "reply": {
+      "who": "diep",
+      "text": "Ừ, nói vậy chị cũng nhẹ người."
+     }
+    },
+    {
+     "id": "call",
+     "text": "Chị gọi luôn, nói là chưa quyết, rồi hỏi bạn ấy cần gì để qua đợt đào đường.",
+     "points": 9,
+     "reason": "Người ở cửa hàng được nghe thật và được góp ý. Nhớ hẹn thêm ngày có câu trả lời.",
+     "reply": {
+      "who": "diep",
+      "text": "Bạn ấy xin mở cửa trễ hơn buổi sáng, đỡ bụi."
+     }
+    },
+    {
+     "id": "silent",
+     "text": "Chị hẹn thứ Sáu trả lời một lần. Nói lúc chưa chốt dễ làm mọi người lo thêm.",
+     "points": 5,
+     "reason": "Có ngày hẹn là tốt. Nhưng bạn ấy hỏi thẳng mà vẫn không biết chuyện có đang được xem hay không, và tin đồn sẽ lấp chỗ trống đó.",
+     "reply": {
+      "who": "diep",
+      "text": "Vậy từ giờ tới thứ Sáu ai cũng ngồi đoán à?"
+     }
+    },
+    {
+     "id": "deny",
+     "text": "Chị nói chưa có quyết định đóng nơi nào, mọi người cứ yên tâm làm việc nhé.",
+     "points": 3,
+     "reason": "Từng chữ đều đúng, nhưng giấu việc đang xem xét. Nếu sau này đóng dù chỉ một nơi, câu yên tâm hôm nay sẽ thành lời nói dối.",
+     "reply": {
+      "who": "diep",
+      "text": "Lỡ sau này đóng thật thì chị ăn nói sao?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "recommendation",
+   "kind": "recommend",
+   "title": "Khuyến nghị",
+   "place": "screen",
+   "criterion": "recommend",
+   "max": 25,
+   "lines": [
+    {
+     "who": "diep",
+     "text": "Rồi, chị nên làm gì trước? Việc khó quay lại thì phải chắc nha em."
+    }
+   ],
+   "scenarioTable": {
+    "columns": [
+     "Hướng",
+     "Nếu",
+     "Lãi mỗi tháng"
+    ],
+    "baseline": "So với bây giờ",
+    "rows": [
+     [
+      "Đóng cả ba",
+      "mất 15, bù lại 9 từ 20% khách Cầu Đá sang nơi gần",
+      "kém 6 triệu"
+     ],
+     [
+      "Đóng riêng Cầu Đá",
+      "đường vẫn còn đào",
+      "hơn 14 triệu, tốn 84 một lần"
+     ],
+     [
+      "Giữ Cầu Đá",
+      "đường xong, thu lại 110",
+      "hơn 21 triệu"
+     ],
+     [
+      "Cầu Đá giảm giờ mở",
+      "bớt 10 triệu tiền ca, khách như cũ",
+      "hơn 10 triệu"
+     ],
+     [
+      "Cắt 10% chi phí chung",
+      "12 nơi đang gánh tổng cộng 240",
+      "hơn 24 triệu"
+     ]
+    ]
+   },
+   "prompt": "Chọn việc nên làm trước.",
+   "conclusions": {
+    "max": 10,
+    "options": [
+     {
+      "id": "hold",
+      "text": "Giữ cả ba. Cầu Đá có ba tháng sau khi đường xong để vượt 104 triệu",
+      "points": 10,
+      "reason": "Chờ thêm mỗi tháng kém 14 triệu so với đóng, nhưng đổi lại không trả mặt bằng đúng lúc đường sắp xong. Có mốc và có hạn nên không phải chờ mãi.",
+      "short": "Giữ, có mốc",
+      "reply": {
+       "who": "diep",
+       "text": "Có mốc rõ thì chị chờ được."
+      }
+     },
+     {
+      "id": "trim",
+      "text": "Giữ cả ba. Cầu Đá giảm giờ mở tới khi đường xong rồi mới tính tiếp",
+      "points": 10,
+      "reason": "Bớt lỗ ngay mà vẫn quay lại được. Đổi lại, khách tới sớm có thể gặp cửa đóng, nên phải báo giờ mới thật rõ.",
+      "short": "Tạm giảm giờ",
+      "reply": {
+       "who": "quan",
+       "text": "Cho nghỉ ca sáng là đội tôi mừng, bụi quá mà."
+      }
+     },
+     {
+      "id": "shared",
+      "text": "Giữ cả ba, cắt 10% chi phí chung của văn phòng rồi mới xét từng nơi",
+      "points": 8,
+      "reason": "Nhắm đúng khoản đang làm cửa hàng nào cũng trông tệ, và con số lớn nhất bảng. Nhưng Cầu Đá vẫn đang lỗ thật mà chưa có cách theo dõi.",
+      "short": "Cắt chi phí chung",
+      "reply": {
+       "who": "nam",
+       "text": "Cắt văn phòng hả? Để tôi xem bớt được khoản nào."
+      }
+     },
+     {
+      "id": "close_one",
+      "text": "Đóng Cầu Đá ngay, dời máy và khách sang cửa hàng cách đó 1 km",
+      "points": 4,
+      "reason": "Đúng nơi duy nhất đang lỗ thật, và có thể vẫn là kết cục cuối. Nhưng trả mặt bằng một tháng trước khi đường xong là làm việc khó quay lại khi chưa chắc.",
+      "short": "Đóng Cầu Đá",
+      "reply": {
+       "who": "quan",
+       "text": "Tháng sau đường xong rồi mà!"
+      }
+     },
+     {
+      "id": "close_all",
+      "text": "Đóng cả ba trong một lần, dồn người và máy cho chín nơi đang lãi",
+      "points": 0,
+      "reason": "Bạn vừa tính ra là lãi giảm. Chín nơi còn lại sẽ gánh thêm 67 triệu chi phí chung, và có thể tới lượt vài nơi trong số đó trông như đang lỗ.",
+      "short": "Đóng cả ba",
+      "reply": {
+       "who": "diep",
+       "text": "Vậy sao lúc nãy em tính ra là lãi giảm?"
+      }
+     }
+    ]
+   },
+   "evidence": {
+    "pick": 3,
+    "max": 9,
+    "cards": [
+     {
+      "id": "e_shared",
+      "text": "67 triệu chi phí chung vẫn còn dù đóng cả ba",
+      "points": 3,
+      "reason": "Đây là lý do con số 52 triệu không dùng để quyết được.",
+      "requires": null
+     },
+     {
+      "id": "e_own",
+      "text": "Tính riêng, Chợ Mới góp 15 và Bình An góp 5 triệu",
+      "points": 3,
+      "reason": "Gỡ hai trong ba nơi ra khỏi danh sách đóng cửa.",
+      "requires": null
+     },
+     {
+      "id": "e_road",
+      "text": "Cầu Đá thu 110 triệu trước khi đường bị đào",
+      "points": 3,
+      "reason": "Cho thấy khoản lỗ có thể chỉ là tạm thời, và có ngày kết thúc.",
+      "requires": null
+     },
+     {
+      "id": "e_line",
+      "text": "Trên khoảng 104 triệu thì giữ Cầu Đá mới hơn đóng",
+      "points": 3,
+      "reason": "Biến câu \"có nên đóng\" thành một mốc kiểm được.",
+      "requires": null
+     },
+     {
+      "id": "e_paper",
+      "text": "Cầu Đá lỗ nhiều nhất trên sổ, 25 triệu",
+      "points": 0,
+      "reason": "Trong 25 triệu đó có 20 triệu là chi phí chung chia xuống.",
+      "requires": null
+     },
+     {
+      "id": "e_rating",
+      "text": "Khách chấm Cầu Đá 4,6 trên 5",
+      "points": 1,
+      "reason": "Khách thích nơi này nên có thể quay lại, nhưng đó mới là suy đoán.",
+      "requires": "survey"
+     }
+    ]
+   },
+   "assumption": {
+    "max": 3,
+    "prompt": "Điều nào sai thì hướng của bạn hỏng trước tiên?",
+    "note": "Tra pointsBy theo id của kết luận, không có thì 0.",
+    "options": [
+     {
+      "id": "a_back",
+      "text": "Đường xong thì khách Cầu Đá quay lại.",
+      "pointsBy": {
+       "hold": 3,
+       "trim": 2,
+       "shared": 1
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất: nửa năm đi nơi khác, khách có thể đã quen chỗ mới.",
+      "reasonMid": "Quan trọng, nhưng hướng của bạn còn một điều dễ hỏng sớm hơn.",
+      "reasonLow": "Hướng của bạn không chờ khách Cầu Đá quay lại."
+     },
+     {
+      "id": "a_hours",
+      "text": "Mở ít giờ hơn mà khách còn lại không bỏ đi.",
+      "pointsBy": {
+       "trim": 3
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất: nếu khách bỏ đi thì khoản tiết kiệm 10 triệu mất dần.",
+      "reasonLow": "Hướng của bạn không đổi giờ mở cửa."
+     },
+     {
+      "id": "a_office",
+      "text": "Văn phòng bớt chi mà cửa hàng vẫn chạy tốt.",
+      "pointsBy": {
+       "shared": 3
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất: cắt nhầm xe hay kế toán thì cả 12 nơi cùng chậm.",
+      "reasonLow": "Hướng của bạn không đụng tới chi phí văn phòng."
+     },
+     {
+      "id": "a_move",
+      "text": "20% khách Cầu Đá chịu đi thêm 1 km.",
+      "pointsBy": {
+       "close_one": 3,
+       "close_all": 1,
+       "hold": 1
+      },
+      "reasonHigh": "Đúng chỗ yếu nhất: 9 trong 14 triệu lợi ích đến từ số khách này, mà 20% mới là Nam đoán.",
+      "reasonMid": "Có ảnh hưởng, nhưng hướng của bạn dựa nhiều hơn vào một điều khác.",
+      "reasonLow": "Hướng của bạn không dựa vào việc khách đổi chỗ."
+     }
+    ]
+   },
+   "next": {
+    "max": 3,
+    "options": [
+     {
+      "id": "review",
+      "text": "Ghi mốc 104 triệu và ngày xem lại, Quân gửi doanh thu Cầu Đá mỗi tuần.",
+      "points": 3,
+      "reason": "Có mốc, có ngày, có người theo dõi, nên tới lúc đó không phải tranh cãi lại từ đầu.",
+      "variants": [
+       {
+        "if": {
+         "step": "recommendation",
+         "in": [
+          "shared"
+         ]
+        },
+        "text": "Liệt kê từng khoản chi phí chung, chọn 24 triệu cắt được, xem lại sau một tháng.",
+        "reason": "Biến 10% thành danh sách cụ thể, có hạn kiểm lại."
+       },
+       {
+        "if": {
+         "step": "recommendation",
+         "in": [
+          "close_one",
+          "close_all"
+         ]
+        },
+        "text": "Hỏi 30 khách Cầu Đá có sang nơi kia không, rồi mới trả mặt bằng.",
+        "reason": "Bạn kiểm điều dễ sai nhất trước bước không quay lại được."
+       }
+      ]
+     },
+     {
+      "id": "report",
+      "text": "Đổi mẫu báo cáo: tách phần cửa hàng góp và phần chi phí chung chia xuống.",
+      "points": 2,
+      "reason": "Giúp lần sau không ai đọc nhầm như lần này, nhưng chưa trả lời Cầu Đá sẽ ra sao."
+     },
+     {
+      "id": "promo",
+      "text": "Chạy khuyến mãi ở cả ba nơi trong lúc chờ đường xong để giữ chân khách.",
+      "points": 1,
+      "reason": "Khách Cầu Đá ngại bụi chứ không ngại giá, còn hai nơi kia đâu có tụt. Giảm giá lúc này là bớt lãi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "defend",
+   "kind": "decide",
+   "title": "Phản biện",
+   "place": "screen",
+   "twist": true,
+   "criterion": "defend",
+   "max": 10,
+   "lines": [],
+   "conditional": [
+    {
+     "if": {
+      "step": "recommendation",
+      "in": [
+       "hold",
+       "trim",
+       "shared"
+      ]
+     },
+     "lines": [
+      {
+       "who": "nam",
+       "text": "Không đóng thì trên sổ vẫn lỗ 52 triệu mỗi tháng. Vậy mình xử lý khoản đó thế nào?"
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "recommendation",
+      "in": [
+       "close_one",
+       "close_all"
+      ]
+     },
+     "lines": [
+      {
+       "who": "quan",
+       "text": "Tháng sau đường xong rồi. Trả mặt bằng bây giờ là mất luôn đấy."
+      }
+     ]
+    }
+   ],
+   "prompt": "Bạn trả lời ra sao?",
+   "options": [
+    {
+     "id": "shift",
+     "text": "Đóng thì 67 triệu chi phí chung vẫn còn đó. Mình cùng soi khoản ấy nhé anh?",
+     "points": 10,
+     "reason": "Bạn chỉ ra khoản tiền không mất đi, rồi mời người phản đối cùng xử lý đúng chỗ của nó.",
+     "variants": [
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "close_one",
+         "close_all"
+        ]
+       },
+       "text": "Anh nói đúng chỗ em lo nhất. Mình khoan trả mặt bằng, chờ số một tháng sau khi đường xong.",
+       "reason": "Bạn nhận phần đúng và lùi lại đúng bước không quay lại được, thay vì bảo vệ phương án bằng mọi giá.",
+       "reply": {
+        "who": "quan",
+        "text": "Một tháng là đủ để thấy khách có về không."
+       }
+      }
+     ],
+     "reply": {
+      "who": "nam",
+      "text": "Ừ, nhìn vậy thì phải xem lại văn phòng trước."
+     }
+    },
+    {
+     "id": "contribution",
+     "text": "Tính riêng thì ba nơi vẫn góp 15 triệu mỗi tháng. Đóng là mất luôn phần đó anh ạ.",
+     "points": 7,
+     "reason": "Đúng và là lý do tốt để không đóng. Nhưng Nam hỏi xử lý khoản lỗ trên sổ thế nào, và bạn chưa trả lời phần đó.",
+     "variants": [
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "close_one",
+         "close_all"
+        ]
+       },
+       "text": "Đường xong mà vẫn thu dưới 104 triệu thì đóng vẫn hơn. Em sẽ ghi mốc đó vào kế hoạch.",
+       "reason": "Có mốc rõ, nhưng nếu đã trả mặt bằng thì mốc đó không còn dùng được nữa.",
+       "reply": {
+        "who": "quan",
+        "text": "Ghi mốc mà đóng trước rồi thì ghi làm gì?"
+       }
+      }
+     ],
+     "reply": {
+      "who": "nam",
+      "text": "Được, nhưng khoản chung thì vẫn treo đó à?"
+     }
+    },
+    {
+     "id": "paper",
+     "text": "Khoản đó chủ yếu là chi phí chia trên sổ. Đường xong, Cầu Đá hồi lại là nhẹ đi nhiều.",
+     "points": 3,
+     "reason": "Nửa đầu đúng, nhưng Cầu Đá hồi lại chỉ thêm khoảng 21 triệu. 67 triệu chi phí chung là tiền thật, và bạn chưa nói ai xử lý nó.",
+     "variants": [
+      {
+       "if": {
+        "step": "recommendation",
+        "in": [
+         "close_one",
+         "close_all"
+        ]
+       },
+       "text": "Kể cả đường xong, nơi này vẫn lỗ trên sổ. Mình đóng sớm cho đỡ tốn thêm anh ạ.",
+       "reason": "Trên sổ thì vẫn lỗ khoảng 4 triệu, nhưng đó là do chi phí chung chia xuống. Tính riêng, lúc đó Cầu Đá góp 16 triệu.",
+       "reply": {
+        "who": "quan",
+        "text": "Lại nói chuyện sổ. Tôi hỏi chuyện mặt bằng mà."
+       }
+      }
+     ],
+     "reply": {
+      "who": "nam",
+      "text": "Tiền văn phòng tôi trả bằng tiền thật đấy."
+     }
+    },
+    {
+     "id": "fold",
+     "text": "Vậy mình giữ cả ba thêm một quý cho an toàn, tới lúc đó rồi bàn lại từ đầu nhé anh.",
+     "points": 3,
+     "reason": "Quân nêu dữ kiện đáng để hoãn, nhưng bạn bỏ luôn cả phân tích. Không có mốc thì quý sau lại tranh cãi như cũ.",
+     "when": {
+      "step": "recommendation",
+      "in": [
+       "close_one",
+       "close_all"
+      ]
+     },
+     "reply": {
+      "who": "diep",
+      "text": "Ơ, mới nói nên đóng mà em?"
+     }
+    }
+   ]
+  }
+ ],
+ "world": [
+  {
+   "set": {
+    "faces": {
+     "diep": "worried",
+     "quan": "worried"
+    }
+   }
+  },
+  {
+   "after": "calc_close",
+   "set": {
+    "faces": {
+     "nam": "worried"
+    }
+   }
+  },
+  {
+   "after": "interview",
+   "if": {
+    "step": "interview",
+    "in": [
+     "day",
+     "safe"
+    ]
+   },
+   "set": {
+    "faces": {
+     "quan": "relieved"
+    }
+   }
+  },
+  {
+   "after": "interview",
+   "if": {
+    "step": "interview",
+    "in": [
+     "why"
+    ]
+   },
+   "set": {
+    "faces": {
+     "quan": "angry"
+    }
+   }
+  },
+  {
+   "after": "rumour",
+   "if": {
+    "step": "rumour",
+    "in": [
+     "honest",
+     "call"
+    ]
+   },
+   "set": {
+    "faces": {
+     "diep": "normal"
+    }
+   }
+  },
+  {
+   "after": "recommendation",
+   "if": {
+    "step": "recommendation",
+    "in": [
+     "hold",
+     "trim",
+     "shared"
+    ]
+   },
+   "set": {
+    "faces": {
+     "diep": "relieved",
+     "quan": "relieved"
+    }
+   }
+  },
+  {
+   "after": "recommendation",
+   "if": {
+    "step": "recommendation",
+    "in": [
+     "close_one",
+     "close_all"
+    ]
+   },
+   "set": {
+    "faces": {
+     "quan": "angry"
+    }
+   }
+  },
+  {
+   "after": "defend",
+   "if": {
+    "step": "defend",
+    "in": [
+     "shift"
+    ]
+   },
+   "set": {
+    "faces": {
+     "nam": "normal",
+     "quan": "normal",
+     "diep": "relieved"
+    }
+   }
+  },
+  {
+   "after": "defend",
+   "if": {
+    "step": "defend",
+    "in": [
+     "fold"
+    ]
+   },
+   "set": {
+    "faces": {
+     "diep": "worried"
+    }
+   }
+  }
+ ],
+ "gates": [
+  {
+   "if": {
+    "step": "recommendation",
+    "in": [
+     "close_all"
+    ]
+   },
+   "capTotal": 74,
+   "reason": "Tổng điểm bị giới hạn ở 74 vì bạn khuyên đóng cửa hàng đang góp tiền cho chuỗi, khi Nam đã nói chi phí chung vẫn còn nguyên. Chị Diệp cần lãi cả chuỗi, và mặt bằng trả rồi thì không lấy lại được."
+  }
+ ],
+ "bands": [
+  {
+   "min": 88,
+   "title": "Nhìn xuyên qua sổ",
+   "text": "Bạn phân biệt lỗ trên sổ với lỗ thật, và tìm ra con đường đang bị đào."
+  },
+  {
+   "min": 75,
+   "title": "Phân tích vững",
+   "text": "Hướng đi đúng. Xem lại chỗ mất điểm để người giữ sổ cũng phải gật đầu."
+  },
+  {
+   "min": 60,
+   "title": "Đúng một nửa",
+   "text": "Bạn nghi ngờ con số 52 triệu, nhưng chưa đi hết tới điều thật sự thay đổi khi đóng cửa."
+  },
+  {
+   "min": 0,
+   "title": "Tin sổ quá nhanh",
+   "text": "Thử lại với câu hỏi: đóng cửa rồi thì khoản nào vẫn phải trả?"
+  }
+ ]
+}

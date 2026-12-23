@@ -17,7 +17,7 @@ describe('hồ sơ kỹ năng', () => {
   });
   it('chưa chơi thì chưa có số, chơi trọn điểm thì không bịa điểm yếu', () => {
     expect(standouts(after())).toBeNull();
-    expect(standouts(after([0, MT_BEST], [2, CONSULTING_BEST]))?.weak).toBeUndefined();
+    expect(standouts(after([0, MT_BEST], [3, CONSULTING_BEST]))?.weak).toBeUndefined();
   });
   it('tính đúng hết nhưng bán hàng hỏng thì không bị bảo là yếu tính toán', () => {
     const sold = after([0, { ...MT_BEST, kpi_conflict: { kind: 'decide', option: 'run_promo' } }]);

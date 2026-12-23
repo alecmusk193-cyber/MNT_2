@@ -28,7 +28,7 @@ function missionRow(save: Save, m: Mission, start: string, asking: string | null
   return h('div', { class: 'mission', 'data-mission': m.id },
     h('h2', {}, m.title),
     h('p', {}, m.tagline),
-    h('p', { class: 'mission-meta' }, `${m.durationMin.join(' đến ')} phút, ${m.steps.length} bước.${(m.level ?? 1) > 1 ? ' Khó hơn nhiệm vụ đầu.' : ''}`, best !== undefined && ` Điểm cao nhất: ${best}/100.`),
+    h('p', { class: 'mission-meta' }, `${m.durationMin.join(' đến ')} phút, ${m.steps.length} bước.${['', '', ' Khó hơn nhiệm vụ đầu.', ' Khó hơn hai nhiệm vụ trên.'][m.level ?? 1]}`, best !== undefined && ` Điểm cao nhất: ${best}/100.`),
     h('div', { class: 'row' },
       h('button', { type: 'button', class: 'primary', 'data-key': `open-${m.id}`, onclick: () => o.open(m.id, !going) }, going ? `Tiếp tục ở bước ${run.index + 1}/${m.steps.length}` : run?.done ? 'Chơi lại' : start),
       going && h('button', { type: 'button', class: 'ghost', 'data-key': `again-${m.id}`, onclick: () => (asking === m.id ? o.open(m.id, true) : o.askRestart(m.id)) }, asking === m.id ? 'Bấm lần nữa để xoá bài đang làm' : 'Làm lại từ đầu'),

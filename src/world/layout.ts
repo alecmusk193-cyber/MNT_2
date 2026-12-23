@@ -62,10 +62,10 @@ export function placeOf(site: SiteId, id: string): Place {
 }
 
 interface Spot { x: number; z: number; ry: number }
-/** Chỗ đứng ở từng nơi trong siêu thị, đủ cho ba người mà không chồng lên nhau. */
+/** Chỗ đứng ở từng nơi trong siêu thị, đủ cho những người có thể tới cùng lúc mà không chồng lên nhau. */
 const SPOTS: Record<string, [x: number, z: number, ry: number][]> = {
   chiller: [[-4.2, -3.3, 0.5], [-2.2, -3.3, -0.5], [-3.2, -3.35, 0]], online: [[5.7, -3.5, 0.5], [6.3, -2.2, 0], [5.3, -2.5, 0.8]],
-  service: [[-3.5, 3.9, -1.2], [-6.9, 3.6, 1.2], [-6.7, 2.2, 0.6]], checkout: [[5.7, 0.7, 0.2], [3.5, 1, 0.6], [7.3, 1.4, -0.4]],
+  service: [[-3.5, 3.9, -1.2], [-6.9, 3.6, 1.2], [-6.7, 2.2, 0.6]], checkout: [[5.7, 0.7, 0.2], [3.5, 1, 0.6], [7.3, 1.4, -0.4], [7.4, 2.8, -0.9]],
   dock: [[-6.6, -1.5, -1], [-6.6, -2.8, -0.6], [-5.9, -0.7, -0.8]], kpi: [[2.2, -4.2, 0.3], [4.3, -4.2, -0.3], [3.2, -4, 0]], desk: [[-1.35, 3.8, 0.5], [1.75, 3.9, -0.7], [0.2, 2.9, 0]],
 };
 

@@ -2,11 +2,13 @@ import type { DrillBank } from '../engine/drill';
 import { drillExams, practiceExam, type Exam } from '../engine/exam';
 import type { Mission } from '../engine/types';
 import { EXAM_RULES, EXHIBIT_SHORT, EXTRAS, FIGURES_PER_ROW } from './extras';
+import dongCua from './consulting-dong-cua.json' with { type: 'json' };
 import khachSan from './consulting-khach-san.json' with { type: 'json' };
 import mayTrang from './consulting-may-trang.json' with { type: 'json' };
 import drills from './luyen-nhanh.json' with { type: 'json' };
 import donSai from './mt-don-sai.json' with { type: 'json' };
 import hatNang from './mt-hat-nang.json' with { type: 'json' };
+import khuyenMai from './mt-khuyen-mai.json' with { type: 'json' };
 import bainTestGorilla from './thi/bain-testgorilla.json' with { type: 'json' };
 import bainTestGorillaKho from './thi/bain-testgorilla-kho.json' with { type: 'json' };
 import caseyKhoLanh from './thi/casey-kho-lanh.json' with { type: 'json' };
@@ -36,7 +38,7 @@ function prepare(raw: unknown): Mission {
   };
 }
 
-export const MISSIONS: Mission[] = [hatNang, donSai, mayTrang, khachSan].map(prepare);
+export const MISSIONS: Mission[] = [hatNang, donSai, khuyenMai, mayTrang, khachSan, dongCua].map(prepare);
 /** Đề trong phòng thi, theo thứ tự hiện ra. */
 export const EXAMS = [lamQuen, mtTongHop, mtTongHopKho, mtHaiNhomKho, mtSuyLuanKho, mtQuyLuatKho, mtTimLoiKho, mtTinhToanKho, solveDamLay, solveDamLayKho, solveDao, solveDaoKho, solveLab, caseyKhoLanh, caseyKhoLanhKho, bainTestGorilla, bainTestGorillaKho].map((raw) => {
   const e = raw as unknown as Exam;

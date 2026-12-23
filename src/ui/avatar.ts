@@ -1,6 +1,6 @@
 const LOOK: Record<string, [skin: string, hair: string, top: string, back: string]> = {
   hanh: ['#e2a878', '#2a1c17', '#1d6f73', '#ffe3a1'], tu: ['#e2a878', '#2a1c17', '#e98a3a', '#cfe6e2'], loc: ['#c98a5c', '#1d6f73', '#e98a3a', '#cfe6e2'],
-  vy: ['#e2a878', '#3b2219', '#2f8f5b', '#cfe6e2'], mai: ['#e2a878', '#6c6662', '#8b5fa8', '#f3d9d3'], khoa: ['#c98a5c', '#24507c', '#3f7fc1', '#dbe5ef'],
+  vy: ['#e2a878', '#3b2219', '#2f8f5b', '#cfe6e2'], mai: ['#e2a878', '#6c6662', '#8b5fa8', '#f3d9d3'], khoa: ['#c98a5c', '#24507c', '#3f7fc1', '#dbe5ef'], duy: ['#cf9566', '#1b1412', '#5f7d3a', '#e6edd5'],
   diep: ['#e2a878', '#241814', '#c9d3e6', '#40528f'], quan: ['#cf9566', '#1b1412', '#2c4aa0', '#dbe5ef'], nam: ['#e2a878', '#2c1e18', '#7f90ad', '#dbe5ef'], linh: ['#e2a878', '#3a2019', '#e8705f', '#fbdcd6'],
 };
 

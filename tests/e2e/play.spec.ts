@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { scoreMission } from '../../src/engine/engine';
-import { CONSULTING2_BEST, CONSULTING2_PLAUSIBLE, CONSULTING_BEST, CONSULTING_PLAUSIBLE, MT2_BEST, MT2_PLAUSIBLE, MT_BEST, MT_PLAUSIBLE } from '../paths';
+import { CONSULTING2_BEST, CONSULTING2_PLAUSIBLE, CONSULTING3_BEST, CONSULTING3_PLAUSIBLE, CONSULTING_BEST, CONSULTING_PLAUSIBLE, MT2_BEST, MT2_PLAUSIBLE, MT3_BEST, MT3_PLAUSIBLE, MT_BEST, MT_PLAUSIBLE } from '../paths';
 import { answer, finishStep, missionOf, openHome, playAll, score, start } from './player';
 
 const errors: string[] = [];
 test.beforeEach(({ page }) => { errors.length = 0; page.on('pageerror', (e) => errors.push(e.message)); });
 test.afterEach(() => expect(errors).toEqual([]));
 
-for (const [site, best] of [['mt', MT_BEST], ['mt-don-sai', MT2_BEST], ['consulting', CONSULTING_BEST], ['consulting-khach-san', CONSULTING2_BEST]] as const) {
+for (const [site, best] of [['mt', MT_BEST], ['mt-don-sai', MT2_BEST], ['mt-khuyen-mai', MT3_BEST], ['consulting', CONSULTING_BEST], ['consulting-khach-san', CONSULTING2_BEST], ['consulting-dong-cua', CONSULTING3_BEST]] as const) {
   test(`${site}: trọn màn trong 3D, thao tác bằng ghim trong cảnh`, async ({ page }) => {
     await openHome(page, '3d');
     // Bấm toà nhà ngoài phố thì khung bên phải đưa tới đúng hướng.
@@ -19,7 +19,7 @@ for (const [site, best] of [['mt', MT_BEST], ['mt-don-sai', MT2_BEST], ['consult
   });
 }
 
-for (const [site, answers, why] of [['mt', MT_PLAUSIBLE, 'biển tạm'], ['mt-don-sai', MT2_PLAUSIBLE, 'Đưa một cái tên'], ['consulting', CONSULTING_PLAUSIBLE, 'thêm đơn chỉ thêm lỗ'], ['consulting-khach-san', CONSULTING2_PLAUSIBLE, '1.000 kg một ngày']] as const) {
+for (const [site, answers, why] of [['mt', MT_PLAUSIBLE, 'biển tạm'], ['mt-don-sai', MT2_PLAUSIBLE, 'Đưa một cái tên'], ['mt-khuyen-mai', MT3_PLAUSIBLE, 'Bạn mới bù lãi tuần thường'], ['consulting', CONSULTING_PLAUSIBLE, 'thêm đơn chỉ thêm lỗ'], ['consulting-khach-san', CONSULTING2_PLAUSIBLE, '1.000 kg một ngày'], ['consulting-dong-cua', CONSULTING3_PLAUSIBLE, '67 triệu chi phí chung cũng hết']] as const) {
   test(`${site}: lựa chọn sai nhưng có lý bị trừ điểm và có giải thích, 2D và 3D cho cùng kết quả`, async ({ browser }) => {
     const texts: string[] = [];
     for (const view of ['2d', '3d'] as const) {

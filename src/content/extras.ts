@@ -32,6 +32,15 @@ export const EXTRAS: Record<string, MissionExtras> = {
       { after: 'vy_talk', if: { step: 'vy_talk', in: ['both', 'coach'] }, set: { faces: { vy: 'relieved', loc: 'relieved' } } },
     ],
   },
+  'mt-khuyen-mai': {
+    world: [
+      // Vy có chỗ đứng riêng để không chồng lên Tú khi cả ba cùng ở góc này.
+      { after: 'calc_promo', set: { cast: { vy: 'online' } } },
+      // Hãng hẹn chiều mới giao, nên trong buổi sáng này chưa có xe.
+      { after: 'deal', set: { truck: false, cast: { vy: 'checkout' } } },
+      { after: 'plan', set: { cast: { vy: 'online' } } },
+    ],
+  },
   'consulting-may-trang': {
     onStage: { calc_contribution: 'nam', calc_share: 'nam', defend: 'quan' },
     props: { calc_contribution: 'bag', calc_share: 'chain', recommendation: 'pitch', defend: 'pitch' },
@@ -44,6 +53,9 @@ export const EXTRAS: Record<string, MissionExtras> = {
       { after: 'defend', if: { step: 'defend', in: ['test_together'] }, set: { faces: { quan: 'relieved', diep: 'relieved' } } },
       { after: 'defend', if: { step: 'defend', in: ['breakdown'] }, set: { faces: { quan: 'normal' } } },
     ],
+  },
+  'consulting-dong-cua': {
+    props: { calc_close: 'chain', calc_keep: 'chain', recommendation: 'pitch', defend: 'pitch' },
   },
   'consulting-khach-san': {
     onStage: { calc_market: 'nam' },

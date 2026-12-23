@@ -113,7 +113,7 @@ export class World2D implements WorldView {
     this.pins.place((pin) => {
       const [px, pz] = this.sceneId === 'hub'
         ? HUB_PINS[pin.place].plan
-        : (() => { const a = PLACES[this.sceneId as SiteId][pin.place].at; return [a[0], a[2] - 0.4]; })();
+        : (() => { const a = PLACES[this.sceneId as SiteId][pin.place].at; return [a[0], a[2] - (pin.place === this.focus && pin.state === 'current' ? 1.35 : 0.4)]; })();
       return { x: (ox + (px - x) * k) / W, y: (oy + (pz - y) * k) / H };
     });
   }

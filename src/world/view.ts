@@ -38,6 +38,8 @@ export interface WorldMood {
   costBars: boolean;
   /** Người đang tham gia ở bước này, để cảnh đặt họ đúng chỗ. */
   onStage: string | null;
+  /** Những người có lời thoại ở bước này. */
+  speakers: string[];
   /** Nhân vật được giao tới vị trí khác trong cửa hàng. */
   cast: Record<string, string>;
   /** Nét mặt, chỉ đổi khi kết quả đã rõ. */
@@ -55,7 +57,7 @@ export type Face = 'normal' | 'worried' | 'angry' | 'relieved';
 
 export const CALM: WorldMood = {
   chillerAlarm: false, chillerClosed: false, queue: 2, truck: false, customerUpset: false,
-  onlineBacklog: false, openSources: [], board: [], slide: null, costBars: false, onStage: null, cast: {}, faces: {}, prop: null, clock: '', kpiNote: '',
+  onlineBacklog: false, openSources: [], board: [], slide: null, costBars: false, onStage: null, speakers: [], cast: {}, faces: {}, prop: null, clock: '', kpiNote: '',
 };
 
 /** Cảnh 3D và sơ đồ 2D cùng làm theo hợp đồng này, nên phần nhiệm vụ không cần biết đang dùng bản nào. */

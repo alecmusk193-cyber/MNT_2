@@ -1,10 +1,19 @@
+import { ease } from './encounters';
 import * as THREE from 'three';
-import { Actor, Batch, Pop, person, sign, type Draw } from './build';
+import { Batch, Pop, sign, type Draw } from './build';
+import { Nav, type Block } from './nav';
+import { Crowd, person, Routine, type Actor, type Stop } from './people';
+import type { Act } from './poses';
 import type { Site } from './siteMt';
 import type { BoardCard, WorldMood } from './view';
 
 const WALL = '#40528f';
 const TRIM = '#f7f8fb';
+/** Bàn ghế, tủ và vách kính chắn lối. */
+export const BLOCKS: Block[] = [
+  [0, -5.6, 16.4, 0.2], [-8.1, 0, 0.2, 11.2], [8.1, 0, 0.2, 11.2], [0.2, -3, 0.12, 4.9], [-4.2, 0.4, 3.8, 1.7], [-4.2, -0.95, 2.8, 0.6], [-6, 4, 2.2, 1], [4.72, -5.05, 2.2, 0.7],
+  [2.2, -0.6, 1.4, 1.1], [4.7, -0.6, 1.4, 1.1], [7, -0.6, 1.4, 1.1], [4.7, 3.2, 1.7, 0.9], [-7.7, -1.6, 0.45, 2.4], [1.93, 4.4, 2.9, 0.9], [-0.45, -4.95, 0.9, 0.6], [-7.4, -4.8, 0.6, 0.6], [7.4, 4.8, 0.6, 0.6], [-2.8, -2.25, 1.6, 0.7],
+];
 // Ba màu ngang hàng, không gợi đúng sai.
 const COLS = ['#aed7ce', '#f3d599', '#dab9ce'];
 
@@ -23,7 +32,14 @@ export function buildConsulting(mat: THREE.Material): Site {
 
   // Bàn họp
   b.box(3.8, 0.1, 1.7, -4.2, 0.85, 0.4, '#f7f8fb').box(2.6, 0.85, 0.5, -4.2, 0, 0.4, '#7f90ad');
-  b.box(0.42, 0.02, 0.56, -4.2, 0.95, 0.5, '#ffc23c').box(0.36, 0.03, 0.5, -4.2, 0.96, 0.5, '#ffffff');
+  const file = new Batch().box(0.57, 0.04, 0.48, 0, 0, 0, '#ffb529')
+    .box(0.42, 0.018, 0.38, 0, 0.04, 0, '#fff7de')
+    .box(0.08, 0.02, 0.30, -0.12, 0.058, 0, '#4b7397')
+    .box(0.16, 0.02, 0.04, 0.05, 0.058, 0.09, '#91b8c3')
+    .box(0.16, 0.02, 0.04, 0.05, 0.058, -0.01, '#91b8c3').mesh(mat);
+  file.position.set(-4.2, 0.954, -0.18);
+  file.castShadow = false;
+  g.add(file);
   for (const x of [-5.4, -3]) b.box(0.34, 0.02, 0.44, x, 0.95, 0.3, '#ffffff').cyl(0.07, 0.06, 0.14, x + 0.4, 0.95, 0.2, '#e8705f', 10);
   for (const [x, z] of [[-5.3, -0.95], [-4.2, -0.95], [-3.1, -0.95]]) b.box(0.55, 0.08, 0.5, x, 0.36, z, '#2d3f6e').box(0.55, 0.6, 0.08, x, 0.44, z - 0.27, '#2d3f6e').cyl(0.05, 0.2, 0.36, x, 0, z, '#5d6a80', 8);
 
@@ -130,12 +146,14 @@ export function buildConsulting(mat: THREE.Material): Site {
   prices.position.set(7.1, 1.95, -5.46);
   g.add(prices);
 
-  const put = (p: THREE.Group, x: number, z: number, ry: number, y = 0) => { p.position.set(x, y, z); p.rotation.y = ry; g.add(p); return p; };
+  const nav = new Nav(-8, 8, -5.5, 7, BLOCKS);
+  const crowd = new Crowd(g, nav, (p) => (p.z < 5.7 ? 0.02 : -0.25));
+  const put = (p: THREE.Group, x: number, z: number, ry: number, seated = false) => { p.position.set(x, 0, z); p.rotation.y = ry; return crowd.add(p, seated); };
   const people = [
-    put(person({ hair: '#241814', top: '#f7f8fb', legs: '#2c4aa0', long: true }, mat, true), -4.2, -0.85, 0),
-    put(person({ hair: '#1b1412', top: '#2c4aa0', skin: '#cf9566' }, mat, true), -5.3, -0.85, 0.2),
-    put(person({ hair: '#2c1e18', top: '#7f90ad' }, mat, true), -3.1, -0.85, -0.2),
-    put(person({ hair: '#3a2019', top: '#e8705f', legs: '#33302f', long: true }, mat), -1.5, 1, -0.6),
+    put(person({ hair: '#241814', top: '#f7f8fb', legs: '#2c4aa0', long: true }, mat, true), -4.2, -0.85, 0, true),
+    put(person({ hair: '#1b1412', top: '#2c4aa0', skin: '#cf9566' }, mat, true), -5.3, -0.85, 0.2, true),
+    put(person({ hair: '#2c1e18', top: '#7f90ad' }, mat, true), -3.1, -0.85, -0.2, true),
+    put(person({ hair: '#3a2019', top: '#e8705f', legs: '#33302f', long: true, hold: 'clip' }, mat), -1.5, 1, -0.6),
   ];
 
   // Nam sang bàn tính, Quân đứng cạnh màn hình khi tới lượt họ
@@ -174,8 +192,26 @@ export function buildConsulting(mat: THREE.Material): Site {
     g.add(ring);
   }
 
-  const act = (p: THREE.Group, seed: number, seated: boolean) => ({ actor: new Actor(p, seed, seated), home: { x: p.position.x, z: p.position.z, ry: p.rotation.y } });
-  const actors = { diep: [act(people[0], 0, true)], quan: [act(people[1], 1, true), act(quanUp, 2, false)], nam: [act(people[2], 3, true), act(namAtDesk, 4, false)], linh: [act(people[3], 5, false)] };
+  const homeOf = (actor: Actor) => ({ actor, home: { x: actor.obj.position.x, z: actor.obj.position.z, ry: actor.obj.rotation.y } });
+  const actors = { diep: [homeOf(people[0])], quan: [homeOf(people[1]), homeOf(quanUp)], nam: [homeOf(people[2]), homeOf(namAtDesk)], linh: [homeOf(people[3])] };
+  const QUIET: Record<string, Act> = { diep: 'listen', quan: 'type', nam: 'write', linh: 'count' };
+  for (const a of people) a.lines = ['Chào bạn!', 'Mình nghe đây.', 'Chào mừng đến Mây Trắng!'];
+
+  // Nhân viên của Mây Trắng làm việc của họ quanh phòng dữ liệu và góc máy giặt.
+  const helpers = ([
+    [{ hair: '#2b1d17', top: '#5cc38a', hold: 'folder' }, 3.4, -4.1], [{ hair: '#50352a', top: '#ffc23c', legs: '#3a4a6b', long: true, hold: 'cup' }, -0.4, -4.2], [{ hair: '#1a1311', top: '#9fd0e8', apron: '#40528f', skin: '#c98a5c' }, 1.9, 5.2],
+  ] as const).map(([l, x, z]) => { const a = put(person(l, mat), x, z, Math.PI); a.act = 'think'; a.lines = ['Chào bạn!', 'Mình đang tìm hồ sơ.', 'Uống cà phê không?']; return a; });
+  const rounds: Stop[][] = [
+    [{ x: 3.9, z: -4.2, ry: Math.PI, act: 'stock', secs: 6 }, { x: 5.9, z: 0.55, ry: 2.6, act: 'think', secs: 5 }, { x: 5.8, z: -4.2, ry: Math.PI, act: 'stock', secs: 5 }, { x: 3.4, z: 0.6, ry: 2.4, act: 'talk', secs: 5 }],
+    [{ x: -0.45, z: -4.2, ry: Math.PI, act: 'sip', secs: 7 }, { x: 0.9, z: 1.2, ry: -0.6, act: 'phone', secs: 8 }, { x: 5.9, z: 2.3, ry: 0.4, act: 'sip', secs: 6 }],
+    [{ x: 0.95, z: 5.25, ry: Math.PI, act: 'pack', secs: 6 }, { x: 2.9, z: 5.25, ry: Math.PI, act: 'pack', secs: 6 }, { x: 1.9, z: 3.5, ry: 0, act: 'stock', secs: 5 }],
+  ];
+  const working = helpers.map((a, i) => new Routine(a, rounds[i], false, crowd.actors));
+  // Linh qua lại giữa bàn họp và bảng trắng khi chưa tới lượt nói.
+  const linhHome = actors.linh[0].home;
+  const linhRound = new Routine(people[3], [{ ...linhHome, act: 'count', secs: 7 }, { x: -5.9, z: -4.5, ry: Math.PI, act: 'write', secs: 6 }]);
+  const linhFree = () => !!mood && !mood.speakers.includes('linh') && !mood.faces.linh && mood.prop !== 'pitch';
+  let mood: WorldMood | null = null;
 
   // Buổi trình bày: Diệp và Nam ngồi quay lưng về máy quay, nhìn lên màn hình
   const AUDIENCE: Record<string, { x: number; z: number; ry: number }> = { diep: { x: -3.25, z: -2.35, ry: 2.8 }, nam: { x: -2.35, z: -2.15, ry: 3 } };
@@ -185,10 +221,53 @@ export function buildConsulting(mat: THREE.Material): Site {
   g.add(stools);
   const stoolsPop = new Pop(stools);
 
+  // Một người nói, những người khác hướng về họ. Không nhìn vào nguồn hay phương án.
+  const seats = ['diep', 'quan', 'nam'];
+  let topic = '', meeting = 0;
+  function exchange(dt: number) {
+    if (!mood || mood.prop === 'pitch' || mood.onStage) return;
+    meeting += dt;
+    const participants = mood.speakers.filter(id => seats.includes(id));
+    if (!participants.length && mood.speakers.length) return;
+    const voices = participants.length ? participants : ['diep', 'quan', 'nam'];
+    const time = meeting % (voices.length * 3.1 + 4.8);
+    const speaker = seats.indexOf(voices[Math.floor(time / 3.1)]);
+    const u = time % 3.1;
+    const speaking = speaker >= 0 && u < 2.65;
+    const pos = speaker >= 0 ? people[speaker].obj.position.x : -4.2;
+    const slide = ease((time-1.82)/1.12) - ease((time-4.76)/1.08);
+    const dx = voices.includes('quan') ? -1.08 : voices.includes('nam') ? 1.08 : 0;
+    file.position.x = -4.2 + dx*slide;
+    file.rotation.y = dx * 0.15 * Math.sin(slide*Math.PI);
+    for (let i=0; i<3; i++) {
+      const actor = people[i], x = actor.obj.position.x;
+      const giving = i === 0 && slide > 0 && time < 3;
+      const focus = !speaking ? file.position.x : i !== speaker ? pos : i ? -4.2 : -5.3;
+      const turn = Math.atan2(focus-x, 1.12);
+      const gest = i === speaker && speaking ? Math.sin(Math.PI*u/2.65) : 0;
+      const reach = giving ? Math.sin(slide * Math.PI) : 0;
+      actor.cue = {
+        headY: turn * 0.55, bodyY: turn * 0.34,
+        headX: speaking ? -0.08 + gest*0.07*Math.sin(u*6) : 0.35,
+        bodyX: 0.11 + reach * 0.19 - gest*0.14,
+        armLX: -1.12 - reach*0.55, foreL: -0.62 - gest*0.44, armLZ: -0.54*reach,
+        armRX: -1.08 - gest*0.74, foreR: -0.64 - gest*0.46, armRZ: 0.43*gest,
+      };
+    }
+  }
+
   let boardKey = '', slideKey = 'null';
   return {
     group: g,
+    people: crowd.actors,
     apply(m) {
+      const first = !mood;
+      const keyTurn = [m.onStage, m.prop, ...m.speakers].join('/');
+      if (topic !== keyTurn) {
+        topic = keyTurn; meeting = 0;
+        file.position.x = -4.2; file.rotation.y = 0;
+      }
+      mood = m;
       for (const [id, l] of Object.entries(lamps)) l.material.color.set(m.openSources.includes(id) ? '#ffc23c' : '#b4c3d8');
       const key = JSON.stringify(m.board);
       if (key !== boardKey) { boardKey = key; board.redraw(drawBoard(m.board)); }
@@ -197,17 +276,28 @@ export function buildConsulting(mat: THREE.Material): Site {
       barsPop.set(m.costBars && m.prop !== 'chain');
       bagPop.set(m.prop === 'bag' && !m.costBars);
       shopsPop.set(m.prop === 'chain');
-      for (const [id, list] of Object.entries(actors)) for (const { actor, home } of list) actor.set(m.faces[id] ?? 'normal', (m.prop === 'pitch' && AUDIENCE[id]) || home);
+      for (const [id, list] of Object.entries(actors)) for (const { actor, home } of list) {
+        if (id === 'linh' && !first && linhFree()) continue;
+        actor.act = m.speakers.includes(id) ? 'talk' : m.speakers.length || m.prop === 'pitch' ? 'listen' : QUIET[id];
+        actor.set(m.faces[id] ?? 'normal', (m.prop === 'pitch' && AUDIENCE[id]) || home);
+      }
       stoolsPop.set(m.prop === 'pitch');
-      namAtDesk.visible = m.onStage === 'nam';
-      people[2].visible = m.onStage !== 'nam';
-      quanUp.visible = m.onStage === 'quan';
-      people[1].visible = m.onStage !== 'quan';
+      namAtDesk.appear(m.onStage === 'nam');
+      people[2].appear(m.onStage !== 'nam');
+      quanUp.appear(m.onStage === 'quan');
+      people[1].appear(m.onStage !== 'quan');
     },
     tick(t, dt) {
       for (const p of [barsPop, bagPop, shopsPop, stoolsPop]) p.tick(dt);
-      for (const list of Object.values(actors)) for (const { actor } of list) actor.tick(t, dt);
-      return true;
+      for (const r of working) r.tick(dt);
+      if (linhFree()) linhRound.tick(dt);
+      exchange(dt);
+      crowd.tick(t, dt);
+    },
+    rest() {
+      for (const p of [barsPop, bagPop, shopsPop, stoolsPop]) p.tick(1);
+      file.position.x = -4.2; file.rotation.y = 0; meeting = 0;
+      crowd.rest();
     },
   };
 }

@@ -43,6 +43,8 @@ export class App {
   private viewBtn = h('button', { type: 'button', class: 'ghost', id: 'view-toggle', onclick: () => this.toggleView() });
   private homeBtn = h('button', { type: 'button', class: 'brand', onclick: () => this.goHome() }, 'MNT 2');
   private crumb = h('span', { class: 'crumb' });
+  /** Máy đang tắt chuyển động nên cảnh đứng yên: cho người chơi bật riêng trong game. */
+  private stirBtn = h('button', { type: 'button', class: 'stir', hidden: true, onclick: () => { this.save.settings.calm = false; this.persist(); this.applySettings(); } }, 'Cho mọi người cử động');
   private settingsBtn = h('button', { type: 'button', class: 'ghost icon-btn', id: 'settings', 'aria-label': 'Cài đặt', title: 'Cài đặt', onclick: () => this.settings() }, icon('settings'));
   private wideBtn = h('button', { type: 'button', class: 'wide', hidden: true, onclick: () => { this.step.looking = null; this.syncWorld(); } }, 'Nhìn toàn cảnh');
   private notice = h('div', { class: 'notice', role: 'status' });
@@ -61,7 +63,7 @@ export class App {
   start() {
     this.root.replaceChildren(
       h('header', { class: 'bar' }, this.homeBtn, this.crumb, this.viewBtn, this.settingsBtn),
-      h('div', { class: 'body' }, h('section', { class: 'stage-wrap', 'aria-label': 'Quang cảnh' }, this.stage, this.facts, this.wideBtn, h('div', { class: 'overlay' }, this.notice)), this.panel),
+      h('div', { class: 'body' }, h('section', { class: 'stage-wrap', 'aria-label': 'Quang cảnh' }, this.stage, this.facts, this.wideBtn, this.stirBtn, h('div', { class: 'overlay' }, this.notice)), this.panel),
     );
     settle(this.save);
     this.write();
@@ -144,6 +146,7 @@ export class App {
     this.root.dataset.text = String(s.text);
     document.documentElement.dataset.calm = String(calm);
     this.world?.setCalm(calm);
+    this.stirBtn.hidden = !(s.calm === null && still.matches && this.world?.kind === '3d');
   }
 
   private settings() {
@@ -190,9 +193,10 @@ export class App {
   private cue(c: Cue) { if (this.save.settings.sound) play(c); }
 
   private showTip() {
-    const s = this.save.settings, kind = this.now?.kind;
+    const s = this.save.settings, step = this.now, kind = step?.kind;
     this.tip.remove();
-    if (!kind || s.tipsOff || s.tips.includes(kind) || this.run!.committed) return;
+    // Bước chỉ có lời thoại thì không có gì để chọn hay chốt.
+    if (!step || !kind || (step.kind === 'talk' && !step.choice) || s.tipsOff || s.tips.includes(kind) || this.run!.committed) return;
     this.tip.replaceChildren(h('p', {}, tipFor(kind, this.world?.kind ?? '2d')),
       h('button', { type: 'button', class: 'ghost', id: 'tip-ok', onclick: () => { s.tips = [...new Set([...s.tips, kind])]; this.persist(); this.tip.remove(); } }, 'Đã hiểu'));
     // Nằm trong khung chữ, dưới dòng tiến độ, để không che ghim trong cảnh.

@@ -435,7 +435,7 @@ function decoratePaper(app) {
   }
   if (data) {
     const control = hallButton(
-      'Mở rộng',
+      ['Mở', h('span', { class: 'long' }, ' rộng'), ' dữ liệu'],
       'mini-btn data-btn',
       () => {
         const top = data.scrollTop,

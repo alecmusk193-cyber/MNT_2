@@ -163,9 +163,11 @@
   padding: 12px 14px;
   border-radius: 14px;
 }
-.exam-tile:hover {
-  border-color: var(--brand);
-  background: #f7fbf9;
+@media (hover: hover) {
+  .exam-tile:not([aria-current]):hover {
+    border-color: #a9c9c1;
+    background: #f7fbf9;
+  }
 }
 .exam-tile[aria-current] {
   border-color: #18605d;

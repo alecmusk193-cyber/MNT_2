@@ -2,7 +2,7 @@
  "id": "mt-khuyen-mai",
  "track": "MT",
  "site": "mt",
- "version": 2,
+ "version": 3,
  "reviewed": false,
  "level": 3,
  "title": "Bán chạy mà lãi đâu?",
@@ -355,7 +355,7 @@
    "lines": [
     {
      "who": "tu",
-     "text": "Tuần sau đó ế 150 chai, mỗi chai lãi 3 nghìn. Đồi Chè cũng mất 80 chai, mỗi chai lãi 4. Vậy là mất thêm 770 nghìn."
+     "text": "Tuần sau đó bán ít hơn tuần thường 150 chai, mỗi chai lãi 3 nghìn. Đồi Chè cũng mất 80 chai, mỗi chai lãi 4. Vậy là mất thêm 770 nghìn."
     },
     {
      "who": "vy",
@@ -832,9 +832,9 @@
      },
      {
       "id": "volume",
-      "text": "900 chai ra khỏi kệ, hơn gấp đôi tuần thường",
+      "text": "Vùng khen đợt này vì bán được 900 chai",
       "points": 0,
-      "reason": "Đúng, nhưng chính con số này đã làm mọi người hiểu lầm."
+      "reason": "Lời khen chỉ dựa trên số chai. Hạnh đã biết con số đó, và nó không cho biết lãi tăng hay giảm."
      },
      {
       "id": "praise",

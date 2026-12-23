@@ -20,6 +20,7 @@ export function moodAt(m: Mission, index: number, answers: Answers, committed = 
   mood.clock = here.clock ?? '';
   mood.kpiNote = seen.includes('kpi') ? m.placeStatus.kpi ?? '' : '';
   mood.onStage = m.steps[index]?.onStage ?? null;
+  mood.speakers = [...new Set(m.steps[index]?.lines?.map((l) => l.who) ?? [])];
   mood.prop = m.steps[index]?.prop ?? null;
   mood.openSources = m.site === 'consulting' ? seen : [];
   for (const raw of m.steps) {

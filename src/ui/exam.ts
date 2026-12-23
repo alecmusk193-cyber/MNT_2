@@ -355,6 +355,13 @@ export class ExamPanel {
     return isAnswered(q, a);
   }
 
+  /** Cách trả lời, đặt ngay dưới câu hỏi ở những dạng không chỉ chọn một đáp án. */
+  private how(q: ExamQuestion): string {
+    if (q.kind === 'rank') return q.pick ? `Chọn ${q.pick} ý, bấm lần lượt từ ý đầu tiên.` : 'Bấm lần lượt từ hạng 1. Bấm lại để bỏ ra.';
+    if (q.kind === 'multi') return q.pick ? `Chọn ${q.pick} đáp án.` : 'Có thể chọn nhiều đáp án.';
+    return '';
+  }
+
   private need(q: ExamQuestion, a: ExamAnswer | undefined): string {
     if (q.kind === 'judge') return a?.kind === 'judge' && a.most && a.least ? '' : 'Chọn một cách hiệu quả nhất và một cách kém nhất.';
     if (q.kind === 'blend') return `Đã chọn ${a?.kind === 'blend' ? a.picks.length : 0}/${q.pick}.`;
@@ -418,6 +425,7 @@ export class ExamPanel {
           (q.say ?? []).map((t) => h('p', { class: 'bubble' }, t)),
           q.kind === 'site' ? siteStep(e, q, s.answers[q.id], (a) => this.set(q, a)) : [
             h('h1', { class: 'exam-q', id: 'prompt', tabindex: '-1' }, q.kind === 'fill' ? 'Điền vào chỗ trống' : e.mono ? strings(q.text) : q.text),
+            this.how(q) && h('p', { class: 'hint how' }, this.how(q)),
             h('fieldset', { class: 'plain', disabled: opened }, answerInputs({ e, s, texts: this.texts, solo: true }, q, given, (a) => this.set(q, a))),
             opened && this.explained(e, s, q, given)],
           sec.calculator && calculatorBox(e).el)),

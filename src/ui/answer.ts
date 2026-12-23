@@ -218,7 +218,7 @@ export function calculatorBox(e: Exam, save?: (value: number, text: string) => v
 
 /** Đồng hồ nhỏ để tập nói, không ảnh hưởng tới giờ của phần thi. */
 function talkTimer(seconds: number): HTMLElement {
-  const name = `Bấm giờ nói ${seconds} giây`;
+  const name = `Tập nói ${seconds} giây, không ghi âm`;
   let id = 0;
   const btn = h('button', { type: 'button', class: 'ghost', 'data-key': 'talk', onclick: () => {
     if (id) { clearInterval(id); id = 0; btn.textContent = name; return; }

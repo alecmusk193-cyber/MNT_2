@@ -39,6 +39,8 @@ export function repliesOf(step: Step, a: Answer | undefined): Option[] {
       : step.kind === 'recommend' && a?.kind === 'recommend' ? [find(step.conclusions.options, a.conclusion), find(step.next.options, a.next)] : [];
   return picked.filter((o): o is Option => !!(o?.reply || o?.outcome));
 }
+/** Bước này có phương án nào được đáp lời không; dùng để tên nút không đổi theo phương án đang chọn. */
+const mayReply = (step: Step) => (step.kind === 'talk' ? step.choice?.options ?? [] : step.kind === 'decide' ? step.options : []).some((o: Option) => o.reply || o.outcome);
 export const hasAftermath = (step: Step, a: Answer | undefined) => step.kind === 'calc' || repliesOf(step, a).length > 0;
 
 export class StepPanel {
@@ -219,7 +221,7 @@ export class StepPanel {
       }), btn);
     }
     const ready = isComplete(this.m, step, a, this.r.answers);
-    const label = step.kind === 'talk' && !step.choice ? 'Tiếp tục' : step.kind === 'inspect' ? 'Xem đủ rồi, đi tiếp' : step.kind === 'rank' ? 'Chốt thứ tự' : step.kind === 'recommend' ? (this.m.site === 'mt' ? 'Gửi bàn giao' : 'Gửi khuyến nghị') : last && !hasAftermath(step, a) ? 'Gửi và xem phản hồi' : 'Chốt';
+    const label = step.kind === 'talk' && !step.choice ? 'Tiếp tục' : step.kind === 'inspect' ? 'Xem đủ rồi, đi tiếp' : step.kind === 'rank' ? 'Chốt thứ tự' : step.kind === 'recommend' ? (this.m.site === 'mt' ? 'Gửi bàn giao' : 'Gửi khuyến nghị') : last && !hasAftermath(step, a) && !mayReply(step) ? 'Gửi và xem phản hồi' : 'Chốt';
     return h('div', { class: 'cta' }, go(label, ready, () => this.host.commit()), !ready && h('span', { class: 'cta-need' }, missing(step, a, step.kind === 'recommend' ? usableCards(this.m, step, this.r.answers).length : 0)));
   }
 }

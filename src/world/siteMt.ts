@@ -1,17 +1,34 @@
+import { ease } from './encounters';
 import * as THREE from 'three';
-import { Actor, Batch, Pop, person, sign, type Draw } from './build';
+import { Batch, Pop, sign, type Draw } from './build';
 import { castSpots } from './layout';
+import { Nav, type Block } from './nav';
+import { Crowd, person, Routine, type Actor, type Spot, type Stop } from './people';
+import type { Act } from './poses';
 import type { WorldMood } from './view';
 
 export interface Site {
   group: THREE.Group;
   apply(mood: WorldMood): void;
-  /** Chuyển động nhẹ; trả về true nếu còn cần vẽ tiếp. */
-  tick(t: number, dt: number): boolean;
+  tick(t: number, dt: number): void;
+  /** Mọi thứ về trạng thái cuối ngay, khi người chơi tắt chuyển động. */
+  rest(): void;
+  /** Người chơi đang xem chỗ nào, để nhân vật của họ đi tới đó. */
+  visit?(place: string | undefined): void;
+  people: Actor[];
 }
 
 const WALL = '#1d6f73';
 const TRIM = '#ffc23c';
+/** Đồ đạc chắn lối trong siêu thị. */
+export const BLOCKS: Block[] = [
+  [0, -5.6, 16.4, 0.2], [-8.1, -4.7, 0.2, 1.6], [-8.1, 2.6, 0.2, 5.8], [8.1, 0, 0.2, 11.2], [-3.2, -5, 4.2, 1], [-1.4, -2.3, 6, 0.9], [-1.4, -0.2, 6, 0.9],
+  [4.2, 2, 0.8, 2.4], [6.4, 2, 0.8, 2.4], [-5.2, 3.1, 2.8, 1], [0.2, 3.9, 2, 1], [7.4, -3, 0.7, 2.6], [3.2, -2.4, 1.6, 1.2], [3.2, -0.6, 1.6, 1.2], [6.05, -0.6, 1.3, 1],
+  [2.3, 4.7, 0.6, 0.5], [4.9, -4.9, 1.3, 0.75], [-6.2, -4.4, 1.1, 1], [6.2, -4.45, 1.1, 0.5], [-7.1, 4.55, 1, 0.9], [-7.5, 1.2, 0.4, 0.4], [-7.2, 5, 0.6, 0.6], [7.4, 5, 0.6, 0.6], [-11.2, -2.1, 3.4, 2],
+];
+/** Khách bước ra khỏi cửa rồi khuất. */
+const DOOR = { x: -1, z: 6.3, ry: 0 };
+
 const GOODS = ['#d8432e', '#ffc23c', '#2f8f5b', '#f4f1e8', '#3f7fc1', '#e98a3a'];
 
 /** Siêu thị khu phố Hạt Nắng. */
@@ -55,7 +72,7 @@ export function buildMt(mat: THREE.Material): Site {
     b.box(0.8, 0.85, 2.4, x, 0, 2, '#f4f1e8').box(0.7, 0.05, 1.6, x, 0.85, 2.3, '#2b3a3a').box(0.84, 0.12, 2.44, x, 0.5, 2, TRIM);
     b.box(0.4, 0.34, 0.08, x, 1.05, 1.1, '#22302f').box(0.06, 0.25, 0.06, x, 0.85, 1.1, '#22302f');
     b.cyl(0.03, 0.03, 1.4, x + 0.3, 0.85, 0.9, '#8aa09e', 6).box(0.36, 0.3, 0.1, x + 0.3, 2.2, 0.9, x < 5 ? '#2f8f5b' : '#93a3a1');
-    b.box(0.2, 0.18, 0.2, x, 0.9, 2.2, GOODS[0]).cyl(0.08, 0.08, 0.25, x + 0.1, 0.9, 2.7, GOODS[2], 8);
+    if (x > 5) b.box(0.2, 0.18, 0.2, x, 0.9, 2.2, GOODS[0]).cyl(0.08, 0.08, 0.25, x + 0.1, 0.9, 2.7, GOODS[2], 8);
   }
 
   // Quầy dịch vụ
@@ -145,9 +162,11 @@ export function buildMt(mat: THREE.Material): Site {
 
   // Nhân vật
   const uniform = '#e98a3a';
-  const put = (p: THREE.Group, x: number, z: number, ry: number, y = 0) => { p.position.set(x, y, z); p.rotation.y = ry; g.add(p); return p; };
-  const tu = put(person({ hair: '#2a1c17', top: uniform, apron: WALL }, mat), 5.05, 1.4, 0.3);
-  const loc = put(person({ hair: '#1d1512', top: uniform, legs: '#4a4036', skin: '#c98a5c', cap: '#1d6f73' }, mat), -6.6, -1.5, -1);
+  const nav = new Nav(-10, 9, -5.5, 7, BLOCKS);
+  const crowd = new Crowd(g, nav, (p) => (Math.abs(p.x) < 8.2 && p.z < 5.7 ? 0 : -0.25));
+  const put = (p: THREE.Group, x: number, z: number, ry: number, y = 0) => { p.position.set(x, y, z); p.rotation.y = ry; return crowd.add(p); };
+  const tu = put(person({ hair: '#2a1c17', top: uniform, apron: WALL }, mat), 4.94, 1.68, -1.13);
+  const loc = put(person({ hair: '#1d1512', top: uniform, legs: '#4a4036', skin: '#c98a5c', cap: '#1d6f73', hold: 'clip' }, mat), -6.6, -1.5, -1);
   const vy = put(person({ hair: '#3b2219', top: uniform, apron: '#2f8f5b', long: true }, mat), 6.3, -2.6, -0.4);
   const mai = put(person({ hair: '#6c6662', top: '#8b5fa8', legs: '#40354d' }, mat), -4.7, 4.35, 0.5);
   const staff = put(person({ hair: '#231a17', top: uniform }, mat), -5.4, 2.2, 0.1);
@@ -167,9 +186,28 @@ export function buildMt(mat: THREE.Material): Site {
     { hair: '#39251c', top: '#d06a9a', long: true }, { hair: '#77706b', top: '#7b8f8d' }, { hair: '#1f1613', top: '#c0392b' }, { hair: '#2b1d17', top: '#4d5fa8' },
   ];
   const spots: [number, number][] = [[3.35, 2.1], [3.35, 3.05], [3.45, 4], [4.35, 4.5], [5.25, 4.6], [6.15, 4.5], [7.05, 4.6]];
-  const queue = looks.map((l, i) => put(person(l, mat), spots[i][0], spots[i][1], i === 0 ? 1.4 : i < 3 ? Math.PI : -Math.PI / 2));
+  const inLine = spots.map(([x, z], i): Spot => ({ x, z, ry: i === 0 ? 1.4 : i < 3 ? Math.PI : -Math.PI / 2 }));
+  const queue = looks.map((l, i) => {
+    const a = put(person(l, mat), DOOR.x, DOOR.z, 0);
+    a.set('normal', DOOR);
+    a.act = (['idle', 'think', 'cross', 'idle', 'listen', 'idle', 'idle'] as const)[i];
+    a.greeting = 'nod';
+    a.lines = ['Sắp tới lượt mình rồi!', 'Chào bạn!', 'Mình mua ít đồ thôi.'];
+    a.appear(false);
+    a.rest();
+    return a;
+  });
+  // Khách xem hàng ở các kệ; tránh tủ mát khi tủ đang có chuyện.
+  const chillerOk = () => !!mood && !mood.chillerAlarm && !mood.chillerClosed;
+  const look = (x: number, z: number, ry: number, act: Act, secs: number, when?: () => boolean): Stop => ({ x, z, ry, act, secs, when });
+  const aisles = [
+    look(-3.6, -1.25, 0, 'stock', 5), look(-1, -1.25, Math.PI, 'think', 5), look(1, -1.3, 0, 'stock', 4), look(-2.4, 0.75, Math.PI, 'stock', 5), look(0.4, 0.75, Math.PI, 'think', 6),
+    look(3.2, -1.5, Math.PI, 'pack', 5), look(3.2, 0.35, Math.PI, 'pack', 4), look(-3.8, -4.1, Math.PI, 'stock', 4, chillerOk), look(-2.2, -4.1, Math.PI, 'think', 5, chillerOk), look(1, -3.4, Math.PI, 'phone', 7),
+  ];
+  const shoppers = ([
+    [{ hair: '#1f1613', top: '#5cc38a', long: true, hold: 'basket' }, -3.6, -1.25], [{ hair: '#77706b', top: '#d8432e', hold: 'basket' }, 0.4, 0.75], [{ hair: '#39251c', top: '#f3d599', legs: '#5d4a6b', skin: '#c98a5c' }, 3.2, 0.35],
+  ] as const).map(([l, x, z]) => { const a = put(person(l, mat), x, z, Math.PI); a.act = 'think'; a.lines = ['Chào bạn!', 'Loại nào ngon hơn ta?', 'Hôm nay nhiều hàng ghê.']; return a; });
 
-  const queuePops = queue.map((p) => new Pop(p));
   const bubblePop = new Pop(bubble);
 
   // Xe giao hàng
@@ -207,36 +245,169 @@ export function buildMt(mat: THREE.Material): Site {
   let mood: WorldMood | null = null;
   let truckX = -11.2;
   const alarmMat = alarm.material;
-  const actors: Record<string, Actor> = Object.fromEntries(Object.entries({ you, tu, loc, vy, mai, khoa, staff }).map(([id, p], i) => [id, new Actor(p, i)]));
-  const homes = Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, { x: a.obj.position.x, z: a.obj.position.z, ry: a.obj.rotation.y }]));
-  let kpiKey = '|chiều';
+  const cast: Record<string, Actor> = { you, tu, loc, vy, mai, khoa, staff };
+  const homes = Object.fromEntries(Object.entries(cast).map(([id, a]) => [id, { x: a.obj.position.x, z: a.obj.position.z, ry: a.obj.rotation.y }]));
+  Object.entries({ tu: 'scan', loc: 'count', vy: 'pack', mai: 'idle', khoa: 'idle', staff: 'type', you: 'idle' } satisfies Record<string, Act>).forEach(([id, act]) => (cast[id].act = act));
+  tu.lines = ['Xin chào quý khách!', 'Tới lượt kế tiếp ạ!', 'Đông vui ghê.'];
+  loc.lines = ['Chào bạn!', 'Đang đếm hàng nè.', 'Cẩn thận xe đẩy nha.'];
+  vy.lines = ['Chào bạn!', 'Mình đang soạn đơn.', 'Xong đơn này là nghỉ tay.'];
+  mai.lines = ['Chào em!'];
+  khoa.lines = ['Chào bạn!', 'Hàng tới rồi đây!'];
+  you.lines = ['Là bạn đó!', 'Sẵn sàng vào ca!'];
+  khoa.giveLoad(mat);
+  const free = (id: string) => () => !!mood && !mood.cast[id] && !mood.speakers.includes(id) && cast[id].calmFace;
+  // Việc thường ngày của nhân viên, chỉ quanh khu của mình để nhiệm vụ vẫn tìm thấy họ ở chỗ quen.
+  const chores: { id: string; free: () => boolean; round: Routine }[] = Object.entries({
+    loc: [{ ...homes.loc, act: 'count', secs: 6 }, { x: -6.3, z: -3.5, ry: Math.PI, act: 'count', secs: 6 }, { x: -5.4, z: -1.2, ry: 1.4, act: 'point', secs: 3 }],
+    vy: [{ ...homes.vy, act: 'idle', secs: 3 }, { x: 6.75, z: -3.2, ry: Math.PI / 2, act: 'stock', secs: 6 }, { x: 4.9, z: -4.2, ry: Math.PI, act: 'pack', secs: 7 }],
+    staff: [{ ...homes.staff, act: 'type', secs: 9 }, { x: -6.3, z: 2.2, ry: 0.2, act: 'phone', secs: 6 }],
+    khoa: [{ ...homes.khoa, act: 'phone', secs: 5 }, { x: -9.1, z: -2.3, ry: -Math.PI / 2, act: 'pack', secs: 2, reach: (a: Actor) => { a.load!.visible = true; } }, { x: -6.3, z: -3.55, ry: Math.PI, act: 'pack', secs: 2.5, reach: (a: Actor) => { a.load!.visible = false; } }],
+  } satisfies Record<string, Stop[]>).map(([id, stops]) => ({ id, free: free(id), round: new Routine(cast[id], stops) }));
+  const browsing = shoppers.map((a) => new Routine(a, aisles, true, crowd.actors));
+
+  // Hàng chờ: mã khách theo thứ tự, người đứng đầu tính tiền xong thì đi ra, người khác vào cuối hàng.
+  // Mỗi khách ra về vẫn cầm đúng túi đã nhận. Túi rỗng ẩn khỏi lượt vẽ.
+  const parcels = queue.map(() => {
+    const parcel = new Batch().box(0.38, 0.42, 0.31, 0, 0, 0, '#ffb42a')
+      .box(0.39, 0.10, 0.32, 0, 0.28, 0, '#e65436')
+      .box(0.19, 0.036, 0.04, 0, 0.56, 0, '#644637')
+      .box(0.035, 0.17, 0.04, -0.08, 0.4, 0, '#644637')
+      .box(0.035, 0.17, 0.04, 0.08, 0.4, 0, '#644637')
+      .ball(0.10, -0.09, 0.43, 0.06, '#248466')
+      .box(0.12, 0.17, 0.13, 0.08, 0.35, 0.05, '#fff6dd').mesh(mat);
+    parcel.castShadow = parcel.visible = false;
+    g.add(parcel);
+    return parcel;
+  });
+  const palm = new THREE.Vector3();
+  let line: number[] = [], serve = 4.8;
+  const leaving = new Set<number>();
+  const shuffleUp = () => line.forEach((id, i) => queue[id].set('normal', inLine[i]));
+  const join = (now = false, bulk = false) => {
+    const id = queue.findIndex((_, i) => !line.includes(i) && !leaving.has(i));
+    if (id < 0) return false;
+    parcels[id].visible = false;
+    // Khi ca bắt đầu có nhiều khách cùng vào, chừa một bước chân giữa hai người.
+    const entry = bulk ? 1.15 + 0.86 * line.length : 1.15;
+    queue[id].jump(now ? inLine[line.length] : { ...DOOR, x: entry, ry: Math.PI });
+    queue[id].appear(true);
+    line.push(id);
+    return true;
+  };
+  const leave = (id: number) => { leaving.add(id); queue[id].go(DOOR, 0, () => { queue[id].appear(false); parcels[id].visible = false; leaving.delete(id); }); };
+  const fill = (now: boolean) => {
+    const n = mood?.queue ?? 0;
+    while (line.length > n) leave(line.pop()!);
+    const bulk = n - line.length > 1;
+    while (line.length < n && join(now, bulk)) { /* thêm cho đủ */ }
+    shuffleUp();
+  };
+
+  let packing = -1;
+  function checkout(dt: number) {
+    if (mood && line.length < mood.queue && join()) shuffleUp();
+    const id = line[0], buyer = queue[id];
+    if (id !== packing) {
+      if (packing >= 0 && !leaving.has(packing)) parcels[packing].visible = false;
+      packing = id ?? -1;
+    }
+    // Không diễn cảnh thu tiền khi Tú đã được điều đi hoặc đang nói.
+    if (!buyer || buyer.walking || buyer.greetingNow || tu.walking || !tu.calmFace ||
+        tu.greetingNow || tu.act !== 'scan' || mood?.cast.tu || Math.abs(tu.here.x - 4.94) > 0.1) {
+      if (buyer && tu.act !== 'scan') parcels[id].visible = false;
+      return;
+    }
+    serve -= dt;
+    const give = ease((2.9 - serve)/1.45), reach = ease((2.1 - serve)/0.64);
+    tu.cue = { headX: 0.26 - give*0.23, bodyX: 0.1 + 0.22*Math.sin(Math.PI*give),
+      bodyY: 0.42 - give*0.7, armLX: -0.94, foreL: -0.58, armRX: -0.84 - 0.53*give, foreR: -0.55 };
+    buyer.cue = { headX: 0.23 * Math.sin(Math.PI*reach), bodyX: 0.17 * reach,
+      armLX: -1.43*reach, foreL: -0.62*reach, armRX: -0.6 * reach, foreR: -0.7 * reach };
+    const bag = parcels[id];
+    bag.visible = true;
+    bag.position.set(4.40 - 0.44*give, 0.91, 1.94 + 0.42*give);
+    buyer.palm(palm, false).y -= 0.57;
+    palm.y = Math.max(0.91, palm.y);
+    // Nhấc khỏi băng chuyền rồi hạ bên hông.
+    bag.position.lerp(palm, ease((1.32 - serve)/0.7));
+
+    if (serve <= 0) {
+      serve = 6.4 + Math.random()*2;
+      line.shift(); leave(id); join(); shuffleUp();
+    }
+  }
+
+  let kpiKey = '|chiều', place: string | undefined, started = false;
+  /** Người chơi đi tới chỗ đang xem; không ai được giao chỗ đó thì đứng ở điểm đầu tiên còn trống. */
+  const stand = (id: string): Spot => {
+    const m = mood!, taken = m.cast[id];
+    if (taken) return castSpots(m.cast)[id] ?? homes[id];
+    if (id !== 'you' || !place || place === 'desk') return homes[id];
+    const guest = castSpots({ ...m.cast, you: place }).you;
+    return guest && !Object.entries(cast).some(([k, a]) => k !== 'you' && a.visible && Math.hypot(a.there.x - guest.x, a.there.z - guest.z) < 0.6) ? guest : homes.you;
+  };
   return {
     group: g,
+    people: crowd.actors,
     apply(m) {
       mood = m;
-      queuePops.forEach((p, i) => p.set(i < m.queue));
+      const oldFront = line[0];
+      fill(!started);
+      if (oldFront !== line[0] && oldFront !== undefined) {
+        parcels[oldFront].visible = false;
+        serve = 4.8;
+      }
       bubblePop.set(m.customerUpset);
       fencePop.set(m.chillerClosed);
       backlogPop.set(m.onlineBacklog);
       truckX = m.truck ? -11.2 : -34;
-      khoa.visible = m.truck;
+      khoa.appear(m.truck);
       const shift = m.clock && Number(m.clock.split(':')[0]) < 12 ? 'sáng' : 'chiều', key = `${m.kpiNote}|${shift}`;
       if (key !== kpiKey) { kpiKey = key; kpi.redraw(drawKpi(m.kpiNote, shift)); }
-      const spots = castSpots(m.cast);
-      for (const [id, a] of Object.entries(actors)) a.set(m.faces[id] ?? 'normal', spots[id] ?? homes[id]);
+      for (const [id, a] of Object.entries(cast)) {
+        const busy = chores.find((c) => c.id === id);
+        // Ai đang rảnh thì cứ làm tiếp việc của mình.
+        if (started && busy?.free() && !m.faces[id]) { a.set(m.faces[id] ?? 'normal', a.there as Spot); continue; }
+        a.act = m.speakers.includes(id) ? 'talk' : 'idle';
+        if (a.load) a.load.visible = false;
+        a.set(m.faces[id] ?? 'normal', stand(id));
+      }
+      if (!m.speakers.includes('tu')) tu.act = m.cast.tu ? 'idle' : 'scan';
+      mai.act = m.speakers.includes('mai') ? 'talk' : m.customerUpset ? 'cross' : 'idle';
+      staff.act = m.speakers.includes('staff') ? 'talk' : m.customerUpset ? 'listen' : 'type';
+      started = true;
     },
+    visit(at) { place = at; if (mood) you.set(mood.faces.you ?? 'normal', stand('you')); },
     tick(t, dt) {
-      if (!mood) return false;
+      if (!mood) return;
       truck.position.x += (truckX - truck.position.x) * Math.min(1, dt * 2.2);
-      for (const p of [fencePop, backlogPop, bubblePop, ...queuePops]) p.tick(dt);
+      for (const p of [fencePop, backlogPop, bubblePop]) p.tick(dt);
       const on = mood.chillerAlarm && Math.sin(t * 7) > -0.2;
       // Đã rào nhưng tủ vẫn hỏng thì đèn vàng, không phải xanh.
       alarmMat.color.set(on ? '#ff3b22' : mood.chillerAlarm ? '#7a1f14' : mood.chillerClosed ? '#ffb020' : '#5cc38a');
       alarm.scale.setScalar(on ? 1.35 : 1);
-      for (const a of Object.values(actors)) a.tick(t, dt);
+      for (const c of chores) if (c.free() && cast[c.id].obj.visible) c.round.tick(dt);
+      for (const r of browsing) r.tick(dt);
+      checkout(dt);
+      crowd.tick(t, dt);
+      for (const id of leaving) {
+        const bag = parcels[id];
+        if (!bag.visible) continue;
+        queue[id].palm(bag.position, false);
+        bag.position.y = Math.max(bag.position.y - 0.57, 0.91*ease((bag.position.x-3.3)/0.32));
+      }
       if (mood.customerUpset) bubble.position.y = 2.05 + Math.abs(Math.sin(t * 3)) * 0.12;
-      queue.forEach((p, i) => (p.rotation.z = Math.sin(t * 1.4 + i * 2) * 0.03));
-      return true;
+    },
+    rest() {
+      if (!mood) return;
+      truck.position.x = truckX;
+      for (const bag of parcels) bag.visible = false;
+      serve = 4.8;
+      for (const p of [fencePop, backlogPop, bubblePop]) p.tick(1);
+      alarmMat.color.set(mood.chillerAlarm ? '#ff3b22' : mood.chillerClosed ? '#ffb020' : '#5cc38a');
+      crowd.rest();
+      fill(true);
+      crowd.rest();
     },
   };
 }

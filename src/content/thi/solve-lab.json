@@ -20,23 +20,23 @@
      "id": "g1",
      "kind": "rank",
      "type": "Sắp thứ tự ưu tiên",
-     "text": "Week 1. Your team has six weeks to advise Lakeside Buses. Ridership has fallen by 18% in two years, and nobody agrees on why. Put these four actions in the order that will give the most reliable advice, from first to last.",
+     "text": "Week 1. Your team has six weeks to advise Lakeside Buses. Ridership has fallen by 18% in two years, and nobody agrees on why. There is time to interview people on only a few routes, and to cost only a few measures. Put these four actions in the order that will give the most reliable advice, from first to last.",
      "options": [
       {
        "id": "a",
-       "text": "Agree with the sponsor on what the project must achieve and what cannot change"
+       "text": "Agree with Helen which results would count as success"
       },
       {
        "id": "b",
-       "text": "Find which routes, hours and rider groups account for most of the fall"
+       "text": "Map the lost trips by route, hour and rider group"
       },
       {
        "id": "c",
-       "text": "Interview riders and drivers where the fall is largest, to learn the reasons"
+       "text": "Interview former riders and drivers about their reasons"
       },
       {
        "id": "d",
-       "text": "Compare the cost and effect of measures that address the confirmed reasons"
+       "text": "Estimate the cost and effect of possible measures"
       }
      ],
      "answer": [
@@ -46,7 +46,7 @@
       "d"
      ],
      "seconds": 92,
-     "explain": "Mỗi bước cần kết quả của bước trước: biết mục tiêu, rồi biết sụt giảm nằm ở đâu, rồi hỏi lý do đúng chỗ, rồi mới so các cách sửa."
+     "explain": "Mỗi bước cần kết quả của bước trước: biết thế nào là thành công, rồi biết mất khách ở đâu để chọn đúng tuyến mà hỏi, rồi mới biết biện pháp nào đáng tính chi phí."
     },
     {
      "id": "g2",
@@ -85,34 +85,34 @@
      "id": "g3",
      "kind": "single",
      "type": "Xử lý dữ liệu",
-     "text": "Week 2. For evening trips, the ticket system shows a fall of 30%, while the drivers' own counts show a fall of 10%. What do you do?",
+     "text": "Week 2. For evening trips, the ticket system shows a fall of 30%, while the drivers' own counts show a fall of 10%. The evening results are due next week. What do you do?",
      "options": [
       {
        "id": "a",
-       "text": "Compare the two sources on a few routes on the same evenings, and then to find out which riders each one misses. Neither of the figures goes into the advice until the team can explain the gap."
+       "text": "Compare both sources on a few routes for the same evenings, and see which riders each one misses. This takes two days, and the evening analysis has to wait until then."
       },
       {
        "id": "b",
-       "text": "Show both figures to the sponsor and ask which one the company normally trusts. The team then uses that figure for all its work, so that the advice matches the company's own reports.",
-       "reason": "Chuyển một câu hỏi về dữ liệu cho khách, trong khi nhóm tự kiểm được.",
+       "text": "Ask Helen which source the company trusts, and note the other one in the report. The advice then matches the company's own figures, which makes it easier for managers to accept.",
+       "reason": "Dễ được chấp nhận, nhưng nguồn quen dùng chưa chắc là nguồn đúng, và nhóm tự kiểm được.",
        "cause": "role"
       },
       {
        "id": "c",
-       "text": "Work with a fall of about 20%, halfway between the two sources. This keeps the analysis moving, and it limits the size of the error whichever of the two sources turns out to be right.",
-       "reason": "Số trung bình của hai cách đếm khác nhau không có ý nghĩa rõ ràng.",
-       "cause": "step"
+       "text": "Work with the range from 10% to 30%, and look for measures that make sense at both ends. This is open about the doubt, and it needs no extra work from the drivers.",
+       "reason": "Trung thực, nhưng khoảng quá rộng, trong khi hai ngày là đủ để biết vì sao lệch.",
+       "cause": "missed"
       },
       {
        "id": "d",
-       "text": "Use the ticket system, because it covers every route and records each ticket automatically. You mention in a note that the drivers' counts were lower, in case somebody asks about it later on.",
-       "reason": "Tự động chưa có nghĩa là đủ: vé tháng hoặc máy hỏng có thể không được ghi.",
-       "cause": "infer"
+       "text": "Use the ticket system for now, and test the advice again with the lower figure at the end. It covers every route, and the evening analysis can start today without any delay.",
+       "reason": "Tiết kiệm thời gian, nhưng cả phần phân tích đứng trên một nguồn chưa biết bỏ sót ai.",
+       "cause": "timing"
       }
      ],
      "answer": "a",
      "seconds": 92,
-     "explain": "Chênh 20 điểm đủ để đổi lời khuyên. So cùng tuyến, cùng buổi sẽ cho biết mỗi nguồn bỏ sót ai."
+     "explain": "Chênh 20 điểm đủ để đổi lời khuyên. So cùng tuyến, cùng buổi sẽ cho biết mỗi nguồn bỏ sót ai, và chỉ mất hai ngày."
     },
     {
      "id": "g4",
@@ -250,34 +250,34 @@
      "id": "g8",
      "kind": "single",
      "type": "Làm việc với khách hàng",
-     "text": "Week 4. Helen has told all staff that some routes are under review. A drivers' representative stops you and asks: \"Are you here to cut our routes?\" No decision has been made. Helen has cleared you to explain the scope of the review and to ask staff for input. What do you say?",
+     "text": "Week 4. Helen has told all staff that some routes are under review. A drivers' representative asks you: \"Are you here to cut our routes?\" No decision has been made. Helen has cleared you to explain the scope of the review and to ask staff for input. What do you say?",
      "options": [
       {
        "id": "a",
-       "text": "You say that you cannot discuss the project, and that all questions should go to Helen's office.",
-       "reason": "Helen đã cho phép bạn nói về phạm vi rà soát và hỏi ý kiến, nên từ chối nói chỉ làm người ta lo thêm.",
+       "text": "\"Helen can answer that better than I can. I will ask for a meeting with you this week, so that you hear it from the person who makes the decision.\"",
+       "reason": "Người đại diện được gặp đúng người, nhưng bạn bỏ qua điều Helen đã cho phép nói và hỏi ngay lúc này.",
        "cause": "missed"
       },
       {
        "id": "b",
-       "text": "You say that the five weakest routes are the ones most at risk, since they account for most of the fall. The drivers will respect an honest answer, and they can begin to prepare for what may happen.",
-       "reason": "Năm tuyến đó mất nhiều khách nhất, nhưng chưa ai đề xuất cắt. Đây là suy đoán.",
+       "text": "\"Five routes lost the most riders, so they are the ones at risk. I am telling you now so that your drivers have time to give us their views before the decision.\"",
+       "reason": "Thẳng thắn, nhưng \"có nguy cơ\" là suy đoán của bạn: mất nhiều khách chưa có nghĩa là sẽ bị cắt.",
        "cause": "infer"
       },
       {
        "id": "c",
-       "text": "You say that there is nothing to worry about, and that the aim of the project is to bring riders back. You would like the drivers to stay calm, because the team still needs their help with the interviews.",
-       "reason": "Bạn chưa biết có tuyến nào bị cắt không, nên không thể trấn an như vậy.",
+       "text": "\"Our aim is to bring riders back, not to cut routes. We need your drivers' ideas for that, and I would like to interview some of them this week if you agree.\"",
+       "reason": "Thân thiện và có hỏi ý kiến, nhưng câu đầu ngầm hứa điều chưa ai quyết.",
        "cause": "infer"
       },
       {
        "id": "d",
-       "text": "You say that some routes are under review and nothing has been decided. You explain what the team is looking at, and ask what the drivers see on those routes. Afterwards, you let Helen know about the conversation."
+       "text": "\"Nothing has been decided, so I cannot rule cuts out. We are looking at why riders left some routes. What do your drivers see there? I will share it with Helen.\""
       }
      ],
      "answer": "d",
      "seconds": 92,
-     "explain": "Nói đúng điều đã công bố, nói rõ điều chưa quyết, hỏi thêm thông tin, và báo cho người tài trợ để không ai bị bất ngờ."
+     "explain": "Nói rõ điều chưa quyết, kể cả phần khó nghe, giải thích phạm vi, hỏi thông tin, và báo lại cho người tài trợ."
     },
     {
      "id": "g9",
@@ -287,30 +287,30 @@
      "options": [
       {
        "id": "a",
-       "text": "You agree to do a light version of the redesign, since the app affects riders too. The team can fit it in by shortening the route analysis a little, and the head of marketing will support your final advice.",
-       "reason": "Cắt vào phần việc chính mà người tài trợ không biết.",
+       "text": "Offer a one-day review of the complaints instead of a redesign. Marketing gets something useful at once, and you mention it to Helen in the next weekly report.",
+       "reason": "Khéo và nhỏ gọn, nhưng nhóm không có ngày trống, và Helen chỉ biết khi việc đã làm.",
        "cause": "role"
       },
       {
        "id": "b",
-       "text": "You say no, because the team was hired to study ridership and the plan has been signed. If the marketing team would like help with the app, it can start a separate project once this one is finished.",
-       "reason": "Giữ được phạm vi, nhưng Helen đã dặn muốn xem những yêu cầu như vậy trước.",
+       "text": "Explain that the plan is full, and suggest a separate project after this one. The answer is quick and clear, and the team can stay with the work that was agreed.",
+       "reason": "Bảo vệ được kế hoạch, nhưng bạn trả lời thay Helen, người đã dặn muốn xem yêu cầu trước.",
        "cause": "role"
       },
       {
        "id": "c",
-       "text": "You ask Linh and Omar whether they would be willing to work on the app in the evenings. If they both agree, nothing in the plan has to move, and two parts of the client's company are satisfied.",
-       "reason": "Dồn việc cho nhóm để tránh một cuộc nói chuyện về phạm vi.",
+       "text": "Ask the team which tasks could be shortened, and accept if they find enough time. The people who do the work decide, and the agreed results are still delivered.",
+       "reason": "Tôn trọng nhóm, nhưng cắt bớt việc đã thống nhất mà không hỏi Helen.",
        "cause": "role"
       },
       {
        "id": "d",
-       "text": "You thank them for the idea and say that it is outside the current plan. You then show Helen which parts of the work the redesign would delay, and leave the decision about the plan there."
+       "text": "Work out what the redesign would delay, and take the request to Helen with that list. The head of marketing has to wait a few days for an answer."
       }
      ],
      "answer": "d",
      "seconds": 92,
-     "explain": "Người tài trợ là người đổi được kế hoạch. Việc của bạn là cho họ thấy cái giá của thay đổi."
+     "explain": "Người tài trợ là người đổi được kế hoạch. Việc của bạn là cho họ thấy cái giá của thay đổi trước khi trả lời."
     },
     {
      "id": "g10",
@@ -386,24 +386,24 @@
      "options": [
       {
        "id": "a",
-       "text": "You advise Helen not to extend the pilot yet, and suggest measuring the route again after the road has opened. Waiting costs little, and the decision would then rest on three routes without any doubt.",
-       "reason": "Quyết định này đảo ngược được, và hai tuyến còn lại vẫn là bằng chứng.",
+       "text": "Advise Helen to wait, and measure the route again after the road opens. The decision comes later, but it can then rest on three routes with nothing left to explain.",
+       "reason": "Chắc hơn, nhưng quyết định này đảo ngược được, và hai tuyến kia vẫn là bằng chứng.",
        "cause": "timing"
       },
       {
        "id": "b",
-       "text": "You compare the results with and without that route, and check whether the advice still holds. In the meeting, you show both, although this makes the evidence look weaker than before."
+       "text": "Show the results with and without that route, and say whether the advice still holds. The evidence will look weaker, and some of the meeting will go on this point."
       },
       {
        "id": "c",
-       "text": "You base the advice on the two other routes only, and leave the third one out of the slides. The remaining evidence is clean, and the meeting can stay with the decision instead of a side question.",
-       "reason": "Bằng chứng sạch hơn, nhưng Helen đã biết có ba tuyến và cần được nghe vì sao còn hai.",
+       "text": "Base the advice on the two other routes, and leave the third one out. The evidence is cleaner, and the meeting can stay with the decision that Helen has to make.",
+       "reason": "Bằng chứng sạch hơn, nhưng Helen đã biết có ba tuyến và cần nghe vì sao còn hai.",
        "cause": "missed"
       },
       {
        "id": "d",
-       "text": "You keep the three routes as they are, since nobody can show how much the closure mattered. You ask Linh to prepare a short answer, so that the team is ready if somebody raises it in the meeting.",
-       "reason": "Có chuẩn bị, nhưng biết điểm yếu mà chờ người khác hỏi thì dễ mất lòng tin.",
+       "text": "Keep the three routes, and add a footnote about the closure. Nobody knows how much it mattered, and Linh can give the details if somebody asks in the meeting.",
+       "reason": "Có nhắc tới, nhưng điều có thể làm đổi quyết định lại nằm ở chú thích.",
        "cause": "missed"
       }
      ],

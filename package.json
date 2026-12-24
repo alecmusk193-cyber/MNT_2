@@ -1,0 +1,31 @@
+{
+  "name": "mnt-2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "e2e:cloud": "firebase emulators:exec --project demo-mnt2 \"playwright test --config playwright.cloud.config.ts --trace off\"",
+    "pages": "npm run build && cp -r dist/. docs/",
+    "icon": "node scripts/icon.mjs"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@fontsource/phudu": "^5.3.1",
+    "firebase": "^13.5.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,1609 @@
+{
+ "id": "bain-testgorilla-kho",
+ "level": "hard",
+ "base": "bain-testgorilla",
+ "title": "Bain: tính, lập luận và dữ liệu, mức cực khó",
+ "family": "Bain TestGorilla",
+ "track": "Consulting",
+ "about": "Mức cực khó: 40 câu mới trong 32 phút, cùng số câu và thời gian với mức chuẩn, nhưng hầu hết cần hai bước suy luận trở lên. Đề bằng tiếng Anh, giải thích bằng tiếng Việt. Được dùng máy tính bỏ túi và giấy nháp.",
+ "basis": "Bài tự viết, cố ý khó hơn mức mà các trang luyện thi mô tả; không phải đề thật hay đề chính thức của Bain hay TestGorilla. Kiểm tra ngày 22/12/2026. Số câu và thời gian theo TestGorilla và strategycase.com; số 16 câu của phần tư duy phản biện là theo lời kể ứng viên. Ở TP.HCM, trang của Bain chỉ nói rõ TestGorilla cho vị trí thực tập hè MBA.",
+ "rules": [
+  "Mỗi phần có đồng hồ riêng: 10, 12 và 10 phút. Không quay lại câu trước, và trả lời sai không bị trừ điểm.",
+  "Gần hết giờ mà chưa xong thì cứ đoán: ở mức này, hiếm người làm kịp mọi câu."
+ ],
+ "lang": "en",
+ "exhibits": [
+  {
+   "id": "items",
+   "short": "Products",
+   "title": "Four products last year",
+   "table": {
+    "columns": [
+     "Product",
+     "Sales before returns, VND million",
+     "Gross margin",
+     "Share of sales returned"
+    ],
+    "rows": [
+     [
+      "Alba",
+      "800",
+      "25%",
+      "10%"
+     ],
+     [
+      "Brio",
+      "1,000",
+      "22%",
+      "20%"
+     ],
+     [
+      "Corso",
+      "600",
+      "32%",
+      "5%"
+     ],
+     [
+      "Dolce",
+      "1,200",
+      "18%",
+      "15%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "chan",
+   "short": "Channels",
+   "title": "Visitors and orders by channel",
+   "table": {
+    "columns": [
+     "Channel",
+     "Q1 visitors",
+     "Q1 share who order",
+     "Q2 visitors",
+     "Q2 share who order",
+     "Average order, both quarters"
+    ],
+    "rows": [
+     [
+      "Online",
+      "50,000",
+      "2.0%",
+      "90,000",
+      "2.2%",
+      "USD 80"
+     ],
+     [
+      "Shops",
+      "8,000",
+      "25.0%",
+      "8,000",
+      "26.0%",
+      "USD 50"
+     ],
+     [
+      "Partners",
+      "10,000",
+      "5.0%",
+      "10,000",
+      "5.2%",
+      "USD 60"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "index",
+   "short": "Price index",
+   "title": "Price index by region, 2020 = 100",
+   "chart": {
+    "kind": "line",
+    "x": [
+     "2020",
+     "2021",
+     "2022",
+     "2023"
+    ],
+    "series": [
+     {
+      "name": "North",
+      "values": [
+       100,
+       110,
+       121,
+       115
+      ]
+     },
+     {
+      "name": "South",
+      "values": [
+       100,
+       104,
+       112,
+       126
+      ]
+     }
+    ],
+    "unit": "index"
+   },
+   "note": "The average price in 2020 was USD 40 in the North and USD 50 in the South."
+  },
+  {
+   "id": "survey",
+   "short": "Survey",
+   "title": "Survey of 500 customers",
+   "table": {
+    "columns": [
+     "Age",
+     "People asked",
+     "Satisfied",
+     "Would recommend the shop"
+    ],
+    "rows": [
+     [
+      "18–29",
+      "100",
+      "80",
+      "60"
+     ],
+     [
+      "30–49",
+      "250",
+      "150",
+      "125"
+     ],
+     [
+      "50 or older",
+      "150",
+      "120",
+      "60"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "orders",
+   "short": "Orders",
+   "title": "List of orders",
+   "table": {
+    "columns": [
+     "Order number",
+     "Day",
+     "Value, USD"
+    ],
+    "rows": [
+     [
+      "101",
+      "Mon",
+      "240"
+     ],
+     [
+      "102",
+      "Mon",
+      "180"
+     ],
+     [
+      "102",
+      "Mon",
+      "180"
+     ],
+     [
+      "103",
+      "Tue",
+      "(empty)"
+     ],
+     [
+      "104",
+      "Tue",
+      "300"
+     ],
+     [
+      "105",
+      "Wed",
+      "2,600"
+     ],
+     [
+      "106",
+      "Wed",
+      "260"
+     ]
+    ]
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "num",
+   "title": "Tính toán",
+   "minutes": 10,
+   "navigation": "forward",
+   "calculator": true,
+   "questions": [
+    {
+     "id": "h1",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "A price rises by 20% and then falls by 25%. By what percentage must it now rise to return to its starting level?",
+     "options": [
+      {
+       "id": "a",
+       "text": "11.1%"
+      },
+      {
+       "id": "b",
+       "text": "5.0%",
+       "reason": "Đã cộng trừ các tỷ lệ với nhau, dù mỗi tỷ lệ có gốc khác nhau.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "10.0%",
+       "reason": "Mức thiếu là 10% của giá đầu, nhưng phải chia cho giá hiện tại là 90%.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "8.3%",
+       "reason": "Đã chia mức thiếu cho mức giá cao nhất là 120%.",
+       "cause": "base"
+      }
+     ],
+     "answer": "a",
+     "seconds": 45,
+     "explain": "1,2 × 0,75 = 0,9. Cần 1 ÷ 0,9 = 1,111, tức tăng 11,1%."
+    },
+    {
+     "id": "h2",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "You have 6 litres of a drink with 30% juice. How many litres of a drink with 75% juice must you add to get a mixture with 50% juice?",
+     "options": [
+      {
+       "id": "a",
+       "text": "7.5",
+       "reason": "Đã đảo ngược tỷ lệ: 6 × 25 ÷ 20.",
+       "cause": "step"
+      },
+      {
+       "id": "b",
+       "text": "4.8"
+      },
+      {
+       "id": "c",
+       "text": "2.4",
+       "reason": "Đã tính như thể phần thêm vào là nước ép nguyên chất.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "6.0",
+       "reason": "Hai phần bằng nhau cho 52,5%, không phải 50%.",
+       "cause": "step"
+      }
+     ],
+     "answer": "b",
+     "seconds": 55,
+     "explain": "Phần đầu thiếu 20 điểm, phần thêm dư 25 điểm: 6 × 20 = 25x, nên x = 4,8."
+    },
+    {
+     "id": "h3",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "The average salary of 40 employees is 18 million. After 10 of them leave, the average of the others is 17.2 million. What was the average salary of the 10 who left?",
+     "options": [
+      {
+       "id": "a",
+       "text": "20.4 million"
+      },
+      {
+       "id": "b",
+       "text": "19.6 million",
+       "reason": "Đã nhân chênh lệch với 2.",
+       "cause": "step"
+      },
+      {
+       "id": "c",
+       "text": "21.2 million",
+       "reason": "Đã nhân chênh lệch với 4 rồi cộng vào trung bình cũ.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "18.8 million",
+       "reason": "Đã cộng thêm chênh lệch 0,8 mà không xét số người.",
+       "cause": "base"
+      }
+     ],
+     "answer": "a",
+     "seconds": 50,
+     "explain": "40 × 18 − 30 × 17,2 = 720 − 516 = 204. Chia 10 người, ra 20,4 triệu."
+    },
+    {
+     "id": "h4",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "Machine A alone finishes an order in 6 hours, and machine B alone in 4 hours. They start together, but B stops after 1.5 hours. How long does the whole order take?",
+     "options": [
+      {
+       "id": "a",
+       "text": "3.00 hours",
+       "reason": "Đã tính phần còn lại theo tốc độ của máy B.",
+       "cause": "step"
+      },
+      {
+       "id": "b",
+       "text": "2.40 hours",
+       "reason": "Đây là thời gian nếu hai máy cùng làm tới cuối.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "3.75 hours"
+      },
+      {
+       "id": "d",
+       "text": "2.25 hours",
+       "reason": "Đây mới là thời gian A làm một mình, chưa cộng 1,5 giờ đầu.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 60,
+     "explain": "Trong 1,5 giờ, hai máy làm 1,5 × (1/6 + 1/4) = 5/8. Còn 3/8, máy A cần 2,25 giờ. Tổng 3,75 giờ."
+    },
+    {
+     "id": "h5",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "Which number comes next?  2, 3, 7, 16, 32, 57, …",
+     "options": [
+      {
+       "id": "a",
+       "text": "82",
+       "reason": "Đã cộng lại 25 lần nữa.",
+       "cause": "step"
+      },
+      {
+       "id": "b",
+       "text": "106",
+       "reason": "Đã cộng 49, bỏ qua bước 36.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "93"
+      },
+      {
+       "id": "d",
+       "text": "89",
+       "reason": "Đã cộng 32, tăng theo cấp nhân đôi.",
+       "cause": "step"
+      }
+     ],
+     "answer": "c",
+     "seconds": 40,
+     "explain": "Các khoảng cách là 1, 4, 9, 16, 25, nên tiếp theo là 36: 57 + 36 = 93."
+    },
+    {
+     "id": "h6",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "Which number comes next?  5, 11, 24, 51, 106, …",
+     "options": [
+      {
+       "id": "a",
+       "text": "221",
+       "reason": "Đã lấy khoảng cách trước là 55 nhân đôi rồi cộng 5.",
+       "cause": "step"
+      },
+      {
+       "id": "b",
+       "text": "212",
+       "reason": "Đã nhân đôi nhưng quên phần cộng thêm.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "216",
+       "reason": "Đã cộng 4 như lần trước.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "217"
+      }
+     ],
+     "answer": "d",
+     "seconds": 50,
+     "explain": "Mỗi số bằng hai lần số trước, cộng thêm 1, 2, 3, 4, rồi 5: 106 × 2 + 5 = 217."
+    },
+    {
+     "id": "h7",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "A shop gives a 20% discount on the list price and still earns 20% on top of its cost. By what percentage is the list price above the cost?",
+     "options": [
+      {
+       "id": "a",
+       "text": "40%",
+       "reason": "Đã cộng hai tỷ lệ có gốc khác nhau.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "50%"
+      },
+      {
+       "id": "c",
+       "text": "44%",
+       "reason": "Đã nhân 1,2 với 1,2. Bỏ giảm giá 20% là chia cho 0,8.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "25%",
+       "reason": "Mới bù phần giảm giá, chưa tính phần lãi.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "Giá niêm yết × 0,8 = giá vốn × 1,2, nên giá niêm yết = 1,5 lần giá vốn."
+    },
+    {
+     "id": "h8",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "Two-fifths of the staff work in sales. Three-eighths of the sales staff and one-quarter of all other staff work part-time. What share of the part-time staff are in sales?",
+     "options": [
+      {
+       "id": "a",
+       "text": "60.0%",
+       "reason": "Đã so 3/8 với 1/4 mà không xét hai nhóm có số người khác nhau.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "40.0%",
+       "reason": "Đây là tỷ lệ nhân viên bán hàng trong toàn công ty.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "37.5%",
+       "reason": "Đây là tỷ lệ làm bán thời gian trong bộ phận bán hàng.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "50.0%"
+      }
+     ],
+     "answer": "d",
+     "seconds": 55,
+     "explain": "Bán hàng: 0,4 × 0,375 = 0,15. Bộ phận khác: 0,6 × 0,25 = 0,15. Hai phần bằng nhau, nên là 50%."
+    },
+    {
+     "id": "h9",
+     "kind": "single",
+     "type": "Tính toán",
+     "exhibits": [
+      "items"
+     ],
+     "text": "Returned goods earn nothing and cost nothing. Which product makes the most gross profit after returns?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Corso",
+       "reason": "182,4 triệu. Biên cao nhất, nhưng thua Dolce một chút.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "Alba",
+       "reason": "180 triệu.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Brio",
+       "reason": "Đứng đầu nếu bỏ qua hàng trả lại (220 triệu). Sau hàng trả chỉ còn 176.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "Dolce"
+      }
+     ],
+     "answer": "d",
+     "seconds": 65,
+     "explain": "Doanh số × (1 − tỷ lệ trả) × biên: Alba 180, Brio 176, Corso 182,4, Dolce 183,6 triệu."
+    },
+    {
+     "id": "h10",
+     "kind": "single",
+     "type": "Tính toán",
+     "exhibits": [
+      "items"
+     ],
+     "text": "Brio wants to make the same gross profit after returns as Dolce. To about what level must its return rate fall, if nothing else changes?",
+     "options": [
+      {
+       "id": "a",
+       "text": "12.4%",
+       "reason": "Đã trừ 7,6 điểm vào tỷ lệ 20%, lẫn triệu đồng với điểm phần trăm.",
+       "cause": "unit"
+      },
+      {
+       "id": "b",
+       "text": "16.5%"
+      },
+      {
+       "id": "c",
+       "text": "19.2%",
+       "reason": "Đã trừ chênh lệch 7,6 triệu chia cho doanh số 1.000, chưa xét biên 22%.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "15.0%",
+       "reason": "Đây là tỷ lệ trả của Dolce. Biên và doanh số của Brio khác.",
+       "cause": "base"
+      }
+     ],
+     "answer": "b",
+     "seconds": 55,
+     "explain": "Dolce 183,6 triệu. Brio nếu không bị trả hàng: 220 triệu. 183,6 ÷ 220 = 83,5%, nên tỷ lệ trả là 16,5%."
+    },
+    {
+     "id": "h11",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "A driver goes to a town at 40 km/h, stops there for 30 minutes, and returns on the same road at 60 km/h. The whole trip takes 5.5 hours. How far away is the town?",
+     "options": [
+      {
+       "id": "a",
+       "text": "120 km"
+      },
+      {
+       "id": "b",
+       "text": "132 km",
+       "reason": "Quên trừ 30 phút dừng.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "125 km",
+       "reason": "Đã dùng tốc độ trung bình 50 km/h. Hai chiều mất thời gian khác nhau.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "240 km",
+       "reason": "Đây là quãng đường cả đi lẫn về.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 45,
+     "explain": "Thời gian chạy 5 giờ: d/40 + d/60 = d/24 = 5, nên d = 120 km."
+    },
+    {
+     "id": "h12",
+     "kind": "single",
+     "type": "Tính toán",
+     "text": "Revenue rose by 8% although the price per unit fell by 10%. How did the number of units sold change?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It rose by 19%",
+       "reason": "Đã nhân 1,08 với 1,1 thay vì chia cho 0,9.",
+       "cause": "step"
+      },
+      {
+       "id": "b",
+       "text": "It rose by 20%"
+      },
+      {
+       "id": "c",
+       "text": "It fell by 2%",
+       "reason": "Đã trừ hai tỷ lệ.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "It rose by 18%",
+       "reason": "Đã cộng hai tỷ lệ thay vì chia.",
+       "cause": "step"
+      }
+     ],
+     "answer": "b",
+     "seconds": 35,
+     "explain": "Số lượng = 1,08 ÷ 0,9 = 1,2, tức tăng 20%."
+    }
+   ]
+  },
+  {
+   "id": "crit",
+   "title": "Tư duy phản biện",
+   "minutes": 12,
+   "navigation": "forward",
+   "calculator": true,
+   "questions": [
+    {
+     "id": "i1",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "No managers in this office are trainees. Some of the engineers in this office are trainees. Which statement must follow?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Some of the trainees are not engineers",
+       "reason": "Có thể mọi người tập sự đều là kỹ sư.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "Some of the engineers are not managers"
+      },
+      {
+       "id": "c",
+       "text": "Some of the managers are not engineers",
+       "reason": "Có thể mọi quản lý đều là kỹ sư, chỉ khác với các kỹ sư đang tập sự.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "None of the managers are engineers",
+       "reason": "Chỉ những kỹ sư đang tập sự mới chắc chắn không phải quản lý.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "Các kỹ sư đang tập sự không thể là quản lý, nên có ít nhất vài kỹ sư không phải quản lý."
+    },
+    {
+     "id": "i2",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "Only people with a badge may enter the lab, and this rule is never broken. Everyone who entered the lab on Monday signed the book. Kim signed the book on Monday. Which statement must follow?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Everyone who signed the book has a badge",
+       "reason": "Chỉ người vào phòng mới chắc chắn có thẻ.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "Kim has a badge but may not have entered",
+       "reason": "Chưa biết Kim có vào không, nên không biết Kim có thẻ.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Kim entered the lab on Monday",
+       "reason": "Người vào thì ký, nhưng người ký chưa chắc đã vào.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "Kim may or may not have a badge"
+      }
+     ],
+     "answer": "d",
+     "seconds": 45,
+     "explain": "Ký tên không chứng tỏ là đã vào, nên không suy ra được Kim có thẻ hay không."
+    },
+    {
+     "id": "i3",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "The launch goes ahead unless the safety test fails. Whenever a launch goes ahead, the office opens on the following Saturday. The office did not open on the following Saturday. What must be true?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The launch was moved to another week",
+       "reason": "Dữ kiện chỉ cho hai khả năng: ra mắt, hoặc bài kiểm tra không đạt.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "The safety test failed"
+      },
+      {
+       "id": "c",
+       "text": "The safety test was not carried out",
+       "reason": "Nếu không có kết quả hỏng thì buổi ra mắt đã diễn ra.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "The launch went ahead on Saturday",
+       "reason": "Nếu ra mắt thì văn phòng đã mở cửa.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "Văn phòng không mở, nên không có ra mắt. Không ra mắt chỉ xảy ra khi bài kiểm tra không đạt."
+    },
+    {
+     "id": "i4",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "\"Companies that spend more on training lose fewer employees. So if we spend more on training, we will lose fewer employees.\" Which assumption does this argument need?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Training costs us less than it costs to replace the employees who leave",
+       "reason": "Nói về việc có đáng tiền không, không nói về việc có tác dụng không.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "Training is part of the reason why those companies lose fewer employees"
+      },
+      {
+       "id": "c",
+       "text": "Those companies are in the same industry and are about as large as ours is",
+       "reason": "Giúp so sánh dễ hơn, nhưng lập luận vẫn có thể đúng dù khác ngành.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "d",
+       "text": "Our employees have told us that they would like to have more training",
+       "reason": "Có ích, nhưng không cần cho mối quan hệ nhân quả.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "b",
+     "seconds": 50,
+     "explain": "Hai việc đi cùng nhau chưa cho biết việc nào gây ra việc nào. Có thể ít người nghỉ nên công ty mới dám chi cho đào tạo. Nếu đào tạo không góp phần giữ người, lập luận sụp đổ."
+    },
+    {
+     "id": "i5",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "The average waiting time fell at both service desks, but the average for all customers rose. Which fact could explain this?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Fewer customers in total came to the two desks than in the period before",
+       "reason": "Tổng số giảm không đổi được trung bình chung nếu cơ cấu giữ nguyên.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "Some customers waited much longer than the average for their own desk",
+       "reason": "Những người đó đã nằm trong trung bình của từng quầy.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "A larger share of customers now goes to the desk with the longer wait"
+      },
+      {
+       "id": "d",
+       "text": "The waiting time fell by more minutes at one desk than at the other one",
+       "reason": "Cả hai cùng giảm thì mức giảm khác nhau vẫn làm trung bình giảm.",
+       "cause": "base"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "Trung bình chung phụ thuộc vào cơ cấu. Dồn khách sang quầy chậm hơn có thể lấn át mức giảm ở cả hai quầy."
+    },
+    {
+     "id": "i6",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "A scanner marks 90% of all faulty parts. It has just marked a part. What do you most need to know to judge how likely it is that this part is faulty?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Why the scanner misses one faulty part in every ten it checks",
+       "reason": "Nói về phần bỏ sót, không nói về phần đã bị báo.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "How accurate the scanner is compared with other models on sale",
+       "reason": "So sánh máy không cho biết xác suất của linh kiện này.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "How many parts the scanner checks, and how long a check takes",
+       "reason": "Tốc độ không cho biết độ tin cậy của một lần báo.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "d",
+       "text": "How common faults are, and how often good parts are marked"
+      }
+     ],
+     "answer": "d",
+     "seconds": 45,
+     "explain": "Nếu lỗi rất hiếm và linh kiện tốt hay bị báo nhầm, phần lớn linh kiện bị báo vẫn là tốt."
+    },
+    {
+     "id": "i7",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "An, Binh, Chi, Dung and Em each give one talk, one after another. Chi speaks immediately after An. Dung speaks before Binh. Binh is not last. Em is neither first nor last. Who speaks first?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It cannot be determined",
+       "reason": "Vị trí của Binh và Em chưa rõ, nhưng người đầu tiên thì chắc chắn.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "Dung"
+      },
+      {
+       "id": "c",
+       "text": "An",
+       "reason": "Khi đó Chi ở vị trí hai, và không ai còn lại được đứng cuối.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "Binh",
+       "reason": "Dung phải nói trước Binh.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 65,
+     "explain": "Người cuối không thể là Binh, Em, Dung hay An, nên là Chi, và An đứng thứ tư. Còn ba vị trí đầu: Em không đứng đầu, Binh đứng sau Dung, nên Dung nói đầu tiên."
+    },
+    {
+     "id": "i8",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "\"After the city built bicycle lanes, accidents with cyclists fell by 30%. The lanes have made cycling safer.\" Which fact weakens this argument the most?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Accidents with cyclists rose in a nearby city that did not build lanes",
+       "reason": "Làm lập luận mạnh lên, vì nơi không có làn thì tai nạn tăng.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "The bicycle lanes cost the city more than it had planned to spend",
+       "reason": "Chi phí không liên quan tới an toàn.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "Some cyclists continue to use the road where there is a bicycle lane",
+       "reason": "Cho biết làn chưa được dùng hết, nhưng không giải thích vì sao tai nạn giảm.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "d",
+       "text": "The number of bicycle trips in the city fell by half in the same period"
+      }
+     ],
+     "answer": "d",
+     "seconds": 45,
+     "explain": "Chuyến đi giảm 50% mà tai nạn chỉ giảm 30%, nên tính trên mỗi chuyến, đi xe đạp còn nguy hiểm hơn trước."
+    },
+    {
+     "id": "i9",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "In one week, 60% of a shop's customers bought tea and 70% bought bread. Which statement must be true?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Most customers who bought tea also bought bread",
+       "reason": "Nếu trùng nhau ở mức thấp nhất, chỉ một nửa số người mua trà mua bánh mì.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "At least 10% of customers bought neither",
+       "reason": "Có thể không ai thuộc nhóm này.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "At least 30% of customers bought both"
+      },
+      {
+       "id": "d",
+       "text": "Exactly 42% of customers bought both",
+       "reason": "Chỉ đúng nếu hai việc mua độc lập với nhau, mà đề không nói.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "c",
+     "seconds": 45,
+     "explain": "60% + 70% = 130%, nên phần trùng ít nhất là 30%. Khi đó, đúng một nửa số người mua trà cũng mua bánh mì, chưa phải đa số."
+    },
+    {
+     "id": "i10",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "Most clients of a firm are banks. Most clients of the firm are based abroad. Which statement must follow?",
+     "options": [
+      {
+       "id": "a",
+       "text": "At least one client is a bank that is based abroad"
+      },
+      {
+       "id": "b",
+       "text": "At least one client is neither a bank nor based abroad",
+       "reason": "Có thể mọi khách đều thuộc ít nhất một nhóm.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Most of the clients that are banks are based abroad",
+       "reason": "Phần trùng có thể chỉ là một khách, dù cả hai nhóm đều quá nửa.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "Some of the clients that are banks are not based abroad",
+       "reason": "Có thể mọi ngân hàng đều ở nước ngoài.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "a",
+     "seconds": 40,
+     "explain": "Hai nhóm đều chiếm hơn một nửa, nên cộng lại vượt 100% và phải có ít nhất một khách thuộc cả hai."
+    },
+    {
+     "id": "i11",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "A bank asked users of its app about opening hours. Most were satisfied, so the bank concluded that its customers in general are satisfied. Which fact would support this conclusion the most?",
+     "options": [
+      {
+       "id": "a",
+       "text": "More than nine in ten of the app users who were asked sent an answer",
+       "reason": "Tỷ lệ trả lời cao, nhưng vẫn chỉ là người dùng app.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "The number of customers who use the app has doubled in the last year",
+       "reason": "Nhóm dùng app lớn hơn, nhưng chưa biết nhóm còn lại nghĩ gì.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "Customers without the app gave similar answers when asked by phone"
+      },
+      {
+       "id": "d",
+       "text": "App users visit the branches of the bank as often as they did before",
+       "reason": "Liên quan tới người dùng app, không nói về khách khác.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "c",
+     "seconds": 45,
+     "explain": "Điểm yếu là chỉ hỏi người dùng app. Chỉ dữ kiện về nhóm còn lại mới lấp được chỗ đó."
+    },
+    {
+     "id": "i12",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "Is team A larger than team B? Fact 1: If two people moved from A to B, the teams would be equal. Fact 2: The two teams have 24 people in total. Which facts do you need to answer the question?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Fact 1 alone is enough"
+      },
+      {
+       "id": "b",
+       "text": "Fact 2 alone is enough",
+       "reason": "Tổng số người không cho biết đội nào đông hơn.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Both facts are needed together",
+       "reason": "Dữ kiện 2 chỉ cần khi hỏi mỗi đội có bao nhiêu người.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "Both together are not enough",
+       "reason": "Từ dữ kiện 1 suy ra A hơn B đúng bốn người.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "keepOrder": true,
+     "seconds": 30,
+     "explain": "A bớt hai, B thêm hai thì bằng nhau, nên A hơn B bốn người. Câu hỏi chỉ cần biết đội nào đông hơn."
+    },
+    {
+     "id": "i13",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "A prize is in the red, blue or green box. The red box says: \"The prize is here.\" The blue box says: \"The prize is not here.\" The green box says: \"The prize is not in the red box.\" Only one of these statements is true. Where is the prize?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It cannot be determined",
+       "reason": "Chỉ có một vị trí làm cho đúng một câu là thật.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "In the blue box"
+      },
+      {
+       "id": "c",
+       "text": "In the red box",
+       "reason": "Khi đó câu trên hộp đỏ và câu trên hộp xanh dương đều đúng.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "In the green box",
+       "reason": "Khi đó câu trên hộp xanh dương và câu trên hộp xanh lá đều đúng.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 55,
+     "explain": "Câu trên hộp đỏ và hộp xanh lá trái ngược nhau, nên luôn có đúng một câu thật. Vậy câu trên hộp xanh dương là sai, và giải thưởng nằm ở đó."
+    },
+    {
+     "id": "i14",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "Every store that reached its target got a bonus. Some stores that got a bonus opened this year. No store that opened this year has a café. Which statement must follow?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Some stores that have a café did not get a bonus",
+       "reason": "Không câu nào nói các cửa hàng có quán cà phê không được thưởng.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "Some stores that got a bonus have no café"
+      },
+      {
+       "id": "c",
+       "text": "Some stores that reached their target have no café",
+       "reason": "Cửa hàng mở năm nay có thể được thưởng vì lý do khác.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "Some stores that opened this year reached their target",
+       "reason": "Được thưởng chưa chắc đã đạt mục tiêu.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "b",
+     "seconds": 50,
+     "explain": "Các cửa hàng được thưởng và mở năm nay chắc chắn không có quán cà phê. Câu đầu tiên không dùng tới."
+    },
+    {
+     "id": "i15",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "A chain compared each quarter with the same quarter of the year before. In every quarter, total revenue was higher, and the online share of that revenue was lower. Which statement must be true for the whole year?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Revenue in the online shop fell",
+       "reason": "Tỷ trọng giảm, nhưng tổng tăng, nên doanh số trực tuyến vẫn có thể tăng.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "Revenue in the online shop rose",
+       "reason": "Nếu tỷ trọng giảm mạnh, doanh số trực tuyến có thể giảm.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Revenue outside the online shop rose"
+      },
+      {
+       "id": "d",
+       "text": "Revenue rose in every single shop",
+       "reason": "Chỉ biết tổng của cả chuỗi, không biết từng cửa hàng.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "c",
+     "seconds": 35,
+     "explain": "Mỗi quý, tổng tăng và phần ngoài trực tuyến chiếm tỷ trọng lớn hơn. Hai yếu tố cùng tăng nên phần này chắc chắn tăng."
+    },
+    {
+     "id": "i16",
+     "kind": "single",
+     "type": "Tư duy phản biện",
+     "text": "\"We studied ten firms that are over fifty years old. All of them had avoided debt, so avoiding debt helps firms to survive.\" Which fact weakens this the most?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Most young firms borrow money in their first years",
+       "reason": "Chưa biết các công ty đó có tồn tại lâu hay không.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "Most firms that closed early had also avoided debt"
+      },
+      {
+       "id": "c",
+       "text": "Two of the ten firms plan to borrow money next year",
+       "reason": "Nói về tương lai, không nói về lý do họ đã tồn tại.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "d",
+       "text": "Some of the ten firms are much smaller than others",
+       "reason": "Quy mô khác nhau không giải thích vì sao họ tồn tại.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "b",
+     "seconds": 30,
+     "explain": "Chỉ nhìn công ty còn tồn tại thì không thấy những công ty đã đóng cửa. Nếu họ cũng tránh nợ, việc tránh nợ không tạo ra khác biệt."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Làm việc với dữ liệu",
+   "minutes": 10,
+   "navigation": "forward",
+   "calculator": true,
+   "questions": [
+    {
+     "id": "j1",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "chan"
+     ],
+     "text": "By what percentage did the total number of orders change from the first to the second quarter?",
+     "options": [
+      {
+       "id": "a",
+       "text": "39.8%",
+       "reason": "Đây là mức tăng của doanh thu.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "58.8%",
+       "reason": "Đây là mức tăng của số lượt ghé, không phải số đơn.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "35.3%",
+       "reason": "Đã lấy trung bình cộng mức tăng của ba kênh.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "30.9%"
+      }
+     ],
+     "answer": "d",
+     "seconds": 70,
+     "explain": "Quý 1: 1.000 + 2.000 + 500 = 3.500 đơn. Quý 2: 1.980 + 2.080 + 520 = 4.580. Tăng 30,9%."
+    },
+    {
+     "id": "j2",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "chan"
+     ],
+     "text": "What happened to the share of all visitors who placed an order?",
+     "options": [
+      {
+       "id": "a",
+       "text": "It rose, because the share went up in every one of the channels",
+       "reason": "Từng kênh đều tăng, nhưng cơ cấu đã nghiêng về kênh có tỷ lệ thấp nhất.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "It stayed the same, because the changes cancelled each other out",
+       "reason": "Tỷ lệ chung giảm từ 5,1% xuống 4,2%.",
+       "cause": "step"
+      },
+      {
+       "id": "c",
+       "text": "It fell, because online visitors now make up more of the total"
+      },
+      {
+       "id": "d",
+       "text": "It fell, because visitors to the shops became less likely to buy",
+       "reason": "Tỷ lệ ở cửa hàng tăng từ 25% lên 26%.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "3.500 ÷ 68.000 = 5,1%, còn 4.580 ÷ 108.000 = 4,2%. Kênh trực tuyến có tỷ lệ thấp nhất và tăng thêm 40.000 lượt."
+    },
+    {
+     "id": "j3",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "chan"
+     ],
+     "text": "What was the average value of an order across all channels in the second quarter?",
+     "options": [
+      {
+       "id": "a",
+       "text": "USD 63.3",
+       "reason": "Đây là trung bình cộng của ba mức giá, chưa xét số đơn.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "USD 64.1"
+      },
+      {
+       "id": "c",
+       "text": "USD 60.0",
+       "reason": "Đây là con số của quý 1.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "USD 75.9",
+       "reason": "Đã tính theo số lượt ghé thay vì số đơn.",
+       "cause": "base"
+      }
+     ],
+     "answer": "b",
+     "seconds": 60,
+     "explain": "Doanh thu 158,4 + 104 + 31,2 = 293,6 nghìn đô la, chia 4.580 đơn, ra 64,1."
+    },
+    {
+     "id": "j4",
+     "kind": "multi",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "chan"
+     ],
+     "text": "Which statements about revenue are correct? Select all that apply.",
+     "options": [
+      {
+       "id": "a",
+       "text": "The shops earned the most in the first quarter"
+      },
+      {
+       "id": "b",
+       "text": "The partners earned a larger share of the total in the second quarter",
+       "reason": "Tỷ trọng giảm từ 14,3% xuống 10,6%, dù doanh thu tăng.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "The shops earned less in the second quarter than in the first",
+       "reason": "Doanh thu cửa hàng tăng từ 100 lên 104 nghìn.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "Online sales earned more than half of the total in the second quarter"
+      }
+     ],
+     "answer": [
+      "a",
+      "d"
+     ],
+     "seconds": 55,
+     "explain": "Quý 1: trực tuyến 80, cửa hàng 100, đối tác 30 nghìn đô la. Quý 2: 158,4, 104 và 31,2; trực tuyến chiếm 54%."
+    },
+    {
+     "id": "j5",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "chan"
+     ],
+     "text": "In the third quarter, online visitors rise by another 20,000, and everything else stays as in the second quarter. What share of revenue comes from online sales?",
+     "options": [
+      {
+       "id": "a",
+       "text": "83.3%",
+       "reason": "Đây là tỷ trọng lượt ghé của quý 2, không phải doanh thu.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "65.9%",
+       "reason": "Quên cộng phần tăng vào tổng doanh thu.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "54.0%",
+       "reason": "Đây là tỷ trọng của quý 2.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "58.9%"
+      }
+     ],
+     "answer": "d",
+     "seconds": 60,
+     "explain": "Trực tuyến: 110.000 × 2,2% × 80 = 193,6 nghìn. Tổng: 193,6 + 104 + 31,2 = 328,8. Tỷ trọng 58,9%."
+    },
+    {
+     "id": "j6",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "index"
+     ],
+     "text": "By how much was the average price in the South above the average price in the North in 2023?",
+     "options": [
+      {
+       "id": "a",
+       "text": "USD 10.0",
+       "reason": "Đây là chênh lệch giá năm 2020.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "USD 21.0",
+       "reason": "Đã cộng 11 điểm chỉ số vào chênh lệch 10 đô la ban đầu.",
+       "cause": "unit"
+      },
+      {
+       "id": "c",
+       "text": "USD 17.0"
+      },
+      {
+       "id": "d",
+       "text": "USD 11.0",
+       "reason": "Đây là chênh lệch của chỉ số, không phải của giá.",
+       "cause": "unit"
+      }
+     ],
+     "answer": "c",
+     "seconds": 45,
+     "explain": "South: 50 × 1,26 = 63. North: 40 × 1,15 = 46. Chênh 17 đô la."
+    },
+    {
+     "id": "j7",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "index"
+     ],
+     "text": "By what percentage did the price in the South rise from 2022 to 2023?",
+     "options": [
+      {
+       "id": "a",
+       "text": "14.0%",
+       "reason": "Đây là số điểm chỉ số. Gốc phải là 112, không phải 100.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "11.1%",
+       "reason": "Đã chia cho 126 thay vì cho 112.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "12.5%"
+      },
+      {
+       "id": "d",
+       "text": "8.7%",
+       "reason": "Đây là mức tăng trung bình mỗi năm từ 2020, tính bằng 26 ÷ 3.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "c",
+     "seconds": 30,
+     "explain": "126 ÷ 112 = 1,125, tức tăng 12,5%."
+    },
+    {
+     "id": "j8",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "survey"
+     ],
+     "text": "In the 30–49 group, what is the smallest possible number of people who are satisfied and would also recommend the shop?",
+     "options": [
+      {
+       "id": "a",
+       "text": "75",
+       "reason": "Đã giả định hai câu trả lời độc lập với nhau.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "25"
+      },
+      {
+       "id": "c",
+       "text": "0",
+       "reason": "150 + 125 lớn hơn 250, nên phải có người thuộc cả hai nhóm.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "125",
+       "reason": "Đây là số lớn nhất có thể.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "150 + 125 = 275 câu trả lời \"có\" trong 250 người, nên ít nhất 25 người trả lời \"có\" cả hai lần."
+    },
+    {
+     "id": "j9",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "survey"
+     ],
+     "text": "Of all the shop's customers, 45% are aged 18–29, 15% are 30–49, and 40% are 50 or older. What is the best estimate of the share of all customers who are satisfied?",
+     "options": [
+      {
+       "id": "a",
+       "text": "70%",
+       "reason": "Đây là tỷ lệ trong mẫu. Mẫu có quá nhiều người 30–49 so với thực tế.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "60%",
+       "reason": "Đây là tỷ lệ của riêng nhóm 30–49.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "73%",
+       "reason": "Đây là trung bình cộng của ba tỷ lệ, như thể ba nhóm bằng nhau.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "77%"
+      }
+     ],
+     "answer": "d",
+     "seconds": 60,
+     "explain": "Tỷ lệ hài lòng theo nhóm: 80%, 60%, 80%. Tính theo cơ cấu thật: 36 + 9 + 32 = 77%."
+    },
+    {
+     "id": "j10",
+     "kind": "multi",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "survey"
+     ],
+     "text": "Which statements must be true for the people in the survey? Select all that apply.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Most people aged 30–49 who would recommend the shop are satisfied",
+       "reason": "Chỉ chắc chắn được 25 trên 125 người.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "At least half of the satisfied people aged 50 or older would not recommend the shop"
+      },
+      {
+       "id": "c",
+       "text": "Fewer than half of all satisfied people are aged 30–49"
+      },
+      {
+       "id": "d",
+       "text": "Satisfied people are more likely to recommend the shop than others are",
+       "reason": "Bảng không cho biết từng người trả lời hai câu ra sao.",
+       "cause": "infer"
+      }
+     ],
+     "answer": [
+      "b",
+      "c"
+     ],
+     "seconds": 60,
+     "explain": "Từ 50 tuổi: 120 người hài lòng, chỉ 60 người giới thiệu, nên ít nhất 60 người hài lòng không giới thiệu. Nhóm 30–49 có 150 trên 350 người hài lòng, tức 43%."
+    },
+    {
+     "id": "j11",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "orders"
+     ],
+     "text": "You want to work out the average order value. What should you do with this list first?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Remove the repeated row, leave out the empty one, and check the 2,600"
+      },
+      {
+       "id": "b",
+       "text": "Remove the repeated row, and use the average for the 2,600 and the gap",
+       "reason": "Thay số bằng trung bình khi chưa kiểm là tự tạo dữ liệu.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Remove the repeated row, set the empty one to zero, and keep the 2,600",
+       "reason": "Ô trống là chưa biết, không phải bằng 0.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "Keep the repeated row, leave out the empty one, and delete the 2,600",
+       "reason": "Dòng lặp bị tính hai lần, và 2.600 có thể là đơn thật.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 35,
+     "explain": "Dòng trùng mã đơn thì bỏ. Ô trống thì không tính. Số lạ thì kiểm với chứng từ gốc trước khi sửa hay bỏ."
+    },
+    {
+     "id": "j12",
+     "kind": "single",
+     "type": "Đọc và xử lý dữ liệu",
+     "exhibits": [
+      "orders"
+     ],
+     "text": "The original papers show that order 105 was 260, not 2,600. The value of order 103 remains unknown. What is the average value of the unique orders with known values?",
+     "options": [
+      {
+       "id": "a",
+       "text": "236.7",
+       "reason": "Vẫn tính dòng lặp của đơn 102.",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "206.7",
+       "reason": "Đã tính đơn 103 bằng 0.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "716.0",
+       "reason": "Vẫn dùng 2.600 cho đơn 105.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "248.0"
+      }
+     ],
+     "answer": "d",
+     "seconds": 30,
+     "explain": "(240 + 180 + 300 + 260 + 260) ÷ 5 = 248."
+    }
+   ]
+  }
+ ]
+}

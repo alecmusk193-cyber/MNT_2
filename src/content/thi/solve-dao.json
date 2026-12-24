@@ -1,0 +1,1271 @@
+{
+ "id": "solve-dao",
+ "title": "Đảo thiếu nước mùa khô",
+ "family": "McKinsey Solve",
+ "track": "Consulting",
+ "about": "Một nghiên cứu trong 35 phút: đọc và ghi dữ kiện vào sổ, tính ba bài nhiều ý, hoàn thành báo cáo và biểu đồ, rồi làm sáu câu nhỏ. Đề bằng tiếng Anh, giải thích bằng tiếng Việt.",
+ "basis": "Bài tự viết, mô phỏng dạng bài mà các trang luyện thi gọi là Redrock; không phải đề thật hay đề chính thức của McKinsey, và không sao lại giao diện. Kiểm tra ngày 22/12/2026. McKinsey chỉ xác nhận Solve là bài đánh giá dạng game, không công bố nội dung hay cách chấm. Các bước, 35 phút và sáu câu nhỏ là theo hackingthecaseinterview.com, solvegamesguide.com và solveprep.com. Nhịp gợi ý cho từng bước là ước lượng của người viết. Các trang này cho rằng McKinsey còn xét cách bạn làm bài.",
+ "rules": [
+  "Một đồng hồ 35 phút cho tất cả các bước. Khi mở báo cáo, bạn không quay lại phần đọc và phần tính được nữa. Các trang luyện thi kể khác nhau về hai điểm này, nên đây là lựa chọn của phòng luyện.",
+  "Mỗi câu tính một điểm, câu nhiều ý tính theo phần đúng. Sổ ghi được nhận xét riêng, không tính vào điểm."
+ ],
+ "lang": "en",
+ "exhibits": [
+  {
+   "id": "villages",
+   "short": "Villages",
+   "title": "The four villages in the dry season",
+   "table": {
+    "columns": [
+     "Village",
+     "Residents",
+     "Water used per resident, litres a day",
+     "Share of pumped water lost in leaks",
+     "Age of the pipes, years"
+    ],
+    "rows": [
+     [
+      "North Bay",
+      "4,000",
+      "120",
+      "20%",
+      "22"
+     ],
+     [
+      "Eastwick",
+      "2,500",
+      "140",
+      "30%",
+      "41"
+     ],
+     [
+      "Southport",
+      "6,000",
+      "110",
+      "25%",
+      "35"
+     ],
+     [
+      "Westhaven",
+      "1,500",
+      "160",
+      "25%",
+      "28"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rain",
+   "short": "Rainfall",
+   "title": "Average rainfall by quarter",
+   "chart": {
+    "kind": "bar",
+    "x": [
+     "Jan–Mar",
+     "Apr–Jun",
+     "Jul–Sep",
+     "Oct–Dec"
+    ],
+    "series": [
+     {
+      "name": "Rainfall",
+      "values": [
+       45,
+       335,
+       680,
+       275
+      ]
+     }
+    ],
+    "unit": "mm"
+   }
+  },
+  {
+   "id": "measures",
+   "short": "Measures",
+   "title": "Cost of the three measures",
+   "table": {
+    "columns": [
+     "Measure",
+     "Yearly cost, dollars",
+     "Time to build, years",
+     "Lifetime, years"
+    ],
+    "rows": [
+     [
+      "Repair the pipes",
+      "68,400",
+      "2",
+      "30"
+     ],
+     [
+      "Rainwater tanks on houses",
+      "40,500",
+      "1",
+      "15"
+     ],
+     [
+      "Desalination plant",
+      "180,000",
+      "3",
+      "25"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ferry",
+   "short": "Ferry",
+   "title": "The island ferry",
+   "table": {
+    "columns": [
+     "Day",
+     "Trips",
+     "Passengers on each trip",
+     "Share of seats taken"
+    ],
+    "rows": [
+     [
+      "Friday",
+      "4",
+      "240",
+      "80%"
+     ],
+     [
+      "Saturday",
+      "6",
+      "not recorded",
+      "65%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "guest",
+   "short": "Guesthouse",
+   "title": "Price list of a guesthouse",
+   "table": {
+    "columns": [
+     "Night of the stay",
+     "Price"
+    ],
+    "rows": [
+     [
+      "Nights 1 to 5",
+      "p dollars a night"
+     ],
+     [
+      "Every night after that",
+      "20% less than p"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "trade",
+   "short": "Trade",
+   "title": "Goods to and from the island",
+   "text": [
+    "Since the harbour was deepened, larger ships can enter, and the port has handled more goods each year. In the same period, the airport has handled fewer goods. The total amount of goods has hardly changed."
+   ]
+  },
+  {
+   "id": "mango",
+   "short": "Mangoes",
+   "title": "Mangoes in two boxes",
+   "table": {
+    "columns": [
+     "Box",
+     "Ripe",
+     "Unripe"
+    ],
+    "rows": [
+     [
+      "Box 1",
+      "6",
+      "2"
+     ],
+     [
+      "Box 2",
+      "5",
+      "3"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "power",
+   "short": "Power",
+   "title": "Power supply by source",
+   "table": {
+    "columns": [
+     "Source",
+     "2015",
+     "2025"
+    ],
+    "rows": [
+     [
+      "Diesel",
+      "70%",
+      "35%"
+     ],
+     [
+      "Solar",
+      "5%",
+      "30%"
+     ],
+     [
+      "Wind",
+      "10%",
+      "25%"
+     ],
+     [
+      "Hydro",
+      "15%",
+      "10%"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "museum",
+   "short": "Museum",
+   "title": "Visitors to the island museum in one week",
+   "chart": {
+    "kind": "bar",
+    "x": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu",
+     "Fri",
+     "Sat",
+     "Sun"
+    ],
+    "series": [
+     {
+      "name": "Visitors",
+      "values": [
+       120,
+       150,
+       90,
+       150,
+       210,
+       300,
+       240
+      ]
+     }
+    ],
+    "unit": "visitors"
+   }
+  }
+ ],
+ "sections": [
+  {
+   "id": "study",
+   "title": "Đảo Kestrel",
+   "layout": "study",
+   "intro": "Read the material and save the facts you need in your journal. Then answer the questions, complete the report, and solve six separate questions. One clock covers everything.",
+   "minutes": 35,
+   "navigation": "forward",
+   "calculator": true,
+   "study": {
+    "objective": "Kestrel Island runs short of water in the dry season. Find out how large the daily shortage is, and which measures would close it at the lowest yearly cost.",
+    "blocks": [
+     {
+      "id": "b1",
+      "title": "The island",
+      "text": [
+       "Kestrel Island has four villages, which all take their water from the same wells. In the dry season, the wells can safely supply {{w1}}. In the wet season, they can supply {{w2}}.",
+       "The dry season lasts {{w3}}. The hotels have their own supply and are not part of this study. Last year they had {{w4}}."
+      ],
+      "facts": [
+       {
+        "id": "w1",
+        "label": "Safe supply from the wells, dry season",
+        "value": 1900,
+        "unit": "m³ a day",
+        "needed": true
+       },
+       {
+        "id": "w2",
+        "label": "Safe supply from the wells, wet season",
+        "value": 3100,
+        "unit": "m³ a day",
+        "needed": false
+       },
+       {
+        "id": "w3",
+        "label": "Length of the dry season",
+        "value": 150,
+        "unit": "days",
+        "needed": true
+       },
+       {
+        "id": "w4",
+        "label": "Hotel guests last year",
+        "value": 21000,
+        "unit": "guests",
+        "needed": false
+       }
+      ]
+     },
+     {
+      "id": "b2",
+      "title": "Water use in the villages",
+      "exhibit": "villages",
+      "text": [
+       "The figures are for the dry season. Water used is what reaches the residents. Leaks are a share of the water pumped from the wells, so more has to be pumped than is used. One cubic metre (m³) is 1,000 litres."
+      ],
+      "facts": [
+       {
+        "id": "v0a",
+        "label": "North Bay: residents",
+        "value": 4000,
+        "unit": "people",
+        "needed": true,
+        "cell": [
+         0,
+         1
+        ]
+       },
+       {
+        "id": "v0b",
+        "label": "North Bay: water used per resident",
+        "value": 120,
+        "unit": "litres a day",
+        "needed": true,
+        "cell": [
+         0,
+         2
+        ]
+       },
+       {
+        "id": "v0c",
+        "label": "North Bay: share of pumped water lost in leaks",
+        "value": 20,
+        "unit": "%",
+        "needed": true,
+        "cell": [
+         0,
+         3
+        ]
+       },
+       {
+        "id": "v0d",
+        "label": "North Bay: age of the pipes",
+        "value": 22,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         0,
+         4
+        ]
+       },
+       {
+        "id": "v1a",
+        "label": "Eastwick: residents",
+        "value": 2500,
+        "unit": "people",
+        "needed": true,
+        "cell": [
+         1,
+         1
+        ]
+       },
+       {
+        "id": "v1b",
+        "label": "Eastwick: water used per resident",
+        "value": 140,
+        "unit": "litres a day",
+        "needed": true,
+        "cell": [
+         1,
+         2
+        ]
+       },
+       {
+        "id": "v1c",
+        "label": "Eastwick: share of pumped water lost in leaks",
+        "value": 30,
+        "unit": "%",
+        "needed": true,
+        "cell": [
+         1,
+         3
+        ]
+       },
+       {
+        "id": "v1d",
+        "label": "Eastwick: age of the pipes",
+        "value": 41,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         1,
+         4
+        ]
+       },
+       {
+        "id": "v2a",
+        "label": "Southport: residents",
+        "value": 6000,
+        "unit": "people",
+        "needed": true,
+        "cell": [
+         2,
+         1
+        ]
+       },
+       {
+        "id": "v2b",
+        "label": "Southport: water used per resident",
+        "value": 110,
+        "unit": "litres a day",
+        "needed": true,
+        "cell": [
+         2,
+         2
+        ]
+       },
+       {
+        "id": "v2c",
+        "label": "Southport: share of pumped water lost in leaks",
+        "value": 25,
+        "unit": "%",
+        "needed": true,
+        "cell": [
+         2,
+         3
+        ]
+       },
+       {
+        "id": "v2d",
+        "label": "Southport: age of the pipes",
+        "value": 35,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         2,
+         4
+        ]
+       },
+       {
+        "id": "v3a",
+        "label": "Westhaven: residents",
+        "value": 1500,
+        "unit": "people",
+        "needed": true,
+        "cell": [
+         3,
+         1
+        ]
+       },
+       {
+        "id": "v3b",
+        "label": "Westhaven: water used per resident",
+        "value": 160,
+        "unit": "litres a day",
+        "needed": true,
+        "cell": [
+         3,
+         2
+        ]
+       },
+       {
+        "id": "v3c",
+        "label": "Westhaven: share of pumped water lost in leaks",
+        "value": 25,
+        "unit": "%",
+        "needed": true,
+        "cell": [
+         3,
+         3
+        ]
+       },
+       {
+        "id": "v3d",
+        "label": "Westhaven: age of the pipes",
+        "value": 28,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         3,
+         4
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b3",
+      "title": "Rainfall",
+      "exhibit": "rain",
+      "text": [
+       "Rain refills the wells slowly. A wet year adds about {{n1}} to the supply in the following dry season, but nobody can plan for it."
+      ],
+      "facts": [
+       {
+        "id": "n1",
+        "label": "Extra supply after a wet year",
+        "value": 5,
+        "unit": "%",
+        "needed": false
+       }
+      ]
+     },
+     {
+      "id": "b4",
+      "title": "Three possible measures",
+      "exhibit": "measures",
+      "text": [
+       "Repairing the pipes would cut the amount of water lost each day, in m³, by {{p1}} in every village, while residents use the same amount. The desalination plant would supply {{p2}} in the dry season. Each measure is built in full or not at all. The yearly costs include building and running it."
+      ],
+      "facts": [
+       {
+        "id": "p1",
+        "label": "Cut in water lost, after repairs",
+        "value": 50,
+        "unit": "%",
+        "needed": true
+       },
+       {
+        "id": "p2",
+        "label": "Supply from the desalination plant",
+        "value": 400,
+        "unit": "m³ a day",
+        "needed": true
+       },
+       {
+        "id": "m0a",
+        "label": "Repair the pipes: yearly cost",
+        "value": 68400,
+        "unit": "dollars",
+        "needed": true,
+        "cell": [
+         0,
+         1
+        ]
+       },
+       {
+        "id": "m0b",
+        "label": "Repair the pipes: time to build",
+        "value": 2,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         0,
+         2
+        ]
+       },
+       {
+        "id": "m0c",
+        "label": "Repair the pipes: lifetime",
+        "value": 30,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         0,
+         3
+        ]
+       },
+       {
+        "id": "m1a",
+        "label": "Rainwater tanks on houses: yearly cost",
+        "value": 40500,
+        "unit": "dollars",
+        "needed": true,
+        "cell": [
+         1,
+         1
+        ]
+       },
+       {
+        "id": "m1b",
+        "label": "Rainwater tanks on houses: time to build",
+        "value": 1,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         1,
+         2
+        ]
+       },
+       {
+        "id": "m1c",
+        "label": "Rainwater tanks on houses: lifetime",
+        "value": 15,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         1,
+         3
+        ]
+       },
+       {
+        "id": "m2a",
+        "label": "Desalination plant: yearly cost",
+        "value": 180000,
+        "unit": "dollars",
+        "needed": true,
+        "cell": [
+         2,
+         1
+        ]
+       },
+       {
+        "id": "m2b",
+        "label": "Desalination plant: time to build",
+        "value": 3,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         2,
+         2
+        ]
+       },
+       {
+        "id": "m2c",
+        "label": "Desalination plant: lifetime",
+        "value": 25,
+        "unit": "years",
+        "needed": false,
+        "cell": [
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     {
+      "id": "b5",
+      "title": "Notes from the council",
+      "text": [
+       "Only some houses have a roof that suits a rainwater tank. They are home to {{t1}}. Each day in the dry season, a tank would reduce the water pumped from the wells by {{t2}} for each of these residents.",
+       "In a survey of {{t3}}, a desalination plant was the most popular choice, with {{t4}} in favour."
+      ],
+      "facts": [
+       {
+        "id": "t1",
+        "label": "Residents in houses that suit a tank",
+        "value": 9000,
+        "unit": "people",
+        "needed": true
+       },
+       {
+        "id": "t2",
+        "label": "Cut in water pumped each day with a tank, per resident",
+        "value": 15,
+        "unit": "litres",
+        "needed": true
+       },
+       {
+        "id": "t3",
+        "label": "Residents asked in the survey",
+        "value": 600,
+        "unit": "people",
+        "needed": false
+       },
+       {
+        "id": "t4",
+        "label": "Support for a desalination plant",
+        "value": 62,
+        "unit": "%",
+        "needed": false
+       }
+      ]
+     }
+    ]
+   },
+   "phases": {
+    "analysis": [
+     "r1",
+     "r2",
+     "r3"
+    ],
+    "report": [
+     "r4",
+     "r5"
+    ],
+    "cases": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5",
+     "h6"
+    ]
+   },
+   "pace": [
+    8,
+    12,
+    5,
+    10
+   ],
+   "questions": [
+    {
+     "id": "r1",
+     "kind": "parts",
+     "type": "Phân tích nhiều bước",
+     "text": "Work out how much water the villages use and pump in the dry season.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "How much water do the residents of North Bay use?",
+       "unit": "m³ a day",
+       "answer": 480,
+       "accept": [
+        477.6,
+        482.4
+       ],
+       "explain": "4.000 người × 120 lít = 480.000 lít = 480 m³.",
+       "wrong": [
+        {
+         "value": 480000,
+         "cause": "unit",
+         "reason": "Đây là lít. Chia 1.000 để ra m³."
+        },
+        {
+         "value": 600,
+         "cause": "step",
+         "reason": "Đây là lượng bơm, đã tính cả rò rỉ."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "How much water do the residents of all four villages use?",
+       "unit": "m³ a day",
+       "answer": 1730,
+       "accept": [
+        1721.35,
+        1738.65
+       ],
+       "explain": "480 + 350 + 660 + 240 = 1.730 m³.",
+       "wrong": [
+        {
+         "value": 1855,
+         "cause": "base",
+         "reason": "Đã nhân tổng số dân với trung bình cộng của bốn mức dùng (132,5 lít)."
+        }
+       ]
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "text": "How much water must be pumped for all four villages?",
+       "unit": "m³ a day",
+       "answer": 2300,
+       "accept": [
+        2288.5,
+        2311.5
+       ],
+       "explain": "Lượng dùng ÷ (1 − tỷ lệ rò rỉ): 600 + 500 + 880 + 320 = 2.300 m³.",
+       "wrong": [
+        {
+         "value": 2156,
+         "cause": "base",
+         "reason": "Đã cộng thêm tỷ lệ rò rỉ vào lượng dùng. Tỷ lệ này tính trên lượng bơm, nên phải chia cho phần còn lại."
+        }
+       ]
+      }
+     ],
+     "seconds": 230,
+     "explain": "Chìa khóa là gốc của tỷ lệ rò rỉ: tính trên lượng bơm, không tính trên lượng dùng."
+    },
+    {
+     "id": "r2",
+     "kind": "parts",
+     "type": "Phân tích nhiều bước",
+     "text": "Work out the size of the problem.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "What share of all the water pumped is lost in leaks? Round to one decimal place.",
+       "unit": "%",
+       "answer": 24.8,
+       "accept": [
+        24.651,
+        24.949
+       ],
+       "explain": "(2.300 − 1.730) ÷ 2.300 = 570 ÷ 2.300 = 24,8%.",
+       "wrong": [
+        {
+         "value": 25,
+         "cause": "base",
+         "reason": "Đây là trung bình cộng của bốn tỷ lệ, chưa xét làng lớn làng nhỏ."
+        },
+        {
+         "value": 32.9,
+         "cause": "base",
+         "reason": "Đã chia cho lượng dùng thay vì lượng bơm."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "In the dry season, how much more water do the villages need to pump each day than the wells can safely supply?",
+       "unit": "m³ a day",
+       "answer": 400,
+       "accept": [
+        398.0,
+        402.0
+       ],
+       "explain": "2.300 − 1.900 = 400 m³ mỗi ngày."
+      },
+      {
+       "id": "p3",
+       "kind": "single",
+       "text": "Which village has the most water pumped for each resident?",
+       "options": [
+        {
+         "id": "a",
+         "text": "Westhaven"
+        },
+        {
+         "id": "b",
+         "text": "Southport",
+         "reason": "Tổng lượng bơm lớn nhất, nhưng tính trên đầu người thì thấp nhất.",
+         "cause": "base"
+        },
+        {
+         "id": "c",
+         "text": "Eastwick",
+         "reason": "Tỷ lệ rò rỉ cao nhất, nhưng mỗi người chỉ cần bơm 200 lít.",
+         "cause": "missed"
+        },
+        {
+         "id": "d",
+         "text": "North Bay",
+         "reason": "Mỗi người cần bơm 150 lít.",
+         "cause": "missed"
+        }
+       ],
+       "answer": "a",
+       "explain": "Westhaven: 320 m³ ÷ 1.500 người ≈ 213 lít. Eastwick 200, North Bay 150, Southport 147."
+      }
+     ],
+     "seconds": 200,
+     "explain": "Cả làng cần 2.300 m³ mỗi ngày, giếng chỉ cho 1.900 m³."
+    },
+    {
+     "id": "r3",
+     "kind": "parts",
+     "type": "Phân tích nhiều bước",
+     "text": "Compare the three measures in the dry season. Treat what each measure saves as independent of the others.",
+     "parts": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "text": "How much pumped water would repairing the pipes save?",
+       "unit": "m³ a day",
+       "answer": 285,
+       "accept": [
+        283.575,
+        286.425
+       ],
+       "explain": "Rò rỉ 570 m³, giảm một nửa còn 285 m³.",
+       "wrong": [
+        {
+         "value": 1150,
+         "cause": "base",
+         "reason": "Đã giảm một nửa toàn bộ lượng bơm, thay vì chỉ phần rò rỉ."
+        }
+       ]
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "text": "By how much would the rainwater tanks reduce the water pumped from the wells?",
+       "unit": "m³ a day",
+       "answer": 135,
+       "accept": [
+        134.325,
+        135.675
+       ],
+       "explain": "9.000 người × 15 lít = 135.000 lít = 135 m³. Không tính thêm phần rò rỉ tránh được.",
+       "wrong": [
+        {
+         "value": 210,
+         "cause": "missed",
+         "reason": "Đã tính cho cả 14.000 người. Chỉ 9.000 người ở nhà có mái phù hợp."
+        }
+       ]
+      },
+      {
+       "id": "p3",
+       "kind": "single",
+       "text": "Which measure has the lowest yearly cost for each m³ a day?",
+       "options": [
+        {
+         "id": "a",
+         "text": "The desalination plant",
+         "reason": "Mỗi m³ tốn 450 đô la.",
+         "cause": "missed"
+        },
+        {
+         "id": "b",
+         "text": "Repairing the pipes"
+        },
+        {
+         "id": "c",
+         "text": "The rainwater tanks",
+         "reason": "Tổng chi phí thấp nhất, nhưng mỗi m³ tốn 300 đô la.",
+         "cause": "base"
+        }
+       ],
+       "answer": "b",
+       "explain": "Sửa ống 68.400 ÷ 285 = 240 đô la. Bồn nước mưa 40.500 ÷ 135 = 300. Khử mặn 180.000 ÷ 400 = 450."
+      },
+      {
+       "id": "p4",
+       "kind": "number",
+       "text": "What is the lowest yearly cost at which the whole shortage can be closed?",
+       "unit": "dollars",
+       "answer": 108900,
+       "accept": [
+        108355.5,
+        109444.5
+       ],
+       "explain": "Sửa ống và bồn nước mưa cùng nhau cho 420 m³, đủ bù 400 m³, với 68.400 + 40.500 = 108.900 đô la. Nhà máy khử mặn cũng đủ nhưng tốn 180.000.",
+       "wrong": [
+        {
+         "value": 68400,
+         "cause": "missed",
+         "reason": "Chỉ sửa ống thì được 285 m³, chưa đủ 400."
+        },
+        {
+         "value": 180000,
+         "cause": "missed",
+         "reason": "Đủ nước, nhưng còn cách rẻ hơn."
+        }
+       ]
+      }
+     ],
+     "seconds": 270,
+     "explain": "Biện pháp rẻ nhất tính trên mỗi m³ chưa đủ một mình. Phải ghép cho tới khi đủ 400 m³."
+    },
+    {
+     "id": "r4",
+     "kind": "fill",
+     "type": "Viết báo cáo từ số liệu",
+     "text": "Complete the summary for the island council. Round percentages to one decimal place.\n\nIn the dry season, the four villages need to pump {{b1}} m³ of water a day. This is {{b2}} than the wells can safely supply. The shortage equals {{b3}}% of the water that they need to pump, or {{b4}} m³ over the whole dry season. Repairing the pipes would close {{b5}} of the shortage. {{b6}} would close all of it at the lowest cost, and would cost {{b7}} dollars a year less than the desalination plant.",
+     "blanks": {
+      "b1": {
+       "kind": "number",
+       "answer": 2300,
+       "accept": [
+        2300,
+        2300
+       ],
+       "unit": "m³"
+      },
+      "b2": {
+       "kind": "choice",
+       "options": [
+        "less",
+        "more"
+       ],
+       "answer": 1
+      },
+      "b3": {
+       "kind": "number",
+       "answer": 17.4,
+       "accept": [
+        17.3,
+        17.5
+       ],
+       "unit": "%"
+      },
+      "b4": {
+       "kind": "number",
+       "answer": 60000,
+       "accept": [
+        60000,
+        60000
+       ],
+       "unit": "m³"
+      },
+      "b5": {
+       "kind": "choice",
+       "options": [
+        "less than half",
+        "more than half",
+        "all"
+       ],
+       "answer": 1
+      },
+      "b6": {
+       "kind": "choice",
+       "options": [
+        "Repairs and rainwater tanks together",
+        "Rainwater tanks alone",
+        "Repairs alone"
+       ],
+       "answer": 0
+      },
+      "b7": {
+       "kind": "number",
+       "answer": 71100,
+       "accept": [
+        71100,
+        71100
+       ],
+       "unit": "dollars"
+      }
+     },
+     "seconds": 170,
+     "explain": "Thiếu 400 ÷ 2.300 = 17,4%. Cả mùa khô: 400 × 150 = 60.000 m³. Sửa ống bù 285 ÷ 400 = 71%. Sửa ống cùng bồn nước mưa rẻ hơn nhà máy 180.000 − 108.900 = 71.100 đô la."
+    },
+    {
+     "id": "r5",
+     "kind": "chart",
+     "type": "Chọn và dựng biểu đồ",
+     "text": "Add a chart that lets the council compare how many m³ of water each village loses in leaks every day. Choose the clearest type of chart and enter the four values.",
+     "types": [
+      "bar",
+      "line",
+      "pie"
+     ],
+     "answer": "bar",
+     "unit": "m³ a day",
+     "points": [
+      {
+       "label": "North Bay",
+       "answer": 120,
+       "accept": [
+        119.5,
+        120.5
+       ]
+      },
+      {
+       "label": "Eastwick",
+       "answer": 150,
+       "accept": [
+        149.5,
+        150.5
+       ]
+      },
+      {
+       "label": "Southport",
+       "answer": 220,
+       "accept": [
+        219.5,
+        220.5
+       ]
+      },
+      {
+       "label": "Westhaven",
+       "answer": 80,
+       "accept": [
+        79.5,
+        80.5
+       ]
+      }
+     ],
+     "seconds": 120,
+     "explain": "So sánh lượng giữa bốn làng thì dùng cột. Đường dành cho diễn biến theo thời gian, còn hình tròn cho thấy tỷ trọng và khó đọc ra m³. Rò rỉ = lượng bơm − lượng dùng: 120, 150, 220 và 80."
+    },
+    {
+     "id": "h1",
+     "kind": "number",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "ferry"
+     ],
+     "text": "The same ferry, with the same number of seats, runs on both days. It is equally full on every trip of a given day. How many passengers does it carry in total on Saturday?",
+     "unit": "passengers",
+     "answer": 1170,
+     "accept": [
+      1164.15,
+      1175.85
+     ],
+     "seconds": 95,
+     "explain": "Sức chứa 240 ÷ 0,8 = 300. Mỗi chuyến 300 × 0,65 = 195. Sáu chuyến: 1.170.",
+     "wrong": [
+      {
+       "value": 936,
+       "cause": "base",
+       "reason": "Đã lấy 65% của 240 thay vì của sức chứa 300."
+      },
+      {
+       "value": 195,
+       "cause": "missed",
+       "reason": "Đây là số khách của một chuyến."
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "kind": "single",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "guest"
+     ],
+     "text": "Which formula gives the price of a stay of n nights at this guesthouse, when n is more than 5?",
+     "options": [
+      {
+       "id": "a",
+       "text": "5p + 0.8p(n − 5)"
+      },
+      {
+       "id": "b",
+       "text": "5p + 0.8pn",
+       "reason": "Năm đêm đầu bị tính hai lần.",
+       "cause": "step"
+      },
+      {
+       "id": "c",
+       "text": "5p + 0.2p(n − 5)",
+       "reason": "Khách trả 80% giá, không phải 20%.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "0.8pn",
+       "reason": "Đã giảm giá cho mọi đêm, kể cả năm đêm đầu.",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 80,
+     "explain": "Năm đêm đầu trả đủ: 5p. Còn n − 5 đêm, mỗi đêm trả 0,8p."
+    },
+    {
+     "id": "h3",
+     "kind": "single",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "trade"
+     ],
+     "text": "Which conclusion does the text support best?",
+     "options": [
+      {
+       "id": "a",
+       "text": "The airport will have to close if larger ships continue to arrive",
+       "reason": "Đoạn văn không nói gì về tương lai của sân bay.",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "Sending goods by sea is cheaper for traders than sending them by air",
+       "reason": "Có thể đúng, nhưng đoạn văn không nhắc tới giá.",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "More of the island's goods now travel by sea than before the work"
+      },
+      {
+       "id": "d",
+       "text": "The deeper harbour has made the island's economy grow much faster",
+       "reason": "Đoạn văn nói tổng giao thương gần như không đổi.",
+       "cause": "infer"
+      }
+     ],
+     "answer": "c",
+     "seconds": 95,
+     "explain": "Tổng gần như không đổi, cảng tăng, sân bay giảm, nên phần đi đường biển lớn hơn trước."
+    },
+    {
+     "id": "h4",
+     "kind": "number",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "museum"
+     ],
+     "text": "By how many visitors is the daily mean higher than the daily median for this week?",
+     "unit": "visitors",
+     "answer": 30,
+     "accept": [
+      29.85,
+      30.15
+     ],
+     "seconds": 110,
+     "explain": "Trung bình 1.260 ÷ 7 = 180. Sắp theo thứ tự, số đứng giữa là 150. Chênh 30.",
+     "wrong": [
+      {
+       "value": 180,
+       "cause": "missed",
+       "reason": "Đây là trung bình, chưa trừ trung vị."
+      },
+      {
+       "value": 150,
+       "cause": "missed",
+       "reason": "Đây là trung vị."
+      }
+     ]
+    },
+    {
+     "id": "h5",
+     "kind": "number",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "mango"
+     ],
+     "text": "Two mangoes are taken from Box 2 at random, one after the other, and are not put back. What is the probability that both are ripe? Round to one decimal place.",
+     "unit": "%",
+     "answer": 35.7,
+     "accept": [
+      35.522,
+      35.879
+     ],
+     "seconds": 95,
+     "explain": "Hộp 2 có 8 quả, 5 quả chín. 5/8 × 4/7 = 20/56 = 35,7%.",
+     "wrong": [
+      {
+       "value": 39.1,
+       "cause": "missed",
+       "reason": "Đã tính như thể quả đầu được bỏ lại vào hộp."
+      },
+      {
+       "value": 62.5,
+       "cause": "missed",
+       "reason": "Đây là xác suất của riêng quả đầu."
+      }
+     ]
+    },
+    {
+     "id": "h6",
+     "kind": "single",
+     "type": "Câu nhỏ độc lập",
+     "exhibits": [
+      "power"
+     ],
+     "text": "You want to show how the shares of four energy sources in the island's power supply have changed in every year from 2015 to 2025. The table shows two of the years, but assume that data for all 11 years are available. Which chart is clearest?",
+     "options": [
+      {
+       "id": "a",
+       "text": "A pie chart for each year, with the eleven pies placed next to each other",
+       "reason": "Đọc được từng năm, nhưng rất khó so mười một hình tròn.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "b",
+       "text": "A bar for each source that shows its average share over all of the years",
+       "reason": "Trung bình cả giai đoạn thì mất diễn biến theo năm.",
+       "cause": "offpoint"
+      },
+      {
+       "id": "c",
+       "text": "A stacked column for each year, with every column adding up to 100%"
+      },
+      {
+       "id": "d",
+       "text": "A line that shows the total amount of power supplied in each of the years",
+       "reason": "Chỉ cho thấy tổng, mất phần tỷ trọng.",
+       "cause": "offpoint"
+      }
+     ],
+     "answer": "c",
+     "seconds": 80,
+     "explain": "Cần thấy cả tỷ trọng lẫn diễn biến. Cột chồng 100% theo năm cho thấy cả hai."
+    }
+   ]
+  }
+ ]
+}

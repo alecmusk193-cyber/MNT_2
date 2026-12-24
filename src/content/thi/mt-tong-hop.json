@@ -1,0 +1,1995 @@
+{
+ "id": "mt-tong-hop",
+ "title": "Đề MT tổng hợp 1",
+ "family": "MT aptitude test",
+ "track": "MT",
+ "about": "Bốn phần: số, ngôn ngữ, logic hình và tình huống. 30 câu trong 32 phút. Đề bằng tiếng Anh, giải thích bằng tiếng Việt.",
+ "basis": "Bài tự viết, mô phỏng dạng thi; không phải đề thật hay đề chính thức của công ty nào. Kiểm tra ngày 22/12/2026: trang tuyển dụng của Nestlé Việt Nam và Suntory PepsiCo xác nhận có bài test trực tuyến (PepsiCo ghi bài bằng tiếng Anh, làm một lần) nhưng không công bố số câu, thời gian hay cách tính điểm. Các dạng số, ngôn ngữ, logic và tình huống lấy theo mô tả chung của các trang hướng nghiệp tại Việt Nam. Số câu và thời gian ở đây là giả định, khoảng 60 giây mỗi câu.",
+ "lang": "en",
+ "exhibits": [
+  {
+   "id": "regions",
+   "title": "Sales by region, VND million",
+   "table": {
+    "columns": [
+     "Region",
+     "Q1 sales",
+     "Q2 sales",
+     "Q2 promotion spend",
+     "Sales reps in Q2"
+    ],
+    "rows": [
+     [
+      "North",
+      "4,200",
+      "4,620",
+      "462",
+      "22"
+     ],
+     [
+      "Central",
+      "2,500",
+      "2,375",
+      "285",
+      "10"
+     ],
+     [
+      "South",
+      "6,000",
+      "6,900",
+      "552",
+      "30"
+     ],
+     [
+      "Mekong Delta",
+      "3,200",
+      "3,520",
+      "440",
+      "16"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "channels",
+   "title": "Cartons sold by channel",
+   "chart": {
+    "kind": "stacked",
+    "x": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May"
+    ],
+    "series": [
+     {
+      "name": "Supermarkets",
+      "values": [
+       40,
+       42,
+       45,
+       43,
+       50
+      ]
+     },
+     {
+      "name": "Small shops",
+      "values": [
+       80,
+       78,
+       75,
+       72,
+       70
+      ]
+     },
+     {
+      "name": "Online",
+      "values": [
+       10,
+       15,
+       20,
+       25,
+       30
+      ]
+     }
+    ],
+    "unit": "thousand cartons"
+   }
+  },
+  {
+   "id": "products",
+   "title": "Four products in one month",
+   "table": {
+    "columns": [
+     "Product",
+     "Price, VND thousand",
+     "Unit cost, VND thousand",
+     "Units sold, thousand"
+    ],
+    "rows": [
+     [
+      "Milk tea",
+      "12",
+      "7.2",
+      "500"
+     ],
+     [
+      "Yogurt",
+      "8",
+      "5",
+      "900"
+     ],
+     [
+      "Juice",
+      "15",
+      "10.5",
+      "300"
+     ],
+     [
+      "Water",
+      "5",
+      "3.5",
+      "1,200"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "p1",
+   "title": "Passage 1",
+   "text": [
+    "In March, a snack company began delivering to shops in two provinces twice a week instead of once. Over the next six months, out-of-stock reports there fell from 18 to 11 for every 100 shop visits.",
+    "The delivery cost per order in the two provinces rose by 9% overall, because vans travelled half empty outside the larger towns, where they were still full. The sales director wants to extend the change to every province next year. The finance team has so far approved only three more provinces, and will review the rest once the cost per order returns to its earlier level."
+   ]
+  },
+  {
+   "id": "p2",
+   "title": "Passage 2",
+   "text": [
+    "A company's trainee programme has three rotations of six months each. Every trainee must spend one rotation in sales, and nobody may spend two rotations in the same department.",
+    "Of the 24 trainees who joined in 2024, 20 finished. Everyone who finished was offered a permanent role, although some of these offers were in a different department from the one the trainee had asked for."
+   ]
+  },
+  {
+   "id": "f1",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "turn": 0
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "turn": 45
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "turn": 90
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "turn": 135
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f2",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid"
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "empty"
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "triangle",
+        "fill": "solid"
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "empty"
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid"
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f3",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid"
+       },
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       {
+        "shape": "circle",
+        "fill": "empty"
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid"
+       },
+       {
+        "shape": "circle",
+        "fill": "solid"
+       },
+       {
+        "shape": "circle",
+        "fill": "empty"
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid"
+       },
+       {
+        "shape": "circle",
+        "fill": "solid"
+       },
+       {
+        "shape": "circle",
+        "fill": "solid"
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f4",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "square",
+        "fill": "solid"
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty"
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "square",
+        "fill": "solid"
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid"
+       }
+      ],
+      [
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       null,
+       null
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       null,
+       {
+        "shape": "circle",
+        "fill": "empty"
+       },
+       null
+      ],
+      [
+       null,
+       null,
+       {
+        "shape": "square",
+        "fill": "solid"
+       }
+      ],
+      [
+       null,
+       null,
+       null
+      ]
+     ]
+    },
+    null
+   ]
+  },
+  {
+   "id": "f5",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "circle",
+        "fill": "solid"
+       },
+       {
+        "shape": "square",
+        "fill": "empty"
+       },
+       {
+        "shape": "triangle",
+        "fill": "half"
+       }
+      ],
+      [
+       {
+        "shape": "square",
+        "fill": "half"
+       },
+       {
+        "shape": "triangle",
+        "fill": "solid"
+       },
+       {
+        "shape": "circle",
+        "fill": "empty"
+       }
+      ],
+      [
+       {
+        "shape": "triangle",
+        "fill": "empty"
+       },
+       {
+        "shape": "circle",
+        "fill": "half"
+       },
+       null
+      ]
+     ]
+    }
+   ],
+   "note": "The empty corner is the missing figure."
+  },
+  {
+   "id": "f6",
+   "title": "Pattern",
+   "figures": [
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "turn": 0,
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "half",
+        "turn": 270,
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "empty",
+        "turn": 180,
+        "size": 1
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "solid",
+        "turn": 90,
+        "size": 2
+       }
+      ]
+     ]
+    },
+    {
+     "cells": [
+      [
+       {
+        "shape": "arrow",
+        "fill": "half",
+        "turn": 0,
+        "size": 1
+       }
+      ]
+     ]
+    },
+    null
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "num",
+   "title": "Số",
+   "intro": "Use the tables and the chart. A calculator is allowed.",
+   "minutes": 11,
+   "navigation": "free",
+   "calculator": true,
+   "questions": [
+    {
+     "id": "n1",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "regions"
+     ],
+     "text": "By how much did total sales grow from Q1 to Q2?",
+     "options": [
+      {
+       "id": "a",
+       "text": "8.7%",
+       "reason": "Đã chia cho doanh số quý 2 thay vì quý 1.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "9.5%"
+      },
+      {
+       "id": "c",
+       "text": "7.5%",
+       "reason": "Đây là trung bình cộng của bốn tỷ lệ, sai vì bốn vùng có quy mô khác nhau.",
+       "cause": "base"
+      },
+      {
+       "id": "d",
+       "text": "11.5%"
+      }
+     ],
+     "answer": "b",
+     "seconds": 60,
+     "explain": "Tổng quý 1 là 15.900, quý 2 là 17.415. Tăng 1.515 ÷ 15.900 = 9,5%."
+    },
+    {
+     "id": "n2",
+     "kind": "number",
+     "type": "Số",
+     "exhibits": [
+      "regions"
+     ],
+     "text": "If the Mekong Delta had spent the same percentage of its Q2 sales on promotion as the North, how much would it have saved?",
+     "unit": "VND million",
+     "answer": 88,
+     "accept": [
+      87.56,
+      88.44
+     ],
+     "seconds": 60,
+     "explain": "Miền Bắc chi 462 ÷ 4.620 = 10%. Đồng bằng sông Cửu Long sẽ chi 352 thay vì 440, tiết kiệm 88 triệu.",
+     "wrong": [
+      {
+       "value": 352,
+       "cause": "step",
+       "reason": "Đây là mức chi mới, không phải phần tiết kiệm."
+      }
+     ]
+    },
+    {
+     "id": "n3",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "regions"
+     ],
+     "text": "Which region had the highest Q2 sales per sales rep?",
+     "options": [
+      {
+       "id": "a",
+       "text": "North"
+      },
+      {
+       "id": "b",
+       "text": "Mekong Delta",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "Central"
+      },
+      {
+       "id": "d",
+       "text": "South",
+       "cause": "base"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "Miền Trung 237,5; miền Nam 230; Đồng bằng sông Cửu Long 220; miền Bắc 210 triệu mỗi người. Vùng nhỏ nhất lại có năng suất cao nhất."
+    },
+    {
+     "id": "n4",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "regions"
+     ],
+     "text": "The Q3 target for the South is 20% above its Q1 sales. By how much must sales rise from Q2?",
+     "options": [
+      {
+       "id": "a",
+       "text": "5.0%",
+       "reason": "Không lấy 20% trừ 15% được, vì hai tỷ lệ có gốc khác nhau.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "1.3%"
+      },
+      {
+       "id": "c",
+       "text": "20.0%",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "4.3%"
+      }
+     ],
+     "answer": "d",
+     "seconds": 60,
+     "explain": "Mục tiêu là 6.000 × 1,2 = 7.200. So với 6.900 thì cần thêm 300 ÷ 6.900 = 4,3%."
+    },
+    {
+     "id": "n5",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "channels"
+     ],
+     "text": "By how many percentage points did online's share of all cartons rise from January to May?",
+     "options": [
+      {
+       "id": "a",
+       "text": "7.7",
+       "reason": "Đây là tỷ trọng của tháng 1.",
+       "cause": "step"
+      },
+      {
+       "id": "b",
+       "text": "12.3"
+      },
+      {
+       "id": "c",
+       "text": "20.0",
+       "reason": "Đây là tỷ trọng của tháng 5, chưa trừ tháng 1.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "15.4",
+       "reason": "Đã lấy 20 nghìn thùng tăng thêm chia cho tổng tháng 1.",
+       "cause": "base"
+      }
+     ],
+     "answer": "b",
+     "seconds": 60,
+     "explain": "Tháng 1: 10 ÷ 130 = 7,7%. Tháng 5: 30 ÷ 150 = 20%. Tăng 12,3 điểm phần trăm."
+    },
+    {
+     "id": "n6",
+     "kind": "number",
+     "type": "Số",
+     "exhibits": [
+      "channels"
+     ],
+     "text": "A carton sells for VND 240 thousand in small shops and VND 260 thousand online. From January to May, what was the net change in monthly revenue from these two channels combined?",
+     "unit": "VND million",
+     "answer": 2800,
+     "accept": [
+      2786.0,
+      2814.0
+     ],
+     "seconds": 75,
+     "explain": "Cửa hàng nhỏ giảm 10 nghìn thùng × 240 nghìn = 2.400 triệu. Online tăng 20 nghìn thùng × 260 nghìn = 5.200 triệu. Cộng lại tăng 2.800 triệu.",
+     "allowNegative": true,
+     "wrong": [
+      {
+       "value": 7600,
+       "cause": "step",
+       "reason": "Cửa hàng nhỏ giảm, nên phải trừ chứ không cộng."
+      },
+      {
+       "value": 2400,
+       "cause": "missed",
+       "reason": "Đây chỉ là phần giảm của cửa hàng nhỏ."
+      },
+      {
+       "value": 5200,
+       "cause": "missed",
+       "reason": "Đây chỉ là phần tăng của kênh online."
+      }
+     ]
+    },
+    {
+     "id": "n7",
+     "kind": "number",
+     "type": "Số",
+     "exhibits": [
+      "channels"
+     ],
+     "text": "Small shops keep losing the same number of cartons each month as they did on average from January to May. How many cartons will they sell in August?",
+     "unit": "thousand cartons",
+     "answer": 62.5,
+     "accept": [
+      62.19,
+      62.81
+     ],
+     "seconds": 70,
+     "explain": "Từ 80 xuống 70 qua 4 lần chuyển tháng, tức mỗi tháng giảm 2,5 nghìn thùng. Từ tháng 5 đến tháng 8 là 3 tháng: 70 − 7,5 = 62,5 nghìn thùng.",
+     "wrong": [
+      {
+       "value": 60,
+       "cause": "step",
+       "reason": "Đã trừ 4 lần. Từ tháng 5 đến tháng 8 chỉ có 3 lần."
+      },
+      {
+       "value": 62500,
+       "cause": "unit",
+       "reason": "Đơn vị là nghìn thùng, nên nhập 62,5."
+      },
+      {
+       "value": 64,
+       "cause": "step",
+       "reason": "Đã chia mức giảm cho 5 tháng, trong khi chỉ có 4 lần chuyển tháng."
+      }
+     ]
+    },
+    {
+     "id": "n8",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "products"
+     ],
+     "text": "Which product earned the largest gross profit?",
+     "options": [
+      {
+       "id": "a",
+       "text": "Milk tea",
+       "reason": "Biên lãi gộp cao nhất (40%), nhưng bán ít hơn.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "Water",
+       "reason": "Bán nhiều nhất, nhưng mỗi chai chỉ lãi 1,5 nghìn.",
+       "cause": "base"
+      },
+      {
+       "id": "c",
+       "text": "Yogurt"
+      },
+      {
+       "id": "d",
+       "text": "Juice",
+       "reason": "Giá cao nhất, nhưng sản lượng thấp nhất.",
+       "cause": "base"
+      }
+     ],
+     "answer": "c",
+     "seconds": 60,
+     "explain": "Sữa chua: 3 × 900 = 2.700 triệu. Trà sữa 2.400, nước 1.800, nước ép 1.350."
+    },
+    {
+     "id": "n9",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "products"
+     ],
+     "text": "What was the gross margin of the four products together, as a share of revenue?",
+     "options": [
+      {
+       "id": "a",
+       "text": "53.4%",
+       "reason": "Đã chia cho giá vốn thay vì doanh thu.",
+       "cause": "base"
+      },
+      {
+       "id": "b",
+       "text": "40.0%"
+      },
+      {
+       "id": "c",
+       "text": "30.0%"
+      },
+      {
+       "id": "d",
+       "text": "34.8%"
+      }
+     ],
+     "answer": "d",
+     "seconds": 80,
+     "explain": "Lãi gộp 8.250 ÷ doanh thu 23.700 = 34,8%."
+    },
+    {
+     "id": "n10",
+     "kind": "single",
+     "type": "Số",
+     "exhibits": [
+      "products"
+     ],
+     "text": "Yogurt is discounted by 10%, and its unit cost stays the same. By what percentage must unit sales increase to earn the same gross profit?",
+     "options": [
+      {
+       "id": "a",
+       "text": "27%",
+       "reason": "Lãi mỗi hũ giảm 27%, nhưng lượng phải tăng nhiều hơn để bù.",
+       "cause": "step"
+      },
+      {
+       "id": "b",
+       "text": "36%"
+      },
+      {
+       "id": "c",
+       "text": "10%",
+       "reason": "Giá giảm 10% nhưng lãi mỗi hũ giảm từ 3 xuống 2,2 nghìn.",
+       "cause": "step"
+      },
+      {
+       "id": "d",
+       "text": "11%",
+       "reason": "Con số này giữ được doanh thu, không giữ được lãi gộp.",
+       "cause": "base"
+      }
+     ],
+     "answer": "b",
+     "seconds": 75,
+     "explain": "Giá mới 7,2, lãi mỗi hũ 2,2 nghìn. 3 ÷ 2,2 = 1,364, nên phải bán thêm khoảng 36%."
+    }
+   ]
+  },
+  {
+   "id": "ver",
+   "title": "Ngôn ngữ",
+   "intro": "Use only what the passage says. Choose \"Cannot say\" if it does not give enough information.",
+   "minutes": 7,
+   "navigation": "free",
+   "calculator": false,
+   "questions": [
+    {
+     "id": "v1",
+     "kind": "single",
+     "type": "Ngôn ngữ",
+     "exhibits": [
+      "p1"
+     ],
+     "text": "In the two provinces, the rate of out-of-stock reports fell by more than a third.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Cannot say",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 45,
+     "explain": "Từ 18 xuống 11 là giảm 7 ÷ 18, khoảng 39%, lớn hơn một phần ba.",
+     "keepOrder": true
+    },
+    {
+     "id": "v2",
+     "kind": "single",
+     "type": "Ngôn ngữ",
+     "exhibits": [
+      "p1"
+     ],
+     "text": "If the number of shop visits in the two provinces had also doubled from 200 to 400, the total number of out-of-stock reports would have fallen.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "False"
+      },
+      {
+       "id": "c",
+       "text": "Cannot say",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "18 trên 100 với 200 lượt là 36 báo cáo. 11 trên 100 với 400 lượt là 44. Tỷ lệ giảm nhưng tổng số lại tăng.",
+     "keepOrder": true
+    },
+    {
+     "id": "v3",
+     "kind": "single",
+     "type": "Ngôn ngữ",
+     "exhibits": [
+      "p1"
+     ],
+     "text": "The finance team has agreed to extend the change to every province next year.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "False"
+      },
+      {
+       "id": "c",
+       "text": "Cannot say",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "Tài chính mới đồng ý thêm ba tỉnh.",
+     "keepOrder": true
+    },
+    {
+     "id": "v4",
+     "kind": "single",
+     "type": "Ngôn ngữ",
+     "exhibits": [
+      "p1"
+     ],
+     "text": "In the larger towns, the delivery cost per order went down.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Cannot say"
+      }
+     ],
+     "answer": "c",
+     "seconds": 45,
+     "explain": "Đoạn văn chỉ nói xe ở đó vẫn chở đầy, không nói chi phí ở đó tăng hay giảm.",
+     "keepOrder": true
+    },
+    {
+     "id": "v5",
+     "kind": "single",
+     "type": "Ngôn ngữ",
+     "exhibits": [
+      "p2"
+     ],
+     "text": "Fewer than four in five of the trainees who joined in 2024 finished the programme.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "False"
+      },
+      {
+       "id": "c",
+       "text": "Cannot say",
+       "cause": "missed"
+      }
+     ],
+     "answer": "b",
+     "seconds": 45,
+     "explain": "20 trên 24 là 83%, cao hơn bốn phần năm.",
+     "keepOrder": true
+    },
+    {
+     "id": "v6",
+     "kind": "single",
+     "type": "Ngôn ngữ",
+     "exhibits": [
+      "p2"
+     ],
+     "text": "At least one trainee who finished was offered a role outside the department they had asked for.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Cannot say",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 45,
+     "explain": "Đoạn văn nói một số lời mời là ở phòng khác với nguyện vọng.",
+     "keepOrder": true
+    },
+    {
+     "id": "v7",
+     "kind": "single",
+     "type": "Ngôn ngữ",
+     "exhibits": [
+      "p2"
+     ],
+     "text": "Everyone who completed all three rotations worked in two departments other than sales.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Cannot say",
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 45,
+     "explain": "Có ba kỳ, một kỳ ở bán hàng và không ai làm hai kỳ cùng một phòng. Hai kỳ còn lại phải ở hai phòng khác.",
+     "keepOrder": true
+    },
+    {
+     "id": "v8",
+     "kind": "single",
+     "type": "Ngôn ngữ",
+     "exhibits": [
+      "p2"
+     ],
+     "text": "None of the trainees who left early was offered a permanent role.",
+     "options": [
+      {
+       "id": "a",
+       "text": "True",
+       "cause": "infer"
+      },
+      {
+       "id": "b",
+       "text": "False",
+       "cause": "infer"
+      },
+      {
+       "id": "c",
+       "text": "Cannot say"
+      }
+     ],
+     "answer": "c",
+     "seconds": 45,
+     "explain": "Chỉ biết người hoàn thành đều được mời. Đoạn văn không nói gì về bốn người còn lại.",
+     "keepOrder": true
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "title": "Logic hình",
+   "intro": "Find the rule in each pattern.",
+   "minutes": 6,
+   "navigation": "free",
+   "calculator": false,
+   "questions": [
+    {
+     "id": "l1",
+     "kind": "single",
+     "type": "Logic hình",
+     "exhibits": [
+      "f1"
+     ],
+     "text": "Which figure comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "turn": 90
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "turn": 180
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "turn": 225
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "turn": 180
+          }
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "d",
+     "seconds": 40,
+     "explain": "Mỗi bước mũi tên quay thêm 45 độ theo chiều kim đồng hồ, và kiểu tô đổi giữa đặc và rỗng."
+    },
+    {
+     "id": "l2",
+     "kind": "single",
+     "type": "Logic hình",
+     "exhibits": [
+      "f2"
+     ],
+     "text": "Which figure comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "empty"
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty"
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "empty"
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "solid"
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 50,
+     "explain": "Hình lặp theo chu kỳ ba: tròn, vuông, tam giác. Màu lặp theo chu kỳ hai: đặc, rỗng. Bước thứ sáu là tam giác rỗng."
+    },
+    {
+     "id": "l3",
+     "kind": "single",
+     "type": "Logic hình",
+     "exhibits": [
+      "f3"
+     ],
+     "text": "Which figure comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "solid"
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          null
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "empty"
+          },
+          {
+           "shape": "circle",
+           "fill": "empty"
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty"
+          },
+          {
+           "shape": "circle",
+           "fill": "empty"
+          },
+          null
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "solid"
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "empty"
+          },
+          null
+         ]
+        ]
+       }
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "solid"
+          },
+          {
+           "shape": "circle",
+           "fill": "empty"
+          }
+         ],
+         [
+          {
+           "shape": "circle",
+           "fill": "empty"
+          },
+          {
+           "shape": "circle",
+           "fill": "empty"
+          },
+          null
+         ]
+        ]
+       },
+       "cause": "missed"
+      }
+     ],
+     "answer": "c",
+     "seconds": 40,
+     "explain": "Tổng luôn là năm hình tròn, mỗi bước thêm một hình được tô đặc."
+    },
+    {
+     "id": "l4",
+     "kind": "single",
+     "type": "Logic hình",
+     "exhibits": [
+      "f4"
+     ],
+     "text": "Which figure comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty"
+          },
+          {
+           "shape": "square",
+           "fill": "solid"
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid"
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty"
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty"
+          }
+         ],
+         [
+          null,
+          {
+           "shape": "square",
+           "fill": "solid"
+          },
+          null
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          null,
+          null,
+          null
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "circle",
+           "fill": "empty"
+          }
+         ],
+         [
+          null,
+          null,
+          {
+           "shape": "square",
+           "fill": "solid"
+          }
+         ]
+        ]
+       }
+      }
+     ],
+     "answer": "d",
+     "seconds": 75,
+     "explain": "Hình vuông đi một ô mỗi bước theo chiều kim đồng hồ quanh viền. Hình tròn đi hai ô mỗi bước, cùng chiều."
+    },
+    {
+     "id": "l5",
+     "kind": "single",
+     "type": "Logic hình",
+     "exhibits": [
+      "f5"
+     ],
+     "text": "Which figure belongs in the empty corner?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "solid"
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "square",
+           "fill": "half"
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "triangle",
+           "fill": "solid"
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "circle",
+           "fill": "empty"
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 70,
+     "explain": "Mỗi hàng và mỗi cột có đủ ba hình và đủ ba kiểu tô. Góc còn thiếu là hình vuông tô đặc."
+    },
+    {
+     "id": "l6",
+     "kind": "single",
+     "type": "Logic hình",
+     "exhibits": [
+      "f6"
+     ],
+     "text": "Which figure comes next?",
+     "options": [
+      {
+       "id": "a",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "turn": 270,
+           "size": 2
+          }
+         ]
+        ]
+       }
+      },
+      {
+       "id": "b",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "turn": 90,
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "empty",
+           "turn": 270,
+           "size": 1
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "",
+       "figure": {
+        "cells": [
+         [
+          {
+           "shape": "arrow",
+           "fill": "solid",
+           "turn": 270,
+           "size": 2
+          }
+         ]
+        ]
+       },
+       "cause": "missed"
+      }
+     ],
+     "answer": "a",
+     "seconds": 80,
+     "explain": "Ba quy luật chạy cùng lúc: quay 90 độ ngược chiều kim đồng hồ, cỡ nhỏ rồi lớn, và kiểu tô đặc, nửa, rỗng."
+    }
+   ]
+  },
+  {
+   "id": "sjt",
+   "title": "Tình huống",
+   "intro": "For each situation, choose the most effective and the least effective response.",
+   "minutes": 8,
+   "navigation": "free",
+   "calculator": false,
+   "questions": [
+    {
+     "id": "s1",
+     "kind": "judge",
+     "type": "Tình huống",
+     "text": "You are preparing a sales report for a 4 p.m. meeting. At 3.50 p.m. you find that a figure you sent to your manager yesterday was wrong. You have checked the new figure against the original records, and it changes the main conclusion.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Let the meeting go ahead, and send everyone a corrected report afterwards.",
+       "value": 0,
+       "reason": "Sửa là đúng, nhưng quyết định đã được đưa ra trên số bạn biết là sai.",
+       "cause": "timing"
+      },
+      {
+       "id": "b",
+       "text": "Tell your manager now, with the right figure and its effect.",
+       "value": 3,
+       "reason": "Người quản lý còn mười phút để đổi phần kết luận."
+      },
+      {
+       "id": "c",
+       "text": "Correct the report, and mention the change during the meeting.",
+       "value": 1,
+       "reason": "Số đúng, nhưng quản lý bị bất ngờ trước mọi người.",
+       "cause": "timing"
+      },
+      {
+       "id": "d",
+       "text": "Rebuild the whole report first, then send your manager the new version.",
+       "value": 1,
+       "reason": "Kỹ, nhưng mười phút khó đủ, và quản lý có thể vào họp mà chưa biết.",
+       "cause": "timing"
+      }
+     ],
+     "seconds": 80,
+     "explain": "Lỗi ảnh hưởng tới kết luận thì báo sớm, kèm số đúng và hệ quả. Hai cách ở giữa đều đúng số nhưng báo muộn."
+    },
+    {
+     "id": "s2",
+     "kind": "judge",
+     "type": "Tình huống",
+     "text": "A shop owner complains that your company delivered the wrong goods twice this month. You are a trainee visiting the shop, and you do not handle deliveries.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Promise a discount on the next order to make up for the two mistakes.",
+       "value": 0,
+       "reason": "Bạn hứa điều mình không có quyền, và lỗi giao hàng vẫn còn.",
+       "cause": "role"
+      },
+      {
+       "id": "b",
+       "text": "Take the details, contact the delivery team, and agree when to call back.",
+       "value": 3,
+       "reason": "Nhận việc trong tầm tay và cho khách một mốc rõ ràng."
+      },
+      {
+       "id": "c",
+       "text": "Apologise, and report the complaint in your weekly notes to your supervisor.",
+       "value": 1,
+       "reason": "Có ghi nhận, nhưng khách phải đợi và chưa biết khi nào được giải quyết.",
+       "cause": "timing"
+      },
+      {
+       "id": "d",
+       "text": "Give the owner the phone number of the delivery team, so they can explain it directly.",
+       "value": 1,
+       "reason": "Có hướng xử lý, nhưng khách lại phải tự kể từ đầu.",
+       "cause": "role"
+      }
+     ],
+     "seconds": 80,
+     "explain": "Không phụ trách không có nghĩa là không giúp được. Hứa ngoài quyền hạn là lựa chọn rủi ro nhất."
+    },
+    {
+     "id": "s3",
+     "kind": "judge",
+     "type": "Tình huống",
+     "text": "Two managers each need a finished piece of work from you by tomorrow noon, to send to a client. You can finish only one properly by then.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Finish one, and say nothing to the other manager until they ask.",
+       "value": 0,
+       "reason": "Người kia không biết gì và mất cơ hội tìm cách khác.",
+       "cause": "timing"
+      },
+      {
+       "id": "b",
+       "text": "Do the work for your direct manager first, and tell the other one today.",
+       "value": 2,
+       "reason": "Có báo trước, nhưng bạn tự quyết trong khi việc kia có thể gấp hơn.",
+       "cause": "role"
+      },
+      {
+       "id": "c",
+       "text": "Work late and send both unfinished at noon, with a note on what is missing.",
+       "value": 1,
+       "reason": "Nói thật về phần thiếu, nhưng cả hai đều không có bản gửi khách được.",
+       "cause": "missed"
+      },
+      {
+       "id": "d",
+       "text": "Show both managers the clash, suggest an order, and ask them to agree.",
+       "value": 3,
+       "reason": "Người có quyền ưu tiên quyết định, và bạn mang sẵn một đề xuất."
+      }
+     ],
+     "seconds": 80,
+     "explain": "Khi không làm kịp cả hai, hãy nói sớm và để người giao việc cùng chọn thứ tự."
+    },
+    {
+     "id": "s4",
+     "kind": "judge",
+     "type": "Tình huống",
+     "text": "In a group project, one teammate has missed two deadlines and rarely speaks in meetings. The final presentation is in five days.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Ask them privately what is wrong, and agree on a smaller task.",
+       "value": 3,
+       "reason": "Tìm nguyên nhân và vẫn giữ được phần việc cần có."
+      },
+      {
+       "id": "b",
+       "text": "Take over their part yourself, so that the team finishes on time.",
+       "value": 1,
+       "reason": "Kịp hạn, nhưng nguyên nhân còn nguyên và bạn bị quá tải.",
+       "cause": "role"
+      },
+      {
+       "id": "c",
+       "text": "Raise the missed deadlines with the whole team at the next meeting.",
+       "value": 1,
+       "reason": "Vấn đề được nói ra, nhưng dễ làm người đó bị bẽ mặt.",
+       "cause": "role"
+      },
+      {
+       "id": "d",
+       "text": "Wait for the rehearsal the day before, to see whether their part is ready.",
+       "value": 0,
+       "reason": "Lúc biết thì chỉ còn một ngày, không kịp giúp hay chia lại việc.",
+       "cause": "timing"
+      }
+     ],
+     "seconds": 80,
+     "explain": "Hỏi riêng trước, rồi chia lại việc vừa sức. Chờ xem sao là cách mất nhiều thời gian nhất."
+    },
+    {
+     "id": "s5",
+     "kind": "judge",
+     "type": "Tình huống",
+     "text": "On a factory visit, you see a worker reach past a safety guard to clear a jam. The line is behind schedule, and the shift leader is standing nearby.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Go to the office to find the safety officer, and report it there.",
+       "value": 1,
+       "reason": "Đúng người, nhưng mất thời gian khi người có quyền dừng máy đang đứng gần.",
+       "cause": "timing"
+      },
+      {
+       "id": "b",
+       "text": "Tell the shift leader at once what you saw.",
+       "value": 3,
+       "reason": "Người có quyền dừng máy đang ở ngay đó."
+      },
+      {
+       "id": "c",
+       "text": "Write it down and include it in your visit report this evening.",
+       "value": 0,
+       "reason": "Có ghi lại, nhưng cả ca làm sau đó vẫn chạy với nguy cơ này.",
+       "cause": "timing"
+      },
+      {
+       "id": "d",
+       "text": "Ask the worker, once the jam is cleared, why the guard was bypassed.",
+       "value": 1,
+       "reason": "Giúp hiểu nguyên nhân, nhưng đến sau lúc nguy hiểm nhất.",
+       "cause": "timing"
+      }
+     ],
+     "seconds": 80,
+     "explain": "Nguy cơ an toàn phải báo ngay cho người có quyền dừng việc, dù bạn chỉ là khách."
+    },
+    {
+     "id": "s6",
+     "kind": "judge",
+     "type": "Tình huống",
+     "text": "Your supervisor rejects your idea for a store display and prefers an older design. Your small test in three stores favoured your idea.",
+     "options": [
+      {
+       "id": "a",
+       "text": "Set up your own design in a few more stores, and report only if it works.",
+       "value": 0,
+       "reason": "Làm trái quyết định và chỉ kể phần có lợi, dù ý tưởng có thể tốt.",
+       "cause": "role"
+      },
+      {
+       "id": "b",
+       "text": "Accept the older design, and ask what made it the better choice.",
+       "value": 2,
+       "reason": "Học được lý do, nhưng người giám sát chưa biết tới kết quả thử.",
+       "cause": "missed"
+      },
+      {
+       "id": "c",
+       "text": "Insist on your design, since the test has already proved it is better.",
+       "value": 1,
+       "reason": "Có bằng chứng, nhưng ba cửa hàng chưa đủ để khẳng định.",
+       "cause": "infer"
+      },
+      {
+       "id": "d",
+       "text": "Share the test result briefly, and suggest a wider test first.",
+       "value": 3,
+       "reason": "Đưa bằng chứng, đồng thời thừa nhận ba cửa hàng còn ít."
+      }
+     ],
+     "seconds": 80,
+     "explain": "Phản biện bằng dữ liệu, nói đúng độ chắc của dữ liệu, rồi để người có quyền quyết định."
+    }
+   ]
+  }
+ ]
+}

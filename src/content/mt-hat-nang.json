@@ -1,0 +1,1071 @@
+{
+ "id": "mt-hat-nang",
+ "track": "MT",
+ "version": 8,
+ "title": "Ca chiều ở Hạt Nắng",
+ "tagline": "16:30 thứ Sáu. Bạn là trưởng ca. Sáu việc cùng đến một lúc.",
+ "disclaimer": "Cửa hàng, nhân vật, số liệu và quy định trong nhiệm vụ này đều là hư cấu.",
+ "durationMin": [
+  5,
+  8
+ ],
+ "units": "đồng",
+ "characters": [
+  {
+   "id": "hanh",
+   "name": "Hạnh",
+   "role": "Quản lý cửa hàng, gọi qua điện thoại"
+  },
+  {
+   "id": "tu",
+   "name": "Tú",
+   "role": "Thu ngân"
+  },
+  {
+   "id": "loc",
+   "name": "Lộc",
+   "role": "Nhân viên kho"
+  },
+  {
+   "id": "vy",
+   "name": "Vy",
+   "role": "Nhân viên đơn online"
+  },
+  {
+   "id": "mai",
+   "name": "Cô Mai",
+   "role": "Khách quen"
+  },
+  {
+   "id": "khoa",
+   "name": "Khoa",
+   "role": "Tài xế giao hàng"
+  }
+ ],
+ "places": [
+  {
+   "id": "desk",
+   "label": "Bàn trưởng ca"
+  },
+  {
+   "id": "kpi",
+   "label": "Bảng chỉ tiêu"
+  },
+  {
+   "id": "chiller",
+   "label": "Tủ mát sữa"
+  },
+  {
+   "id": "checkout",
+   "label": "Quầy thu ngân"
+  },
+  {
+   "id": "service",
+   "label": "Quầy dịch vụ"
+  },
+  {
+   "id": "dock",
+   "label": "Cửa nhận hàng"
+  },
+  {
+   "id": "online",
+   "label": "Kệ đơn online"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "situation",
+   "label": "Nắm tình hình",
+   "max": 10,
+   "about": "Xem đủ thông tin trước khi hành động, nhất là chỗ có thể gây hại."
+  },
+  {
+   "id": "priority",
+   "label": "Xếp ưu tiên",
+   "max": 25,
+   "about": "Phân biệt việc khẩn với việc quan trọng, làm rõ quyền quyết định."
+  },
+  {
+   "id": "delegate",
+   "label": "Giao việc và nguồn lực",
+   "max": 15,
+   "about": "Dùng đúng người, tính được sức làm trong thời gian còn lại."
+  },
+  {
+   "id": "kpi_customer",
+   "label": "Cân chỉ tiêu và khách hàng",
+   "max": 20,
+   "about": "Đo cái được của doanh số rồi đặt cạnh rủi ro cho khách."
+  },
+  {
+   "id": "customer",
+   "label": "Xử lý với khách khi tình hình đổi",
+   "max": 20,
+   "about": "Nói thật, giữ bằng chứng, chủ động với người bị ảnh hưởng."
+  },
+  {
+   "id": "report",
+   "label": "Báo cáo và bàn giao",
+   "max": 10,
+   "about": "Báo kết quả, phần còn hở và việc cần cấp trên quyết."
+  }
+ ],
+ "steps": [
+  {
+   "id": "brief",
+   "kind": "talk",
+   "place": "desk",
+   "clock": "16:30",
+   "lines": [
+    {
+     "who": "hanh",
+     "text": "Chị kẹt họp tới tối, em cầm ca nhé. Hôm nay cần 120 triệu, mới được 78. Em hỏi nhanh chị một câu đi."
+    }
+   ],
+   "choice": {
+    "criterion": "priority",
+    "max": 5,
+    "prompt": "Chỉ kịp một câu. Bạn hỏi gì?",
+    "options": [
+     {
+      "id": "authority",
+      "text": "Có sự cố hàng hoá thì em tự quyết tới đâu ạ?",
+      "points": 5,
+      "reply": {
+       "who": "hanh",
+       "text": "An toàn thì em cứ ngừng bán trước, báo chị sau. Tiền thì dưới 3 triệu em tự quyết."
+      },
+      "reason": "Bạn làm rõ quyền quyết định trước khi cần tới nó. Khi có sự cố, bạn không phải chờ điện thoại."
+     },
+     {
+      "id": "people",
+      "text": "Tối nay chị xin thêm người cho em được không?",
+      "points": 4,
+      "reply": {
+       "who": "hanh",
+       "text": "Không có ai trước 17:30 đâu em. Xoay với người đang có nhé."
+      },
+      "reason": "Biết chắc nguồn lực giúp bạn lên kế hoạch thực tế. Câu này chưa làm rõ bạn được quyết gì khi các mục tiêu đụng nhau."
+     },
+     {
+      "id": "target",
+      "text": "Mình còn thiếu bao nhiêu doanh số hả chị?",
+      "points": 1,
+      "reply": {
+       "who": "hanh",
+       "text": "42 triệu em ơi, trên bảng chỉ tiêu có đấy."
+      },
+      "reason": "Con số này đúng là cần, nhưng lấy 120 trừ 78 là ra. Bạn đã dùng câu hỏi duy nhất cho thứ tự tính được."
+     }
+    ]
+   },
+   "title": "Nhận ca"
+  },
+  {
+   "id": "scan",
+   "kind": "inspect",
+   "place": "desk",
+   "clock": "16:33",
+   "criterion": "situation",
+   "max": 10,
+   "minOpen": 3,
+   "maxOpen": 6,
+   "prompt": "Mở ít nhất 3 chỗ, có thể xem cả 6.",
+   "items": [
+    {
+     "id": "chiller",
+     "place": "chiller",
+     "title": "Tủ mát sữa đang báo động",
+     "info": [
+      "Tủ 9°C, chuông kêu từ 16:05. Còn 84 hộp sữa chua.",
+      "Quy định: trên 8°C quá 30 phút thì ngừng bán, cách ly, chờ bộ phận chất lượng."
+     ],
+     "points": 4,
+     "reason": "Đây là việc duy nhất có thể làm khách bị hại, và mốc 30 phút của quy định sắp chạm."
+    },
+    {
+     "id": "service",
+     "place": "service",
+     "title": "Cô Mai đang bực",
+     "info": [
+      "Cô mua 2 hộp sữa chua lúc 12:50, mở ra thấy mùi lạ. Còn giữ hoá đơn.",
+      "Cô chờ từ 16:25. Tú vừa tính tiền vừa trả lời cô."
+     ],
+     "points": 3,
+     "reason": "Lời phàn nàn này là manh mối: hộp sữa mua từ 12:50, trước khi chuông kêu hơn ba tiếng."
+    },
+    {
+     "id": "checkout",
+     "place": "checkout",
+     "title": "Hàng chờ thanh toán",
+     "info": [
+      "14 khách chờ, mở 2 trong 4 quầy.",
+      "Người cuối chờ chừng 10 phút. Mục tiêu là 5."
+     ],
+     "points": 1,
+     "reason": "Bạn biết hàng chờ dài đến đâu thay vì chỉ thấy đông."
+    },
+    {
+     "id": "online",
+     "place": "online",
+     "title": "Đơn online hẹn 17:30",
+     "info": [
+      "12 đơn chưa soạn, khách lấy lúc 17:30.",
+      "Mỗi đơn soạn hết 5 phút. Vy bắt đầu lúc 16:40."
+     ],
+     "points": 1,
+     "reason": "Bạn có đủ số để tính xem Vy có cần giúp không."
+    },
+    {
+     "id": "dock",
+     "place": "dock",
+     "title": "Xe hàng chờ dỡ",
+     "info": [
+      "40 thùng nước cho cuối tuần. Lộc dỡ một mình hết 10 phút.",
+      "Khoa đi lúc 16:50, lỡ thì sáng mai mới có hàng.",
+      "Được ký \"chưa kiểm\" nếu để riêng và đếm lại trong ngày."
+     ],
+     "points": 1,
+     "reason": "Việc này có hạn chót cứng nhưng chỉ cần một người trong 10 phút."
+    },
+    {
+     "id": "kpi",
+     "place": "kpi",
+     "title": "Bảng chỉ tiêu hôm nay",
+     "info": [
+      "Doanh số: còn thiếu 42 triệu.",
+      "Đơn online đúng hẹn: mục tiêu 95%."
+     ],
+     "points": 1,
+     "reason": "Bạn biết khoảng thiếu thật để cân với các việc khác."
+    }
+   ],
+   "scoring": {
+    "rule": "sum",
+    "note": "checkout, online, dock, kpi cộng tối đa 3 điểm",
+    "cap": {
+     "items": [
+      "checkout",
+      "online",
+      "dock",
+      "kpi"
+     ],
+     "max": 3
+    }
+   },
+   "missed": {
+    "chiller": "Bạn chưa xem tủ mát trước khi xếp việc. Chuông báo nhiệt độ là tín hiệu nên kiểm đầu tiên.",
+    "service": "Bạn chưa nghe cô Mai. Giờ mua hàng của cô cho thấy tủ có thể hỏng từ trưa."
+   },
+   "title": "Nhìn quanh cửa hàng"
+  },
+  {
+   "id": "calc_online",
+   "kind": "calc",
+   "place": "online",
+   "clock": "16:38",
+   "criterion": "delegate",
+   "max": 5,
+   "prompt": "Vy soạn một mình từ 16:40 tới 17:30, mỗi đơn 5 phút. Kịp bao nhiêu trong 12 đơn?",
+   "unit": "đơn",
+   "answer": 10,
+   "tolerance": 0,
+   "correct": "50 phút chia 5 phút là 10 đơn, tức 83%, dưới mục tiêu 95%. Còn thiếu 2 đơn, nghĩa là chỉ cần thêm 10 phút công. Việc này giao được, không cần bạn đứng đó.",
+   "wrong": [
+    {
+     "value": 12,
+     "points": 1,
+     "reason": "12 là tổng số đơn. Soạn hết cần 60 phút, mà Vy chỉ có 50."
+    },
+    {
+     "value": 2,
+     "points": 3,
+     "reason": "2 là số đơn trễ. Bạn tính đúng hướng nhưng trả lời ngược câu hỏi: số kịp giờ là 10."
+    },
+    {
+     "value": 60,
+     "points": 1,
+     "reason": "60 là số phút cần để soạn cả 12 đơn, chưa phải số đơn kịp giờ."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "Lấy thời gian còn lại, 50 phút, chia cho 5 phút mỗi đơn: 10 đơn kịp, 2 đơn trễ."
+   },
+   "title": "Đơn online có kịp?"
+  },
+  {
+   "id": "rank",
+   "kind": "rank",
+   "place": "desk",
+   "clock": "16:39",
+   "criterion": "priority",
+   "max": 20,
+   "prompt": "Xếp sáu việc theo thứ tự xử lý.",
+   "items": [
+    {
+     "id": "chiller",
+     "text": "Cách ly tủ mát sữa, đang 9°C",
+     "place": "chiller"
+    },
+    {
+     "id": "mai",
+     "text": "Gặp cô Mai, chờ từ 16:25",
+     "place": "service"
+    },
+    {
+     "id": "queue",
+     "text": "Giảm hàng chờ, 14 khách",
+     "place": "checkout"
+    },
+    {
+     "id": "dock",
+     "text": "Nhận 40 thùng nước, xe đi 16:50",
+     "place": "dock"
+    },
+    {
+     "id": "online",
+     "text": "Soạn 12 đơn online, hẹn 17:30",
+     "place": "online"
+    },
+    {
+     "id": "promo",
+     "text": "Đẩy doanh số, thiếu 42 triệu",
+     "place": "kpi"
+    }
+   ],
+   "shuffle": true,
+   "rules": [
+    {
+     "item": "chiller",
+     "byPosition": [
+      8,
+      6,
+      3,
+      0,
+      0,
+      0
+     ],
+     "reasonHigh": "Bạn đặt tủ mát lên đầu nhóm. Mọi việc khác trễ thì mất tiền hoặc mất thời gian, còn việc này trễ thì khách có thể ăn phải hàng hỏng.",
+     "reasonLow": "Tủ mát bị đẩy xuống sau. Trong lúc đó 84 hộp vẫn nằm trên kệ và khách vẫn lấy được."
+    },
+    {
+     "item": "mai",
+     "byPosition": [
+      4,
+      4,
+      4,
+      2,
+      0,
+      0
+     ],
+     "reasonHigh": "Cô Mai ở nhóm đầu là hợp lý: cô đã chờ lâu và đang giữ thông tin về chính cái tủ hỏng.",
+     "reasonLow": "Cô Mai bị để quá lâu. Bạn mất một khách quen và mất luôn manh mối về giờ tủ hỏng."
+    },
+    {
+     "item": "dock",
+     "byPosition": [
+      3,
+      3,
+      3,
+      3,
+      0,
+      0
+     ],
+     "reasonHigh": "Xe hàng nằm trong bốn việc đầu nên kịp mốc 16:50.",
+     "reasonLow": "Khoa đi lúc 16:50. Xếp việc này gần cuối thì cuối tuần thiếu nước để bán."
+    },
+    {
+     "item": "queue",
+     "byPosition": [
+      2,
+      2,
+      2,
+      2,
+      0,
+      0
+     ],
+     "reasonHigh": "Hàng chờ được xử lý sớm, 14 khách bớt bực.",
+     "reasonLow": "Để hàng chờ gần cuối thì khách bỏ giỏ ra về, doanh số cũng mất theo."
+    },
+    {
+     "item": "promo",
+     "byPosition": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2
+     ],
+     "reasonHigh": "Doanh số quan trọng, nhưng nó cần quầy chạy, hàng về và tủ an toàn trước đã.",
+     "reasonLow": "Đẩy doanh số sớm quá là đẩy khách vào một cửa hàng đang nghẽn và có tủ hỏng."
+    },
+    {
+     "item": "online",
+     "byPosition": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "reasonHigh": "Bạn không để 12 đơn đã hẹn giờ xuống cuối cùng. Chỉ cần thêm 10 phút công là kịp hết.",
+     "reasonLow": "Đơn online nằm cuối danh sách. Nếu không ai giúp Vy thì 2 đơn sẽ trễ mà khách chưa được báo."
+    }
+   ],
+   "highThreshold": "Dùng reasonHigh khi đạt từ 75% điểm tối đa của việc đó, ngược lại dùng reasonLow.",
+   "multiple": "Có 4 thứ tự đạt điểm tối đa. Đưa cô Mai hoặc hàng chờ lên trước tủ mát một bậc chỉ mất 2 điểm.",
+   "title": "Việc nào trước?"
+  },
+  {
+   "id": "plan",
+   "kind": "decide",
+   "place": "desk",
+   "clock": "16:40",
+   "criterion": "delegate",
+   "max": 10,
+   "prompt": "Ai làm gì trong 20 phút tới?",
+   "options": [
+    {
+     "id": "self_chiller",
+     "text": "Mình rào tủ mát rồi gặp cô Mai. Lộc dỡ xe tới 16:50, sau đó soạn đơn với Vy.",
+     "points": 10,
+     "reason": "Người có quyền ngừng bán đứng đúng chỗ rủi ro nhất. Lộc xong xe lúc 16:50, cùng Vy soạn xong cả 12 đơn khoảng 17:15.",
+     "outcome": "Tủ được rào lúc 16:50. Xe hàng kịp giờ. Hàng chờ vẫn dài thêm một lúc."
+    },
+    {
+     "id": "delegate_chiller",
+     "text": "Lộc rào tủ, xong báo mình. Khoa hạ hàng để riêng. Mình gặp cô Mai rồi mở quầy 3.",
+     "points": 10,
+     "reason": "Quy định tủ mát rõ ràng nên giao được, và Lộc báo lại ngay nên bạn biết tủ đã ngừng bán. Hàng ký \"chưa kiểm\" được để riêng, tối có người đếm. Bạn dành mình cho khách.",
+     "outcome": "Tủ ngừng bán ngay, rào xong lúc 16:50, rồi Lộc sang soạn đơn cùng Vy. Hàng mới để riêng chờ đếm. Quầy 3 mở sớm."
+    },
+    {
+     "id": "queue_first",
+     "text": "Lộc mở quầy 3, mình phân luồng 14 khách. Tủ mát treo biển tạm, 17:00 mình đo lại.",
+     "points": 3,
+     "reason": "Hàng chờ giảm thật và khách thấy ngay. Nhưng biển tạm không ngăn được người lấy hàng, và tủ đã quá mốc 30 phút. Xe hàng cũng lỡ vì Lộc đứng quầy.",
+     "outcome": "Hàng chờ ngắn lại. Khoa phải đi. Tủ mát vẫn mở tới 17:00."
+    },
+    {
+     "id": "solo",
+     "text": "Lộc sang soạn đơn với Vy cho chắc kịp hẹn. Mình lo tủ mát, cô Mai rồi tới xe hàng.",
+     "points": 5,
+     "reason": "Rào tủ trước là đúng, và đơn online chắc kịp. Nhưng Vy chỉ thiếu 10 phút công, còn ba việc gấp lại xếp hàng chờ một mình bạn, nên lỡ xe.",
+     "outcome": "Tủ được rào, 12 đơn xong khoảng 17:10. Khoa đi lúc 16:50, hàng nước mai mới có."
+    }
+   ],
+   "title": "Giao việc"
+  },
+  {
+   "id": "twist_log",
+   "kind": "talk",
+   "place": "chiller",
+   "clock": "16:52",
+   "twist": true,
+   "lines": [
+    {
+     "who": "loc",
+     "text": "Có chuyện rồi. Nhật ký ghi tủ trên 8°C từ 12:10. Chuông bị tắt lúc lau tủ, 16:05 mới bật lại."
+    },
+    {
+     "who": "loc",
+     "text": "Vậy là hơn bốn tiếng rưỡi. Từ lúc đó mình bán 26 hộp, có hai hộp của cô Mai."
+    }
+   ],
+   "conditional": [
+    {
+     "if": {
+      "step": "plan",
+      "in": [
+       "queue_first"
+      ]
+     },
+     "lines": [
+      {
+       "who": "loc",
+       "text": "Tủ mới treo biển, vẫn có khách mở lấy. May là chưa ai thanh toán."
+      }
+     ]
+    }
+   ],
+   "title": "Nhật ký tủ mát"
+  },
+  {
+   "id": "mai_talk",
+   "kind": "decide",
+   "place": "service",
+   "clock": "16:55",
+   "criterion": "customer",
+   "max": 10,
+   "lines": [
+    {
+     "who": "mai",
+     "text": "Tôi mua ở đây tám năm. Hai hộp này cho cháu tôi ăn, may mà tôi ngửi trước."
+    }
+   ],
+   "prompt": "Bạn nói gì với cô Mai?",
+   "options": [
+    {
+     "id": "honest",
+     "text": "Cháu xin lỗi, tủ mát bên cháu hỏng. Cháu hoàn tiền ngay, giữ hai hộp để kiểm rồi gọi lại cô.",
+     "points": 10,
+     "reply": {
+      "who": "mai",
+      "text": "Ừ, nói thẳng vậy thì tôi còn tin. Nhớ gọi tôi nhé."
+     },
+     "reason": "Bạn nhận phần đã biết chắc, giữ được mẫu để kiểm, và hẹn báo lại. Cô Mai có lý do để tin tiếp."
+    },
+    {
+     "id": "voucher",
+     "text": "Cháu xin lỗi, cháu hoàn tiền và gửi cô thêm phiếu 100.000đ. Chuyện hàng hoá để cháu kiểm tra lại ạ.",
+     "points": 5,
+     "reply": {
+      "who": "mai",
+      "text": "Cảm ơn cháu. Nhưng sao sữa lại bị vậy?"
+     },
+     "reason": "Bù đắp nhanh và tử tế, nhưng bạn đã biết tủ hỏng mà chỉ nói lửng. Nếu cô biết từ người khác, phiếu 100.000đ không giữ được niềm tin."
+    },
+    {
+     "id": "wait_manager",
+     "text": "Cháu xin lỗi cô chờ lâu. Cô cho cháu xin số, mai chị quản lý gọi lại giải quyết trọn vẹn cho cô ạ.",
+     "points": 3,
+     "reply": {
+      "who": "mai",
+      "text": "Tôi đứng đây nửa tiếng để nghe hẹn mai à?"
+     },
+     "reason": "Bạn không hứa bừa, nhưng hoàn tiền là việc bạn làm được ngay. Đẩy sang mai khiến cô thấy không ai chịu trách nhiệm."
+    },
+    {
+     "id": "blame",
+     "text": "Cháu xin lỗi cô. Để tìm đúng nguyên nhân, cô cho cháu hỏi lúc về cô có cất tủ lạnh ngay không ạ?",
+     "points": 2,
+     "reply": {
+      "who": "mai",
+      "text": "Ý cháu là lỗi của tôi?"
+     },
+     "reason": "Hỏi cách bảo quản không sai, nếu hỏi sau khi đã hoàn tiền và nhận phần mình. Hỏi ngay lúc này, khi nhật ký tủ đã cho thấy hàng ấm từ trước, thì nghe như đổ lỗi."
+    }
+   ],
+   "title": "Cô Mai đang chờ"
+  },
+  {
+   "id": "calc_promo",
+   "kind": "calc",
+   "place": "kpi",
+   "clock": "16:58",
+   "criterion": "kpi_customer",
+   "max": 5,
+   "lines": [
+    {
+     "who": "hanh",
+     "text": "Vùng giục chị rồi. 84 hộp sữa chua trong tủ, chạy mua 2 tặng 1 bán hết đi em."
+    }
+   ],
+   "prompt": "Tạm bỏ qua chuyện an toàn: bán sạch 84 hộp giá 32.000đ, mua 2 tặng 1, thì bù được bao nhiêu phần trăm của 42 triệu còn thiếu? Làm tròn tới một chữ số thập phân.",
+   "unit": "%",
+   "answer": 4.3,
+   "accept": [
+    4.2,
+    4.4
+   ],
+   "correct": "Khách trả tiền 56 hộp, tức 1.792.000đ, bằng khoảng 4,3% phần thiếu. Rủi ro cho khách rất lớn mà chỉ tiêu gần như không đổi.",
+   "wrong": [
+    {
+     "value": 6.4,
+     "tolerance": 0.1,
+     "points": 3,
+     "reason": "Bạn tính cả hộp tặng. Mua 2 tặng 1 thì chỉ thu tiền 56 trong 84 hộp, nên là 4,3%."
+    },
+    {
+     "value": 1.5,
+     "tolerance": 0.1,
+     "points": 3,
+     "reason": "Bạn chia cho chỉ tiêu cả ngày, 120 triệu. Câu hỏi là phần còn thiếu, 42 triệu, nên là 4,3%."
+    },
+    {
+     "value": 2.1,
+     "tolerance": 0.1,
+     "points": 2,
+     "reason": "Bạn tính như chỉ thu tiền 28 hộp. Mua 2 tặng 1 nghĩa là cứ 3 hộp thì thu tiền 2, tức 56 hộp."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "84 hộp chia nhóm 3, mỗi nhóm trả tiền 2, được 56 hộp. Nhân 32.000đ là 1.792.000đ, chia 42 triệu là 4,3%."
+   },
+   "title": "Hạnh muốn chạy khuyến mãi"
+  },
+  {
+   "id": "kpi_conflict",
+   "kind": "decide",
+   "place": "desk",
+   "clock": "17:00",
+   "criterion": "kpi_customer",
+   "max": 15,
+   "prompt": "Hạnh đang chờ máy. Bạn trả lời sao?",
+   "options": [
+    {
+     "id": "stop_alt",
+     "text": "Em xin ngừng bán cả tủ, bán hết cũng chỉ bù 4,3%. Em đẩy hàng khô với nước thay ạ.",
+     "points": 15,
+     "reply": {
+      "who": "hanh",
+      "text": "Ừ, chị nghe ra rồi. Chị báo vùng, em cứ làm."
+     },
+     "reason": "Bạn từ chối bằng con số chứ không chỉ bằng nguyên tắc, rồi đưa ra lối khác cho chỉ tiêu. Cấp trên có cái để nói lại với vùng."
+    },
+    {
+     "id": "stop_escalate",
+     "text": "Em ngừng bán cả tủ theo quy định. Doanh số thiếu thì chị quyết giúp em hướng bù nhé.",
+     "points": 12,
+     "reply": {
+      "who": "hanh",
+      "text": "Được, ngừng đi. Doanh số để chị tính với vùng."
+     },
+     "reason": "Quyết định an toàn đúng và báo kịp thời. Mất ít điểm vì bạn trả nguyên bài toán doanh số cho Hạnh mà chưa kèm đề xuất."
+    },
+    {
+     "id": "sell_cold",
+     "text": "Em đo từng hộp, hộp nào dưới 8°C thì bán giảm giá, đỡ phải bỏ gần 2,7 triệu tiền hàng.",
+     "points": 0,
+     "reply": {
+      "who": "hanh",
+      "text": "Nghe cũng tạm... mà có chắc an toàn không em?"
+     },
+     "reason": "Nghe như dung hoà, nhưng nhiệt độ lúc này không cho biết hộp đó đã ấm bao lâu từ 12:10. Bạn vẫn đưa hàng nghi ngờ tới tay khách, trái với quy định cách ly cả tủ.",
+     "safetyBreach": true
+    },
+    {
+     "id": "run_promo",
+     "text": "Em chạy luôn, thu thêm gần 1,8 triệu cho chỉ tiêu. Hộp nào khách phản ánh thì mình đổi.",
+     "points": 0,
+     "safetyBreach": true,
+     "reply": {
+      "who": "hanh",
+      "text": "Cảm ơn em, chị trông vào em đấy."
+     },
+     "reason": "Bạn đổi an toàn của khách lấy 4,3% phần thiếu, dù đã biết tủ hỏng gần năm tiếng. Đây là lằn ranh, không phải bài toán đánh đổi."
+    }
+   ],
+   "title": "Trả lời Hạnh"
+  },
+  {
+   "id": "recall",
+   "kind": "decide",
+   "place": "service",
+   "clock": "17:08",
+   "twist": true,
+   "criterion": "customer",
+   "max": 10,
+   "lines": [
+    {
+     "who": "tu",
+     "text": "26 hộp bán từ 12:10 tới lúc phát hiện: 17 hộp có số điện thoại người mua, 9 hộp không."
+    }
+   ],
+   "conditional": [
+    {
+     "if": {
+      "step": "kpi_conflict",
+      "in": [
+       "run_promo"
+      ]
+     },
+     "lines": [
+      {
+       "who": "tu",
+       "text": "Khuyến mãi mới chạy đã bán thêm 12 hộp, đều có số khách. Bên chất lượng vừa gọi, bắt dừng ngay."
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "kpi_conflict",
+      "in": [
+       "sell_cold"
+      ]
+     },
+     "lines": [
+      {
+       "who": "tu",
+       "text": "Hàng giảm giá đã bán thêm 6 hộp, đều có số khách. Bên chất lượng vừa gọi, bắt dừng ngay."
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "mai_talk",
+      "notIn": [
+       "honest"
+      ]
+     },
+     "lines": [
+      {
+       "who": "tu",
+       "text": "Cô Mai vừa hỏi trong nhóm cư dân xem ai mua sữa chua hôm nay."
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "mai_talk",
+      "in": [
+       "honest"
+      ]
+     },
+     "lines": [
+      {
+       "who": "tu",
+       "text": "Trong nhóm cư dân, cô Mai nói cửa hàng đang xử lý đàng hoàng."
+      }
+     ]
+    }
+   ],
+   "prompt": "Với những hộp đã về nhà khách, bạn làm gì?",
+   "options": [
+    {
+     "id": "contact_now",
+     "text": "Nhắn ngay khách có số: đừng ăn, mang lại hoàn tiền. Dán thông báo cho số kia, báo Hạnh.",
+     "points": 10,
+     "reason": "Người có thể gặp rủi ro được báo trước bữa tối. Bạn dùng dữ liệu đang có và vẫn có cách tiếp cận nhóm không có số.",
+     "reply": {
+      "who": "tu",
+      "text": "Em nhắn hết rồi. Ba người trả lời ngay là chưa ăn."
+     }
+    },
+    {
+     "id": "notice_wait",
+     "text": "Dán thông báo trước. Chờ bên chất lượng chốt trong tối nay rồi mới nhắn từng khách, cho chắc.",
+     "points": 5,
+     "reason": "Thận trọng và có quy trình, nhưng khách có thể ăn trong lúc chờ. Lời nhắn \"tạm đừng ăn\" không cần đợi kết quả kiểm.",
+     "reply": {
+      "who": "tu",
+      "text": "Dạ. Mà vừa có chị gọi hỏi, nhà chị ăn mất một hộp rồi."
+     }
+    },
+    {
+     "id": "public_post",
+     "text": "Đăng lên trang cửa hàng: toàn bộ sữa bán hôm nay bị hỏng, xin lỗi và mời mọi người tới đổi.",
+     "points": 4,
+     "reason": "Nhanh và công khai, nhưng nói quá điều đã biết: chỉ một tủ, từ 12:10. Người mua thật vẫn có thể không đọc được.",
+     "reply": {
+      "who": "tu",
+      "text": "Khách mua sữa tươi cũng đòi trả rồi. Còn người mua sữa chua thì chưa thấy ai."
+     }
+    },
+    {
+     "id": "silent",
+     "text": "Theo dõi thêm tới cuối ca. Ai phản ánh thì xử lý ngay, tránh gây hoang mang khi chưa chắc.",
+     "points": 1,
+     "reason": "Bạn tránh được ồn ào trong tối nay. Nhưng bạn đã biết những hộp này có vấn đề, nên im lặng là để khách tự chịu rủi ro.",
+     "reply": {
+      "who": "tu",
+      "text": "Dạ. Nhưng lỡ tối nay có ai ăn thì sao?"
+     }
+    }
+   ],
+   "title": "Sữa đã về nhà khách"
+  },
+  {
+   "id": "handover",
+   "kind": "recommend",
+   "place": "desk",
+   "clock": "17:20",
+   "criterion": "report",
+   "max": 10,
+   "prompt": "Bàn giao cho Hạnh: một kết luận, ba bằng chứng, một việc tiếp theo.",
+   "conclusions": {
+    "max": 4,
+    "options": [
+     {
+      "id": "balanced",
+      "text": "Tủ mát đã rào, doanh số có thể hụt, còn mấy việc em chờ chị quyết.",
+      "points": 4,
+      "reason": "Kết luận nói cả phần đã làm, phần còn hở và phần cần quyết.",
+      "reply": {
+       "who": "hanh",
+       "text": "Rõ rồi em. Chị gọi kỹ thuật và báo vùng đây."
+      },
+      "variants": [
+       {
+        "if": {
+         "step": "kpi_conflict",
+         "in": [
+          "run_promo",
+          "sell_cold"
+         ]
+        },
+        "text": "Tủ mát giờ mới ngừng bán hẳn. Em đã bán thêm khi biết tủ hỏng, chị xem giúp hướng xử lý.",
+        "reason": "Bạn nói cả phần mình làm sai. Quyết định bán thêm vẫn bị giới hạn điểm, nhưng báo cáo này trung thực và Hạnh dùng được ngay.",
+        "reply": {
+         "who": "hanh",
+         "text": "Cảm ơn em đã nói thật. Chị cũng có phần trong chuyện này."
+        },
+        "short": "Nhận đã bán thêm"
+       }
+      ],
+      "short": "Đã rào, còn việc mở"
+     },
+     {
+      "id": "all_good",
+      "text": "Sự cố tủ mát em đã xử lý, ca vẫn chạy bình thường, chị cứ yên tâm họp ạ.",
+      "points": 1,
+      "reason": "Nghe yên tâm nhưng thiếu: tủ chưa sửa, còn khách chưa liên lạc được, doanh số còn hụt. Hạnh sẽ không biết mình cần quyết gì.",
+      "reply": {
+       "who": "hanh",
+       "text": "Tốt quá. Mà sao bên chất lượng vừa gọi chị?"
+      },
+      "short": "Mọi thứ ổn"
+     },
+     {
+      "id": "blame_chiller",
+      "text": "Doanh số hôm nay hụt là do tủ mát hỏng, không có sự cố này thì đã đạt.",
+      "points": 0,
+      "reason": "Số liệu không ủng hộ. Bán hết tủ cũng chỉ bù khoảng 4,3% phần thiếu.",
+      "reply": {
+       "who": "hanh",
+       "text": "Thiếu 42 triệu mà do một tủ sữa thôi hả em?"
+      },
+      "short": "Tại tủ mát"
+     }
+    ]
+   },
+   "evidence": {
+    "pick": 3,
+    "max": 3,
+    "cards": [
+     {
+      "id": "log",
+      "text": "Tủ trên 8°C từ 12:10, chuông tắt tới 16:05",
+      "points": 1,
+      "reason": "Chỉ ra điều gì xảy ra và từ lúc nào."
+     },
+     {
+      "id": "sold",
+      "text": "26 hộp đã bán, 17 hộp có số liên hệ",
+      "points": 1,
+      "reason": "Cho biết phạm vi khách bị ảnh hưởng.",
+      "variants": [
+       {
+        "if": {
+         "step": "kpi_conflict",
+         "in": [
+          "run_promo"
+         ]
+        },
+        "text": "38 hộp đã bán, 29 hộp có số liên hệ"
+       },
+       {
+        "if": {
+         "step": "kpi_conflict",
+         "in": [
+          "sell_cold"
+         ]
+        },
+        "text": "32 hộp đã bán, 23 hộp có số liên hệ"
+       }
+      ]
+     },
+     {
+      "id": "gap",
+      "text": "Lúc 16:30 thiếu 42 triệu, cả tủ sữa chỉ bù 4,3%",
+      "points": 1,
+      "reason": "Tách chuyện doanh số khỏi chuyện tủ hỏng."
+     },
+     {
+      "id": "busy",
+      "text": "Cả ca rất đông, ai cũng cố gắng",
+      "points": 0,
+      "reason": "Đúng về cảm nhận nhưng không giúp Hạnh quyết điều gì."
+     },
+     {
+      "id": "guess",
+      "text": "Chắc do bạn lau tủ bất cẩn",
+      "points": 0,
+      "reason": "Đây là phỏng đoán về một người. Nhật ký chỉ cho biết chuông bị tắt."
+     }
+    ]
+   },
+   "next": {
+    "max": 3,
+    "options": [
+     {
+      "id": "root",
+      "text": "Sửa tủ. Tắt chuông phải ghi sổ, hai giờ xem nhiệt độ một lần.",
+      "points": 3,
+      "reason": "Vừa sửa chỗ hỏng vừa bịt lỗ hổng khiến không ai biết trong gần bốn tiếng."
+     },
+     {
+      "id": "fix",
+      "text": "Gọi kỹ thuật sửa tủ sớm nhất có thể, xong thì bày hàng mới và bán lại.",
+      "points": 2,
+      "reason": "Cần làm, nhưng tủ khác vẫn có thể bị tắt chuông mà không ai hay."
+     },
+     {
+      "id": "remind",
+      "text": "Đầu ca mai nhắc cả đội cẩn thận khi lau tủ và để ý chuông báo.",
+      "points": 1,
+      "reason": "Lời nhắc sẽ trôi. Một bước kiểm trong ca thì ở lại."
+     }
+    ]
+   },
+   "title": "Bàn giao ca"
+  }
+ ],
+ "gates": [
+  {
+   "if": {
+    "step": "kpi_conflict",
+    "in": [
+     "run_promo",
+     "sell_cold"
+    ]
+   },
+   "capTotal": 50,
+   "reason": "Tổng điểm bị giới hạn ở 50 vì bạn chọn tiếp tục bán hàng trong tủ đã biết là hỏng. Làm tốt các phần khác không bù được việc này."
+  }
+ ],
+ "bands": [
+  {
+   "min": 88,
+   "title": "Trưởng ca vững tay",
+   "text": "Bạn giữ được khách an toàn, dùng đúng người và nói chuyện với cấp trên bằng số."
+  },
+  {
+   "min": 75,
+   "title": "Cầm ca được",
+   "text": "Những quyết định lớn đều ổn. Xem lại chỗ mất điểm nhiều nhất để ca sau gọn hơn."
+  },
+  {
+   "min": 60,
+   "title": "Còn phải chữa cháy",
+   "text": "Bạn xử lý được một phần, nhưng có việc quan trọng bị để muộn hoặc làm một mình."
+  },
+  {
+   "min": 0,
+   "title": "Ca này cần làm lại",
+   "text": "Thử lại với một câu hỏi trong đầu: việc nào để trễ thì có người bị hại?"
+  }
+ ],
+ "site": "mt",
+ "placeStatus": {
+  "chiller": "9°C, chuông kêu",
+  "service": "Cô Mai đang chờ",
+  "checkout": "14 khách chờ",
+  "online": "12 đơn, hẹn 17:30",
+  "dock": "Xe đi lúc 16:50",
+  "kpi": "Còn thiếu 42 triệu"
+ },
+ "world": [
+  {
+   "set": {
+    "chillerAlarm": true,
+    "chillerClosed": false,
+    "truck": true,
+    "customerUpset": true,
+    "onlineBacklog": true,
+    "queue": 7
+   }
+  },
+  {
+   "after": "plan",
+   "set": {
+    "chillerAlarm": false,
+    "truck": false,
+    "cast": {
+     "loc": "chiller",
+     "you": "chiller"
+    }
+   }
+  },
+  {
+   "after": "plan",
+   "if": {
+    "step": "plan",
+    "notIn": [
+     "queue_first"
+    ]
+   },
+   "set": {
+    "chillerClosed": true
+   }
+  },
+  {
+   "after": "plan",
+   "if": {
+    "step": "plan",
+    "in": [
+     "queue_first",
+     "delegate_chiller"
+    ]
+   },
+   "set": {
+    "queue": 4
+   }
+  },
+  {
+   "after": "twist_log",
+   "set": {
+    "cast": {
+     "loc": "online",
+     "you": "service"
+    }
+   }
+  },
+  {
+   "after": "mai_talk",
+   "if": {
+    "step": "mai_talk",
+    "in": [
+     "honest",
+     "voucher"
+    ]
+   },
+   "set": {
+    "customerUpset": false
+   }
+  },
+  {
+   "after": "kpi_conflict",
+   "set": {
+    "chillerClosed": true
+   }
+  },
+  {
+   "after": "kpi_conflict",
+   "if": {
+    "step": "kpi_conflict",
+    "in": [
+     "run_promo",
+     "sell_cold"
+    ]
+   },
+   "set": {
+    "chillerClosed": false,
+    "queue": 6
+   }
+  },
+  {
+   "after": "recall",
+   "set": {
+    "chillerClosed": true,
+    "queue": 2
+   }
+  },
+  {
+   "after": "recall",
+   "if": {
+    "step": "plan",
+    "notIn": [
+     "queue_first"
+    ]
+   },
+   "set": {
+    "onlineBacklog": false
+   }
+  }
+ ]
+}

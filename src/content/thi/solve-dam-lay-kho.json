@@ -1,0 +1,1379 @@
+{
+ "id": "solve-dam-lay-kho",
+ "level": "hard",
+ "base": "solve-dam-lay",
+ "title": "Chọn cây cho ba đầm nước, mức cực khó",
+ "family": "McKinsey Solve",
+ "track": "Consulting",
+ "about": "Mức cực khó: ba địa điểm trong 30 phút, ít cách đạt điểm cao nhất và nhiều bộ chỉ thiếu một điều kiện. Mỗi nơi bốn bước: chọn đặc điểm cần theo dõi, phân loại 10 cây, lập nhóm 10 cây, rồi chọn 3 cây. Đề bằng tiếng Anh, giải thích bằng tiếng Việt.",
+ "basis": "Bài tự viết, mô phỏng dạng game mà các trang luyện thi gọi là Sea Wolf; không phải đề thật hay đề chính thức của McKinsey, và không sao lại hình ảnh, tên gọi hay giao diện. Kiểm tra ngày 22/12/2026. McKinsey chỉ xác nhận Solve là bài đánh giá dạng game, không công bố cách chơi hay cách chấm. Bốn bước, 30 phút và 20 điểm cho mỗi điều kiện là theo hackingthecaseinterview.com, myconsultingcoach.com và solvegamesguide.com.",
+ "rules": [
+  "Điểm chỉ tính ở bước chọn ba cây: năm điều kiện, mỗi điều kiện 20 điểm. Các trang luyện thi kể khác nhau về cách chấm, nên đây là lựa chọn của phòng luyện.",
+  "Bước chọn đặc điểm và bước phân loại được nhận xét riêng, không tính vào điểm và không làm đổi các cây ở bước sau.",
+  "Quy tắc phân loại do phòng luyện đặt ra để mỗi cây chỉ có một chỗ đúng.",
+  "Có địa điểm không thể đạt đủ 100 điểm. Bộ ba nào đạt nhiều điều kiện nhất cũng được điểm cao nhất, không cần trùng với bộ trong lời giải.",
+  "Trung bình của ba cây không hiện trên màn hình, bạn tự tính. Các trang luyện thi khuyên ứng viên tự tính, nhưng không trang nào nói rõ đề thật có hiện hay không."
+ ],
+ "example": {
+  "title": "Ví dụ (chưa tính giờ)",
+  "text": [
+   "A site needs an average Growth of 4 to 6. You pick three plants with Growth 2, 5 and 9. Their average is 16 ÷ 3 = 5.3, so this condition is met, although two of the plants are outside the range.",
+   "Shortcut: multiply the range by three. The three values must add up to between 12 and 18, and here they add up to 16.",
+   "The wanted trait is needed in at least one of the three plants. The unwanted trait must be in none of them."
+  ]
+ },
+ "lang": "en",
+ "exhibits": [],
+ "sections": [
+  {
+   "id": "sites",
+   "title": "Ba đầm nước",
+   "intro": "You are restoring three wetlands. For each site, choose three plants that meet as many of the five conditions as possible. Values run from 1 to 10. One clock covers all three sites, so plan for about 10 minutes each.",
+   "minutes": 30,
+   "navigation": "forward",
+   "calculator": true,
+   "questions": [
+    {
+     "id": "x1",
+     "kind": "site",
+     "type": "Chọn cây theo bốn bước",
+     "name": "Gull Estuary",
+     "text": "Gull Estuary floods with sea water twice a day. Choose plants that will help to clean its water.",
+     "attrs": [
+      "Growth",
+      "Root depth",
+      "Oxygen"
+     ],
+     "goals": [
+      {
+       "stat": "Growth",
+       "lo": 3,
+       "hi": 5
+      },
+      {
+       "stat": "Root depth",
+       "lo": 7,
+       "hi": 9
+      },
+      {
+       "stat": "Oxygen",
+       "lo": 6,
+       "hi": 8
+      }
+     ],
+     "traits": [
+      "Salt-proof",
+      "Frost-proof",
+      "Shading",
+      "Spreading"
+     ],
+     "needTag": "Salt-proof",
+     "avoidTag": "Shading",
+     "profile": {
+      "pick": 2,
+      "accept": [
+       "Growth",
+       "Root depth",
+       "Oxygen",
+       "Salt-proof",
+       "Shading"
+      ],
+      "best": [
+       "Root depth",
+       "Shading"
+      ],
+      "explain": "Hai đặc điểm nào nằm trong năm điều kiện của nơi này cũng hợp lý, miễn là đặt đúng khoảng. Một gợi ý là Shading và Root depth. Chỉ một cây có Shading là mất một điều kiện, không cây nào bù được. Khoảng của Root depth (7–9) nằm gần đầu thang, nên khó dùng cây khác để kéo trung bình về. Đặc tính Salt-proof thì chỉ cần một trong ba cây có."
+     },
+     "sort": {
+      "text": "Keep a plant for this site if it is not Shading and at least two of its three values are inside this site's ranges. If it does not qualify here, send it to Upper Tarn if it meets everything known about that site. Reject the rest. Use only the facts about Upper Tarn that are listed in this step. The ends of a range count as inside.",
+      "next": {
+       "name": "Upper Tarn",
+       "goals": [
+        {
+         "stat": "Root depth",
+         "lo": 3,
+         "hi": 5
+        },
+        {
+         "stat": "Oxygen",
+         "lo": 5,
+         "hi": 7
+        }
+       ],
+       "avoidTag": "Spreading"
+      },
+      "items": [
+       {
+        "id": "x1p1",
+        "name": "Lindenroot",
+        "stats": {
+         "Growth": 5,
+         "Root depth": 9,
+         "Oxygen": 7
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x1p2",
+        "name": "Willowwort",
+        "stats": {
+         "Growth": 3,
+         "Root depth": 4,
+         "Oxygen": 7
+        },
+        "tag": [
+         "Spreading"
+        ]
+       },
+       {
+        "id": "x1p3",
+        "name": "Pebblemoss",
+        "stats": {
+         "Growth": 4,
+         "Root depth": 3,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x1p4",
+        "name": "Willowleaf",
+        "stats": {
+         "Growth": 6,
+         "Root depth": 6,
+         "Oxygen": 4
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x1p5",
+        "name": "Harbourmoss",
+        "stats": {
+         "Growth": 4,
+         "Root depth": 10,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x1p6",
+        "name": "Meadowroot",
+        "stats": {
+         "Growth": 8,
+         "Root depth": 5,
+         "Oxygen": 5
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x1p7",
+        "name": "Pebblewort",
+        "stats": {
+         "Growth": 3,
+         "Root depth": 5,
+         "Oxygen": 5
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x1p8",
+        "name": "Frostleaf",
+        "stats": {
+         "Growth": 10,
+         "Root depth": 3,
+         "Oxygen": 6
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x1p9",
+        "name": "Cinderstem",
+        "stats": {
+         "Growth": 3,
+         "Root depth": 10,
+         "Oxygen": 6
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x1p10",
+        "name": "Harbourbloom",
+        "stats": {
+         "Growth": 3,
+         "Root depth": 6,
+         "Oxygen": 4
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       }
+      ],
+      "answer": {
+       "x1p1": "here",
+       "x1p2": "here",
+       "x1p3": "here",
+       "x1p4": "reject",
+       "x1p5": "reject",
+       "x1p6": "next",
+       "x1p7": "next",
+       "x1p8": "next",
+       "x1p9": "here",
+       "x1p10": "reject"
+      },
+      "explain": "Xét nơi này trước. Loại cây có đặc tính cấm, rồi đếm xem có ít nhất hai chỉ số nằm trong khoảng không. Cây không hợp nơi này mới xét sang nơi kế tiếp."
+     },
+     "pool": {
+      "given": [
+       {
+        "id": "x1p11",
+        "name": "Harbourroot",
+        "stats": {
+         "Growth": 4,
+         "Root depth": 1,
+         "Oxygen": 4
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x1p12",
+        "name": "Russetstem",
+        "stats": {
+         "Growth": 7,
+         "Root depth": 1,
+         "Oxygen": 9
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x1p13",
+        "name": "Onyxvine",
+        "stats": {
+         "Growth": 1,
+         "Root depth": 4,
+         "Oxygen": 3
+        },
+        "tag": [
+         "Spreading"
+        ]
+       },
+       {
+        "id": "x1p14",
+        "name": "Onyxwort",
+        "stats": {
+         "Growth": 5,
+         "Root depth": 8,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x1p15",
+        "name": "Lindenwort",
+        "stats": {
+         "Growth": 6,
+         "Root depth": 7,
+         "Oxygen": 4
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x1p16",
+        "name": "Juniperstem",
+        "stats": {
+         "Growth": 7,
+         "Root depth": 8,
+         "Oxygen": 7
+        },
+        "tag": [
+         "Shading"
+        ]
+       }
+      ],
+      "rounds": [
+       [
+        {
+         "id": "x1p17",
+         "name": "Slatevine",
+         "stats": {
+          "Growth": 1,
+          "Root depth": 3,
+          "Oxygen": 7
+         },
+         "tag": [
+          "Spreading"
+         ]
+        },
+        {
+         "id": "x1p18",
+         "name": "Slatemoss",
+         "stats": {
+          "Growth": 4,
+          "Root depth": 7,
+          "Oxygen": 5
+         },
+         "tag": [
+          "Frost-proof"
+         ]
+        },
+        {
+         "id": "x1p19",
+         "name": "Frostvine",
+         "stats": {
+          "Growth": 2,
+          "Root depth": 2,
+          "Oxygen": 6
+         },
+         "tag": [
+          "Salt-proof"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x1p20",
+         "name": "Harbourleaf",
+         "stats": {
+          "Growth": 3,
+          "Root depth": 8,
+          "Oxygen": 3
+         },
+         "tag": [
+          "Frost-proof"
+         ]
+        },
+        {
+         "id": "x1p21",
+         "name": "Cinderleaf",
+         "stats": {
+          "Growth": 1,
+          "Root depth": 7,
+          "Oxygen": 4
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x1p22",
+         "name": "Lindenstem",
+         "stats": {
+          "Growth": 1,
+          "Root depth": 10,
+          "Oxygen": 9
+         },
+         "tag": [
+          "Shading"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x1p23",
+         "name": "Onyxbloom",
+         "stats": {
+          "Growth": 8,
+          "Root depth": 9,
+          "Oxygen": 6
+         },
+         "tag": [
+          "Spreading"
+         ]
+        },
+        {
+         "id": "x1p24",
+         "name": "Meadowwort",
+         "stats": {
+          "Growth": 6,
+          "Root depth": 8,
+          "Oxygen": 10
+         },
+         "tag": [
+          "Salt-proof"
+         ]
+        },
+        {
+         "id": "x1p25",
+         "name": "Ashmoss",
+         "stats": {
+          "Growth": 7,
+          "Root depth": 9,
+          "Oxygen": 9
+         },
+         "tag": [
+          "Frost-proof"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x1p26",
+         "name": "Cinderbloom",
+         "stats": {
+          "Growth": 4,
+          "Root depth": 5,
+          "Oxygen": 5
+         },
+         "tag": [
+          "Spreading"
+         ]
+        },
+        {
+         "id": "x1p27",
+         "name": "Juniperroot",
+         "stats": {
+          "Growth": 4,
+          "Root depth": 8,
+          "Oxygen": 7
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x1p28",
+         "name": "Slatestem",
+         "stats": {
+          "Growth": 3,
+          "Root depth": 9,
+          "Oxygen": 2
+         },
+         "tag": [
+          "Frost-proof"
+         ]
+        }
+       ]
+      ]
+     },
+     "bestScore": 100,
+     "bestPath": {
+      "rounds": [
+       "x1p17",
+       "x1p20",
+       "x1p24",
+       "x1p26"
+      ],
+      "picks": [
+       "x1p20",
+       "x1p24",
+       "x1p26"
+      ]
+     },
+     "seconds": 600,
+     "explain": "Một bộ đạt điểm cao nhất: Harbourleaf, Meadowwort, Cinderbloom. Trung bình: Growth 4,3 (cần 3–5); Root depth 7,0 (cần 7–9); Oxygen 6,0 (cần 6–8). Đủ cả năm điều kiện. Mẹo tính nhanh: nhân hai đầu khoảng với 3 rồi so với tổng ba cây."
+    },
+    {
+     "id": "x2",
+     "kind": "site",
+     "type": "Chọn cây theo bốn bước",
+     "name": "Upper Tarn",
+     "text": "Upper Tarn is a mountain lake that freezes in winter.",
+     "attrs": [
+      "Growth",
+      "Root depth",
+      "Oxygen"
+     ],
+     "goals": [
+      {
+       "stat": "Growth",
+       "lo": 7,
+       "hi": 9
+      },
+      {
+       "stat": "Root depth",
+       "lo": 3,
+       "hi": 5
+      },
+      {
+       "stat": "Oxygen",
+       "lo": 5,
+       "hi": 7
+      }
+     ],
+     "traits": [
+      "Salt-proof",
+      "Frost-proof",
+      "Shading",
+      "Spreading"
+     ],
+     "needTag": "Frost-proof",
+     "avoidTag": "Spreading",
+     "profile": {
+      "pick": 2,
+      "accept": [
+       "Growth",
+       "Root depth",
+       "Oxygen",
+       "Frost-proof",
+       "Spreading"
+      ],
+      "best": [
+       "Growth",
+       "Spreading"
+      ],
+      "explain": "Hai đặc điểm nào nằm trong năm điều kiện của nơi này cũng hợp lý, miễn là đặt đúng khoảng. Một gợi ý là Spreading và Growth. Chỉ một cây có Spreading là mất một điều kiện, không cây nào bù được. Khoảng của Growth (7–9) nằm gần đầu thang, nên khó dùng cây khác để kéo trung bình về. Đặc tính Frost-proof thì chỉ cần một trong ba cây có."
+     },
+     "sort": {
+      "text": "Keep a plant for this site if it is not Spreading and at least two of its three values are inside this site's ranges. If it does not qualify here, send it to Old Quarry if it meets everything known about that site. Reject the rest. Use only the facts about Old Quarry that are listed in this step. The ends of a range count as inside.",
+      "next": {
+       "name": "Old Quarry",
+       "goals": [
+        {
+         "stat": "Growth",
+         "lo": 4,
+         "hi": 6
+        },
+        {
+         "stat": "Oxygen",
+         "lo": 8,
+         "hi": 10
+        }
+       ],
+       "avoidTag": "Salt-proof"
+      },
+      "items": [
+       {
+        "id": "x2p1",
+        "name": "Russetmoss",
+        "stats": {
+         "Growth": 1,
+         "Root depth": 7,
+         "Oxygen": 6
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x2p2",
+        "name": "Juniperbloom",
+        "stats": {
+         "Growth": 7,
+         "Root depth": 3,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x2p3",
+        "name": "Russetbloom",
+        "stats": {
+         "Growth": 7,
+         "Root depth": 3,
+         "Oxygen": 5
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x2p4",
+        "name": "Lindenmoss",
+        "stats": {
+         "Growth": 8,
+         "Root depth": 6,
+         "Oxygen": 7
+        },
+        "tag": [
+         "Spreading"
+        ]
+       },
+       {
+        "id": "x2p5",
+        "name": "Harbourvine",
+        "stats": {
+         "Growth": 6,
+         "Root depth": 4,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Spreading"
+        ]
+       },
+       {
+        "id": "x2p6",
+        "name": "Harbourwort",
+        "stats": {
+         "Growth": 7,
+         "Root depth": 9,
+         "Oxygen": 5
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x2p7",
+        "name": "Onyxroot",
+        "stats": {
+         "Growth": 6,
+         "Root depth": 2,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Spreading"
+        ]
+       },
+       {
+        "id": "x2p8",
+        "name": "Frostwort",
+        "stats": {
+         "Growth": 3,
+         "Root depth": 1,
+         "Oxygen": 4
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x2p9",
+        "name": "Slatewort",
+        "stats": {
+         "Growth": 4,
+         "Root depth": 2,
+         "Oxygen": 9
+        },
+        "tag": [
+         "Spreading"
+        ]
+       },
+       {
+        "id": "x2p10",
+        "name": "Willowstem",
+        "stats": {
+         "Growth": 7,
+         "Root depth": 4,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       }
+      ],
+      "answer": {
+       "x2p1": "reject",
+       "x2p2": "here",
+       "x2p3": "here",
+       "x2p4": "reject",
+       "x2p5": "next",
+       "x2p6": "here",
+       "x2p7": "next",
+       "x2p8": "reject",
+       "x2p9": "next",
+       "x2p10": "here"
+      },
+      "explain": "Xét nơi này trước. Loại cây có đặc tính cấm, rồi đếm xem có ít nhất hai chỉ số nằm trong khoảng không. Cây không hợp nơi này mới xét sang nơi kế tiếp."
+     },
+     "pool": {
+      "given": [
+       {
+        "id": "x2p11",
+        "name": "Pebbleleaf",
+        "stats": {
+         "Growth": 2,
+         "Root depth": 6,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x2p12",
+        "name": "Pebblevine",
+        "stats": {
+         "Growth": 6,
+         "Root depth": 6,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x2p13",
+        "name": "Slateroot",
+        "stats": {
+         "Growth": 1,
+         "Root depth": 4,
+         "Oxygen": 1
+        },
+        "tag": [
+         "Spreading"
+        ]
+       },
+       {
+        "id": "x2p14",
+        "name": "Ashbloom",
+        "stats": {
+         "Growth": 10,
+         "Root depth": 7,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Spreading"
+        ]
+       },
+       {
+        "id": "x2p15",
+        "name": "Ashwort",
+        "stats": {
+         "Growth": 2,
+         "Root depth": 8,
+         "Oxygen": 1
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x2p16",
+        "name": "Juniperwort",
+        "stats": {
+         "Growth": 2,
+         "Root depth": 1,
+         "Oxygen": 2
+        },
+        "tag": [
+         "Spreading"
+        ]
+       }
+      ],
+      "rounds": [
+       [
+        {
+         "id": "x2p17",
+         "name": "Willowvine",
+         "stats": {
+          "Growth": 5,
+          "Root depth": 6,
+          "Oxygen": 10
+         },
+         "tag": [
+          "Frost-proof"
+         ]
+        },
+        {
+         "id": "x2p18",
+         "name": "Ashroot",
+         "stats": {
+          "Growth": 8,
+          "Root depth": 2,
+          "Oxygen": 6
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x2p19",
+         "name": "Pebblebloom",
+         "stats": {
+          "Growth": 10,
+          "Root depth": 7,
+          "Oxygen": 7
+         },
+         "tag": [
+          "Salt-proof"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x2p20",
+         "name": "Lindenvine",
+         "stats": {
+          "Growth": 3,
+          "Root depth": 4,
+          "Oxygen": 10
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x2p21",
+         "name": "Meadowmoss",
+         "stats": {
+          "Growth": 4,
+          "Root depth": 5,
+          "Oxygen": 10
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x2p22",
+         "name": "Harbourstem",
+         "stats": {
+          "Growth": 4,
+          "Root depth": 4,
+          "Oxygen": 7
+         },
+         "tag": [
+          "Salt-proof"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x2p23",
+         "name": "Willowroot",
+         "stats": {
+          "Growth": 4,
+          "Root depth": 6,
+          "Oxygen": 4
+         },
+         "tag": [
+          "Salt-proof"
+         ]
+        },
+        {
+         "id": "x2p24",
+         "name": "Cinderwort",
+         "stats": {
+          "Growth": 4,
+          "Root depth": 5,
+          "Oxygen": 1
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x2p25",
+         "name": "Onyxstem",
+         "stats": {
+          "Growth": 2,
+          "Root depth": 9,
+          "Oxygen": 4
+         },
+         "tag": [
+          "Shading"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x2p26",
+         "name": "Cinderroot",
+         "stats": {
+          "Growth": 8,
+          "Root depth": 3,
+          "Oxygen": 10
+         },
+         "tag": [
+          "Spreading"
+         ]
+        },
+        {
+         "id": "x2p27",
+         "name": "Slateleaf",
+         "stats": {
+          "Growth": 8,
+          "Root depth": 9,
+          "Oxygen": 5
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x2p28",
+         "name": "Onyxmoss",
+         "stats": {
+          "Growth": 1,
+          "Root depth": 9,
+          "Oxygen": 1
+         },
+         "tag": [
+          "Frost-proof"
+         ]
+        }
+       ]
+      ]
+     },
+     "bestScore": 80,
+     "bestPath": {
+      "rounds": [
+       "x2p17",
+       "x2p20",
+       "x2p24",
+       "x2p26"
+      ],
+      "picks": [
+       "x2p17",
+       "x2p20",
+       "x2p24"
+      ]
+     },
+     "seconds": 600,
+     "explain": "Một bộ đạt điểm cao nhất: Willowvine, Lindenvine, Cinderwort. Trung bình: Growth 4,0 (cần 7–9); Root depth 5,0 (cần 3–5); Oxygen 7,0 (cần 5–7). Với các cây được đưa ra ở nơi này, không bộ nào đạt cả năm điều kiện; mức cao nhất là 80 điểm. Bộ trên thiếu: Growth. Mẹo tính nhanh: nhân hai đầu khoảng với 3 rồi so với tổng ba cây."
+    },
+    {
+     "id": "x3",
+     "kind": "site",
+     "type": "Chọn cây theo bốn bước",
+     "name": "Old Quarry",
+     "text": "Old Quarry is deep and clear, and algae grow in it in summer.",
+     "attrs": [
+      "Growth",
+      "Root depth",
+      "Oxygen"
+     ],
+     "goals": [
+      {
+       "stat": "Growth",
+       "lo": 4,
+       "hi": 6
+      },
+      {
+       "stat": "Root depth",
+       "lo": 2,
+       "hi": 4
+      },
+      {
+       "stat": "Oxygen",
+       "lo": 8,
+       "hi": 10
+      }
+     ],
+     "traits": [
+      "Salt-proof",
+      "Frost-proof",
+      "Shading",
+      "Spreading"
+     ],
+     "needTag": "Shading",
+     "avoidTag": "Salt-proof",
+     "profile": {
+      "pick": 2,
+      "accept": [
+       "Growth",
+       "Root depth",
+       "Oxygen",
+       "Shading",
+       "Salt-proof"
+      ],
+      "best": [
+       "Oxygen",
+       "Salt-proof"
+      ],
+      "explain": "Hai đặc điểm nào nằm trong năm điều kiện của nơi này cũng hợp lý, miễn là đặt đúng khoảng. Một gợi ý là Salt-proof và Oxygen. Chỉ một cây có Salt-proof là mất một điều kiện, không cây nào bù được. Khoảng của Oxygen (8–10) nằm gần đầu thang, nên khó dùng cây khác để kéo trung bình về. Đặc tính Shading thì chỉ cần một trong ba cây có."
+     },
+     "sort": {
+      "text": "Keep a plant for this site if it is not Salt-proof and at least two of its three values are inside this site's ranges. Reject the rest. The ends of a range count as inside.",
+      "items": [
+       {
+        "id": "x3p1",
+        "name": "Meadowstem",
+        "stats": {
+         "Growth": 5,
+         "Root depth": 2,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x3p2",
+        "name": "Cindermoss",
+        "stats": {
+         "Growth": 3,
+         "Root depth": 2,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x3p3",
+        "name": "Junipervine",
+        "stats": {
+         "Growth": 9,
+         "Root depth": 6,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x3p4",
+        "name": "Juniperleaf",
+        "stats": {
+         "Growth": 9,
+         "Root depth": 5,
+         "Oxygen": 1
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x3p5",
+        "name": "Willowmoss",
+        "stats": {
+         "Growth": 5,
+         "Root depth": 5,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x3p6",
+        "name": "Meadowleaf",
+        "stats": {
+         "Growth": 2,
+         "Root depth": 4,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x3p7",
+        "name": "Froststem",
+        "stats": {
+         "Growth": 3,
+         "Root depth": 3,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x3p8",
+        "name": "Lindenleaf",
+        "stats": {
+         "Growth": 8,
+         "Root depth": 1,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x3p9",
+        "name": "Frostbloom",
+        "stats": {
+         "Growth": 7,
+         "Root depth": 3,
+         "Oxygen": 10
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x3p10",
+        "name": "Russetwort",
+        "stats": {
+         "Growth": 5,
+         "Root depth": 2,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Shading"
+        ]
+       }
+      ],
+      "answer": {
+       "x3p1": "reject",
+       "x3p2": "here",
+       "x3p3": "reject",
+       "x3p4": "reject",
+       "x3p5": "here",
+       "x3p6": "reject",
+       "x3p7": "here",
+       "x3p8": "reject",
+       "x3p9": "here",
+       "x3p10": "here"
+      },
+      "explain": "Xét nơi này trước. Loại cây có đặc tính cấm, rồi đếm xem có ít nhất hai chỉ số nằm trong khoảng không."
+     },
+     "pool": {
+      "given": [
+       {
+        "id": "x3p11",
+        "name": "Willowbloom",
+        "stats": {
+         "Growth": 9,
+         "Root depth": 1,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x3p12",
+        "name": "Junipermoss",
+        "stats": {
+         "Growth": 5,
+         "Root depth": 10,
+         "Oxygen": 2
+        },
+        "tag": [
+         "Salt-proof"
+        ]
+       },
+       {
+        "id": "x3p13",
+        "name": "Ashvine",
+        "stats": {
+         "Growth": 5,
+         "Root depth": 9,
+         "Oxygen": 2
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x3p14",
+        "name": "Frostroot",
+        "stats": {
+         "Growth": 3,
+         "Root depth": 7,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Frost-proof"
+        ]
+       },
+       {
+        "id": "x3p15",
+        "name": "Russetleaf",
+        "stats": {
+         "Growth": 7,
+         "Root depth": 3,
+         "Oxygen": 2
+        },
+        "tag": [
+         "Shading"
+        ]
+       },
+       {
+        "id": "x3p16",
+        "name": "Ashstem",
+        "stats": {
+         "Growth": 2,
+         "Root depth": 9,
+         "Oxygen": 8
+        },
+        "tag": [
+         "Spreading"
+        ]
+       }
+      ],
+      "rounds": [
+       [
+        {
+         "id": "x3p17",
+         "name": "Pebbleroot",
+         "stats": {
+          "Growth": 9,
+          "Root depth": 2,
+          "Oxygen": 10
+         },
+         "tag": [
+          "Spreading"
+         ]
+        },
+        {
+         "id": "x3p18",
+         "name": "Slatebloom",
+         "stats": {
+          "Growth": 7,
+          "Root depth": 2,
+          "Oxygen": 7
+         },
+         "tag": [
+          "Salt-proof"
+         ]
+        },
+        {
+         "id": "x3p19",
+         "name": "Meadowvine",
+         "stats": {
+          "Growth": 10,
+          "Root depth": 5,
+          "Oxygen": 4
+         },
+         "tag": [
+          "Shading"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x3p20",
+         "name": "Russetroot",
+         "stats": {
+          "Growth": 5,
+          "Root depth": 6,
+          "Oxygen": 2
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x3p21",
+         "name": "Frostmoss",
+         "stats": {
+          "Growth": 8,
+          "Root depth": 2,
+          "Oxygen": 10
+         },
+         "tag": [
+          "Spreading"
+         ]
+        },
+        {
+         "id": "x3p22",
+         "name": "Onyxleaf",
+         "stats": {
+          "Growth": 8,
+          "Root depth": 2,
+          "Oxygen": 7
+         },
+         "tag": [
+          "Frost-proof"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x3p23",
+         "name": "Meadowbloom",
+         "stats": {
+          "Growth": 9,
+          "Root depth": 7,
+          "Oxygen": 6
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x3p24",
+         "name": "Cindervine",
+         "stats": {
+          "Growth": 3,
+          "Root depth": 3,
+          "Oxygen": 4
+         },
+         "tag": [
+          "Frost-proof"
+         ]
+        },
+        {
+         "id": "x3p25",
+         "name": "Lindenbloom",
+         "stats": {
+          "Growth": 8,
+          "Root depth": 8,
+          "Oxygen": 9
+         },
+         "tag": [
+          "Salt-proof"
+         ]
+        }
+       ],
+       [
+        {
+         "id": "x3p26",
+         "name": "Russetvine",
+         "stats": {
+          "Growth": 1,
+          "Root depth": 10,
+          "Oxygen": 7
+         },
+         "tag": [
+          "Salt-proof"
+         ]
+        },
+        {
+         "id": "x3p27",
+         "name": "Ashleaf",
+         "stats": {
+          "Growth": 10,
+          "Root depth": 7,
+          "Oxygen": 2
+         },
+         "tag": [
+          "Shading"
+         ]
+        },
+        {
+         "id": "x3p28",
+         "name": "Pebblestem",
+         "stats": {
+          "Growth": 7,
+          "Root depth": 5,
+          "Oxygen": 10
+         },
+         "tag": [
+          "Shading"
+         ]
+        }
+       ]
+      ]
+     },
+     "bestScore": 100,
+     "bestPath": {
+      "rounds": [
+       "x3p17",
+       "x3p21",
+       "x3p24",
+       "x3p28"
+      ],
+      "picks": [
+       "x3p21",
+       "x3p24",
+       "x3p28"
+      ]
+     },
+     "seconds": 600,
+     "explain": "Một bộ đạt điểm cao nhất: Frostmoss, Cindervine, Pebblestem. Trung bình: Growth 6,0 (cần 4–6); Root depth 3,3 (cần 2–4); Oxygen 8,0 (cần 8–10). Đủ cả năm điều kiện. Mẹo tính nhanh: nhân hai đầu khoảng với 3 rồi so với tổng ba cây."
+    }
+   ]
+  }
+ ]
+}

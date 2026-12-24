@@ -1,0 +1,1099 @@
+{
+ "id": "mt-khuyen-mai",
+ "track": "MT",
+ "site": "mt",
+ "version": 3,
+ "reviewed": false,
+ "level": 3,
+ "title": "Bán chạy mà lãi đâu?",
+ "tagline": "900 chai một tuần, vùng khen. 11:00 phải chốt đơn cho đợt hai. Tuần đó có thật là thắng?",
+ "disclaimer": "Cửa hàng, nhãn hàng, nhân vật và số liệu trong nhiệm vụ này đều là hư cấu.",
+ "durationMin": [
+  6,
+  8
+ ],
+ "units": "nghìn đồng, chai, combo",
+ "characters": [
+  {
+   "id": "hanh",
+   "name": "Hạnh",
+   "role": "Quản lý cửa hàng, gọi qua điện thoại"
+  },
+  {
+   "id": "duy",
+   "name": "Duy",
+   "role": "Đại diện hãng trà Suối Xanh, gọi qua điện thoại"
+  },
+  {
+   "id": "tu",
+   "name": "Tú",
+   "role": "Thu ngân"
+  },
+  {
+   "id": "loc",
+   "name": "Lộc",
+   "role": "Nhân viên kho"
+  },
+  {
+   "id": "vy",
+   "name": "Vy",
+   "role": "Nhân viên đơn online, người nghĩ ra đợt khuyến mãi"
+  },
+  {
+   "id": "mai",
+   "name": "Cô Mai",
+   "role": "Khách quen"
+  }
+ ],
+ "places": [
+  {
+   "id": "desk",
+   "label": "Bàn trưởng ca"
+  },
+  {
+   "id": "kpi",
+   "label": "Bảng số bán"
+  },
+  {
+   "id": "chiller",
+   "label": "Tủ mát, ngăn trà"
+  },
+  {
+   "id": "checkout",
+   "label": "Quầy thu ngân"
+  },
+  {
+   "id": "service",
+   "label": "Quầy dịch vụ"
+  },
+  {
+   "id": "dock",
+   "label": "Phiếu nhập ở cửa kho"
+  },
+  {
+   "id": "online",
+   "label": "Góc của Vy"
+  }
+ ],
+ "criteria": [
+  {
+   "id": "situation",
+   "label": "Nắm tình hình",
+   "max": 10,
+   "about": "Xem trước, trong và sau, không chỉ xem lúc đang chạy."
+  },
+  {
+   "id": "priority",
+   "label": "Làm rõ mục tiêu",
+   "max": 5,
+   "about": "Hỏi thước đo trước khi làm theo lệnh."
+  },
+  {
+   "id": "numbers",
+   "label": "Tính và hiểu con số",
+   "max": 20,
+   "about": "Tính lãi thật và mốc hoà vốn, không dừng ở số chai."
+  },
+  {
+   "id": "customer",
+   "label": "Phản hồi cho đồng đội",
+   "max": 10,
+   "about": "Nói thật về kết quả mà giữ được người có ý tưởng."
+  },
+  {
+   "id": "adapt",
+   "label": "Thương lượng với hãng",
+   "max": 15,
+   "about": "Đổi điều kiện bằng con số, không chỉ gật hoặc lắc."
+  },
+  {
+   "id": "delegate",
+   "label": "Giao việc và theo dõi",
+   "max": 15,
+   "about": "Chia việc đo sao cho biết được kết quả thật."
+  },
+  {
+   "id": "kpi_customer",
+   "label": "Nói thật với cấp trên",
+   "max": 15,
+   "about": "Báo tin khó nghe trước khi nó nhân rộng."
+  },
+  {
+   "id": "report",
+   "label": "Báo cáo",
+   "max": 10,
+   "about": "Một kết luận, bằng chứng đúng, có mốc dừng."
+  }
+ ],
+ "placeStatus": {
+  "kpi": "400, 900, rồi 250 chai",
+  "dock": "Kho còn chỗ 42 thùng",
+  "chiller": "Đồi Chè mất 80 chai",
+  "checkout": "Khách ôm về để dành",
+  "online": "Biển đợt hai đã in",
+  "service": "Cô Mai uống chưa hết"
+ },
+ "steps": [
+  {
+   "id": "brief",
+   "kind": "talk",
+   "title": "Đặt gấp đôi nhé?",
+   "place": "desk",
+   "clock": "09:00",
+   "lines": [
+    {
+     "who": "hanh",
+     "text": "Đợt mua 2 tặng 1 trà Suối Xanh bán 900 chai một tuần, vùng khen lắm. Em đặt gấp đôi để chạy lại nhé. 11:00 hệ thống khoá đơn."
+    }
+   ],
+   "choice": {
+    "criterion": "priority",
+    "max": 5,
+    "prompt": "Hỏi Hạnh một câu trước khi đặt hàng.",
+    "options": [
+     {
+      "id": "goal",
+      "text": "Chị cần bán được nhiều chai, hay cần lãi thêm ạ?",
+      "points": 5,
+      "reason": "Bạn hỏi thước đo trước khi chấm một đợt khuyến mãi. Bán nhiều và lãi nhiều là hai chuyện khác nhau.",
+      "reply": {
+       "who": "hanh",
+       "text": "Lãi chứ. Nhưng 900 chai thì phải lãi rồi còn gì?"
+      }
+     },
+     {
+      "id": "after",
+      "text": "Chị đã xem tuần sau khuyến mãi bán ra sao chưa ạ?",
+      "points": 5,
+      "reason": "Khách có thể chỉ mua sớm hơn. Muốn biết thì phải xem cả lúc khuyến mãi đã hết.",
+      "reply": {
+       "who": "hanh",
+       "text": "Chưa, chị mới xem đúng tuần chạy thôi. Em xem giúp chị."
+      }
+     },
+     {
+      "id": "double",
+      "text": "Gấp đôi tuần thường hay gấp đôi tuần vừa chạy ạ?",
+      "points": 1,
+      "reason": "Hỏi để làm cho đúng lệnh, nhưng chưa hỏi lệnh đó có nên làm hay không.",
+      "reply": {
+       "who": "hanh",
+       "text": "Gấp đôi tuần chạy ấy. Mà em thấy có ổn không?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "scan",
+   "kind": "inspect",
+   "title": "Xem chỗ nào?",
+   "place": "desk",
+   "clock": "09:05",
+   "criterion": "situation",
+   "max": 10,
+   "minOpen": 4,
+   "maxOpen": 4,
+   "prompt": "Bạn kịp xem 4 trong 6 chỗ.",
+   "items": [
+    {
+     "id": "kpi",
+     "place": "kpi",
+     "title": "Số chai trà Suối Xanh",
+     "info": [
+      "Tuần thường: 400 chai.",
+      "Tuần khuyến mãi: 900 chai, trong đó 300 chai tặng.",
+      "Tuần sau đó: 250 chai."
+     ],
+     "points": 3,
+     "reason": "Có đủ trước, trong và sau, nên thấy được khách chỉ mua sớm hơn."
+    },
+    {
+     "id": "dock",
+     "place": "dock",
+     "title": "Phiếu nhập trà",
+     "info": [
+      "Nhập 7 nghìn, bán 10 nghìn một chai.",
+      "Hãng bù 4 nghìn cho mỗi chai tặng.",
+      "Kho chứa thêm được 42 thùng, mỗi thùng 24 chai."
+     ],
+     "points": 3,
+     "reason": "Chai tặng vẫn tốn tiền nhập. Thiếu phiếu này thì không tính được lãi."
+    },
+    {
+     "id": "chiller",
+     "place": "chiller",
+     "title": "Trà Đồi Chè kế bên",
+     "info": [
+      "Tuần thường 200 chai, tuần khuyến mãi còn 120.",
+      "Mỗi chai lãi 4 nghìn, cao hơn trà Suối Xanh."
+     ],
+     "points": 2,
+     "reason": "Một phần khách chỉ đổi nhãn trà, và đổi từ chai lãi hơn sang chai lãi ít hơn."
+    },
+    {
+     "id": "checkout",
+     "place": "checkout",
+     "title": "Tú kể",
+     "info": [
+      "\"Toàn khách quen, có người ôm bốn combo về để dành.\""
+     ],
+     "points": 2,
+     "reason": "Giải thích được vì sao tuần sau bán ít đi, dù mới là điều một người thấy."
+    },
+    {
+     "id": "online",
+     "place": "online",
+     "title": "Vy khoe",
+     "info": [
+      "\"Khách khen quá trời! Mình in sẵn biển cho đợt hai rồi.\""
+     ],
+     "points": 1,
+     "reason": "Biết Vy tâm huyết với đợt này. Lời khen chưa cho biết lãi hay lỗ."
+    },
+    {
+     "id": "service",
+     "place": "service",
+     "title": "Cô Mai góp ý",
+     "info": [
+      "\"Cô mua hai combo, uống cả tuần chưa hết.\""
+     ],
+     "points": 1,
+     "reason": "Một khách để dành. Đáng nghe, nhưng chưa đủ để kết luận."
+    }
+   ],
+   "missed": {
+    "kpi": "Bạn chưa xem số chai từng tuần, nên chưa thấy tuần sau khuyến mãi tụt còn 250 chai.",
+    "dock": "Bạn chưa xem phiếu nhập, nên chưa biết mỗi chai tặng vẫn tốn 7 nghìn mà hãng chỉ bù 4.",
+    "chiller": "Bạn chưa xem trà bên cạnh, nên chưa thấy 80 chai Đồi Chè bị mất."
+   }
+  },
+  {
+   "id": "calc_promo",
+   "kind": "calc",
+   "title": "900 chai lãi bao nhiêu?",
+   "place": "kpi",
+   "clock": "09:20",
+   "criterion": "numbers",
+   "max": 10,
+   "table": [
+    [
+     "Tuần thường",
+     "bán 400 chai"
+    ],
+    [
+     "Tuần khuyến mãi",
+     "900 chai: 600 khách trả tiền, 300 tặng"
+    ],
+    [
+     "Mỗi chai",
+     "nhập 7 nghìn, bán 10 nghìn"
+    ],
+    [
+     "Hãng bù",
+     "4 nghìn mỗi chai tặng"
+    ]
+   ],
+   "prompt": "Tuần khuyến mãi lãi hơn tuần thường bao nhiêu nghìn đồng? Nếu kém thì nhập số âm.",
+   "unit": "nghìn đồng",
+   "allowNegative": true,
+   "answer": -300,
+   "tolerance": 0,
+   "correct": "Thu 6.000, hãng bù 1.200, nhập 900 chai hết 6.300, còn lãi 900. Tuần thường lãi 1.200. Bán hơn gấp đôi mà lãi ít đi 300 nghìn.",
+   "wrong": [
+    {
+     "value": 300,
+     "tolerance": 0,
+     "points": 6,
+     "reason": "Đúng khoảng cách, ngược chiều. Tuần khuyến mãi lãi 900, tuần thường lãi 1.200."
+    },
+    {
+     "value": -1500,
+     "tolerance": 0,
+     "points": 6,
+     "reason": "Bạn quên phần hãng bù, 300 chai nhân 4 nghìn là 1.200. Tính vào thì còn kém 300."
+    },
+    {
+     "value": 1800,
+     "tolerance": 0,
+     "points": 4,
+     "reason": "Bạn quên tiền nhập 300 chai tặng, tức 2.100 nghìn. Trừ đi thì kém 300."
+    },
+    {
+     "value": 1500,
+     "tolerance": 0,
+     "points": 2,
+     "reason": "Bạn tính như khách trả tiền cả 900 chai. Chỉ 600 chai có thu tiền. Kết quả là kém 300."
+    },
+    {
+     "value": 900,
+     "tolerance": 0,
+     "points": 6,
+     "reason": "Đó là lãi của tuần khuyến mãi. Trừ lãi tuần thường 1.200 thì kém 300."
+    },
+    {
+     "value": 600,
+     "tolerance": 0,
+     "points": 3,
+     "reason": "Bạn mới so số chai khách trả tiền. Còn 300 chai tặng: nhập 2.100, hãng chỉ bù 1.200. Kết quả là kém 300."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "Thu 600 × 10, cộng hãng bù 300 × 4, trừ tiền nhập 900 × 7, còn 900. Tuần thường 400 × 3 là 1.200. Vậy kém 300 nghìn."
+   }
+  },
+  {
+   "id": "vy_talk",
+   "kind": "decide",
+   "title": "Ý tưởng của Vy",
+   "place": "online",
+   "clock": "09:35",
+   "twist": true,
+   "criterion": "customer",
+   "max": 10,
+   "lines": [
+    {
+     "who": "tu",
+     "text": "Tuần sau đó bán ít hơn tuần thường 150 chai, mỗi chai lãi 3 nghìn. Đồi Chè cũng mất 80 chai, mỗi chai lãi 4. Vậy là mất thêm 770 nghìn."
+    },
+    {
+     "who": "vy",
+     "text": "Ủa, 900 chai mà? Mình khoe với cả nhóm trưởng ca rồi đó!"
+    }
+   ],
+   "prompt": "Bạn nói gì với Vy?",
+   "options": [
+    {
+     "id": "fix",
+     "text": "Bạn kéo khách giỏi thật, nhưng luật tặng làm lãi ít đi. Bạn sửa luật cùng mình nhé?",
+     "points": 10,
+     "reason": "Bạn tách phần Vy làm tốt khỏi phần sai của luật, nói thẳng kết quả và giữ Vy trong cuộc.",
+     "reply": {
+      "who": "vy",
+      "text": "Ờ... Vậy cho mình coi số với."
+     }
+    },
+    {
+     "id": "look",
+     "text": "Mình cũng tưởng thắng lớn. Bạn xem số ba tuần này rồi nói mình nghe bạn thấy gì.",
+     "points": 10,
+     "reason": "Vy tự thấy từ con số thì dễ nhận hơn. Bạn cần ở lại xem cùng, đừng để thành một bài kiểm tra.",
+     "reply": {
+      "who": "vy",
+      "text": "Tuần sau đó tụt dữ vậy hả? Mình chưa coi tới."
+     }
+    },
+    {
+     "id": "soft",
+     "text": "Khách thích là điểm cộng lớn đó. Mình tạm hoãn đợt hai để gom thêm số rồi tính nhé.",
+     "points": 3,
+     "reason": "Nghe êm, nhưng bạn đã có đủ số mà không nói. Vy vẫn tưởng đợt này thắng.",
+     "reply": {
+      "who": "vy",
+      "text": "Ừ, vậy tuần sau nữa mình chạy lại ha!"
+     }
+    },
+    {
+     "id": "ban",
+     "text": "Số chai đẹp mà lãi kém cả triệu. Lần tới bạn gửi mình duyệt luật trước khi chạy nhé.",
+     "points": 5,
+     "reason": "Thẳng và rõ, nhưng bạn chỉ dựng thêm một cửa duyệt. Vy chưa biết luật sai ở đâu, nên lần sau dễ lặp lại.",
+     "reply": {
+      "who": "vy",
+      "text": "Ờ. Mà mình vẫn chưa hiểu sao bán nhiều lại kém."
+     }
+    }
+   ]
+  },
+  {
+   "id": "calc_even",
+   "kind": "calc",
+   "title": "Hãng bù cả tiền vốn",
+   "place": "desk",
+   "clock": "10:05",
+   "twist": true,
+   "criterion": "numbers",
+   "max": 10,
+   "lines": [
+    {
+     "who": "duy",
+     "text": "Chạy lại đi, lần này hãng bù đủ 7 nghìn mỗi chai tặng. Bù cả vốn thì bên bạn lỗ sao được!"
+    }
+   ],
+   "table": [
+    [
+     "Một combo",
+     "khách trả 20, nhập 3 chai 21, hãng bù 7"
+    ],
+    [
+     "Tuần thường lãi",
+     "1.200 nghìn"
+    ],
+    [
+     "Mất thêm sau đợt chạy",
+     "770 nghìn, giả sử như lần trước"
+    ],
+    [
+     "Lần trước bán",
+     "300 combo"
+    ]
+   ],
+   "prompt": "Cần ít nhất bao nhiêu combo để lãi bù đủ cả tuần thường lẫn phần mất thêm sau đó?",
+   "unit": "combo",
+   "answer": 329,
+   "tolerance": 0,
+   "correct": "Mỗi combo giờ lãi 6 nghìn. Phải bù 1.200 + 770 = 1.970, tức 329 combo. Nếu vẫn 300 như lần trước thì kém 170 nghìn.",
+   "wrong": [
+    {
+     "value": 328,
+     "tolerance": 0.4,
+     "points": 8,
+     "reason": "1.970 chia 6 là 328,3. Bán 328 combo vẫn hụt 2 nghìn, nên phải làm tròn lên 329."
+    },
+    {
+     "value": 200,
+     "tolerance": 0,
+     "points": 5,
+     "reason": "Bạn mới bù lãi tuần thường. Còn 770 nghìn mất ở tuần sau và ở trà Đồi Chè, nên cần 329."
+    },
+    {
+     "value": 128.5,
+     "tolerance": 0.7,
+     "points": 3,
+     "reason": "Bạn mới bù phần 770. Khi chạy khuyến mãi, bạn cũng mất luôn 1.200 của tuần thường. Cần 329."
+    },
+    {
+     "value": 657,
+     "tolerance": 1,
+     "points": 4,
+     "reason": "Bạn tính mỗi combo lãi 3 nghìn, tức mức bù cũ. Mức mới là 20 trừ 21 cộng 7, bằng 6. Cần 329."
+    },
+    {
+     "value": 987,
+     "tolerance": 0,
+     "points": 6,
+     "reason": "Đó là số chai. Mỗi combo 3 chai nên là 329 combo."
+    }
+   ],
+   "otherwise": {
+    "points": 0,
+    "reason": "Một combo lãi 20 − 21 + 7 = 6 nghìn. Cần bù 1.200 + 770 = 1.970. Chia 6 được 328,3, làm tròn lên 329 combo."
+   }
+  },
+  {
+   "id": "deal",
+   "kind": "decide",
+   "title": "Trả lời hãng",
+   "place": "dock",
+   "clock": "10:15",
+   "criterion": "adapt",
+   "max": 15,
+   "lines": [
+    {
+     "who": "duy",
+     "text": "Đổi lại bạn lấy 60 thùng, không trả lại nha. Có gì cần bàn thì nói mình trước 11:00."
+    },
+    {
+     "who": "loc",
+     "text": "Bán 300 combo như lần trước thì vẫn hụt 170 nghìn đó. Mà kho chỉ chứa thêm được 42 thùng."
+    }
+   ],
+   "prompt": "Bạn trả lời Duy thế nào?",
+   "options": [
+    {
+     "id": "terms",
+     "text": "Mình thử một tuần với 42 thùng, mỗi khách tối đa hai combo. Hàng chưa mở thì hãng nhận lại.",
+     "points": 12,
+     "reason": "Đủ hàng cho 336 combo, trên mốc 329, và hàng ế có chỗ về. Hạn mức hai combo giúp bớt cảnh khách ôm về để dành. Nhưng nếu chỉ bán như lần trước thì cửa hàng vẫn chịu khoản hụt 170 nghìn.",
+     "reply": {
+      "who": "duy",
+      "text": "Hai combo một khách hả? Được, mình xin sếp phần trả hàng."
+     }
+    },
+    {
+     "id": "gap",
+     "text": "Bán như lần trước thì mình vẫn hụt 170 nghìn. Hãng bù thêm khoản đó và nhận trả hàng nhé.",
+     "points": 15,
+     "reason": "Bạn đưa đúng khoản hụt nên Duy có con số để xin. Bán như lần trước là đã hoà, và hãng gánh phần rủi ro của đợt mà hãng muốn chạy.",
+     "reply": {
+      "who": "duy",
+      "text": "Con số rõ vậy thì mình xin được. Lấy 42 thùng nhé."
+     }
+    },
+    {
+     "id": "decline",
+     "text": "Cảm ơn bạn, lần này mình không chạy. Cửa hàng đặt trà như tuần thường thôi.",
+     "points": 9,
+     "reason": "An toàn và không mất gì. Nhưng Duy đang muốn chạy, mà bạn chưa thử hỏi điều kiện tốt hơn.",
+     "reply": {
+      "who": "duy",
+      "text": "Ơ, mình còn chưa kịp thương lượng mà."
+     }
+    },
+    {
+     "id": "take",
+     "text": "Hụt 170 nghìn thì cũng nhỏ. Mình lấy đủ 60 thùng cho khỏi cháy hàng, dư thì bán dần.",
+     "points": 0,
+     "reason": "Khoản hụt nhỏ chỉ đúng khi bán hết như lần trước. Bạn nhận 1.440 chai không trả lại được, tức 480 combo, trong khi lần trước bán 300 và kho thiếu chỗ cho 18 thùng.",
+     "reply": {
+      "who": "duy",
+      "text": "Chốt nhé! Chiều nay xe tới liền."
+     }
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "kind": "decide",
+   "title": "Ai theo dõi gì?",
+   "place": "checkout",
+   "clock": "10:30",
+   "criterion": "delegate",
+   "max": 15,
+   "conditional": [
+    {
+     "if": {
+      "step": "deal",
+      "in": [
+       "terms",
+       "gap"
+      ]
+     },
+     "lines": [
+      {
+       "who": "vy",
+       "text": "Vậy là chạy đợt hai! Lần này làm sao biết mình thắng thật?"
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "deal",
+      "in": [
+       "decline"
+      ]
+     },
+     "lines": [
+      {
+       "who": "vy",
+       "text": "Không chạy thì mình làm gì với mớ số này?"
+      }
+     ]
+    },
+    {
+     "if": {
+      "step": "deal",
+      "in": [
+       "take"
+      ]
+     },
+     "lines": [
+      {
+       "who": "loc",
+       "text": "60 thùng lận! 18 thùng dư mình để ngoài lối đi hả?"
+      }
+     ]
+    }
+   ],
+   "prompt": "Chia việc cho hai tuần tới.",
+   "options": [
+    {
+     "id": "split",
+     "text": "Vy đếm combo mỗi tối, cả tuần sau đợt chạy. Lộc nhập hai lần, xem số rồi mới lấy lần hai.",
+     "points": 15,
+     "reason": "Đo cả lúc khuyến mãi đã hết, và chưa ôm hết hàng ngay. Vy được theo ý tưởng của mình tới cùng.",
+     "outcome": "Tối đầu tiên Vy nhắn: 52 combo, có bảng theo từng ngày.",
+     "variants": [
+      {
+       "if": {
+        "step": "deal",
+        "in": [
+         "decline"
+        ]
+       },
+       "outcome": "Sau vài ngày, hai nhãn trà đã về gần mức cũ.",
+       "text": "Vy đếm hai nhãn trà mỗi tối trong hai tuần. Lộc đặt hàng theo số bán thật, hết mới nhập.",
+       "reason": "Không chạy vẫn cần biết mức bán thường. Lần sau có lời mời tốt hơn, bạn có sẵn số để so."
+      },
+      {
+       "if": {
+        "step": "deal",
+        "in": [
+         "take"
+        ]
+       },
+       "outcome": "Hãng chịu giao hai lần, lối đi vẫn thông.",
+       "text": "Vy đếm combo mỗi tối, cả tuần sau đợt chạy. Lộc xin hãng giao hai lần cho vừa kho.",
+       "reason": "Bạn đo đúng thứ cần đo và gỡ được chỗ chật kho, dù số hàng đã nhận vẫn quá nhiều."
+      }
+     ]
+    },
+    {
+     "id": "buyers",
+     "text": "Tú hỏi khách mua để uống hay để dành. Vy so số chai của cả hai nhãn trước và sau đợt.",
+     "points": 15,
+     "reason": "Bạn tìm xem khách có thật sự mua thêm không, và đếm luôn phần trà bên cạnh. Đổi lại, Tú phải hỏi nhanh lúc đông khách.",
+     "outcome": "Tú ghi được 40 câu trả lời trong ngày đầu.",
+     "variants": [
+      {
+       "if": {
+        "step": "deal",
+        "in": [
+         "decline"
+        ]
+       },
+       "outcome": "Tú ghi được 40 câu trả lời trong ngày đầu.",
+       "text": "Tú hỏi khách vì sao chọn trà nào. Vy so số chai của cả hai nhãn trong hai tuần tới.",
+       "reason": "Bạn dùng lúc yên để hiểu khách, nên lần thương lượng sau có cơ sở hơn."
+      }
+     ]
+    },
+    {
+     "id": "self",
+     "text": "Mình gom số mỗi tối cho thống nhất một cách đếm. Ba bạn tập trung bán lúc đông khách.",
+     "points": 5,
+     "reason": "Số sẽ đều, nhưng dồn vào một người. Ngày bạn vắng là mất số, và người làm không thấy được kết quả việc mình làm.",
+     "outcome": "Ngày thứ ba bạn kẹt họp, bảng đếm bỏ trống."
+    },
+    {
+     "id": "race",
+     "text": "Đặt mục tiêu 329 combo cho cả đội, đạt thì có thưởng. Vy cập nhật số combo mỗi ngày.",
+     "points": 4,
+     "reason": "Có mốc và có người đếm. Nhưng thưởng theo số combo thì ai cũng mời khách ôm về để dành, đúng chỗ đã làm tuần sau tụt.",
+     "outcome": "Ngày đầu có khách bị mời tới ba lần.",
+     "variants": [
+      {
+       "if": {
+        "step": "deal",
+        "in": [
+         "decline"
+        ]
+       },
+       "text": "Đặt mục tiêu 450 chai mỗi tuần cho cả đội, đạt thì có thưởng. Vy cập nhật số mỗi ngày.",
+       "reason": "Thưởng theo số chai thì dễ mời khách mua để dành, mà bạn vẫn chưa biết ai thật sự uống thêm."
+      },
+      {
+       "if": {
+        "step": "deal",
+        "in": [
+         "gap"
+        ]
+       },
+       "text": "Đặt mục tiêu 300 combo cho cả đội, đạt thì có thưởng. Vy cập nhật số combo mỗi ngày."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "region",
+   "kind": "decide",
+   "title": "Vùng muốn nhân rộng",
+   "place": "desk",
+   "clock": "10:50",
+   "twist": true,
+   "criterion": "kpi_customer",
+   "max": 15,
+   "lines": [
+    {
+     "who": "hanh",
+     "text": "Vùng gọi rồi! Thứ Hai cả 8 cửa hàng chạy y như đợt trước, hãng bù 4 nghìn. Em gửi hướng dẫn nhé?"
+    }
+   ],
+   "prompt": "Bạn trả lời Hạnh thế nào?",
+   "options": [
+    {
+     "id": "stop",
+     "text": "Khoan chị ạ, tính cả tuần sau đó thì đợt trước kém 1,07 triệu. Em gửi chị số đủ ngay.",
+     "points": 15,
+     "reason": "Bạn nói trước khi lỗi nhân lên tám lần, kèm một con số Hạnh dùng được ngay với vùng.",
+     "reply": {
+      "who": "hanh",
+      "text": "Trời, chị lỡ khoe rồi. Gửi đi, để chị gọi lại vùng."
+     }
+    },
+    {
+     "id": "pilot",
+     "text": "Đợt trước kém 1,07 triệu chị ạ. Vùng cho hai nơi thử luật mới trước, sáu nơi chờ được không?",
+     "points": 15,
+     "reason": "Bạn vừa nói thật vừa cho vùng một cách đi tiếp. Sáu nơi chưa chạy cũng là chỗ để so xem phần tăng có thật không.",
+     "reply": {
+      "who": "hanh",
+      "text": "Có đường lui cho vùng là dễ nói rồi. Chị hỏi liền."
+     }
+    },
+    {
+     "id": "seven",
+     "text": "Dạ được chị, nhưng vùng phải xin hãng bù 7 nghìn mỗi chai tặng thì mới có lãi ạ.",
+     "points": 5,
+     "reason": "Mức bù cao hơn thì đỡ, nhưng bán như lần trước vẫn hụt 170 nghìn mỗi nơi. Bạn cũng chưa nói đợt trước lãi ít đi.",
+     "reply": {
+      "who": "hanh",
+      "text": "7 nghìn là có lãi chắc hả em?"
+     }
+    },
+    {
+     "id": "send",
+     "text": "Em gửi bản nháp ngay cho kịp thứ Hai, ghi rõ 900 chai. Phần lãi em bổ sung trong tuần ạ.",
+     "points": 0,
+     "reason": "Bạn đã biết đợt này lãi ít đi mà chỉ hẹn bổ sung sau. Tám cửa hàng nhập hàng xong thì con số đó tới quá muộn.",
+     "reply": {
+      "who": "hanh",
+      "text": "Ok, có bản nháp là chị báo vùng chạy."
+     }
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "kind": "recommend",
+   "title": "Báo cáo cho Hạnh",
+   "place": "desk",
+   "clock": "11:00",
+   "criterion": "report",
+   "max": 10,
+   "prompt": "Một kết luận, ba bằng chứng, một việc tiếp theo.",
+   "conclusions": {
+    "max": 4,
+    "options": [
+     {
+      "id": "less",
+      "text": "Đợt mua 2 tặng 1 bán nhiều hơn nhưng lãi ít đi. Không nhân rộng theo luật cũ.",
+      "points": 4,
+      "reason": "Trả lời thẳng câu Hạnh cần, và nói rõ việc nào phải dừng.",
+      "short": "Bán nhiều, lãi ít",
+      "variants": [
+       {
+        "if": {
+         "step": "region",
+         "in": [
+          "send"
+         ]
+        },
+        "text": "Em xin rút lại hướng dẫn vừa gửi. Đợt trước bán nhiều nhưng lãi ít đi, đừng nhân rộng.",
+        "reason": "Bạn sửa lại điều mình vừa làm khi vẫn còn kịp. Mất mặt một chút, nhưng tám cửa hàng không phải lặp lại lỗi.",
+        "reply": {
+         "who": "hanh",
+         "text": "May mà em nói trước thứ Hai. Chị báo dừng."
+        }
+       }
+      ],
+      "reply": {
+       "who": "hanh",
+       "text": "Rõ rồi. Chị chuyển nguyên câu này cho vùng."
+      }
+     },
+     {
+      "id": "unclear",
+      "text": "Số chai tăng tốt nhưng lãi chưa như ý. Em xin theo dõi thêm một đợt nữa cho chắc.",
+      "points": 1,
+      "reason": "Nghe thận trọng, nhưng bạn đã có đủ số để trả lời về đợt cũ. Hạnh sẽ hiểu là cứ chạy tiếp như vậy.",
+      "short": "Theo dõi thêm",
+      "reply": {
+       "who": "hanh",
+       "text": "Vậy là cứ chạy tiếp hả em?"
+      }
+     },
+     {
+      "id": "blame",
+      "text": "Đợt đầu tính thiếu chi phí. Em đã làm việc lại với Vy để lần sau chặt chẽ hơn.",
+      "points": 1,
+      "reason": "Có phần đúng, nhưng Hạnh vẫn chưa biết nên chạy hay dừng, và nghe như lỗi của riêng Vy.",
+      "short": "Tính thiếu chi phí",
+      "reply": {
+       "who": "hanh",
+       "text": "Đợt đó chị duyệt mà. Rồi giờ mình chạy hay dừng?"
+      }
+     }
+    ]
+   },
+   "evidence": {
+    "pick": 3,
+    "max": 3,
+    "cards": [
+     {
+      "id": "week",
+      "text": "Tuần khuyến mãi lãi 900 nghìn, tuần thường 1,2 triệu",
+      "points": 1,
+      "reason": "Đặt cạnh nhau là thấy ngay: bán hơn gấp đôi mà lãi ít hơn."
+     },
+     {
+      "id": "dip",
+      "text": "Tuần sau đó và trà Đồi Chè mất thêm 770 nghìn",
+      "points": 1,
+      "reason": "Phần này không hiện trong báo cáo của tuần khuyến mãi."
+     },
+     {
+      "id": "even",
+      "text": "Dù hãng bù 7 nghìn, vẫn cần 329 combo mới hoà",
+      "points": 1,
+      "reason": "Cho Hạnh một mốc để xét mọi lời mời sau này."
+     },
+     {
+      "id": "volume",
+      "text": "Vùng khen đợt này vì bán được 900 chai",
+      "points": 0,
+      "reason": "Lời khen chỉ dựa trên số chai. Hạnh đã biết con số đó, và nó không cho biết lãi tăng hay giảm."
+     },
+     {
+      "id": "praise",
+      "text": "Khách khen đợt khuyến mãi",
+      "points": 0,
+      "reason": "Được tặng thì ai cũng khen. Lời khen không cho biết họ có mua thêm hay không."
+     }
+    ]
+   },
+   "next": {
+    "max": 3,
+    "options": [
+     {
+      "id": "stopline",
+      "text": "Đếm tới hết tuần sau đợt chạy. Dưới 329 combo thì không lặp lại.",
+      "points": 3,
+      "reason": "Có mốc định trước, và đo cả lúc khuyến mãi đã hết.",
+      "variants": [
+       {
+        "if": {
+         "step": "deal",
+         "in": [
+          "decline"
+         ]
+        },
+        "text": "Bán như thường. Lời mời sau phải vượt được mốc hoà vốn thì mới chạy.",
+        "reason": "Bạn không chạy, nhưng đã có sẵn điều kiện để nói có."
+       },
+       {
+        "if": {
+         "step": "deal",
+         "in": [
+          "gap"
+         ]
+        },
+        "text": "Đếm tới hết tuần sau đợt chạy. Dưới 300 combo thì không lặp lại.",
+        "reason": "Hãng bù thêm 170 nghìn nên mốc hoà hạ xuống đúng 300 combo. Bạn đã sửa mốc theo điều kiện mới."
+       }
+      ]
+     },
+     {
+      "id": "template",
+      "text": "Làm mẫu tính lãi ba tuần cho mọi khuyến mãi, gửi chị trước khi duyệt.",
+      "points": 2,
+      "reason": "Giúp lần sau khỏi lặp lỗi, nhưng chưa nói đợt đang tính tới sẽ theo dõi thế nào."
+     },
+     {
+      "id": "gift",
+      "text": "Tặng ly thay cho tặng trà để khách khỏi mua để dành, thử ngay tuần tới.",
+      "points": 1,
+      "reason": "Đáng thử, nhưng bạn lại chạy trước khi tính một combo mới lãi bao nhiêu."
+     }
+    ]
+   }
+  }
+ ],
+ "world": [
+  {
+   "set": {
+    "chillerAlarm": false,
+    "chillerClosed": false,
+    "truck": false,
+    "customerUpset": false,
+    "onlineBacklog": false,
+    "queue": 3,
+    "cast": {
+     "you": "desk"
+    }
+   }
+  },
+  {
+   "after": "scan",
+   "set": {
+    "cast": {
+     "you": "kpi"
+    }
+   }
+  },
+  {
+   "after": "calc_promo",
+   "set": {
+    "cast": {
+     "you": "online",
+     "tu": "online"
+    }
+   }
+  },
+  {
+   "after": "vy_talk",
+   "if": {
+    "step": "vy_talk",
+    "in": [
+     "fix",
+     "look"
+    ]
+   },
+   "set": {
+    "faces": {
+     "vy": "normal"
+    }
+   }
+  },
+  {
+   "after": "vy_talk",
+   "if": {
+    "step": "vy_talk",
+    "in": [
+     "soft"
+    ]
+   },
+   "set": {
+    "faces": {
+     "vy": "relieved"
+    }
+   }
+  },
+  {
+   "after": "vy_talk",
+   "if": {
+    "step": "vy_talk",
+    "in": [
+     "ban"
+    ]
+   },
+   "set": {
+    "faces": {
+     "vy": "worried"
+    }
+   }
+  },
+  {
+   "after": "vy_talk",
+   "set": {
+    "cast": {
+     "you": "desk",
+     "tu": "checkout"
+    }
+   }
+  },
+  {
+   "after": "calc_even",
+   "set": {
+    "cast": {
+     "you": "dock",
+     "loc": "dock"
+    }
+   }
+  },
+  {
+   "after": "deal",
+   "if": {
+    "step": "deal",
+    "in": [
+     "take"
+    ]
+   },
+   "set": {
+    "truck": true,
+    "faces": {
+     "loc": "worried"
+    }
+   }
+  },
+  {
+   "after": "deal",
+   "set": {
+    "cast": {
+     "you": "checkout",
+     "loc": "checkout",
+     "vy": "checkout"
+    }
+   }
+  },
+  {
+   "after": "plan",
+   "if": {
+    "step": "plan",
+    "in": [
+     "split",
+     "buyers"
+    ]
+   },
+   "set": {
+    "faces": {
+     "vy": "relieved"
+    }
+   }
+  },
+  {
+   "after": "plan",
+   "if": {
+    "step": "plan",
+    "in": [
+     "race"
+    ]
+   },
+   "set": {
+    "queue": 6
+   }
+  },
+  {
+   "after": "plan",
+   "set": {
+    "cast": {
+     "you": "desk",
+     "loc": "dock",
+     "vy": "online"
+    }
+   }
+  }
+ ],
+ "gates": [
+  {
+   "if": {
+    "step": "deal",
+    "in": [
+     "take"
+    ]
+   },
+   "capTotal": 70,
+   "reason": "Tổng điểm bị giới hạn ở 70 vì bạn nhận 1.440 chai không trả lại được, khi đã biết đợt chạy cần 329 combo mà lần trước chỉ bán 300 và kho không đủ chỗ."
+  },
+  {
+   "if": {
+    "step": "region",
+    "in": [
+     "send"
+    ]
+   },
+   "capTotal": 60,
+   "unless": {
+    "step": "handover",
+    "in": [
+     "less"
+    ]
+   },
+   "reason": "Tổng điểm bị giới hạn ở 60 vì bạn biết đợt khuyến mãi lãi ít đi mà vẫn để tám cửa hàng làm theo, và chưa nói lại với Hạnh."
+  }
+ ],
+ "bands": [
+  {
+   "min": 88,
+   "title": "Nhìn thấu con số đẹp",
+   "text": "Bạn tách được bán nhiều khỏi lãi nhiều, và nói điều đó kịp lúc cho người cần biết."
+  },
+  {
+   "min": 75,
+   "title": "Tỉnh táo",
+   "text": "Bạn không bị 900 chai cuốn đi. Xem lại chỗ mất điểm để lời khuyên chắc hơn."
+  },
+  {
+   "min": 60,
+   "title": "Thấy một nửa",
+   "text": "Bạn thấy có gì đó chưa ổn, nhưng còn bỏ sót phần mất sau khuyến mãi hoặc điều kiện của hãng."
+  },
+  {
+   "min": 0,
+   "title": "Bị số chai thuyết phục",
+   "text": "Thử lại với câu hỏi: nếu không khuyến mãi thì hai tuần đó lãi bao nhiêu?"
+  }
+ ]
+}
